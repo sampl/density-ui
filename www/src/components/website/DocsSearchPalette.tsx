@@ -92,10 +92,9 @@ export default function DocsSearchPalette({ items }: DocsSearchPaletteProps) {
         aria-keyshortcuts="Meta+K Control+K"
         aria-label="Search documentation"
         className="docs-search-palette__trigger"
+        title={`Search (${usesCommandKey ? "⌘K" : "Ctrl+K"})`}
       >
-        <Search aria-hidden="true" size={17} />
-        <span className="docs-search-palette__trigger-label">Search</span>
-        <kbd aria-hidden="true">{usesCommandKey ? "⌘K" : "Ctrl+K"}</kbd>
+        <Search aria-hidden="true" size={18} strokeWidth={1.75} />
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Viewport className="docs-search-palette__viewport">

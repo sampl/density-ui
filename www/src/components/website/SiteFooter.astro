@@ -1,16 +1,30 @@
 ---
 import Logo from "@/components/website/Logo.astro";
+import Marquee from "@/components/website/Marquee.astro";
 import Section from "@/components/website/Section.astro";
 import SiteThemeToggle from "@/components/website/SiteThemeToggle";
 import { examples } from "@/examples";
 import { themeHref } from "@/utils/themeGallery";
 import { getDensityThemePickerThemes } from "density-ui/theme";
+import { getBuiltComponentLinks } from "@/data/componentIndex";
 
 const currentYear = new Date().getFullYear();
 const pickerThemes = getDensityThemePickerThemes("");
+const componentLinks = getBuiltComponentLinks();
+// Examples and Themes show their first few entries, then a link to the full catalog.
+const FOOTER_CATALOG_LINK_COUNT = 5;
+const footerExamples = examples.slice(0, FOOTER_CATALOG_LINK_COUNT);
+const footerThemes = pickerThemes.slice(0, FOOTER_CATALOG_LINK_COUNT);
+const footerComponents = componentLinks.slice(0, FOOTER_CATALOG_LINK_COUNT);
+const socialLinks = [
+  { label: "GitHub", href: "https://github.com/sampl/density-ui" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/sampiercelolla/" },
+  { label: "Twitter", href: "https://twitter.com/sampleite" },
+];
 ---
 
 <footer class="site-footer">
+  <Marquee items={componentLinks} label="Density components" />
   <Section as="div" width="wide" padding="footer" class="footer-main">
     <div class="footer-brand">
       <div class="footer-brand-copy">
@@ -37,24 +51,36 @@ const pickerThemes = getDensityThemePickerThemes("");
         <a href="/contact/">Contact</a>
         <a href="/blog/">Blog</a>
       </nav>
-      <nav class="footer-nav-column footer-catalog" aria-label="Examples">
-        <h2 class="www-heading-2 www-eyebrow">Examples</h2>
-        <div class="footer-catalog-links footer-examples-links">
-          {examples.map((example) => (
-            <a href={`/examples/${example.id}/`}>{example.title}</a>
-          ))}
-        </div>
-        <a class="footer-all-link" href="/examples/">See all examples</a>
+      <nav class="footer-nav-column" aria-label="Components">
+        <h2 class="www-heading-2 www-eyebrow">Components</h2>
+        {footerComponents.map((component) => (
+          <a href={component.href}>{component.label}</a>
+        ))}
+        <a class="footer-all-link" href="/docs/components/">See all components…</a>
       </nav>
-      <nav class="footer-nav-column footer-catalog" aria-label="Themes">
+      <nav class="footer-nav-column" aria-label="Examples">
+        <h2 class="www-heading-2 www-eyebrow">Examples</h2>
+        {footerExamples.map((example) => (
+          <a href={`/examples/${example.id}/`}>{example.title}</a>
+        ))}
+        <a class="footer-all-link" href="/examples/">See all examples…</a>
+      </nav>
+      <nav class="footer-nav-column" aria-label="Themes">
         <h2 class="www-heading-2 www-eyebrow">Themes</h2>
-        <div class="footer-catalog-links">
-          {pickerThemes.map((theme) => (
-            <a data-theme-gallery-link={theme.id} href={themeHref(theme.id)}>
-              {theme.name}
-            </a>
-          ))}
-        </div>
+        {footerThemes.map((theme) => (
+          <a data-theme-gallery-link={theme.id} href={themeHref(theme.id)}>
+            {theme.name}
+          </a>
+        ))}
+        <a class="footer-all-link" href="/themes/">See all themes…</a>
+      </nav>
+      <nav class="footer-nav-column" aria-label="Connect">
+        <h2 class="www-heading-2 www-eyebrow">Connect</h2>
+        {socialLinks.map(({ label, href }) => (
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {label}
+          </a>
+        ))}
       </nav>
     </div>
   </Section>
@@ -70,9 +96,10 @@ const pickerThemes = getDensityThemePickerThemes("");
 <style>
   .site-footer {
     margin-top: auto;
-    color: var(--muted);
-    font-size: var(--text-size-md);
     padding: 0;
+    background: var(--background);
+    color: var(--muted);
+    font-size: var(--text-size-sm);
   }
   .site-footer :global(.footer-main) {
     display: grid;
@@ -98,73 +125,51 @@ const pickerThemes = getDensityThemePickerThemes("");
   .footer-subheading {
     margin: 0 0 6px;
     max-width: 320px;
-    color: var(--muted);
-    font-size: var(--text-size-md);
-    line-height: 1.45;
+    color: var(--subtle);
+    font-size: var(--text-size-sm);
+    line-height: 1.5;
   }
+  /* Six equal columns that wrap to fewer on narrow screens. */
   .footer-link-columns {
-    --footer-column-width: 11rem;
+    --footer-column-width: 7rem;
     --footer-column-gap: clamp(20px, 3vw, 40px);
-    --footer-example-columns: 4;
-    /* Match the Examples column width, including its desktop column limit. */
-    --footer-track-width: max(
-      var(--footer-column-width),
-      calc(
-        (100% + var(--footer-column-gap)) / var(--footer-example-columns) -
-          var(--footer-column-gap)
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        min(100%, max(var(--footer-column-width), calc((100% - 5 * var(--footer-column-gap)) / 6 - 1px))),
+        1fr
       )
     );
-    display: grid;
-    grid-template-columns:
-      repeat(auto-fill, minmax(min(100%, var(--footer-track-width)), 1fr));
     column-gap: var(--footer-column-gap);
-    row-gap: clamp(24px, 4vw, 56px);
+    row-gap: clamp(24px, 4vw, 40px);
   }
   .footer-nav-column {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 10px;
     min-width: 0;
-  }
-  .footer-catalog {
-    grid-column: 1 / -1;
-  }
-  .footer-catalog-links {
-    column-width: var(--footer-column-width);
-    /* Keep the balanced columns from reserving an empty track for these lists. */
-    column-count: 3;
-    column-gap: var(--footer-column-gap);
-    column-fill: balance;
-  }
-  .footer-examples-links {
-    column-count: var(--footer-example-columns);
-  }
-  .footer-catalog-links a {
-    display: block;
-    break-inside: avoid;
-    inline-size: fit-content;
-    margin-block-end: 7px;
-    overflow-wrap: anywhere;
   }
   .footer-nav-column h2 {
     margin: 0 0 5px;
   }
   .footer-nav-column a {
-    color: var(--dn-color-text-secondary, var(--muted));
-    font-size: var(--text-size-md);
+    color: var(--muted);
+    font-size: var(--text-size-sm);
     line-height: 1.35;
     text-decoration: none;
     align-self: flex-start;
   }
   .footer-nav-column h2,
   .footer-nav-column .footer-all-link {
-    color: var(--dn-color-text-tertiary, var(--muted));
+    color: var(--subtle);
   }
   .site-footer :global(.site-basement) {
+    padding-block-end: 20px;
     text-align: center;
   }
   .site-footer :global(.site-basement) p {
-    color: var(--muted);
+    color: var(--subtle);
     font-size: var(--text-size-xs);
     line-height: 1.5;
     margin: 0;
@@ -176,6 +181,6 @@ const pickerThemes = getDensityThemePickerThemes("");
     color: var(--text);
   }
   .footer-nav-column a:is(:hover, :focus-visible) {
-    color: var(--dn-color-text, var(--text));
+    color: var(--text);
   }
 </style>

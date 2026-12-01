@@ -20,26 +20,36 @@
     margin: 0 0 12px;
   }
 
+  /* A plain numbered list: numbers sit on the first line of each note. */
   .footnotes ol {
+    display: grid;
+    gap: 4px;
     margin: 0;
-    padding-left: 20px;
-  }
-
-  .footnotes :global(li),
-  .footnotes :global(a) {
+    padding-inline-start: 1.5em;
+    list-style: decimal;
     color: var(--muted);
     font-size: var(--text-size-sm);
-    line-height: 1.4;
+    line-height: 1.5;
+  }
+
+  .footnotes :global(li) {
+    padding-inline-start: 0.25em;
+  }
+
+  .footnotes :global(li::marker) {
+    color: var(--subtle);
+    font-variant-numeric: tabular-nums;
   }
 
   .footnotes :global(a) {
-    align-items: center;
-    display: inline-flex;
-    text-decoration: none;
-    vertical-align: text-bottom;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 2px;
   }
 
   .footnotes :global(a:is(:hover, :focus-visible)) {
-    text-decoration: none;
+    color: var(--text);
+    text-decoration-color: currentColor;
   }
 </style>

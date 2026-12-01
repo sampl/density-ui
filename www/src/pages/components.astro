@@ -14,6 +14,13 @@ import CTA from "@/components/website/CTA.astro";
 import ExampleCanvas from "@/components/website/ExampleCanvas.astro";
 import ExampleRenderer from "@/components/website/ExampleRenderer.astro";
 import FeatureBlock from "@/components/website/FeatureBlock.astro";
+import FeaturedComponentGrid from "@/components/website/FeaturedComponentGrid.astro";
+import InstallBlock from "@/components/website/InstallBlock.astro";
+import Logo from "@/components/website/Logo.astro";
+import Marquee from "@/components/website/Marquee.astro";
+import Showcase from "@/components/website/Showcase.astro";
+import Stats from "@/components/website/Stats.astro";
+import Testimonials from "@/components/website/Testimonials.astro";
 import Footnotes from "@/components/website/Footnotes.astro";
 import Hero from "@/components/website/Hero.astro";
 import LinkCardGrid from "@/components/website/LinkCardGrid.astro";
@@ -31,6 +38,33 @@ const tradingId = "stock-trading-tool";
 const tradingTheme = getExampleById(tradingId)?.defaultTheme;
 const installationHref = "/docs/introduction/installation/";
 const chatExample = getExampleById("ai-chat-app");
+const sectionBackgrounds = [
+  "plain",
+  "lighter",
+  "black",
+  "dots",
+  "brushed",
+  "glow",
+  "grid",
+  "rules",
+] as const;
+const sampleText = "Sample text that shows how this content wraps across lines.";
+const sampleStats = [
+  { label: "Label", value: "12", description: sampleText },
+  { label: "Label", value: "128", description: sampleText },
+  { label: "Label", value: "1,024", description: sampleText },
+  { label: "Not animated", value: "4px", description: sampleText },
+];
+const sampleTestimonials = [
+  { quote: `“${sampleText}”`, name: "Name", role: "Role, Company" },
+  { quote: `“${sampleText} A second sentence makes this one longer.”`, name: "Name", role: "Role, Company" },
+  { quote: `“${sampleText}”`, name: "Name" },
+];
+const sampleInstallSteps = [
+  { title: "First step", body: sampleText },
+  { title: "Second step", body: sampleText },
+  { title: "Third step", body: sampleText },
+];
 ---
 
 <SiteLayout
@@ -72,6 +106,14 @@ const chatExample = getExampleById("ai-chat-app");
           <dt class="www-eyebrow">Eyebrow</dt>
           <dd class="www-eyebrow">Example gallery</dd>
         </div>
+        <div>
+          <dt class="www-eyebrow">Caption</dt>
+          <dd class="www-caption">Trading terminal · Density Modern dark</dd>
+        </div>
+        <div>
+          <dt class="www-eyebrow">Gradient heading</dt>
+          <dd class="www-heading-1 www-heading-gradient">Build powerful workspaces</dd>
+        </div>
       </dl>
     </section>
 
@@ -99,9 +141,46 @@ const chatExample = getExampleById("ai-chat-app");
         <h3 class="www-eyebrow">Section with footer padding</h3>
         <Section as="div" padding="footer" showRules>Footer content area</Section>
       </div>
+      {
+        sectionBackgrounds.map((background) => (
+          <div class="catalog-demo">
+            <h3 class="www-eyebrow">Section with the {background} background</h3>
+            <Section as="div" width="wide" padding="large" background={background}>
+              <p class="www-body">Content area with <code>background="{background}"</code></p>
+            </Section>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="catalog-group" aria-labelledby="actions">
+      <h2 id="actions" class="www-heading-2">Actions</h2>
       <div class="catalog-demo">
-        <h3 class="www-eyebrow">Section with gray surface</h3>
-        <Section as="div" width="wide" surface="gray">Gray content area</Section>
+        <h3 class="www-eyebrow">Primary, secondary, and tertiary buttons</h3>
+        <div class="button-samples">
+          <a class="www-button" href="#actions">Primary</a>
+          <a class="www-button www-button-secondary" href="#actions">Secondary</a>
+          <a class="www-button www-button-tertiary" href="#actions">Tertiary</a>
+        </div>
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Small, default, and large buttons</h3>
+        <div class="button-samples">
+          <a class="www-button www-button-small" href="#actions">Small</a>
+          <a class="www-button" href="#actions">Default</a>
+          <a class="www-button www-button-large" href="#actions">Large</a>
+        </div>
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Joined actions</h3>
+        <div class="www-actions">
+          <a class="www-button www-button-large" href="#actions">Primary action</a>
+          <a class="www-button www-button-large www-button-tertiary" href="#actions">Tertiary action</a>
+        </div>
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Wordmark</h3>
+        <Logo />
       </div>
     </section>
 
@@ -110,6 +189,10 @@ const chatExample = getExampleById("ai-chat-app");
       <div class="catalog-demo">
         <h3 class="www-eyebrow">Hero</h3>
         <Hero headingLevel={2} />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Hero with an eyebrow pill and without the works-with strip</h3>
+        <Hero headingLevel={2} eyebrow={["Eyebrow", "Detail"]} showWorksWith={false} />
       </div>
       <div class="catalog-demo">
         <h3 class="www-eyebrow">Pricing tier list</h3>
@@ -137,8 +220,41 @@ const chatExample = getExampleById("ai-chat-app");
         />
       </div>
       <div class="catalog-demo">
-        <h3 class="www-eyebrow">Feature block with the image at the start</h3>
+        <h3 class="www-eyebrow">CTA on the grid background</h3>
+        <CTA
+          heading="Build with Density"
+          actionLabel="Get started"
+          actionHref={installationHref}
+          background="grid"
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Feature block with the heading above an image</h3>
         <FeatureBlock
+          image={metricsDashboard}
+          imageAlt="Operations dashboard with live metrics and incident panels"
+          eyebrow="Eyebrow"
+          heading="Bring complex data into focus"
+          body="Keep operational metrics and incident details in a single workspace."
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Feature block with the heading at the start and an action link</h3>
+        <FeatureBlock
+          layout="heading-start"
+          background="lighter"
+          image={designEditor}
+          imageAlt="Design editor with a layer tree, canvas, and property inspector"
+          heading="Build powerful workspaces"
+          body="Give users room to work with a canvas, layer tree, and inspector."
+          links={[{ label: "View design editor", href: "/examples/design-editor/" }]}
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Feature block with the heading at the end</h3>
+        <FeatureBlock
+          layout="heading-end"
+          background="dots"
           image={metricsDashboard}
           imageAlt="Operations dashboard with live metrics and incident panels"
           heading="Bring complex data into focus"
@@ -146,15 +262,98 @@ const chatExample = getExampleById("ai-chat-app");
         />
       </div>
       <div class="catalog-demo">
-        <h3 class="www-eyebrow">Feature block with the image at the end and an action link</h3>
+        <h3 class="www-eyebrow">Feature block with a centered heading over a live example</h3>
         <FeatureBlock
-          image={designEditor}
-          imageAlt="Design editor with a layer tree, canvas, and property inspector"
-          imagePlacement="end"
+          layout="centered"
+          background="brushed"
+          example="code-editor-ide"
           heading="Build powerful workspaces"
           body="Give users room to work with a canvas, layer tree, and inspector."
-          links={[{ label: "View design editor", href: "/examples/design-editor/" }]}
         />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Feature block tilt: flat, subtle, and strong</h3>
+        <FeatureBlock
+          layout="heading-start"
+          tilt="flat"
+          image={designEditor}
+          imageAlt="Design editor with a layer tree, canvas, and property inspector"
+          eyebrow="tilt · flat"
+          heading="Build powerful workspaces"
+        />
+        <FeatureBlock
+          layout="heading-end"
+          tilt="subtle"
+          image={designEditor}
+          imageAlt="Design editor with a layer tree, canvas, and property inspector"
+          eyebrow="tilt · subtle"
+          heading="Build powerful workspaces"
+        />
+        <FeatureBlock
+          layout="heading-start"
+          tilt="strong"
+          image={designEditor}
+          imageAlt="Design editor with a layer tree, canvas, and property inspector"
+          eyebrow="tilt · strong"
+          heading="Build powerful workspaces"
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Feature block bleed and fade</h3>
+        <FeatureBlock
+          layout="heading-start"
+          bleed="side"
+          image={metricsDashboard}
+          imageAlt="Operations dashboard with live metrics and incident panels"
+          eyebrow="bleed · side"
+          heading="Bring complex data into focus"
+        />
+        <FeatureBlock
+          layout="heading-end"
+          bleed="side"
+          fade="edge"
+          image={metricsDashboard}
+          imageAlt="Operations dashboard with live metrics and incident panels"
+          eyebrow="bleed · side, fade · edge"
+          heading="Bring complex data into focus"
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Showcase with a tilted, inert live example</h3>
+        <Showcase example={tradingId} tilt="subtle" />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Featured component grid in a feature block</h3>
+        <FeatureBlock
+          background="lighter"
+          heading="Components"
+          links={[{ href: "/docs/components/", label: "Browse components", arrow: true }]}
+        >
+          <FeaturedComponentGrid />
+        </FeatureBlock>
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Stats</h3>
+        <Stats items={sampleStats} />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Install block</h3>
+        <InstallBlock
+          code={'import "density-ui/core.css";\nimport "density-ui/themes.css";'}
+          codeLabel="Code label"
+          steps={sampleInstallSteps}
+          command={{ label: "Command label", value: "pnpm add density-ui" }}
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Testimonials</h3>
+        <Testimonials items={sampleTestimonials} />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Marquee</h3>
+        <div class="marquee-samples">
+          <Marquee items={["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Density"]} highlight={["Density"]} label="Sample items" />
+        </div>
       </div>
       <div class="catalog-demo">
         <h3 class="www-eyebrow">Marketing heading and card links in a link card grid</h3>
@@ -242,6 +441,7 @@ const chatExample = getExampleById("ai-chat-app");
           headings={[
             { depth: 2, slug: "typography", text: "Typography" },
             { depth: 2, slug: "layout", text: "Layout" },
+            { depth: 2, slug: "actions", text: "Actions" },
             { depth: 2, slug: "marketing", text: "Marketing" },
             { depth: 2, slug: "interactive-previews", text: "Interactive previews" },
             { depth: 2, slug: "documentation", text: "Documentation" },
@@ -333,9 +533,10 @@ const chatExample = getExampleById("ai-chat-app");
     margin: 0 0 16px;
   }
 
+  /* One sample per row so each heading shows at its full width. */
   .typography-samples {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     margin: 0;
   }
@@ -370,5 +571,17 @@ const chatExample = getExampleById("ai-chat-app");
 
   .thumbnail-preview {
     max-width: 560px;
+  }
+
+  .button-samples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .marquee-samples {
+    display: grid;
+    gap: 12px;
   }
 </style>

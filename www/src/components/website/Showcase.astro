@@ -1,0 +1,228 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import ExampleRenderer from "@/components/website/ExampleRenderer.astro";
+import { getExampleById, type ExampleId } from "@/examples";
+
+type ShowcaseMedia =
+  | { example: ExampleId; image?: never; imageAlt?: never }
+  | { image: ImageMetadata; imageAlt: string; example?: never };
+
+type Props = ShowcaseMedia & {
+  /** Theme for a live example; defaults to the example's own theme. */
+  theme?: string;
+  /** Rendered width at which a live example stops scaling down. */
+  minimumContentWidth?: number;
+  /** Tilt the media in 3D toward the copy. Tilted examples are inert. */
+  tilt?: "flat" | "subtle" | "strong";
+  /** Which side the media leans toward when tilted. */
+  toward?: "up" | "start" | "end";
+  /** Run the media off the screen edge on the side away from the copy. */
+  bleed?: "none" | "side";
+  /** Fade the media toward the screen edge. */
+  fade?: "none" | "edge";
+  /** The side away from the copy, used for bleed and fade. */
+  side?: "start" | "end";
+  class?: string;
+};
+
+const {
+  example,
+  image,
+  imageAlt,
+  theme,
+  minimumContentWidth = 1200,
+  tilt = "flat",
+  toward = "up",
+  bleed = "none",
+  fade = "none",
+  side = "end",
+  class: className,
+} = Astro.props;
+const exampleTheme = theme ?? (example ? getExampleById(example)?.defaultTheme : undefined);
+// Tilted media is inert, and loads eagerly: lazy images inside 3D-transformed
+// layers can miss their first paint in Chrome.
+const interactive = tilt === "flat";
+---
+
+<div
+  class:list={["showcase", className]}
+  data-showcase-tilt={tilt}
+  data-showcase-toward={toward}
+  data-showcase-bleed={bleed}
+  data-showcase-fade={fade}
+  data-showcase-side={side}
+>
+  <div class="showcase-frame">
+    {
+      example ? (
+        <div class="showcase-example" inert={!interactive}>
+          <InteractiveExampleWrapper
+            minimumContentWidth={minimumContentWidth}
+            showSurface={false}
+            theme={exampleTheme}
+            frame="fixed"
+            disableInteractions={!interactive}
+          >
+            <ExampleRenderer id={example} hydrate={interactive} />
+          </InteractiveExampleWrapper>
+        </div>
+      ) : (
+        image && (
+          <Image
+            src={image}
+            alt={imageAlt ?? ""}
+            class="showcase-image"
+            loading={interactive ? "lazy" : "eager"}
+          />
+        )
+      )
+    }
+  </div>
+</div>
+
+<style>
+  .showcase {
+    --showcase-tilt-x: 0deg;
+    --showcase-tilt-y: 0deg;
+    --showcase-tilt-z: 0deg;
+    --showcase-direction: 0;
+    /* One flat color for the frame's visible thickness when tilted. */
+    --showcase-edge: color-mix(in srgb, var(--text) 14%, var(--background));
+    /* Drop shadows stay faint on light pages and deeper on dark ones. */
+    --showcase-shadow-subtle: rgb(0 0 0 / 10%);
+    --showcase-shadow-strong: rgb(0 0 0 / 14%);
+    position: relative;
+    min-inline-size: 0;
+  }
+
+  .showcase-frame {
+    overflow: clip;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-muted);
+  }
+
+  .showcase-image {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .showcase-example {
+    --www-example-aspect-ratio: 16 / 9;
+    aspect-ratio: var(--www-example-aspect-ratio);
+    inline-size: 100%;
+  }
+
+  .showcase-example :global(.component-example-shell),
+  .showcase-example :global(.component-example-preview) {
+    block-size: 100%;
+    margin: 0;
+  }
+
+  :global(html[data-site-color-mode="dark"]) .showcase {
+    --showcase-shadow-subtle: rgb(0 0 0 / 35%);
+    --showcase-shadow-strong: rgb(0 0 0 / 45%);
+  }
+
+  /* Bleed: extend from the content edge past the viewport edge on the far side. */
+  .showcase[data-showcase-bleed="side"] {
+    --showcase-bleed-overhang: 240px;
+    --showcase-bleed: calc(
+      max(
+          var(--section-inline-padding, 20px),
+          (100vw - var(--section-content-width, 1200px)) / 2
+        ) +
+        var(--showcase-bleed-overhang)
+    );
+  }
+
+  .showcase[data-showcase-bleed="side"][data-showcase-side="end"] {
+    margin-inline-end: calc(-1 * var(--showcase-bleed));
+  }
+
+  .showcase[data-showcase-bleed="side"][data-showcase-side="start"] {
+    margin-inline-start: calc(-1 * var(--showcase-bleed));
+  }
+
+  /* Fade toward the outer edge; with bleed, the fade ends at the viewport edge. */
+  .showcase[data-showcase-fade="edge"] {
+    --showcase-fade-end: 100%;
+    -webkit-mask-image: linear-gradient(var(--showcase-fade-direction, to right), #000 40%, transparent var(--showcase-fade-end));
+    mask-image: linear-gradient(var(--showcase-fade-direction, to right), #000 40%, transparent var(--showcase-fade-end));
+  }
+
+  .showcase[data-showcase-fade="edge"][data-showcase-side="start"] {
+    --showcase-fade-direction: to left;
+  }
+
+  .showcase[data-showcase-fade="edge"][data-showcase-bleed="side"] {
+    --showcase-fade-end: calc(100% - var(--showcase-bleed-overhang));
+  }
+
+  /* Tilt: rotate toward the copy and extrude the frame with stacked edges. */
+  .showcase[data-showcase-toward="start"] {
+    --showcase-direction: 1;
+  }
+
+  .showcase[data-showcase-toward="end"] {
+    --showcase-direction: -1;
+  }
+
+  .showcase:not([data-showcase-tilt="flat"]) {
+    perspective: 2000px;
+  }
+
+  .showcase[data-showcase-tilt="subtle"] {
+    --showcase-tilt-x: 10deg;
+    --showcase-tilt-y: calc(var(--showcase-direction) * -10deg);
+  }
+
+  .showcase[data-showcase-tilt="subtle"]:not([data-showcase-toward="up"]) {
+    --showcase-tilt-x: 6deg;
+  }
+
+  .showcase[data-showcase-tilt="strong"] {
+    --showcase-tilt-x: 28deg;
+    --showcase-tilt-y: calc(var(--showcase-direction) * -26deg);
+    --showcase-tilt-z: calc(var(--showcase-direction) * 2deg);
+    perspective: 1300px;
+  }
+
+  .showcase[data-showcase-tilt="strong"]:not([data-showcase-toward="up"]) {
+    --showcase-tilt-x: 18deg;
+  }
+
+  .showcase:not([data-showcase-tilt="flat"]) .showcase-frame {
+    transform: rotateX(var(--showcase-tilt-x)) rotateY(var(--showcase-tilt-y)) rotateZ(var(--showcase-tilt-z));
+    transform-origin: 50% 50%;
+    border-radius: 16px;
+  }
+
+  /* Tilted frames show a thin, flat-colored edge plus one large soft drop shadow. */
+  .showcase[data-showcase-tilt="subtle"] .showcase-frame {
+    box-shadow:
+      calc(var(--showcase-direction) * 1px) 2px 0 var(--showcase-edge),
+      0 36px 80px var(--showcase-shadow-subtle);
+  }
+
+  .showcase[data-showcase-tilt="strong"] .showcase-frame {
+    box-shadow:
+      calc(var(--showcase-direction) * 2px) 4px 0 var(--showcase-edge),
+      0 60px 120px var(--showcase-shadow-strong);
+  }
+
+  /* On narrow screens, examples sit flat inside the content width. */
+  @media (max-width: 899px) {
+    .showcase[data-showcase-bleed="side"][data-showcase-side] {
+      margin-inline: 0;
+    }
+
+    .showcase[data-showcase-fade="edge"][data-showcase-side] {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+</style>

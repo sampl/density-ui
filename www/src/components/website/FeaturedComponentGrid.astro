@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content";
+import { componentIndex } from "@/data/componentIndex";
+import LinkGrid from "./LinkGrid.astro";
+
+interface Props {
+  /** Component index ids to show, in order. Unknown and planned ids are skipped. */
+  ids?: readonly string[];
+}
+
+const DEFAULT_FEATURED_COMPONENT_IDS = [
+  "data-table",
+  "heatmap",
+  "timeline",
+  "canvas",
+  "command",
+  "tree",
+  "meter-radial",
+  "line-chart",
+  "stat",
+  "ruler",
+  "keyboard-shortcut",
+  "marquee",
+] as const;
+
+const { ids = DEFAULT_FEATURED_COMPONENT_IDS } = Astro.props;
+const docs = await getCollection("docs");
+const descriptions = new Map(
+  docs.map((doc) => [doc.id, doc.data.description] as const),
+);
+const components = ids.flatMap((id) => {
+  const entry = componentIndex.find((candidate) => candidate.id === id);
+  if (!entry || entry.status !== "built" || !entry.densityDocsUrl) return [];
+  return [
+    {
+      title: entry.name,
+      tag: entry.category,
+      description: descriptions.get(`components/${id}`),
+      href: entry.densityDocsUrl,
+    },
+  ];
+});
+---
+
+<LinkGrid items={components} />

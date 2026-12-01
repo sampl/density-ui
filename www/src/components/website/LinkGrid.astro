@@ -1,0 +1,95 @@
+---
+interface Props {
+  /** Linked cells: a title, optional caption tag at the end, and optional description. */
+  items: readonly {
+    title: string;
+    href: string;
+    tag?: string;
+    description?: string;
+  }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="link-grid">
+  {
+    items.map((item) => (
+      <li>
+        <a class="link-grid-item" href={item.href}>
+          <span class="link-grid-header">
+            <span class="link-grid-title">{item.title}</span>
+            {item.tag && <span class="www-caption">{item.tag}</span>}
+          </span>
+          {item.description && (
+            <span class="link-grid-description">{item.description}</span>
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  /* Hairline grid: each cell draws its right and bottom edge. */
+  .link-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    margin: 0;
+    border-block-start: 1px solid var(--border-strong);
+    border-inline-start: 1px solid var(--border-strong);
+    padding: 0;
+    background: var(--surface-raised);
+    list-style: none;
+  }
+
+  .link-grid li {
+    display: flex;
+    border-block-end: 1px solid var(--border-strong);
+    border-inline-end: 1px solid var(--border-strong);
+  }
+
+  .link-grid-item {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 22px 26px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 0.18s ease;
+  }
+
+  .link-grid-item:is(:hover, :focus-visible) {
+    background: var(--surface-muted);
+  }
+
+  .link-grid-item:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .link-grid-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .link-grid-title {
+    font-size: var(--text-size-lg);
+    font-weight: 600;
+  }
+
+  .link-grid-description {
+    color: var(--muted);
+    font-size: var(--text-size-sm);
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link-grid-item {
+      transition: none;
+    }
+  }
+</style>

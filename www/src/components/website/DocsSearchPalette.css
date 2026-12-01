@@ -1,48 +1,29 @@
+/* Icon-only header button; Cmd/Ctrl-K is announced and shown in its tooltip. */
 .docs-search-palette__trigger {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  inline-size: clamp(176px, 20vw, 224px);
-  min-height: 36px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 0 8px 0 10px;
-  background: var(--surface);
-  color: var(--muted);
-  font: inherit;
-  font-size: var(--text-size-sm);
-  text-align: start;
+  justify-content: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  opacity: 0.8;
   cursor: pointer;
-}
-
-html:not([data-site-color-mode="dark"]) .docs-search-palette__trigger {
-  background: var(--surface-muted);
+  transition:
+    background-color 0.18s ease,
+    opacity 0.18s ease;
 }
 
 .docs-search-palette__trigger svg {
   flex: none;
 }
 
-.docs-search-palette__trigger-label {
-  color: color-mix(in srgb, var(--muted) 88%, var(--surface));
-}
-
-.docs-search-palette__trigger kbd {
-  margin-inline-start: auto;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 1px 4px;
-  font: inherit;
-  font-size: var(--text-size-xs);
-  white-space: nowrap;
-}
-
 .docs-search-palette__trigger:is(:hover, :focus-visible) {
-  border-color: var(--border-hover);
-}
-
-.docs-search-palette__trigger:focus-visible {
   background: var(--surface-muted);
+  opacity: 1;
 }
 
 .docs-search-palette__trigger:focus-visible,
@@ -73,9 +54,11 @@ html:not([data-site-color-mode="dark"]) .docs-search-palette__trigger {
   width: min(100%, 620px);
   max-height: min(70vh, 620px);
   overflow: hidden;
-  border-radius: 8px;
-  background: var(--surface);
+  border: 0;
+  border-radius: 0;
+  background: var(--popover-background);
   color: var(--text);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 40%);
 }
 
 html[data-site-color-mode="dark"] .docs-search-palette__popup {
@@ -123,7 +106,7 @@ html[data-site-color-mode="dark"] .docs-search-palette__popup {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border-radius: 5px;
+  border-radius: 0;
   padding: 10px;
   color: var(--text);
   text-decoration: none;
@@ -131,7 +114,7 @@ html[data-site-color-mode="dark"] .docs-search-palette__popup {
 
 .docs-search-palette__result:is(:hover, :focus-visible),
 .docs-search-palette__result[data-active] {
-  background: var(--surface-muted);
+  background: var(--popover-hover);
 }
 
 .docs-search-palette__result-copy {
@@ -175,21 +158,18 @@ html[data-site-color-mode="dark"] .docs-search-palette__popup {
   width: 30px;
   height: 30px;
   border: 0;
-  border-radius: 5px;
+  border-radius: 0;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
 }
 
 .docs-search-palette__close:is(:hover, :focus-visible) {
-  background: var(--surface-muted);
+  background: var(--popover-hover);
   color: var(--text);
 }
 
 @media (max-width: 760px) {
-  .docs-search-palette__trigger {
-    inline-size: auto;
-  }
   .docs-search-palette__viewport {
     padding-top: 12vh;
   }
@@ -198,8 +178,33 @@ html[data-site-color-mode="dark"] .docs-search-palette__popup {
   }
 }
 
-@media (max-width: 360px) {
-  .docs-search-palette__trigger kbd {
-    display: none;
+/* Open and close smoothly: Base UI marks the entering and exiting frames. */
+.docs-search-palette__backdrop {
+  transition: opacity 0.18s ease;
+}
+
+.docs-search-palette__backdrop:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+
+.docs-search-palette__popup {
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.docs-search-palette__popup:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-search-palette__backdrop,
+  .docs-search-palette__popup {
+    transition: opacity 0.12s ease;
+  }
+
+  .docs-search-palette__popup:is([data-starting-style], [data-ending-style]) {
+    transform: none;
   }
 }

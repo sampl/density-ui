@@ -12,11 +12,17 @@ import { Alert } from "density-ui/react";
 </div>
 
 <style>
+  /* Square corners like the site's buttons and cards. */
   .notice {
     margin-block-end: 1rem;
     overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: 0;
+  }
+
+  /* White in light mode; dark mode keeps the Alert's own surface. */
+  :global(html:not([data-site-color-mode="dark"])) .notice :global(.dn-base-ui-alert) {
+    background: #ffffff;
   }
 
   .message {

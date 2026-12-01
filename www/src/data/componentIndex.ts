@@ -126,3 +126,19 @@ export function getBuiltComponentDocsUrls() {
       : [],
   );
 }
+
+export function getBuiltComponentNames() {
+  return sortComponentIndexEntriesByName(
+    componentIndex.filter((entry) => entry.status === "built"),
+  ).map((entry) => entry.name);
+}
+
+export function getBuiltComponentLinks() {
+  return sortComponentIndexEntriesByName(
+    componentIndex.filter((entry) => entry.status === "built"),
+  ).flatMap((entry) =>
+    entry.densityDocsUrl
+      ? [{ label: entry.name, href: entry.densityDocsUrl }]
+      : [],
+  );
+}

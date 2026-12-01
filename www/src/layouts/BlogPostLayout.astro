@@ -74,7 +74,7 @@ const publishedDate = publishedAt.toLocaleDateString("en-US", {
     display: grid;
     grid-template-columns: minmax(0, 720px) minmax(160px, 220px);
     gap: 4rem;
-    margin: 0 auto;
+    margin: clamp(48px, 8vw, 120px) auto 0;
     max-width: 1036px;
   }
 
@@ -132,7 +132,7 @@ const publishedDate = publishedAt.toLocaleDateString("en-US", {
   .blog-post-toc {
     align-self: start;
     position: sticky;
-    top: 1.5rem;
+    top: calc(var(--site-header-height) + 1.5rem);
   }
 
   @media (max-width: 800px) {

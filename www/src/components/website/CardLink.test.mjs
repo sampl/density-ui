@@ -7,7 +7,7 @@ test("full-app cards hide the arrow and round the preview", () => {
   expect(card).toMatch(/example && "example-card-app"/);
   expect(card).toMatch(/!example && icon !== false/);
   expect(card).toMatch(
-    /\.example-card-app \.example-card-media\s*\{[^}]*border-radius: 8px;/,
+    /\.example-card-app \.example-card-media\s*\{[^}]*border-radius: 0;/,
   );
 });
 

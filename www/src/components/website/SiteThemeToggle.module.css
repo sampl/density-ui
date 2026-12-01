@@ -1,24 +1,44 @@
+/* Joined square buttons, like the hero actions: the selected option uses the
+   primary button style and the others are outlined. */
 .root {
-  gap: 2px;
-  padding: 3px;
-  border-radius: var(--dn-radius-md);
+  display: inline-flex;
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.5rem;
+  min-block-size: 36px;
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Overlap neighboring borders so adjacent buttons share one edge. */
+.option + .option {
+  margin-inline-start: -1px;
+}
+
+.option[aria-pressed="false"]:hover {
   background: var(--surface-muted);
 }
 
-.root[role="group"] > button[aria-pressed] {
-  min-inline-size: 2.25rem;
-  border: 0;
-  border-radius: var(--dn-radius-sm);
+.option[aria-pressed="true"] {
+  z-index: 1;
+  border-color: var(--button-primary-background);
+  background: var(--button-primary-background);
+  color: var(--button-primary-text);
+  cursor: default;
 }
 
-.root > button[aria-pressed="true"] {
-  background: var(--surface);
-}
-
-:global(html[data-site-color-mode="dark"]) .root {
-  background: #000;
-}
-
-:global(html[data-site-color-mode="dark"]) .root > button[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--surface-muted), var(--text) 15%);
+.option:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

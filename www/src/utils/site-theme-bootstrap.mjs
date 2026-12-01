@@ -3,7 +3,8 @@
   const storageKey = "density-site-color-mode";
   const system = window.matchMedia("(prefers-color-scheme: dark)");
   const listeners = new Set();
-  let preference = "system";
+  // The site opens in Dark until the visitor picks System or Light.
+  let preference = "dark";
   let shell;
 
   function isPreference(value) {

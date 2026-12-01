@@ -27,3 +27,7 @@ test("the edge inset keeps the scrubber and its focus ring inside the frame", ()
     /--comparison-edge-inset:\s*calc\(var\(--comparison-handle-radius\) \+ 4px\);/,
   );
 });
+
+test("the scrubber moves continuously rather than in whole-percent steps", () => {
+  expect(component).toMatch(/<input type="range" min="0" max="100" step="any"/);
+});

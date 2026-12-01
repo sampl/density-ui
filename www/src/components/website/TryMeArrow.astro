@@ -1,45 +1,91 @@
 ---
 interface Props {
   label?: string;
+  /** Id of the element to scroll to when clicked. */
+  targetId?: string;
 }
 
-const { label = "Try Me" } = Astro.props;
+const { label = "Try Me", targetId } = Astro.props;
 ---
 
-<div class="try-me-arrow">
+<a
+  class="try-me-arrow"
+  href={targetId ? `#${targetId}` : undefined}
+  data-try-me-target={targetId}
+>
   <span>{label}</span>
   <svg
     aria-hidden="true"
-    width="19.2"
-    height="15.6"
-    viewBox="0 0 32 26"
+    width="12"
+    height="18"
+    viewBox="0 0 16 24"
     fill="none"
     stroke="currentColor"
     stroke-width="1.5"
     stroke-linecap="round"
     stroke-linejoin="round"
   >
-    <path d="M8 3c10 1 16 8 17 19m-6-5 6 5 5-6" />
+    <path d="M8 2v19M2 15l6 6 6-6" />
   </svg>
-</div>
+</a>
+
+<script>
+  // Scroll the example into view smoothly, unless reduced motion is preferred.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-try-me-target]")) {
+    link.addEventListener("click", (event) => {
+      const target = document.getElementById(link.dataset.tryMeTarget ?? "");
+      if (!target) return;
+      event.preventDefault();
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    });
+  }
+</script>
 
 <style>
   .try-me-arrow {
     display: grid;
     justify-items: center;
-    gap: 7.2px;
+    gap: 6px;
     width: fit-content;
     margin-inline: auto;
     color: var(--muted);
+    cursor: pointer;
     font-size: calc(var(--text-size-body) * 0.6);
     font-weight: 500;
+    text-decoration: none;
   }
 
-  .try-me-arrow span {
-    transform: rotate(5deg);
+  .try-me-arrow:hover,
+  .try-me-arrow:focus-visible {
+    color: var(--text);
   }
 
-  .try-me-arrow svg {
-    transform: rotate(45deg);
+  .try-me-arrow:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .try-me-arrow:hover svg,
+  .try-me-arrow:focus-visible svg {
+    animation: try-me-bob 0.9s ease-in-out infinite;
+  }
+
+  @keyframes try-me-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .try-me-arrow:hover svg,
+    .try-me-arrow:focus-visible svg {
+      animation: none;
+    }
   }
 </style>

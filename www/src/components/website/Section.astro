@@ -1,24 +1,44 @@
 ---
+export type SectionBackground =
+  | "none"
+  | "plain"
+  | "lighter"
+  | "black"
+  | "dots"
+  | "brushed"
+  | "glow"
+  | "grid"
+  | "rules";
+
 interface Props {
   as?: "div" | "main" | "section";
   width?: "default" | "narrow" | "wide";
   padding?: "default" | "compact" | "large" | "footer";
+  /** Full-bleed background behind the section. Use `rules` sparingly. */
+  background?: SectionBackground;
+  /** @deprecated Use `background="lighter"`. */
   surface?: "gray";
   class?: string;
+  /** Draws the inset frame rules; same as `background="rules"`. */
   showRules?: boolean;
+  id?: string;
 }
 
 const Tag = Astro.props.as ?? "section";
 const width = Astro.props.width ?? "default";
 const padding = Astro.props.padding ?? "default";
 const className = Astro.props.class;
-const { showRules, surface } = Astro.props;
+const { showRules, surface, id } = Astro.props;
+const background =
+  Astro.props.background ?? (surface === "gray" ? "lighter" : "none");
+const rules = showRules ?? background === "rules";
 ---
 
 <Tag
+  id={id}
   class:list={["section", `section-${width}`, `section-padding-${padding}`, className]}
-  data-section-rules={showRules === undefined ? undefined : String(showRules)}
-  data-section-surface={surface}
+  data-section-rules={String(rules)}
+  data-section-background={background === "none" ? undefined : background}
 >
   <slot />
 </Tag>
@@ -26,8 +46,7 @@ const { showRules, surface } = Astro.props;
 <style>
   .section {
     --section-inline-padding: clamp(20px, 5vw, 64px);
-    --section-surface-border-width: 0px;
-    --section-surface-border-color: var(--border);
+    position: relative;
     width: 100%;
     margin: 0 auto;
     padding-inline: var(--section-inline-padding);
@@ -37,49 +56,16 @@ const { showRules, surface } = Astro.props;
     padding-block: clamp(24px, 4vw, 44px) 56px;
   }
 
-  .section:not(.section .section) {
-    --section-horizontal-rule-inset: 0px;
-  }
-
-  /* Keep the intersections inside the gutters and draw one frame for nested sections. */
-  .section:is([data-section-rules="true"], :not([data-section-rules], .section .section)) {
-    --section-rule-inset: calc(var(--section-inline-padding) / 2 + var(--section-rule-extra-inset, 0px));
-    --section-rule-crossing: clamp(5px, 1vw, 8px);
-    --section-rule-end: var(--section-horizontal-rule-inset, calc(var(--section-rule-inset) - var(--section-rule-crossing)));
-    --section-rule: linear-gradient(var(--border), var(--border));
-    --section-surface-border-color: transparent;
-    position: relative;
-    background-image: var(--section-rule), var(--section-rule);
-    background-position:
-      left var(--section-rule-inset) top 0px,
-      right var(--section-rule-inset) top 0px;
-    background-origin: border-box;
-    background-size: 1px 100%, 1px 100%;
-    background-repeat: no-repeat;
-  }
-
-  .section:is([data-section-rules="true"], :not([data-section-rules], .section .section))::before {
-    content: "";
-    position: absolute;
-    /* Center each line on the border edge so adjacent sections paint the same seam. */
-    inset-block: calc(-0.5px - var(--section-surface-border-width));
-    inset-inline: max(0px, var(--section-rule-end));
-    background:
-      var(--section-rule) top / 100% 1px no-repeat,
-      var(--section-rule) bottom / 100% 1px no-repeat;
-    pointer-events: none;
-  }
-
   .section-padding-compact {
     padding-block: 14px;
   }
 
   .section-padding-large {
-    padding-block: clamp(72px, 8vw, 120px);
+    padding-block: clamp(72px, 9vw, 120px);
   }
 
   .section-padding-footer {
-    padding-block: 48px 148px;
+    padding-block: 56px;
   }
 
   .section-default {
@@ -92,31 +78,103 @@ const { showRules, surface } = Astro.props;
   }
 
   .section-wide {
-    --section-content-width: 1180px;
+    --section-content-width: 1200px;
   }
 
   .section-narrow {
     --section-content-width: 760px;
   }
 
-  .section[data-section-surface="gray"] {
-    --section-surface-border-width: 1px;
-    border-block: var(--section-surface-border-width) solid var(--section-surface-border-color);
-    background-color: color-mix(in srgb, var(--background), black 5%);
-  }
-
-  .section[data-section-surface="gray"][data-section-rules="false"] {
-    --section-surface-border-width: 0px;
-  }
-
-  :global(html[data-site-color-mode="dark"]) .section[data-section-surface="gray"] {
-    background-color: #000;
-  }
-
-  /* Match the capped content width while allowing full-width rules and surfaces. */
-  :is(.section-wide, .section-narrow):is(:not(.section .section), [data-section-surface="gray"]) {
+  /* Full-bleed sections keep the capped content width inside a full-width background. */
+  :is(.section-wide, .section-narrow):is(:not(.section .section), [data-section-background]) {
     max-width: none;
     --section-rule-extra-inset: max(0px, calc((100% - var(--section-content-width)) / 2 - var(--section-inline-padding)));
     padding-inline: max(var(--section-inline-padding), calc((100% - var(--section-content-width)) / 2));
+  }
+
+  /* Backgrounds */
+
+  .section[data-section-background="plain"] {
+    background-color: var(--background);
+  }
+
+  .section[data-section-background="lighter"] {
+    border-block: 1px solid var(--border);
+    background-color: var(--surface-raised);
+  }
+
+  .section[data-section-background="black"] {
+    border-block-start: 1px solid var(--border);
+    background-color: var(--surface-sunken);
+  }
+
+  .section[data-section-background="dots"] {
+    background-color: var(--background);
+    background-image: radial-gradient(circle, var(--pattern-dot) 0.6px, transparent 1px);
+    background-size: 12px 12px;
+  }
+
+  .section[data-section-background="brushed"] {
+    border-block-start: 1px solid var(--border);
+    background:
+      repeating-linear-gradient(90deg, var(--pattern-brushed-line) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg, var(--pattern-brushed-start) 0%, var(--pattern-brushed-end) 100%);
+    box-shadow: inset 0 1px 0 var(--pattern-brushed-highlight);
+  }
+
+  .section[data-section-background="glow"] {
+    /* The glow sits at a quarter strength: its peak is a quarter of the way
+       from the edge color to the full glow color. */
+    --section-glow-peak: color-mix(in srgb, var(--pattern-glow) 25%, var(--pattern-glow-edge));
+    background: radial-gradient(
+      900px 480px at 50% 0%,
+      var(--section-glow-peak) 0%,
+      color-mix(in srgb, var(--section-glow-peak) 30%, var(--pattern-glow-edge)) 55%,
+      var(--pattern-glow-edge) 100%
+    );
+  }
+
+  /* The grid fades into the page toward the bottom of the section. */
+  .section[data-section-background="grid"] {
+    background-color: var(--background);
+    background-image:
+      linear-gradient(180deg, transparent 0%, var(--background) 92%),
+      linear-gradient(var(--pattern-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--pattern-line) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      40px 40px,
+      40px 40px;
+  }
+
+  /* Rules: inset vertical rules and full-width horizontal rules centered on each edge. */
+  .section[data-section-rules="true"] {
+    --section-rule-inset: calc(var(--section-inline-padding) / 2 + var(--section-rule-extra-inset, 0px));
+    --section-rule-crossing: clamp(5px, 1vw, 8px);
+    --section-rule-end: var(--section-horizontal-rule-inset, calc(var(--section-rule-inset) - var(--section-rule-crossing)));
+    --section-rule: linear-gradient(var(--border), var(--border));
+    background-image: var(--section-rule), var(--section-rule);
+    background-position:
+      left var(--section-rule-inset) top 0px,
+      right var(--section-rule-inset) top 0px;
+    background-origin: border-box;
+    background-size: 1px 100%, 1px 100%;
+    background-repeat: no-repeat;
+  }
+
+  .section[data-section-rules="true"]:not(.section .section) {
+    --section-horizontal-rule-inset: 0px;
+  }
+
+  .section[data-section-rules="true"]::before {
+    content: "";
+    position: absolute;
+    /* Center each line on the border edge so adjacent sections paint the same seam. */
+    inset-block: -0.5px;
+    inset-inline: max(0px, var(--section-rule-end));
+    background:
+      var(--section-rule) top / 100% 1px no-repeat,
+      var(--section-rule) bottom / 100% 1px no-repeat;
+    pointer-events: none;
   }
 </style>

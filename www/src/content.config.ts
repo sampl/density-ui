@@ -15,16 +15,20 @@ const docs = defineCollection({
 
 const blog = defineCollection({
   loader: glob({ pattern: "**/*.mdx", base: "./src/content/blog" }),
-  schema: z.object({
-    title: z.string(),
-    subtitle: z.string(),
-    publishedAt: z.coerce.date(),
-    draft: z.boolean().default(false),
-    author: z.object({
-      name: z.string(),
-      image: z.string(),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      subtitle: z.string(),
+      // Every post has a screenshot for its blog index card.
+      image: image(),
+      imageAlt: z.string(),
+      publishedAt: z.coerce.date(),
+      draft: z.boolean().default(false),
+      author: z.object({
+        name: z.string(),
+        image: z.string(),
+      }),
     }),
-  }),
 });
 
 export const collections = { blog, docs };

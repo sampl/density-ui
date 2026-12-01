@@ -1,110 +1,53 @@
-import { ChevronDown, Search, X } from "lucide-react";
-import { useId, useMemo, useState } from "react";
-import { ComingSoonPill } from "./ComingSoonPill";
-
-import type { WebsiteNavItem } from "./navigationTypes";
+import { Dialog } from "@base-ui/react/dialog";
+import { ChevronDown, X } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import "./DocsMobileNav.css";
 
 type DocsMobileNavProps = {
   currentPageTitle: string;
-  items: WebsiteNavItem[];
+  /** The docs sidebar, rendered by the page, shown in the side drawer. */
+  children?: ReactNode;
 };
 
+/**
+ * Mobile docs navigation: a trigger naming the current page opens a side drawer
+ * with the same sidebar content as desktop. Search lives in the site header.
+ */
 export default function DocsMobileNav({
   currentPageTitle,
-  items,
+  children,
 }: DocsMobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [filterText, setFilterText] = useState("");
-  const drawerId = useId();
-  const inputId = useId();
-
-  const filteredItems = useMemo(() => {
-    const normalizedFilter = filterText.trim().toLowerCase();
-
-    if (normalizedFilter.length === 0) {
-      return items;
-    }
-
-    return items.filter((item) => {
-      const searchableText =
-        `${item.title} ${item.section ?? ""}`.toLowerCase();
-      return searchableText.includes(normalizedFilter);
-    });
-  }, [filterText, items]);
 
   return (
-    <div className="docs-mobile-nav">
-      <button
-        aria-controls={drawerId}
-        aria-expanded={isOpen}
-        className="docs-mobile-nav__trigger"
-        type="button"
-        onClick={() => setIsOpen(true)}
-      >
+    <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
+      <Dialog.Trigger className="docs-mobile-nav__trigger">
         <span>{currentPageTitle}</span>
         <ChevronDown aria-hidden="true" size={16} />
-      </button>
-
-      {isOpen && (
-        <div className="docs-mobile-nav__overlay" role="presentation">
-          <button
-            aria-label="Close documentation navigation"
-            className="docs-mobile-nav__scrim"
-            type="button"
-            onClick={() => setIsOpen(false)}
-          />
-          <section
-            aria-label="Documentation navigation"
-            className="docs-mobile-nav__drawer"
-            id={drawerId}
-            role="dialog"
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Backdrop className="docs-mobile-nav__backdrop" />
+        <Dialog.Popup className="docs-mobile-nav__drawer">
+          <div className="docs-mobile-nav__header">
+            <Dialog.Title className="docs-mobile-nav__title">Docs</Dialog.Title>
+            <Dialog.Close
+              aria-label="Close documentation navigation"
+              className="docs-mobile-nav__close"
+            >
+              <X aria-hidden="true" size={18} />
+            </Dialog.Close>
+          </div>
+          <nav
+            aria-label="Docs"
+            className="docs-mobile-nav__sidebar"
+            onClick={(event) => {
+              if ((event.target as Element).closest("a")) setIsOpen(false);
+            }}
           >
-            <div className="docs-mobile-nav__header">
-              <label className="docs-mobile-nav__filter" htmlFor={inputId}>
-                <Search aria-hidden="true" size={16} />
-                <input
-                  id={inputId}
-                  placeholder="Filter docs"
-                  type="search"
-                  value={filterText}
-                  onChange={(event) => setFilterText(event.currentTarget.value)}
-                />
-              </label>
-              <button
-                aria-label="Close documentation navigation"
-                className="docs-mobile-nav__close"
-                type="button"
-                onClick={() => setIsOpen(false)}
-              >
-                <X aria-hidden="true" size={18} />
-              </button>
-            </div>
-
-            <nav className="docs-mobile-nav__links" aria-label="Documentation">
-              {filteredItems.length > 0 ? (
-                filteredItems.map((item) => (
-                  <a
-                    aria-current={item.isCurrent ? "page" : undefined}
-                    className="docs-mobile-nav__link"
-                    href={item.href}
-                    key={item.href}
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <span className="docs-mobile-nav__title">
-                      {item.title}
-                      {item.isComingSoon && <ComingSoonPill />}
-                      {item.badge && <ComingSoonPill label={item.badge} />}
-                    </span>
-                    {item.section && <small>{item.section}</small>}
-                  </a>
-                ))
-              ) : (
-                <p className="docs-mobile-nav__empty">No docs found.</p>
-              )}
-            </nav>
-          </section>
-        </div>
-      )}
-    </div>
+            {children}
+          </nav>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

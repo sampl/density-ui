@@ -19,7 +19,8 @@ const { label } = Astro.props;
   <div class="comparison-handle" aria-hidden="true">
     <ChevronsLeftRight size={20} />
   </div>
-  <input type="range" min="0" max="100" value="50" aria-label={label} />
+  <!-- Continuous steps so the reveal follows the pointer instead of jumping by whole percents. -->
+  <input type="range" min="0" max="100" step="any" value="50" aria-label={label} />
 </div>
 
 <script>
@@ -61,9 +62,11 @@ const { label } = Astro.props;
 
   .comparison-layer-left {
     clip-path: inset(0 calc(100% - var(--comparison-position)) 0 0);
+    will-change: clip-path;
   }
 
   .comparison-divider {
+    will-change: left;
     position: absolute;
     inset-block: 0;
     left: var(--comparison-position);
@@ -74,6 +77,7 @@ const { label } = Astro.props;
   }
 
   .comparison-handle {
+    will-change: left;
     position: absolute;
     top: 50%;
     left: var(--comparison-position);

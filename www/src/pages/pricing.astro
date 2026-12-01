@@ -1,4 +1,5 @@
 ---
+import CTA from "@/components/website/CTA.astro";
 import MarketingHeading from "@/components/website/MarketingHeading.astro";
 import PricingFaq from "@/components/website/PricingFaq.astro";
 import Section from "@/components/website/Section.astro";
@@ -10,13 +11,23 @@ import PricingTierList from "@/components/website/PricingTierList.astro";
   title="Pricing"
   description="Pricing tiers for Density design system access and enterprise support."
 >
-  <Section as="main" width="wide">
-    <p class="pricing-eyebrow www-eyebrow">Pricing</p>
-    <MarketingHeading heading="Simple pricing for every team" level={1} />
+  <main>
+    <Section as="div" width="wide">
+      <p class="pricing-eyebrow www-eyebrow">Pricing</p>
+      <MarketingHeading heading="Simple pricing for every team" level={1} />
 
-    <PricingTierList />
-    <PricingFaq hideHeading />
-  </Section>
+      <PricingTierList />
+      <PricingFaq hideHeading />
+    </Section>
+
+    <CTA
+      heading="Start building professional-grade UI today"
+      subtext="Give your users a dense, data-heavy UI—no designer required"
+      actionLabel="Join the waitlist"
+      actionHref="/contact/"
+      secondaryAction={{ label: "See examples", href: "/examples/" }}
+    />
+  </main>
 </SiteLayout>
 
 <style>

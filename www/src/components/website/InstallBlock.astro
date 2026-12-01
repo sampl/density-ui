@@ -1,0 +1,184 @@
+---
+interface Props {
+  /** Code shown in the left pane, with a button that copies it. */
+  code: string;
+  codeLabel: string;
+  copyLabel?: string;
+  /** Numbered steps on the right. */
+  steps: readonly { title: string; body: string }[];
+  /** Optional one-line shell command below the steps. */
+  command?: { label: string; value: string };
+}
+
+const { code, codeLabel, copyLabel = "Copy code", steps, command } = Astro.props;
+---
+
+<div class="install-block" data-install-block>
+  <div class="install-code">
+    <div class="install-code-header www-caption">
+      <span>{codeLabel}</span>
+      <span aria-live="polite" data-install-status></span>
+    </div>
+    <pre class="install-code-body"><code data-install-code>{code}</code></pre>
+    <div class="install-code-footer">
+      <button type="button" class="www-button" data-install-copy>{copyLabel}</button>
+    </div>
+  </div>
+  <div class="install-steps">
+    <ol>
+      {
+        steps.map(({ title, body }, index) => (
+          <li class="install-step">
+            <span class="install-step-number">{String(index + 1).padStart(2, "0")}</span>
+            <div>
+              <h3 class="install-step-title">{title}</h3>
+              <p class="install-step-body">{body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    {
+      command && (
+        <div class="install-command">
+          <p class="www-caption">{command.label}</p>
+          <code class="install-command-value">
+            <span aria-hidden="true">$ </span>
+            {command.value}
+          </code>
+        </div>
+      )
+    }
+  </div>
+</div>
+
+<script>
+  for (const block of document.querySelectorAll<HTMLElement>("[data-install-block]")) {
+    const button = block.querySelector<HTMLButtonElement>("[data-install-copy]");
+    const code = block.querySelector("[data-install-code]");
+    const status = block.querySelector("[data-install-status]");
+    if (!button || !code) continue;
+    const label = button.textContent;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? "");
+        button.textContent = "Copied";
+        if (status) status.textContent = "Copied";
+      } catch {
+        button.textContent = "Select and copy";
+      }
+      window.setTimeout(() => {
+        button.textContent = label;
+        if (status) status.textContent = "";
+      }, 2000);
+    });
+  }
+</script>
+
+<style>
+  .install-block {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+    border: 1px solid var(--border);
+    background: var(--surface-raised);
+  }
+
+  .install-code {
+    display: flex;
+    flex-direction: column;
+    border-inline-end: 1px solid var(--border);
+  }
+
+  .install-code-header {
+    display: flex;
+    justify-content: space-between;
+    border-block-end: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+
+  .install-code-body {
+    flex-grow: 1;
+    margin: 0;
+    overflow-x: auto;
+    padding: 24px 20px;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: var(--text-size-sm);
+    line-height: 1.8;
+  }
+
+  .install-code-footer {
+    border-block-start: 1px solid var(--border);
+    padding: 16px 20px;
+  }
+
+  .install-steps {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .install-steps ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .install-step {
+    display: flex;
+    gap: 20px;
+    border-block-end: 1px solid var(--border);
+    padding: 24px;
+  }
+
+  .install-step-number {
+    color: var(--subtle);
+    font-family: var(--font-mono);
+    font-size: var(--text-size-xs);
+    line-height: 1.6;
+  }
+
+  .install-step-title {
+    margin: 0;
+    font-size: var(--text-size-body);
+    font-weight: 600;
+  }
+
+  .install-step-body {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: var(--text-size-md);
+    line-height: 1.5;
+  }
+
+  .install-command {
+    margin-block-start: auto;
+    padding: 20px 24px;
+  }
+
+  .install-command p {
+    margin: 0;
+  }
+
+  .install-command-value {
+    display: block;
+    margin-block-start: 10px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: var(--text-size-sm);
+    white-space: nowrap;
+  }
+
+  .install-command-value span {
+    color: var(--subtle);
+  }
+
+  @media (max-width: 960px) {
+    .install-code {
+      border-inline-end: 0;
+      border-block-end: 1px solid var(--border);
+    }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+interface Props {
+  items: readonly { quote: string; name: string; role?: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="testimonials">
+  {
+    items.map(({ quote, name, role }) => (
+      <li>
+        <figure class="testimonial">
+          <blockquote>{quote}</blockquote>
+          <figcaption class="www-caption">
+            {name}
+            {role && <> · {role}</>}
+          </figcaption>
+        </figure>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .testimonials li {
+    display: flex;
+  }
+
+  .testimonial {
+    flex: 1;
+    margin: 0;
+    border: 1px solid var(--border);
+    padding: 24px;
+    background: var(--surface);
+  }
+
+  .testimonial blockquote {
+    margin: 0;
+    color: var(--text);
+    font-size: var(--text-size-lg);
+    line-height: 1.55;
+  }
+
+  .testimonial figcaption {
+    margin-block-start: 16px;
+  }
+</style>

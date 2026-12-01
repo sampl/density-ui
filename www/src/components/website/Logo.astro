@@ -1,13 +1,15 @@
 ---
 import { PixelLogo } from "./PixelLogo";
 import logoMarkup from "./logo.svg?raw";
+import wordmarkMarkup from "./logo-wordmark.svg?raw";
 
-// Wordmark selector: pick which rendering ships. "text" (default) renders
-// a DINish text wordmark, "vector" renders the static SVG mark,
+// Wordmark selector: pick which rendering ships. "wordmark" (default) renders
+// the DINish Black wordmark outlined as SVG paths, "text" renders it as live
+// DINish text, "vector" renders the static SVG mark,
 // "animated" swaps in the pixel-tile wordmark. Not a full secret-debug-mode
 // system (see README TODO).
-type LogoVariant = "vector" | "animated" | "text";
-const LOGO_VARIANT: LogoVariant = "text";
+type LogoVariant = "wordmark" | "vector" | "animated" | "text";
+const LOGO_VARIANT = "wordmark" as LogoVariant;
 
 interface Props {
   animateOnLoad?: boolean;
@@ -24,9 +26,9 @@ const {
 } = Astro.props;
 ---
 
-<div class="logo-brand">
-  {
-    LOGO_VARIANT === "animated" ? (
+{
+  LOGO_VARIANT === "animated" ? (
+    <div class="logo-brand">
       <PixelLogo
         animateOnLoad={animateOnLoad}
         className={className}
@@ -34,41 +36,57 @@ const {
         tone={tone}
         client:load
       />
-    ) : LOGO_VARIANT === "text" ? (
-      <a
-        aria-label="Density"
-        class:list={["logo-word", tone === "text" && "logo-text", className]}
-        href={href}
-      >
-        Density
-      </a>
-    ) : (
-      <a
-        aria-label="Density"
-        class:list={["logo-root", tone === "text" && "logo-text", className]}
-        href={href}
-        set:html={logoMarkup}
-      />
-    )
-  }
-  <span class="logo-status">Alpha</span>
-</div>
+      <span class="logo-status">Alpha</span>
+    </div>
+  ) : (
+    /* One link wraps the wordmark and the Alpha label, so either goes home. */
+    <a
+      aria-label="Density"
+      class:list={["logo-brand", "logo-link", tone === "text" && "logo-text", className]}
+      href={href}
+    >
+      {LOGO_VARIANT === "wordmark" ? (
+        <span class="logo-wordmark" set:html={wordmarkMarkup} />
+      ) : LOGO_VARIANT === "text" ? (
+        <span class="logo-word">Density</span>
+      ) : (
+        <span class="logo-root" set:html={logoMarkup} />
+      )}
+      <span class="logo-status">Alpha</span>
+    </a>
+  )
+}
 
 <style>
+  /* The wordmark and Alpha label are never underlined, in any link state. */
+  .logo-link,
+  .logo-link:is(:hover, :focus, :focus-visible, :active),
+  .logo-link :global(*) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .logo-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
   .logo-brand {
     display: inline-flex;
     align-items: center;
     gap: 8px;
   }
 
-  .logo-status {
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 2px 4px;
-    background: var(--surface);
-    color: var(--muted);
-    font-size: var(--text-size-xs);
+  /* Plain mono label, no badge border or fill. */
+  .logo-status,
+  .logo-link .logo-status {
+    color: var(--subtle);
+    text-decoration: none;
+    font-family: var(--font-mono-display);
+    font-size: 11px;
+    letter-spacing: 0.06em;
     line-height: 1;
+    text-transform: uppercase;
   }
 
   .logo-root {
@@ -87,6 +105,19 @@ const {
      rescaling here. */
   .logo-root :global(svg) {
     display: block;
+  }
+
+  /* Outlined DINish wordmark: sized by --logo-word-size like the live text. */
+  .logo-wordmark {
+    display: inline-flex;
+    line-height: 0;
+    text-decoration: none;
+  }
+
+  .logo-wordmark :global(svg) {
+    display: block;
+    block-size: calc(var(--logo-word-size, 1.2rem) * 0.707);
+    inline-size: auto;
   }
 
   .logo-word {

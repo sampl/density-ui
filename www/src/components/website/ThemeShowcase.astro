@@ -3,22 +3,27 @@ import MarketingHeading from "./MarketingHeading.astro";
 import InteractiveExampleWrapper from "../InteractiveExampleWrapper.astro";
 import ComparisonSlider from "./ComparisonSlider.astro";
 import ExampleRenderer from "./ExampleRenderer.astro";
-import Section from "./Section.astro";
+import Section, { type SectionBackground } from "./Section.astro";
 
 interface Props {
   heading?: string;
+  subtext?: string;
+  background?: SectionBackground;
 }
 
 const {
   heading = "Customize colors, type, and feel to suit your existing brand",
+  subtext,
+  background = "lighter",
 } = Astro.props;
 const minimumRenderedWidth = 720;
 ---
 
-<Section width="wide" surface="gray">
+<Section width="wide" padding="large" background={background}>
   <div class="theme-showcase">
     <div class="theme-showcase-heading">
       <MarketingHeading heading={heading} centered />
+      {subtext && <p class="www-body theme-showcase-subtext">{subtext}</p>}
       {Astro.slots.has("action") && <div class="theme-showcase-action"><slot name="action" /></div>}
     </div>
     <div class="theme-showcase-layout">
@@ -59,7 +64,7 @@ const minimumRenderedWidth = 720;
   .theme-showcase {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    row-gap: clamp(20px, 4vw, 40px);
+    row-gap: 56px;
   }
 
   .theme-showcase-heading {
@@ -81,13 +86,22 @@ const minimumRenderedWidth = 720;
     min-block-size: calc(var(--minimum-preview-width) * 9 / 16);
     min-inline-size: 0;
     overflow: clip;
-    border-radius: 8px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
     background: var(--surface-muted);
   }
 
   .theme-showcase-example :global(.component-example-shell) {
     height: 100%;
     margin: 0;
+  }
+
+  .theme-showcase-subtext {
+    max-inline-size: 560px;
+    margin: 0;
+    font-size: var(--text-size-lg);
+    text-align: center;
+    text-wrap: balance;
   }
 
   .theme-showcase-action {

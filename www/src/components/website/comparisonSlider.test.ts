@@ -39,3 +39,10 @@ test("reads the initial input value and updates only its own comparison", () => 
   expect(first.position).toBe("70%");
   expect(second.position).toBe("50%");
 });
+
+test("hovering converts the pointer position to a clamped percentage", async () => {
+  const { pointerPercent } = await import("./comparisonSlider");
+  expect(pointerPercent(150, 100, 200)).toBe(25);
+  expect(pointerPercent(50, 100, 200)).toBe(0);
+  expect(pointerPercent(400, 100, 200)).toBe(100);
+});

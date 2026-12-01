@@ -1,18 +1,26 @@
+/* Dark themes, then light themes, as one continuous list of pill options. */
 .theme-picker__options {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0;
   min-inline-size: 0;
   padding: 4px;
 }
 
+.theme-picker__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Options show a background and border only when selected or hovered. */
 .theme-picker__option {
   flex: 0 0 auto;
   min-block-size: 36px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 7px 11px;
-  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: transparent;
   color: var(--muted);
   cursor: pointer;
   font: inherit;
@@ -22,6 +30,7 @@
   white-space: nowrap;
 }
 
+.theme-picker__option:hover,
 .theme-picker__option[aria-current="true"] {
   border-color: var(--border-hover);
   background: var(--surface-muted);
@@ -34,32 +43,17 @@
 }
 
 @media (max-width: 759px) {
-  .theme-picker__options {
-    flex-direction: row;
-    overflow-x: auto;
-  }
-}
-
-.theme-picker__group {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.theme-picker__group-label {
-  padding: 8px 4px 4px;
-  color: var(--muted);
-  font-size: var(--text-size-sm);
-}
-
-@media (max-width: 759px) {
+  .theme-picker__options,
   .theme-picker__group {
     flex-direction: row;
     align-items: center;
-    flex: 0 0 auto;
   }
 
-  .theme-picker__group-label {
-    padding: 4px;
+  .theme-picker__options {
+    overflow-x: auto;
+  }
+
+  .theme-picker__group {
+    flex: 0 0 auto;
   }
 }

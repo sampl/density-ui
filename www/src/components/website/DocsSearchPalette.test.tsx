@@ -15,13 +15,12 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-test("the search trigger presents a field and opens the documentation palette", () => {
+test("the search trigger is an icon button that opens the documentation palette", () => {
   vi.spyOn(window.navigator, "platform", "get").mockReturnValue("MacIntel");
   render(<DocsSearchPalette items={[]} />);
 
   const trigger = screen.getByRole("button", { name: "Search documentation" });
-  expect(within(trigger).getByText("Search")).toBeTruthy();
-  expect(within(trigger).getByText("⌘K")).toBeTruthy();
+  expect(trigger.getAttribute("title")).toBe("Search (⌘K)");
   expect(screen.queryByRole("textbox")).toBeNull();
 
   fireEvent.click(trigger);
@@ -36,7 +35,7 @@ test("the search trigger advertises the Control shortcut on other platforms", ()
   render(<DocsSearchPalette items={[]} />);
 
   const trigger = screen.getByRole("button", { name: "Search documentation" });
-  expect(within(trigger).getByText("Ctrl+K")).toBeTruthy();
+  expect(trigger.getAttribute("title")).toBe("Search (Ctrl+K)");
 
   fireEvent.keyDown(window, { key: "k", ctrlKey: true });
   expect(

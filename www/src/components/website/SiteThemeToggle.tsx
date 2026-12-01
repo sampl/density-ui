@@ -1,29 +1,22 @@
 import { useSyncExternalStore } from "react";
-import { ToggleGroup } from "density-ui/react";
 import { Monitor, Moon, Sun } from "lucide-react";
 import type { SiteThemePreference } from "@/utils/site-theme";
 import styles from "./SiteThemeToggle.module.css";
 
-const items = [
-  {
-    value: "system",
-    label: <Monitor aria-hidden="true" size={16} strokeWidth={1.75} />,
-    "aria-label": "System",
-  },
-  {
-    value: "dark",
-    label: <Moon aria-hidden="true" size={16} strokeWidth={1.75} />,
-    "aria-label": "Dark",
-  },
-  {
-    value: "light",
-    label: <Sun aria-hidden="true" size={16} strokeWidth={1.75} />,
-    "aria-label": "Light",
-  },
+// Website-only control: plain buttons, not a Density component, so the site
+// chrome stays independent of the library it documents.
+const options: readonly {
+  value: SiteThemePreference;
+  label: string;
+  Icon: typeof Monitor;
+}[] = [
+  { value: "system", label: "System", Icon: Monitor },
+  { value: "dark", label: "Dark", Icon: Moon },
+  { value: "light", label: "Light", Icon: Sun },
 ];
 
 function getDefaultPreference(): SiteThemePreference {
-  return "system";
+  return "dark";
 }
 
 function getPreference(): SiteThemePreference {
@@ -42,16 +35,22 @@ export default function SiteThemeToggle() {
   );
 
   return (
-    <ToggleGroup
-      aria-label="Site appearance"
-      appearance="ghost"
-      className={styles.root}
-      emphasis="primary"
-      items={items}
-      value={[preference]}
-      onValueChange={([next]) => {
-        if (next) window.densitySiteTheme?.setPreference(next);
-      }}
-    />
+    <div className={styles.root} role="group" aria-label="Site appearance">
+      {options.map(({ value, label, Icon }) => (
+        <button
+          key={value}
+          type="button"
+          className={styles.option}
+          aria-label={label}
+          aria-pressed={preference === value}
+          title={label}
+          onClick={() => {
+            if (preference !== value) window.densitySiteTheme?.setPreference(value);
+          }}
+        >
+          <Icon aria-hidden="true" size={16} strokeWidth={1.75} />
+        </button>
+      ))}
+    </div>
   );
 }

@@ -8,6 +8,9 @@ import SiteNavButton from "@/components/website/SiteNavButton.astro";
 import { getPrimaryNavCurrent } from "@/components/website/primaryNavigation";
 import { createDocsSearchIndex } from "@/utils/docsSearch";
 
+const githubHref = "https://github.com/sampl/density-ui";
+const primaryActionHref = "/contact/";
+
 const primaryNavigationItems = [
   { title: "Docs", href: "/docs/" },
   { title: "Examples", href: "/examples/" },
@@ -23,69 +26,181 @@ const docsSearchIndex = createDocsSearchIndex(await getCollection("docs"));
 
 <header class="site-header">
   <Section as="div" padding="compact" class="site-header-section">
-    <div class="site-header-visual">
-      <div class="site-header-content">
-        <Logo animateOnLoad className="site-mark" />
-        <div class="site-header-navigation">
-          <DocsSearchPalette items={docsSearchIndex} client:load />
-          <nav class="site-nav" aria-label="Primary">
-            {
-              primaryNavigationItems.map((item) => (
-                <SiteNavButton href={item.href} current={item.current}>
-                  {item.title}
-                </SiteNavButton>
-              ))
-            }
-          </nav>
-          <MobileSiteNav items={primaryNavigationItems} client:load />
-        </div>
+    <div class="site-header-content">
+      <Logo animateOnLoad className="site-mark" />
+      <nav class="site-nav" aria-label="Primary" data-site-nav>
+        <span class="site-nav-indicator" aria-hidden="true" data-site-nav-indicator></span>
+        {
+          primaryNavigationItems.map((item) => (
+            <SiteNavButton href={item.href} current={item.current}>
+              {item.title}
+            </SiteNavButton>
+          ))
+        }
+      </nav>
+      <div class="site-header-actions">
+        <DocsSearchPalette items={docsSearchIndex} client:load />
+        <a
+          class="site-header-icon"
+          href={githubHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Density on GitHub (opens in a new tab)"
+        >
+          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+            ></path>
+          </svg>
+        </a>
+        <a class="www-button www-button-small site-header-cta" href={primaryActionHref}>
+          Join the waitlist
+        </a>
+        <MobileSiteNav items={primaryNavigationItems} client:load />
       </div>
     </div>
   </Section>
 </header>
 
+<script>
+  import { initializeNavIndicator } from "./navIndicator";
+
+  for (const nav of document.querySelectorAll<HTMLElement>("[data-site-nav]")) {
+    initializeNavIndicator(nav);
+  }
+</script>
+
 <style>
   .site-header {
     --logo-word-size: 1.15rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    isolation: isolate;
+    background: linear-gradient(180deg, var(--nav-background-start) 0%, var(--nav-background-end) 100%);
+  }
+
+  /* Progressive blur: full strength at the top, fading to none at the bottom edge,
+     so the bar has no hard line where the blur stops. */
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  :global(html) {
+    scroll-padding-top: calc(var(--site-header-height) + 16px);
+  }
+
+  .site-header :global(.site-header-section) {
+    padding-inline: 24px;
+    padding-block: 12px;
+  }
+
+  .site-header-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+  }
+
+  .site-nav {
+    position: relative;
+    display: flex;
+    grid-column: 2;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* One pill slides behind the hovered or focused link, resting on the current section. */
+  .site-nav-indicator {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 0;
+    inline-size: var(--site-nav-indicator-width, 0px);
+    block-size: var(--site-nav-indicator-height, 0px);
+    border-radius: 999px;
+    background: var(--surface-muted);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(var(--site-nav-indicator-x, 0px), var(--site-nav-indicator-y, 0px));
+  }
+
+  .site-nav-indicator[data-visible] {
+    opacity: 1;
+  }
+
+  /* Slide only after the first placement, so the pill doesn't fly in on load. */
+  .site-nav-indicator[data-ready] {
+    transition:
+      transform 0.22s cubic-bezier(0.2, 0, 0, 1),
+      inline-size 0.22s cubic-bezier(0.2, 0, 0, 1),
+      opacity 0.15s ease;
+  }
+
+  .site-nav :global(.site-nav-button) {
     position: relative;
     z-index: 1;
   }
-  .site-header :global(.site-header-section) {
-    --section-rule-extra-inset: max(0px, calc((100% - 1180px) / 2 - var(--section-inline-padding)));
-    --section-horizontal-rule-inset: 0px;
-    padding-inline: max(var(--section-inline-padding), calc((100% - 1180px) / 2));
-    padding-block: calc((clamp(12px, 2vw, 28px) + 14px) / 4);
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav-indicator[data-ready] {
+      transition: none;
+    }
   }
-  .site-header-visual {
-    border-radius: 0;
-    margin-inline: -12px;
-    padding: 0 18px;
+
+  .site-header-content > :global(.logo-brand) {
+    grid-column: 1;
+    justify-self: start;
   }
-  .site-header-content {
+
+  .site-header-actions {
     display: flex;
+    grid-column: 3;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-  .site-header-navigation {
-    display: flex;
-    align-items: center;
+    justify-content: flex-end;
     gap: 8px;
-    margin-left: auto;
   }
-  .site-nav {
-    display: flex;
+
+  .site-header-icon {
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    inline-size: 36px;
+    block-size: 36px;
+    border-radius: 999px;
     color: var(--text);
-    font-size: var(--text-size-md);
+    opacity: 0.8;
+    transition:
+      background-color 0.18s ease,
+      opacity 0.18s ease;
   }
+
+  .site-header-icon:is(:hover, :focus-visible) {
+    background: var(--surface-muted);
+    opacity: 1;
+  }
+
+  .site-header-icon:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
   .site-header :global(.mobile-site-nav__link) {
     display: flex;
     align-items: center;
     justify-content: flex-start;
     min-height: 56px;
-    border-radius: 6px;
+    border-radius: 999px;
     padding: 0 20px;
     color: var(--text);
     font-size: var(--text-size-body);
@@ -93,33 +208,39 @@ const docsSearchIndex = createDocsSearchIndex(await getCollection("docs"));
     line-height: 1.2;
     text-decoration: none;
   }
+
   .site-header :global(.mobile-site-nav__link:is(:hover, :focus-visible, [aria-current])) {
     background: var(--surface-muted);
     color: var(--text);
   }
+
   .site-header :global(.mobile-site-nav__link:focus-visible) {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+
   .site-header :global(.mobile-site-nav) {
     display: none;
     position: relative;
   }
+
   .site-header :global(.mobile-site-nav__trigger) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 36px;
     height: 36px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface);
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
     color: var(--text);
     cursor: pointer;
   }
+
   .site-header :global(.mobile-site-nav__trigger:hover) {
-    border-color: var(--text);
+    background: var(--surface-muted);
   }
+
   .site-header :global(.mobile-site-nav__popover) {
     position: absolute;
     top: calc(100% + 8px);
@@ -128,36 +249,39 @@ const docsSearchIndex = createDocsSearchIndex(await getCollection("docs"));
     display: grid;
     min-width: 260px;
     border: 1px solid var(--border);
-    border-radius: 6px;
     padding: 8px;
     background: var(--surface);
-    box-shadow: 0 18px 50px rgb(0 0 0 / 12%);
+    box-shadow: 0 18px 50px rgb(0 0 0 / 24%);
   }
-  @media (max-width: 760px) {
-    :global(html) {
-      scroll-padding-top: 4.5rem;
-    }
-    .site-header {
-      position: sticky;
-      top: 0;
-      background: var(--background);
-    }
-    .site-header-visual {
-      padding: 0 12px;
-    }
-    .site-header :global(.mobile-site-nav__trigger) {
-      background: var(--background);
-    }
+
+  @media (max-width: 960px) {
     .site-header-content {
-      align-items: center;
-      flex-direction: row;
-      gap: 12px;
+      display: flex;
+      justify-content: space-between;
     }
+
     .site-nav {
       display: none;
     }
+
     .site-header :global(.mobile-site-nav) {
       display: block;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .site-header :global(.site-header-section) {
+      padding-inline: 12px;
+    }
+
+    .site-header-cta {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header-icon {
+      transition: none;
     }
   }
 </style>

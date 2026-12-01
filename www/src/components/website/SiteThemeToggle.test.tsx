@@ -58,3 +58,11 @@ test("the appearance toggle keeps exactly one preference selected", () => {
   fireEvent.click(system);
   expect(group.getAllByRole("button", { pressed: true })).toEqual([system]);
 });
+
+test("the appearance toggle is a website-only control and defaults to Dark", () => {
+  render(<SiteThemeToggle />);
+  const group = within(screen.getByRole("group", { name: "Site appearance" }));
+  expect(group.getAllByRole("button", { pressed: true })).toEqual([
+    group.getByRole("button", { name: "Dark" }),
+  ]);
+});

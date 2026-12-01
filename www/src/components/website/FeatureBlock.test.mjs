@@ -5,55 +5,62 @@ const feature = readFileSync(
   new URL("./FeatureBlock.astro", import.meta.url),
   "utf8",
 );
-const homepage = readFileSync(
-  new URL("../../pages/index.astro", import.meta.url),
+const showcase = readFileSync(
+  new URL("./Showcase.astro", import.meta.url),
+  "utf8",
+);
+const section = readFileSync(
+  new URL("./Section.astro", import.meta.url),
   "utf8",
 );
 
-test("the image only bleeds in tall desktop feature blocks that opt in", () => {
-  expect(feature).toMatch(/"feature-image-bleed": bleedImage/);
+test("feature blocks own a full-bleed section with a selectable background", () => {
   expect(feature).toMatch(
-    /@media \(min-width: 900px\)[\s\S]*\.feature-image-bleed\s*\{[^}]*min-block-size: 600px;/,
+    /<Section[\s\S]*?width="wide"[\s\S]*?padding="large"[\s\S]*?background=\{background\}/,
+  );
+  for (const background of [
+    "plain",
+    "lighter",
+    "black",
+    "dots",
+    "brushed",
+    "glow",
+    "grid",
+    "rules",
+  ]) {
+    expect(section).toContain(`| "${background}"`);
+  }
+});
+
+test("side layouts lean the media toward the copy and bleed it away from the copy", () => {
+  expect(feature).toMatch(
+    /const toward = layout === "heading-start" \? "start" : layout === "heading-end" \? "end" : "up";/,
   );
   expect(feature).toMatch(
-    /\.feature-image-bleed \.feature-image\s*\{[^}]*inline-size: auto;[^}]*block-size: 100%;/,
+    /const side = layout === "heading-end" \? "start" : "end";/,
+  );
+  expect(feature).toMatch(/bleed=\{sideLayout \? bleed : "none"\}/);
+});
+
+test("showcases accept either a live example or an image", () => {
+  expect(showcase).toMatch(
+    /\{ example: ExampleId; image\?: never; imageAlt\?: never \}/,
+  );
+  expect(showcase).toMatch(
+    /\{ image: ImageMetadata; imageAlt: string; example\?: never \}/,
+  );
+  expect(showcase).toContain(
+    "<ExampleRenderer id={example} hydrate={interactive} />",
   );
 });
 
-test("bleeding images meet at the midpoint, with spacing on the copy side", () => {
-  expect(feature).toMatch(
-    /\.feature-image-bleed\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);[^}]*column-gap: 0;/,
-  );
-  expect(feature).toMatch(
-    /\.feature-image-bleed \.feature-image\s*\{[^}]*inset-inline-end: 0;/,
-  );
-  expect(feature).toMatch(
-    /\.feature-image-bleed\.feature-image-end \.feature-image\s*\{[^}]*inset-inline-start: 0;[^}]*inset-inline-end: auto;/,
-  );
-  expect(feature).toMatch(
-    /\.feature-image-bleed \.feature-copy\s*\{[^}]*padding-inline-start: var\(--feature-copy-gap\);/,
-  );
-  expect(feature).toMatch(
-    /\.feature-image-bleed\.feature-image-end \.feature-copy\s*\{[^}]*padding-inline: 0 var\(--feature-copy-gap\);/,
-  );
+test("tilted live examples are inert", () => {
+  expect(showcase).toContain('const interactive = tilt === "flat";');
+  expect(showcase).toContain("inert={!interactive}");
 });
 
-test("homepage desktop feature fades appear only in dark mode at the outer page edge", () => {
-  expect(homepage).toMatch(
-    /@media \(min-width: 900px\) \{\s*main \{\s*container-type: inline-size;/,
+test("bleeding and fading showcases flatten into the content width on narrow screens", () => {
+  expect(showcase).toMatch(
+    /@media \(max-width: 899px\)[\s\S]*?\[data-showcase-bleed="side"\]\[data-showcase-side\]\s*\{\s*margin-inline: 0;[\s\S]*?\[data-showcase-fade="edge"\]\[data-showcase-side\]\s*\{[^}]*mask-image: none;/,
   );
-  expect(homepage).toMatch(
-    /:global\(html\[data-site-color-mode="dark"\]\) main > :global\(\.homepage-feature \.feature-image-bleed \.feature-image\)\s*\{[^}]*mask-size: 50cqi 100%;[^}]*mask-position: right center;[^}]*mask-repeat: no-repeat;/,
-  );
-  expect(homepage).toMatch(
-    /:global\(html\[data-site-color-mode="dark"\]\) main > :global\(\.homepage-feature \.feature-image-bleed\.feature-image-end \.feature-image\)\s*\{[^}]*--feature-fade-direction: to right;[^}]*mask-position: left center;/,
-  );
-});
-
-test("the homepage dashboard uses a half-width fade that keeps the edge visible", () => {
-  expect(homepage).toMatch(
-    /:global\(\.homepage-feature-metrics \.feature-image\)\s*\{[^}]*--feature-fade-width-scale: 0\.5;[^}]*--feature-fade-edge: rgb\(0 0 0 \/ 50%\);/,
-  );
-  expect(homepage).toContain("var(--feature-fade-width-scale, 1)");
-  expect(homepage).toContain("var(--feature-fade-edge, transparent)");
 });

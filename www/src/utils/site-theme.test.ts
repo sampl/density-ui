@@ -44,11 +44,17 @@ function startTheme({
 }
 
 describe("site theme bootstrap", () => {
+  it.each([true, false])("defaults to Dark when nothing is saved (system dark=%s)", (dark) => {
+    const page = startTheme({ dark });
+    expect(page.theme.getPreference()).toBe("dark");
+    expect(page.root.dataset.siteColorMode).toBe("dark");
+  });
+
   it.each([
     [true, "dark"],
     [false, "light"],
-  ])("resolves system dark=%s before the shell exists", (dark, expected) => {
-    const page = startTheme({ dark });
+  ])("resolves a saved System preference with system dark=%s before the shell exists", (dark, expected) => {
+    const page = startTheme({ dark, saved: "system" });
     expect(page.theme.getPreference()).toBe("system");
     expect(page.root.dataset.siteColorMode).toBe(expected);
     page.applyToShell();
@@ -56,7 +62,7 @@ describe("site theme bootstrap", () => {
   });
 
   it("follows system changes only in System mode and persists explicit changes", () => {
-    const page = startTheme();
+    const page = startTheme({ saved: "system" });
     page.applyToShell();
     page.changeSystem(true);
     expect(page.root.dataset.siteColorMode).toBe("dark");
@@ -91,8 +97,8 @@ describe("site theme bootstrap", () => {
     expect(saved.theme.getPreference()).toBe("light");
     expect(saved.storage.setItem).not.toHaveBeenCalled();
 
-    const invalid = startTheme({ dark: true, saved: "invalid" });
-    expect(invalid.theme.getPreference()).toBe("system");
+    const invalid = startTheme({ dark: false, saved: "invalid" });
+    expect(invalid.theme.getPreference()).toBe("dark");
     expect(invalid.root.dataset.siteColorMode).toBe("dark");
   });
 

@@ -1,5 +1,7 @@
 ---
-import { CodeXml, List, Link } from "lucide-react";
+// Tab icons are hidden for now. To restore them, uncomment this import and the
+// three icon spans in the tab buttons below.
+// import { CodeXml, List, Link } from "lucide-react";
 import { getRelatedComponentDocs } from "../../utils/componentRelationships";
 import ComponentGrid from "./ComponentGrid.astro";
 
@@ -19,7 +21,7 @@ const relatedComponents = getRelatedComponentDocs(Astro.url.pathname);
       role="tab"
       type="button"
     >
-      <span aria-hidden="true"><List size={14} /></span>
+      {/* <span aria-hidden="true"><List size={14} /></span> */}
       Docs
     </button>
     <button
@@ -31,7 +33,7 @@ const relatedComponents = getRelatedComponentDocs(Astro.url.pathname);
       tabindex="-1"
       type="button"
     >
-      <span aria-hidden="true"><CodeXml size={14} /></span>
+      {/* <span aria-hidden="true"><CodeXml size={14} /></span> */}
       API
     </button>
     {
@@ -45,7 +47,7 @@ const relatedComponents = getRelatedComponentDocs(Astro.url.pathname);
           tabindex="-1"
           type="button"
         >
-          <span aria-hidden="true"><Link size={14} /></span>
+          {/* <span aria-hidden="true"><Link size={14} /></span> */}
           Related
         </button>
       )
@@ -146,8 +148,8 @@ const relatedComponents = getRelatedComponentDocs(Astro.url.pathname);
     cursor: pointer;
     display: inline-flex;
     font: inherit;
-    font-size: var(--text-size-sm, 0.875rem);
-    font-weight: 600;
+    font-size: var(--text-size-xs, 0.75rem);
+    font-weight: 500;
     gap: 6px;
     padding: 8px 6px;
   }

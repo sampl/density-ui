@@ -1,0 +1,92 @@
+---
+interface Props {
+  items: readonly { label: string; value: string; description?: string }[];
+  /** Count whole-number values up from about half when the stats scroll into view. */
+  animate?: boolean;
+}
+
+const { items, animate = true } = Astro.props;
+---
+
+<dl class="stats" data-stats-animate={animate ? "" : undefined}>
+  {
+    items.map(({ label, value, description }) => (
+      <div class="stat">
+        <dt class="www-caption">{label}</dt>
+        <dd class="stat-value">
+          <span class="stat-value-visible" aria-hidden="true" data-stat-value={value}>
+            {value}
+          </span>
+          <span class="stat-value-label">{value}</span>
+        </dd>
+        {description && <dd class="stat-description">{description}</dd>}
+      </div>
+    ))
+  }
+</dl>
+
+<script>
+  import { animateStats } from "./statsAnimation";
+
+  for (const stats of document.querySelectorAll<HTMLElement>("[data-stats-animate]")) {
+    animateStats(stats);
+  }
+</script>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    margin: 0;
+    border-block-start: 1px solid var(--border-strong);
+    border-inline-start: 1px solid var(--border-strong);
+    background: var(--background);
+  }
+
+  /* The value reads first, then its label: "85 Components". The label stays the
+     dt in source so the list keeps its term-then-description order. */
+  .stat {
+    display: flex;
+    flex-direction: column;
+    border-block-end: 1px solid var(--border-strong);
+    border-inline-end: 1px solid var(--border-strong);
+    padding: 24px;
+  }
+
+  .stat dd {
+    margin: 0;
+  }
+
+  .stat .stat-value {
+    order: -1;
+    font-family: var(--font-mono-display);
+    font-size: 44px;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .stat dt {
+    margin-block-start: 8px;
+  }
+
+  .stat-value-visible {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The final value for assistive technology while the visible copy counts up. */
+  .stat-value-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .stat .stat-description {
+    margin-block-start: 10px;
+    color: var(--muted);
+    font-size: var(--text-size-sm);
+    line-height: 1.5;
+  }
+</style>

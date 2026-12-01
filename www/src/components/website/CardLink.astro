@@ -114,7 +114,8 @@ if (!cardHref || !cardTitle) {
   .example-card:not(.example-card-app) {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    /* Square corners, matching the site's buttons. */
+    border-radius: 0;
     overflow: hidden;
     transition:
       border-color 120ms ease,
@@ -151,7 +152,7 @@ if (!cardHref || !cardTitle) {
 
   .example-card-app .example-card-media {
     border-bottom: 0;
-    border-radius: 8px;
+    border-radius: 0;
   }
 
   .example-card-app:hover :global(.component-example-preview-link),

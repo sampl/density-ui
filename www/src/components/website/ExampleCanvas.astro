@@ -2,6 +2,7 @@
 import Section from "./Section.astro";
 
 interface Props {
+  /** Removes the space above the canvas when it follows a page heading directly. */
   flush?: boolean;
   showRules?: boolean;
 }
@@ -9,8 +10,10 @@ interface Props {
 const { flush = false, showRules } = Astro.props;
 ---
 
+<!-- The canvas holds an example, its toolbar, and caption on the page background,
+     with no surface or borders of its own. -->
 <div class="example-canvas" data-flush={flush ? "" : undefined}>
-  <Section as="div" width="wide" surface={flush ? "gray" : undefined} showRules={showRules}>
+  <Section as="div" width="wide" showRules={showRules}>
     <slot />
   </Section>
 </div>
@@ -18,19 +21,5 @@ const { flush = false, showRules } = Astro.props;
 <style>
   .example-canvas:not([data-flush]) {
     margin-block-start: 32px;
-    border-block: 1px solid var(--border);
-    background-color: color-mix(in srgb, var(--background), black 5%);
-    /* Dot pattern temporarily hidden.
-    background-image: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--border) 92.5%, var(--text)) 1px,
-      transparent 1.25px
-    );
-    background-size: 16px 16px;
-    */
-  }
-
-  :global(html[data-site-color-mode="dark"]) .example-canvas:not([data-flush]) {
-    background-color: #000;
   }
 </style>

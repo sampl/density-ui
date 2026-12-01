@@ -1,0 +1,139 @@
+---
+type MarqueeItem = string | { label: string; href: string };
+
+interface Props {
+  /** Items that scroll across the strip: plain text, or a label with a link. */
+  items: readonly MarqueeItem[];
+  /** Accessible name for the list. */
+  label: string;
+  /** Items shown in bold, such as the brand name. */
+  highlight?: readonly string[];
+  /** Animation time per item, so long lists keep a steady speed. */
+  secondsPerItem?: number;
+}
+
+const {
+  items,
+  label,
+  highlight = [],
+  secondsPerItem = 2.5,
+} = Astro.props;
+const duration = `${Math.max(20, items.length * secondsPerItem)}s`;
+const entries = items.map((item) =>
+  typeof item === "string" ? { label: item, href: undefined } : item,
+);
+---
+
+<div
+  class="marquee"
+  style={{ "--marquee-duration": duration }}
+>
+  <div class="marquee-track">
+    <ul class="marquee-list" aria-label={label}>
+      {
+        entries.map(({ label: text, href }) => (
+          <li class:list={{ "marquee-highlight": highlight.includes(text) }}>
+            {href ? <a href={href}>{text}</a> : text}
+          </li>
+        ))
+      }
+    </ul>
+    <!-- The duplicate makes the loop seamless; it is hidden from assistive tech and the tab order. -->
+    <ul class="marquee-list" aria-hidden="true">
+      {
+        entries.map(({ label: text, href }) => (
+          <li class:list={{ "marquee-highlight": highlight.includes(text) }}>
+            {href ? <a href={href} tabindex="-1">{text}</a> : text}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .marquee {
+    display: flex;
+    align-items: center;
+    block-size: 28px;
+    overflow: hidden;
+    border-block-start: 1px solid var(--border);
+    font-family: var(--font-mono-display);
+    font-size: var(--text-size-caption);
+    font-weight: 500;
+    /* Transparent, so the strip takes on whatever it sits on. */
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .marquee-track {
+    display: flex;
+    inline-size: max-content;
+    animation: marquee-scroll var(--marquee-duration) linear infinite;
+  }
+
+  .marquee:is(:hover, :focus-within) .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .marquee a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .marquee a:is(:hover, :focus-visible) {
+    color: var(--text);
+    text-decoration: underline;
+  }
+
+  .marquee a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .marquee-list {
+    display: flex;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+  }
+
+  /* A middle dot after every item, including the last, so the loop seam matches. */
+  .marquee-list li::after {
+    content: "·" / "";
+    margin-inline: 12px;
+    color: var(--subtle);
+  }
+
+  .marquee-highlight {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  @keyframes marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Without motion, the strip scrolls by hand and the duplicate is hidden. */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      overflow-x: auto;
+    }
+
+    .marquee-track {
+      animation: none;
+    }
+
+    .marquee-list[aria-hidden="true"] {
+      display: none;
+    }
+  }
+</style>

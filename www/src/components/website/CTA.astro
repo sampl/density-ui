@@ -1,7 +1,6 @@
 ---
 import MarketingHeading from "./MarketingHeading.astro";
-import Section from "./Section.astro";
-import { DotPattern } from "./DotPattern";
+import Section, { type SectionBackground } from "./Section.astro";
 
 interface Props {
   actionHref: string;
@@ -9,74 +8,62 @@ interface Props {
   heading: string;
   subtext?: string;
   secondaryAction?: { href: string; label: string };
+  background?: SectionBackground;
 }
 
-const { actionHref, actionLabel, heading, subtext, secondaryAction } =
-  Astro.props;
+const {
+  actionHref,
+  actionLabel,
+  heading,
+  subtext,
+  secondaryAction,
+  background = "glow",
+} = Astro.props;
 ---
 
-<div class="cta-section">
-  <div class="cta-dot-pattern" aria-hidden="true"><DotPattern /></div>
-  <Section class="cta-frame" padding="large">
-    <div class="cta">
-      <MarketingHeading heading={heading} centered />
-      {subtext && <p class="www-body">{subtext}</p>}
-      <div class="www-actions cta-actions">
-        <a class="www-button" href={actionHref}>{actionLabel}</a>
-        {
-          secondaryAction && (
-            <a class="www-button www-button-secondary" href={secondaryAction.href}>
-              {secondaryAction.label}
-            </a>
-          )
-        }
-      </div>
+<Section width="wide" padding="large" background={background} class="cta-section">
+  <div class="cta">
+    <MarketingHeading heading={heading} centered />
+    {subtext && <p class="www-body">{subtext}</p>}
+    <div class="www-actions cta-actions">
+      <a class="www-button www-button-large" href={actionHref}>{actionLabel}</a>
+      {
+        secondaryAction && (
+          <a class="www-button www-button-large www-button-tertiary" href={secondaryAction.href}>
+            {secondaryAction.label}
+          </a>
+        )
+      }
     </div>
-  </Section>
-</div>
+  </div>
+</Section>
 
 <style>
-  .cta-section {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .cta-section > :global(.cta-frame) {
-    --section-rule-extra-inset: max(0px, calc((100% - 1180px) / 2 - var(--section-inline-padding)));
-    --section-horizontal-rule-inset: 0px;
-    padding-inline: max(var(--section-inline-padding), calc((100% - 1180px) / 2));
-  }
-
-  .cta-dot-pattern {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    overflow: clip;
-    pointer-events: none;
-  }
-
-  .cta-dot-pattern::after {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 65% 72% at center, transparent 0%, var(--background) 100%);
-    content: "";
+  /* Twice the large section padding, so the closing call to action has room. */
+  :global(.section.cta-section) {
+    padding-block: clamp(144px, 18vw, 240px) clamp(160px, 20vw, 280px);
   }
 
   .cta {
-    display: grid;
-    gap: 12px;
-    justify-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
   }
 
+  .cta :global(.marketing-heading-centered) {
+    max-inline-size: 760px;
+  }
+
   .cta p {
-    max-inline-size: 52ch;
-    margin: 0;
+    max-inline-size: 520px;
+    margin: 20px 0 0;
+    font-size: 17px;
     text-wrap: balance;
   }
 
   .cta .cta-actions {
     justify-content: center;
-    margin-block-start: 8px;
+    margin-block-start: 32px;
   }
 </style>
