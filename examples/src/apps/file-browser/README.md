@@ -14,6 +14,7 @@
 - The illustrative New button sits above navigation; storage usage remains fixed below the navigation groups.
 - The details toggle beside the view picker hides or restores the panel in the current session, retaining the active file and saved width.
 - Resize the navigation and details panels by dragging their rails or using the keyboard; both widths are remembered across example switches and reloads and fitted to the available space.
+- The approved navigation-width style fits the saved size around the file table because Density has no equivalent state-derived sizing option.
 - Expand folders, sort siblings, and activate a file row to inspect it.
 - The example currently omits checkbox and bulk selection controls.
 - Recursive filename search keeps matching files and their ancestor folders visible; a matching folder includes its contents.
@@ -26,4 +27,4 @@
 
 Retained one-off styles (replace when Density supports the same presentation without changing the examples):
 
-- **File browser**: The blank document preview uses scoped CSS for its canvas height, square dimensions, and token-based shadow because the current components do not expose those presentation props. Navigation width uses a state-derived inline style to fit saved sizes around the file table. Lint warnings remain visible pending exception approval.
+- **File browser**: The blank document preview uses scoped CSS for its canvas height, square dimensions, and token-based shadow because the current components do not expose those presentation props. Its CSS warnings remain visible pending exception approval.

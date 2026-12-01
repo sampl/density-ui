@@ -153,7 +153,7 @@
 - Regression tests prevent authored Density CSS attributes in the examples while allowing components to emit them internally.
 
 - Examples also add warning-only checks that keep these full product surfaces from recreating the design system:
-  - Avoid custom style objects, raw JSX style props, direct DOM style writes, and custom CSS blocks. The checks cover example entry files and helpers in JavaScript and TypeScript, including JSX and TSX, and their stylesheets. The development browser and frame live in the separate preview package; tests are outside these example-specific checks.
+  - Avoid custom style objects, raw JSX style props, direct DOM style writes (including custom-property setters), embedded style elements, and custom CSS blocks. The checks cover example entry files and helpers in JavaScript and TypeScript, including JSX and TSX, and their stylesheets. The development browser and frame live in the separate preview package; tests are outside these example-specific checks.
   - Use `View` instead of layout HTML elements (`div`, `section`, `main`, `header`, `footer`, `article`, `aside`, and `nav`).
 - Start with a public Density API.
 - If a reusable need has no equivalent, discuss a component or presentation option with the project owner.

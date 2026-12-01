@@ -117,6 +117,36 @@ test("requires a reason and line scope for custom style suppressions", async () 
   );
 });
 
+test("warns about DOM style method calls and embedded JSX styles", async () => {
+  const messages = await lintExampleCode(`
+    export function Example({ element }) {
+      element.style.setProperty("--pane-size", "20px");
+      element["style"]["setProperty"]("width", "20px");
+      return <style>{".panel { display: grid; }"}</style>;
+    }
+  `);
+
+  assert.equal(
+    messages.filter(({ ruleId }) => ruleId === "examples/no-raw-styles").length,
+    3,
+  );
+});
+
+test("does not report style reads, unrelated methods, or Style components", async () => {
+  const messages = await lintExampleCode(`
+    export function Example({ element, store }) {
+      const width = element.style.getPropertyValue("width");
+      store.setProperty("width", width);
+      return <Style>{width}</Style>;
+    }
+  `);
+
+  assert.equal(
+    messages.filter(({ ruleId }) => ruleId === "examples/no-raw-styles").length,
+    0,
+  );
+});
+
 test("warns when Base UI components use uncontrolled props", async () => {
   const messages = await lintExampleCode(`
     interface Props {

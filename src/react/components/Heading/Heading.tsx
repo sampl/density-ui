@@ -40,6 +40,9 @@ export function Heading({
   return (
     <div
       className="dn-base-ui-heading"
+      data-dn-layout="flex"
+      data-dn-orientation="horizontal"
+      data-dn-align="start"
       data-dn-emphasis={emphasis}
       data-dn-padding={padding ? undefined : "false"}
       data-dn-size={size}

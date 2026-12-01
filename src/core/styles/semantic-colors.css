@@ -12,29 +12,71 @@
     --dn-color-chart-positive: var(--dn-color-success);
     --dn-color-map-compass-north: var(--dn-color-red);
     --dn-color-map-location: var(--dn-color-blue);
+    --dn-color-clickable-primary-normal-border: var(
+      --dn-color-clickable-primary-normal-background
+    );
     --dn-color-clickable-primary-normal-foreground: var(
       --dn-color-text-inverted
+    );
+    --dn-color-clickable-primary-hover-border: var(
+      --dn-color-clickable-primary-hover-background
     );
     --dn-color-clickable-primary-hover-foreground: var(
       --dn-color-text-inverted
     );
+    --dn-color-clickable-primary-active-border: var(
+      --dn-color-clickable-primary-active-background
+    );
     --dn-color-clickable-primary-active-foreground: var(
       --dn-color-text-inverted
+    );
+    --dn-color-clickable-primary-focus-border: var(
+      --dn-color-clickable-primary-focus-background
     );
     --dn-color-clickable-primary-focus-foreground: var(
       --dn-color-text-inverted
     );
+    --dn-color-clickable-primary-disabled-border: var(
+      --dn-color-clickable-primary-disabled-background
+    );
+    --dn-color-clickable-primary-selected-border: var(
+      --dn-color-clickable-primary-selected-background
+    );
     --dn-color-clickable-primary-selected-foreground: var(
       --dn-color-text-inverted
+    );
+    --dn-color-clickable-primary-selected-active-border: var(
+      --dn-color-clickable-primary-selected-active-background
     );
     --dn-color-clickable-primary-selected-active-foreground: var(
       --dn-color-text-inverted
     );
+    --dn-color-clickable-secondary-normal-border: var(
+      --dn-color-clickable-secondary-normal-background
+    );
     --dn-color-clickable-secondary-normal-foreground: var(--dn-color-text);
+    --dn-color-clickable-secondary-hover-border: var(
+      --dn-color-clickable-secondary-hover-background
+    );
     --dn-color-clickable-secondary-hover-foreground: var(--dn-color-text);
+    --dn-color-clickable-secondary-active-border: var(
+      --dn-color-clickable-secondary-active-background
+    );
     --dn-color-clickable-secondary-active-foreground: var(--dn-color-text);
+    --dn-color-clickable-secondary-focus-border: var(
+      --dn-color-clickable-secondary-focus-background
+    );
     --dn-color-clickable-secondary-focus-foreground: var(--dn-color-text);
+    --dn-color-clickable-secondary-disabled-border: var(
+      --dn-color-clickable-secondary-disabled-background
+    );
+    --dn-color-clickable-secondary-selected-border: var(
+      --dn-color-clickable-secondary-selected-background
+    );
     --dn-color-clickable-secondary-selected-foreground: var(--dn-color-text);
+    --dn-color-clickable-secondary-selected-active-border: var(
+      --dn-color-clickable-secondary-selected-active-background
+    );
     --dn-color-clickable-secondary-selected-active-foreground: var(
       --dn-color-text
     );
@@ -52,6 +94,18 @@
     --dn-color-clickable-ghost-focus-foreground: var(--dn-color-text);
     --dn-color-clickable-ghost-selected-foreground: var(--dn-color-text);
     --dn-color-clickable-ghost-selected-active-foreground: var(--dn-color-text);
+    --dn-color-typable-primary-normal-foreground: var(--dn-color-text);
+    --dn-color-typable-primary-focus-foreground: var(--dn-color-text);
+    --dn-color-typable-primary-disabled-foreground: var(--dn-color-text);
+    --dn-color-typable-secondary-normal-foreground: var(--dn-color-text);
+    --dn-color-typable-secondary-focus-foreground: var(--dn-color-text);
+    --dn-color-typable-secondary-disabled-foreground: var(--dn-color-text);
+    --dn-color-typable-outline-normal-foreground: var(--dn-color-text);
+    --dn-color-typable-outline-focus-foreground: var(--dn-color-text);
+    --dn-color-typable-outline-disabled-foreground: var(--dn-color-text);
+    --dn-color-typable-ghost-normal-foreground: var(--dn-color-text);
+    --dn-color-typable-ghost-focus-foreground: var(--dn-color-text);
+    --dn-color-typable-ghost-disabled-foreground: var(--dn-color-text);
     --dn-background-image-depth--2: none;
     --dn-shadow-depth--2-edge: 0 0 0 0 transparent;
     --dn-shadow-depth--2-elevation: 0 0 0 0 transparent;

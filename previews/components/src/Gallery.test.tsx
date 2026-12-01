@@ -21,6 +21,30 @@ import {
 import getComponentDefaultProps from "./componentDefaultProps";
 
 describe("Gallery", () => {
+  it("keeps the ordinary Textarea specimen editable without controlled-field warnings", async () => {
+    window.location.hash = "#textarea";
+    const user = userEvent.setup();
+    const consoleError = vi.spyOn(console, "error");
+    try {
+      render(<Gallery />);
+      const textarea = within(screen.getByLabelText("Default")).getByRole(
+        "textbox",
+      ) as HTMLTextAreaElement;
+      await user.clear(textarea);
+      await user.type(textarea, "Updated notes");
+
+      expect(textarea.value).toBe("Updated notes");
+      expect(consoleError.mock.calls.flat().join(" ")).not.toContain(
+        "without an `onChange` handler",
+      );
+      expect(consoleError.mock.calls.flat().join(" ")).not.toContain(
+        "both value and defaultValue",
+      );
+    } finally {
+      consoleError.mockRestore();
+    }
+  });
+
   it("shows a full View outline and a logical border edge", () => {
     window.location.hash = "#view";
     render(<Gallery />);

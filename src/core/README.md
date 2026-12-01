@@ -5,6 +5,7 @@
 - Native links inside a Density theme or depth scope inherit the surrounding text color and keep their browser underline and focus indicator.
 - Custom link styles can override the inherited color.
 - Core owns shared attributes, scoped aliases, layout, and interaction styling; Theme supplies appearance values and React supplies component anatomy.
+- Inline-style linting accepts color tokens, including named hues, and checks literal colors in color, border, shadow, and other color-bearing properties and token fallbacks.
 - Core's exported row-padding values belong to component geometry and are not a shared Core CSS attribute.
 - Combining clickable and typable attributes is currently unsupported: both primitives exclude that combination.
 - Keyboard focus uses a one-pixel outline with no offset across shared clickable controls, fields, and selectable cards.

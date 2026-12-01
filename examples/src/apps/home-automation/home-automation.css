@@ -42,11 +42,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(22rem, 1.35fr) minmax(0, 1fr);
 }
 
-.home-automation-media,
-.home-automation-weather {
-  flex: 1;
-}
-
 .home-automation-forecasts {
   margin-block-start: auto;
 }
@@ -63,7 +58,6 @@
 .home-automation-media-content {
   column-gap: 1rem;
   container-type: size;
-  flex: 1;
   min-block-size: 8.5rem;
 }
 

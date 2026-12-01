@@ -44,11 +44,14 @@
 - Filled primary controls default to inverted text.
 - Set a foreground explicitly for a state that needs a different color.
 - Redmond 95 uses regular text for its gray primary controls.
+- Typable foregrounds default to the theme text color in every state; Redmond 95 overrides disabled states with gray text.
+- Primary and secondary clickable borders default to their matching state background; Redmond 95 keeps contrasting borders.
+- These foreground and border values are optional in custom themes; explicit values override the defaults at each theme boundary.
 - Chart axes, gridlines, and labels default to the strong border, border, and secondary text colors.
 - Negative and positive chart colors default to destructive and success.
 - Set any chart color explicitly to override its default.
 - The map compass north marker defaults to red and the location indicator defaults to blue.
-- Density Modern inherits both defaults in light and dark.
+- Most built-in compass markers inherit the red default; Acid retains its explicit north-marker color, and map location colors retain palette-specific overrides.
 - A theme can override either map color independently.
 - Depth selects one of five absolute surfaces from `-2` to `2`, including its color and optional gradient, edge shadows, and outer elevation.
 - Zero paints the base, negative levels are recessed, and positive levels are raised.

@@ -709,6 +709,7 @@ export default function FileBrowserExample() {
           id={navigationId}
           aria-label="File navigation"
           // Keep the saved sidebar width within the space left around the file table.
+          // eslint-disable-next-line examples/no-raw-styles -- Approved: Density has no equivalent state-derived sizing prop for fitting the saved sidebar width around the file table.
           style={{
             flexBasis:
               navigationWidth === undefined

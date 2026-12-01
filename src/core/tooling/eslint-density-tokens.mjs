@@ -12,7 +12,8 @@ const literalColorPattern = new RegExp(
 );
 const literalSizePattern = /^[+-]?(?:\d*\.)?\d+(?:px|rem|em)$/i;
 const colorKeyPattern =
-  /(?:^|[A-Z])(color|background|border|fill|stroke|shadow|accent|surface|text)(?:$|[A-Z])/;
+  /(?:^|-)(color|background|border|fill|stroke|shadow|accent|surface|text)(?:$|-)/i;
+const variableReferencePattern = /var\(\s*--[A-Za-z0-9_-]+/g;
 const fontSizeKeyPattern = /^(?:fontSize|font)$/;
 
 const getPropertyName = (key) => {
@@ -103,7 +104,13 @@ const getStyleName = (node) => {
 };
 
 const reportRogueStyleProperty = (context, property, propertyName, value) => {
-  if (colorKeyPattern.test(propertyName) && literalColorPattern.test(value)) {
+  const normalizedProperty = propertyName.replace(/([a-z])([A-Z])/g, "$1-$2");
+  // Ignore token names, but keep fallbacks visible to the literal-color check.
+  const literalValue = value.replace(variableReferencePattern, "var(");
+  if (
+    colorKeyPattern.test(normalizedProperty) &&
+    literalColorPattern.test(literalValue)
+  ) {
     context.report({
       node: property.value,
       message:

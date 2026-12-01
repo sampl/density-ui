@@ -212,7 +212,10 @@ const colorVariables = [
           fallbackTo:
             state !== "disabled" && channel === "foreground"
               ? clickableForegroundFallbacks[emphasis]
-              : undefined,
+              : channel === "border" &&
+                  ["primary", "secondary"].includes(emphasis)
+                ? `--dn-color-clickable-${emphasis}-${state}-background`
+                : undefined,
         }),
       ),
     ),
@@ -227,6 +230,7 @@ const colorVariables = [
           description: `Configures the ${channel} color for ${emphasis} typables in their ${state} state.`,
           owner: "src/theme/themes/*.css",
           visibility: "public",
+          fallbackTo: channel === "foreground" ? "--dn-color-text" : undefined,
         }),
       ),
     ),

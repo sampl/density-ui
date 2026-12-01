@@ -9,6 +9,8 @@ import {
   type CommandProps,
   Input,
   Text,
+  Textarea,
+  type TextareaProps,
   Tabs,
   type TabsProps,
   NumberInput,
@@ -208,6 +210,11 @@ export function ComponentPreview({ id }: { id: string }) {
                   ) : (variant.label === "Text content" && id !== "combobox") ||
                     (variant.label === "Add-ons" && id === "input") ? (
                     <TextEntryPreview id={id} {...value.props} />
+                  ) : id === "textarea" ? (
+                    <TextareaPreview
+                      {...getComponentDefaultProps(id, value.props)}
+                      {...value.props}
+                    />
                   ) : isChoiceCardPreview ? (
                     <ChoiceCardPreview
                       {...value.props}
@@ -378,6 +385,17 @@ function NumberInputPreview({
 }) {
   const [value, setValue] = React.useState(initialValue);
   return <NumberInput {...props} value={value} onValueChange={setValue} />;
+}
+
+function TextareaPreview(props: TextareaProps) {
+  const [value, setValue] = React.useState("Representative text");
+  return (
+    <Textarea
+      {...props}
+      value={value}
+      onChange={(event) => setValue(event.currentTarget.value)}
+    />
+  );
 }
 
 function ChoiceCardPreview({

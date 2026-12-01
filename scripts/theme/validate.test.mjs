@@ -232,6 +232,61 @@ describe("theme validation", () => {
     );
   });
 
+  it.each([
+    ...["primary", "secondary", "outline", "ghost"].flatMap((emphasis) =>
+      ["normal", "focus", "disabled"].map((state) => [
+        `--dn-color-typable-${emphasis}-${state}-foreground`,
+        "--dn-color-text",
+      ]),
+    ),
+    ...["primary", "secondary"].flatMap((emphasis) =>
+      [
+        "normal",
+        "hover",
+        "active",
+        "focus",
+        "disabled",
+        "selected",
+        "selected-active",
+      ].map((state) => [
+        `--dn-color-clickable-${emphasis}-${state}-border`,
+        `--dn-color-clickable-${emphasis}-${state}-background`,
+      ]),
+    ),
+  ])("resolves omitted %s and honors explicit overrides", (name, fallback) => {
+    const tokens = values();
+    delete tokens[name];
+    expect(validateTheme(theme(tokens)).findings).toEqual([
+      expect.objectContaining({
+        code: "missing-override",
+        severity: "warning",
+        variables: [name, fallback],
+      }),
+    ]);
+
+    // A reference from a checked foreground verifies that defaults resolve through the validator.
+    const checked = "--dn-color-text-secondary";
+    tokens[checked] = `var(${name})`;
+    tokens[fallback] = "black";
+    if (
+      name.startsWith("--dn-color-clickable-primary-") &&
+      !name.includes("-disabled-")
+    )
+      tokens[name.replace(/border$/, "foreground")] = "white";
+    expect(validateTheme(theme(tokens)).valid).toBe(true);
+    tokens[name] = "white";
+    const overridden = validateTheme(theme(tokens));
+    expect(overridden.findings).toContainEqual(
+      expect.objectContaining({
+        code: "contrast-failure",
+        variables: [checked, "--dn-color-depth-0"],
+      }),
+    );
+    expect(overridden.findings.map(({ code }) => code)).not.toContain(
+      "missing-override",
+    );
+  });
+
   it("detects a cycle through an omitted semantic color fallback", () => {
     const tokens = values();
     delete tokens["--dn-color-destructive"];

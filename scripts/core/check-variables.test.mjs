@@ -511,6 +511,10 @@ test("typables default to primary colors while preserving emphasis overrides", a
 });
 
 test("typable primary and secondary share borderless dark treatment and retain focus indicators", async () => {
+  const defaults = await readFile(
+    new URL("../../src/core/styles/semantic-colors.css", import.meta.url),
+    "utf8",
+  );
   for (const themeName of ["modern", "acid"]) {
     const dark = await readFile(
       new URL(
@@ -531,7 +535,8 @@ test("typable primary and secondary share borderless dark treatment and retain f
         : undefined;
     const token = (styles, emphasis, state, channel) => {
       const name = `--dn-color-typable-${emphasis}-${state}-${channel}`;
-      const match = styles.match(new RegExp(`${name}:\\s*([^;]+);`));
+      const pattern = new RegExp(`${name}:\\s*([^;]+);`);
+      const match = styles.match(pattern) ?? defaults.match(pattern);
       assert.ok(match, `expected ${themeName} ${name}`);
       return match[1].replace(/\s+/g, "");
     };

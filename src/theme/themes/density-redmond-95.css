@@ -96,7 +96,6 @@
   --dn-color-card-shadow-subtle: #808080;
 
   /* Chart tokens */
-  --dn-color-chart-negative: #800000;
   --dn-color-chart-positive: #008000;
 
   /* Named palette hues. */
@@ -132,7 +131,6 @@
   --dn-color-mac-traffic-zoom-border: #1dad2b;
 
   /* Map tokens */
-  --dn-color-map-compass-north: #800000;
   --dn-color-map-location: #000080;
 
   /* Surface and foreground tokens */
@@ -155,37 +153,29 @@
   /* Typable interaction tokens resolve against the nearest theme palette. */
   --dn-color-typable-primary-normal-background: #ffffff;
   --dn-color-typable-primary-normal-border: #808080;
-  --dn-color-typable-primary-normal-foreground: #000000;
   --dn-color-typable-primary-focus-background: #ffffff;
   --dn-color-typable-primary-focus-border: #808080;
-  --dn-color-typable-primary-focus-foreground: #000000;
   --dn-color-typable-primary-disabled-background: #c0c0c0;
   --dn-color-typable-primary-disabled-border: #808080;
   --dn-color-typable-primary-disabled-foreground: #606060;
   --dn-color-typable-secondary-normal-background: #ffffff;
   --dn-color-typable-secondary-normal-border: #808080;
-  --dn-color-typable-secondary-normal-foreground: #000000;
   --dn-color-typable-secondary-focus-background: #ffffff;
   --dn-color-typable-secondary-focus-border: #808080;
-  --dn-color-typable-secondary-focus-foreground: #000000;
   --dn-color-typable-secondary-disabled-background: #c0c0c0;
   --dn-color-typable-secondary-disabled-border: #808080;
   --dn-color-typable-secondary-disabled-foreground: #606060;
   --dn-color-typable-outline-normal-background: #ffffff;
   --dn-color-typable-outline-normal-border: #808080;
-  --dn-color-typable-outline-normal-foreground: #000000;
   --dn-color-typable-outline-focus-background: #ffffff;
   --dn-color-typable-outline-focus-border: #808080;
-  --dn-color-typable-outline-focus-foreground: #000000;
   --dn-color-typable-outline-disabled-background: #c0c0c0;
   --dn-color-typable-outline-disabled-border: #808080;
   --dn-color-typable-outline-disabled-foreground: #606060;
   --dn-color-typable-ghost-normal-background: transparent;
   --dn-color-typable-ghost-normal-border: transparent;
-  --dn-color-typable-ghost-normal-foreground: #000000;
   --dn-color-typable-ghost-focus-background: transparent;
   --dn-color-typable-ghost-focus-border: transparent;
-  --dn-color-typable-ghost-focus-foreground: #000000;
   --dn-color-typable-ghost-disabled-background: #c0c0c0;
   --dn-color-typable-ghost-disabled-border: transparent;
   --dn-color-typable-ghost-disabled-foreground: #606060;

@@ -46,6 +46,26 @@ it("declares color defaults at theme boundaries below authored styles", async ()
             : "var(--dn-color-text)",
         ]),
       ),
+      ...["primary", "secondary"].flatMap((emphasis) =>
+        [
+          "normal",
+          "hover",
+          "active",
+          "focus",
+          "disabled",
+          "selected",
+          "selected-active",
+        ].map((state) => [
+          `--dn-color-clickable-${emphasis}-${state}-border`,
+          `var(--dn-color-clickable-${emphasis}-${state}-background)`,
+        ]),
+      ),
+      ...["primary", "secondary", "outline", "ghost"].flatMap((emphasis) =>
+        ["normal", "focus", "disabled"].map((state) => [
+          `--dn-color-typable-${emphasis}-${state}-foreground`,
+          "var(--dn-color-text)",
+        ]),
+      ),
     ]),
   );
   expect(defaults.get("--dn-background-image-depth-0")).toBe("none");

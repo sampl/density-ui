@@ -577,7 +577,7 @@ export default function getComponentDefaultProps(
         onValueChange: onChange,
       };
     case "textarea":
-      return { value: "Representative text", "aria-label": "Notes" };
+      return { "aria-label": "Notes" };
     case "timeline":
       return {
         "aria-label": "Activity",

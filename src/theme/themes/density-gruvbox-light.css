@@ -61,65 +61,23 @@
 
   /* Primary clickable */
   --dn-color-clickable-primary-active-background: #73742d;
-  --dn-color-clickable-primary-active-border: var(
-    --dn-color-clickable-primary-active-background
-  );
   --dn-color-clickable-primary-disabled-background: #e5d5aa;
-  --dn-color-clickable-primary-disabled-border: var(
-    --dn-color-clickable-primary-disabled-background
-  );
   --dn-color-clickable-primary-disabled-foreground: #83765f;
   --dn-color-clickable-primary-focus-background: #5d601d;
-  --dn-color-clickable-primary-focus-border: var(
-    --dn-color-clickable-primary-focus-background
-  );
   --dn-color-clickable-primary-hover-background: #5d601d;
-  --dn-color-clickable-primary-hover-border: var(
-    --dn-color-clickable-primary-hover-background
-  );
   --dn-color-clickable-primary-normal-background: #62651a;
-  --dn-color-clickable-primary-normal-border: var(
-    --dn-color-clickable-primary-normal-background
-  );
   --dn-color-clickable-primary-selected-active-background: #73742d;
-  --dn-color-clickable-primary-selected-active-border: var(
-    --dn-color-clickable-primary-selected-active-background
-  );
   --dn-color-clickable-primary-selected-background: #5d601d;
-  --dn-color-clickable-primary-selected-border: var(
-    --dn-color-clickable-primary-selected-background
-  );
 
   /* Secondary clickable */
   --dn-color-clickable-secondary-active-background: #e5d5aa;
-  --dn-color-clickable-secondary-active-border: var(
-    --dn-color-clickable-secondary-active-background
-  );
   --dn-color-clickable-secondary-disabled-background: #f0e4ba;
-  --dn-color-clickable-secondary-disabled-border: var(
-    --dn-color-clickable-secondary-disabled-background
-  );
   --dn-color-clickable-secondary-disabled-foreground: #83765f;
   --dn-color-clickable-secondary-focus-background: #ebdbb2;
-  --dn-color-clickable-secondary-focus-border: var(
-    --dn-color-clickable-secondary-focus-background
-  );
   --dn-color-clickable-secondary-hover-background: #ebdbb2;
-  --dn-color-clickable-secondary-hover-border: var(
-    --dn-color-clickable-secondary-hover-background
-  );
   --dn-color-clickable-secondary-normal-background: #f0e4ba;
-  --dn-color-clickable-secondary-normal-border: var(
-    --dn-color-clickable-secondary-normal-background
-  );
   --dn-color-clickable-secondary-selected-active-background: #d6c99b;
-  --dn-color-clickable-secondary-selected-active-border: var(
-    --dn-color-clickable-secondary-selected-active-background
-  );
   --dn-color-clickable-secondary-selected-background: #dfd5a7;
-  --dn-color-clickable-secondary-selected-border: var(
-    --dn-color-clickable-secondary-selected-background
-  );
 
   /* Card tokens */
   --dn-color-card-border: rgb(60 56 54 / 8%);
@@ -127,8 +85,6 @@
   --dn-color-card-shadow-subtle: rgb(60 56 54 / 4%);
 
   /* Chart tokens */
-  --dn-color-chart-negative: #9d201c;
-  --dn-color-chart-positive: #556009;
 
   /* Named palette hues. */
   --dn-color-red: #9d201c;
@@ -163,7 +119,6 @@
   --dn-color-mac-traffic-zoom-border: #1dad2b;
 
   /* Map tokens */
-  --dn-color-map-compass-north: #9d201c;
   --dn-color-map-location: #356981;
 
   /* Surface and foreground tokens */
@@ -186,46 +141,34 @@
   /* Typable interaction tokens resolve against the nearest theme palette. */
   --dn-color-typable-primary-normal-background: var(--dn-color-surface);
   --dn-color-typable-primary-normal-border: var(--dn-color-border-translucent);
-  --dn-color-typable-primary-normal-foreground: var(--dn-color-text);
   --dn-color-typable-primary-focus-background: var(--dn-color-surface);
   --dn-color-typable-primary-focus-border: var(--dn-color-focus);
-  --dn-color-typable-primary-focus-foreground: var(--dn-color-text);
   --dn-color-typable-primary-disabled-background: var(--dn-color-surface-hover);
   --dn-color-typable-primary-disabled-border: var(
     --dn-color-border-translucent
   );
-  --dn-color-typable-primary-disabled-foreground: var(--dn-color-text);
   --dn-color-typable-secondary-normal-background: var(--dn-color-surface-hover);
   --dn-color-typable-secondary-normal-border: transparent;
-  --dn-color-typable-secondary-normal-foreground: var(--dn-color-text);
   --dn-color-typable-secondary-focus-background: var(--dn-color-surface-hover);
   --dn-color-typable-secondary-focus-border: var(--dn-color-focus);
-  --dn-color-typable-secondary-focus-foreground: var(--dn-color-text);
   --dn-color-typable-secondary-disabled-background: var(
     --dn-color-surface-hover
   );
   --dn-color-typable-secondary-disabled-border: transparent;
-  --dn-color-typable-secondary-disabled-foreground: var(--dn-color-text);
   --dn-color-typable-outline-normal-background: transparent;
   --dn-color-typable-outline-normal-border: var(--dn-color-border-translucent);
-  --dn-color-typable-outline-normal-foreground: var(--dn-color-text);
   --dn-color-typable-outline-focus-background: transparent;
   --dn-color-typable-outline-focus-border: var(--dn-color-focus);
-  --dn-color-typable-outline-focus-foreground: var(--dn-color-text);
   --dn-color-typable-outline-disabled-background: var(--dn-color-surface-hover);
   --dn-color-typable-outline-disabled-border: var(
     --dn-color-border-translucent
   );
-  --dn-color-typable-outline-disabled-foreground: var(--dn-color-text);
   --dn-color-typable-ghost-normal-background: transparent;
   --dn-color-typable-ghost-normal-border: transparent;
-  --dn-color-typable-ghost-normal-foreground: var(--dn-color-text);
   --dn-color-typable-ghost-focus-background: transparent;
   --dn-color-typable-ghost-focus-border: var(--dn-color-focus);
-  --dn-color-typable-ghost-focus-foreground: var(--dn-color-text);
   --dn-color-typable-ghost-disabled-background: var(--dn-color-surface-hover);
   --dn-color-typable-ghost-disabled-border: transparent;
-  --dn-color-typable-ghost-disabled-foreground: var(--dn-color-text);
 }
 
 :where([data-dn-theme="density-gruvbox-light"]) {

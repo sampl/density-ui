@@ -1,8 +1,14 @@
 import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { densitySizes } from "../../../core/index";
 import { Heading } from "../../index";
+
+beforeAll(() => {
+  const style = document.createElement("style");
+  style.textContent = readFileSync("src/core/styles/layout.css", "utf8");
+  document.head.append(style);
+});
 
 describe("Heading", () => {
   it("steps down standalone icons in both slots", () => {
@@ -79,7 +85,11 @@ describe("Heading", () => {
     );
 
     expect(headingStyles).toContain("width: 100%");
-    expect(headingStyles).toContain("column-gap: var(--dn-size-current-gap)");
+    const { container } = render(<Heading title="Project" />);
+    const styles = getComputedStyle(container.firstElementChild!);
+    expect(styles.display).toBe("flex");
+    expect(styles.alignItems).toBe("flex-start");
+    expect(styles.gap).toBe("var(--dn-size-current-gap)");
   });
 
   it("uses explicit padding when provided", () => {
@@ -90,6 +100,7 @@ describe("Heading", () => {
         .querySelector(".dn-base-ui-heading")
         ?.getAttribute("data-dn-padding"),
     ).toBe("false");
+    expect(getComputedStyle(container.firstElementChild!).padding).toBe("0px");
   });
 
   it.each(densitySizes)("renders explicit %s size", (size) => {

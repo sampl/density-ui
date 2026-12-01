@@ -28,6 +28,7 @@
 - Cards fill across before continuing down.
 - Their gallery pages show interactive selection, disabled options, and icon-based custom layouts.
 - Input, Textarea, ChatInput, Combobox, Field, and Command gallery pages compare prefilled text, placeholder text, and empty entry.
+- Ordinary Textarea specimens remain editable; controlled text-content comparisons maintain their own state.
 - PreviewCard, Popover, Tooltip, DropdownMenu, Dialog, Drawer, and Command gallery examples use Density buttons as triggers.
 - ChatInput gallery examples include a model picker in the footer's leading slot.
 - Input and NumberInput gallery examples show content at the start and end of the field.

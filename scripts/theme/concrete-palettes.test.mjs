@@ -2,45 +2,72 @@ import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import postcss from "postcss";
 import { expect, it } from "vitest";
-import { densityThemes } from "../../src/theme/index.mjs";
+import {
+  densityThemes,
+  densityThemeVariables,
+} from "../../src/theme/index.mjs";
 import { validateTheme } from "../../src/theme/validate.mjs";
 
-// Token fingerprints captured before splitting the existing palettes. Native
-// color-scheme and selector changes must not silently change authored values.
+// Effective token fingerprints retain the original palettes while allowing aliases
+// and omitted defaults to share the same values.
 // The later item token is validated separately without changing that baseline.
+const effectiveTokens = (css) => {
+  const tokens = new Map();
+  postcss.parse(css).walkDecls(({ prop, value }) => {
+    if (prop.startsWith("--") && prop !== "--dn-color-item")
+      tokens.set(prop, value.replace(/\s+/g, " ").trim());
+  });
+  for (const { name, fallbackTo, valueType } of densityThemeVariables) {
+    if (
+      valueType === "color" &&
+      fallbackTo &&
+      !name.includes("depth-stripe") &&
+      !tokens.has(name)
+    )
+      tokens.set(name, `var(${fallbackTo})`);
+  }
+  const resolve = (name) =>
+    tokens
+      .get(name)
+      ?.replace(/var\(\s*(--[\w-]+)\s*\)/g, (_, reference) =>
+        resolve(reference),
+      );
+  return [...tokens.keys()].sort().map((name) => [name, resolve(name)]);
+};
+
 const originalPalettes = {
   "density-modern-light":
-    "4f4dd60c99d68a9eacc63bf05e004980ff93e904f652a3e1f253dec481bcb35d",
+    "adb60818f354db7490f107d84722f4b51769c79bcc72e41f84e5911441e259dd",
   "density-modern-dark":
-    "64f91d50b85c23adca1efaad70fbb6cac65893719caee5c01e8b80360a56387b",
+    "b5e90ecc26268bc97be2ef6b60f6c53bf5071be9818d8a9c6bab659c72815e09",
   "density-acid-dark":
-    "cfe5dca04dd0a81900a626f31f8cfb1978e56b03134467097ccd181ffcd95042",
+    "426df1ae66f892e3d20307326b29eac2f8926f085987cb526a8cddf3a909d6bc",
   "density-one-dark-light":
-    "d79f7dce17e5f799b182d23f61a69696563b456fa816da1f06152c305511284a",
+    "aef4ec74ee191c93dea6b5564f137f3502c79cf1a5f90acc5f9422a931d47f4d",
   "density-one-dark-dark":
-    "b88c3b745fa98bcbfe089c94d5176f6fe2b7b09ab6c60706d8dd597bcee0aec2",
+    "a4e8a61aa0e9bde715261af8ee2c5d328e328bb3e330fad5a1865434817006b3",
   "density-solarized-light":
-    "65a6033b0471bad564db354d55bb6612c92118e618c644a9c92401f205c9d8e4",
+    "a43c97b3f6e75882df6aadb09d3e56eb72337d397d33977aa35857dafb21bbf3",
   "density-solarized-dark":
-    "807f002ea11730d7b2d80e23534d32a72b54e8ccdc5fd972914055ec8d27a5c5",
+    "75b6cb07a45d176a4aeffdd9060febf11a9c2182f71fb4f825d3cace86a8c3ab",
   "density-gruvbox-light":
-    "a2eb6c9107f67711d3d7935fc183ba5df6ccbf88e6616ce5e237502e2ee64681",
+    "a0a6a998ed07b24e39cab803988e07613b8ae3150edc946428319e046155f36d",
   "density-gruvbox-dark":
-    "2fc2c73894f1c538322ee35af3326df8ef49da392e09a6496b6657769861d314",
+    "d9a565daec63f66a21a5b9a2ac9ee87a3a87371b27b00d0b6a2e6694100d4f64",
   "density-dracula-light":
-    "b8f06171373d8b009ee0648e31846c1728854c5ce1cb7d6bd5a6f8fa6f29da6b",
+    "d04eb51efec03e3fef05e75fdbde3a57f188b9dcc35699240c435703b40cdd23",
   "density-dracula-dark":
-    "6b8a34ab20b5256d728e24eb20344426056702497e8713e2249c4520c1502956",
+    "3de211c7cb2d396f4458e9c1e1033aec247ea768f4d24a90bcbccc3df5cba588",
   "density-catppuccin-light":
-    "dcee07f97aeaaa41c7a0c7e940d4a72275d28f4e5a01d8299c485f6b215af53e",
+    "3111897c24fccf350568ecfb9c152bc74156fb9930ffe96a38fed7f6f04d61f6",
   "density-catppuccin-dark":
-    "9aaee869339f430dea259f523bb44443940b2980c8bf7fe171d5e7016da80682",
+    "f367691c15db97229409c8acb4216a61cc8ab9b1aecf6fcd37255f2bba2cb739",
   "density-nord-light":
-    "73c6ee66fbcfc19a1f36d7c922c7f3d2eaeef79a1436d658fe77d891b1844465",
+    "037ff82a9e0bc1694d290ab52f0f802f1f76f966a78a752dbf37066709aace8b",
   "density-nord-dark":
-    "ab90ed2686f30ef8b43f8e8362ef2c0012471d5364e63273bc12ae100323c60b",
+    "2f4fd3fd29f0451bfcf4c4bcc0cb5303c1b0bf4bea72d78b802d45431ba74d6b",
   "density-redmond-95":
-    "a19cc5d752bce03f3a1f5851fcca0b756dbaf84d726938ae3d1f88407c7ec22a",
+    "dbc46721b697f7878bc2d694a6cbe3046604916ef12e615a4caab9782a3fd74c",
 };
 
 it("exposes retained and dimensional palettes with one descriptive color mode", () => {
@@ -60,22 +87,15 @@ it("exposes retained and dimensional palettes with one descriptive color mode", 
 });
 
 it.each(Object.entries(originalPalettes))(
-  "%s retains every original token and is complete on its own",
+  "%s retains its effective palette and is complete on its own",
   async (id, fingerprint) => {
     const css = await readFile(
       new URL(`../../src/theme/themes/${id}.css`, import.meta.url),
       "utf8",
     );
-    const tokens = new Map();
     const parsed = postcss.parse(css);
-    parsed.walkDecls(({ prop, value }) => {
-      if (prop.startsWith("--") && prop !== "--dn-color-item")
-        tokens.set(prop, value.replace(/\s+/g, " ").trim());
-    });
     const actual = createHash("sha256")
-      .update(
-        JSON.stringify([...tokens].sort(([a], [b]) => a.localeCompare(b))),
-      )
+      .update(JSON.stringify(effectiveTokens(css)))
       .digest("hex");
     expect(actual).toBe(fingerprint);
     expect(css).not.toContain("data-dn-color-mode");

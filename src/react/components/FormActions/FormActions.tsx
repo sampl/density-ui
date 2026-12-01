@@ -4,7 +4,6 @@ import type {
   DensityColor,
   DensityEmphasis,
 } from "../../../core/index";
-import "./FormActions.css";
 
 export type FormAction = {
   label: React.ReactNode;
@@ -20,6 +19,11 @@ export const FormActions = React.forwardRef<HTMLDivElement, FormActionsProps>(
     <div
       {...props}
       ref={ref}
+      data-dn-layout="flex"
+      data-dn-orientation="horizontal"
+      data-dn-wrap=""
+      data-dn-justify="end"
+      data-dn-padding="false"
       className={["dn-base-ui-form-actions", className]
         .filter(Boolean)
         .join(" ")}

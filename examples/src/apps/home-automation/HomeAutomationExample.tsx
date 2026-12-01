@@ -303,6 +303,7 @@ function MediaCard() {
     <View
       depth={0}
       className="home-automation-media"
+      flex="fill"
       radius="xl"
       role="group"
       aria-label="Now playing"
@@ -312,6 +313,7 @@ function MediaCard() {
     >
       <View
         className="home-automation-media-content"
+        flex="fill"
         orientation="horizontal"
         align="stretch"
         padding={false}
@@ -405,6 +407,7 @@ function Weather() {
       <View
         depth={0}
         className="home-automation-weather"
+        flex="fill"
         radius="xl"
         role="group"
         aria-label="Today’s weather"

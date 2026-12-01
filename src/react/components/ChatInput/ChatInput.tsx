@@ -86,6 +86,8 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
       submitAppearance = appearance,
       submitEmphasis = emphasis ?? "primary",
       rows = 1,
+      disabled,
+      form,
       className,
       style,
       ...textareaProps
@@ -109,9 +111,16 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
       : null;
 
     return (
-      <div {...borderedDataProps} style={{ ...wrapperStyle, ...borderedStyle }}>
+      <div
+        {...borderedDataProps}
+        className="dn-base-ui-chat-input-frame"
+        data-disabled={disabled ? "" : undefined}
+        style={{ ...wrapperStyle, ...borderedStyle }}
+      >
         <textarea
           ref={ref}
+          disabled={disabled}
+          form={form}
           className={["dn-base-ui-chat-input", className]
             .filter(Boolean)
             .join(" ")}
@@ -140,6 +149,8 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
             aria-label="Send message"
             appearance={submitAppearance}
             emphasis={submitEmphasis}
+            disabled={disabled}
+            form={form}
             size={size}
             radius="full"
             square

@@ -11,6 +11,7 @@
 - The zoom buttons are illustrative.
 - Now playing gives the photographic album cover available height while keeping the fixed playback and volume controls beside it.
 - Weather anchors the temperature forecast and hourly precipitation bars at the bottom of the card.
+- Media and weather panels use Density's flex sizing while custom styles keep the album artwork's responsive geometry.
 - The status bar starts with the system status badge and ends with gray CPU, memory, and network sparklines.
 
 <!-- cspell:ignore Aiony Haust Jurica Koletić -->

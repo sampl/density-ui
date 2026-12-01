@@ -1,6 +1,0 @@
-.dn-base-ui-form-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--dn-size-current-gap);
-  justify-content: flex-end;
-}

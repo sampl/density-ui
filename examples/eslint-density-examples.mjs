@@ -71,6 +71,34 @@ const noRawStyles = {
             "Examples must not use raw style props. Use Density components and presentation props instead.",
         });
       },
+      JSXOpeningElement(node) {
+        if (node.name?.type !== "JSXIdentifier" || node.name.name !== "style") {
+          return;
+        }
+
+        context.report({
+          node,
+          message:
+            "Examples must not embed custom CSS in style elements. Use Density components and presentation props instead.",
+        });
+      },
+      CallExpression(node) {
+        const target = node.callee;
+        if (
+          target.type !== "MemberExpression" ||
+          !isStyleMember(target.object) ||
+          (target.computed ? target.property.value : target.property.name) !==
+            "setProperty"
+        ) {
+          return;
+        }
+
+        context.report({
+          node,
+          message:
+            "Examples must not write styles directly to the DOM. Use Density components and presentation props instead.",
+        });
+      },
       AssignmentExpression(node) {
         const target = node.left;
         if (!isStyleMember(target) && !isStyleMember(target.object)) return;

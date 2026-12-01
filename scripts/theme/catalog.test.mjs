@@ -35,7 +35,7 @@ test("theme catalog owns only unique public appearance values with editor metada
       ({ fallbackTo, initialValue }) =>
         !fallbackTo && initialValue === undefined,
     ).length,
-    173,
+    147,
   );
   assert.ok(Object.isFrozen(densityThemeVariables));
   for (const variable of densityThemeVariables) {
@@ -156,7 +156,7 @@ test("optional theme colors fall back to required colors without cycles", () => 
       )
       .map(({ name }) => name),
   );
-  assert.equal(optional.length, 39);
+  assert.equal(optional.length, 65);
   for (const { name, fallbackTo } of optional) {
     const seen = new Set([name]);
     let source = fallbackTo;
@@ -202,7 +202,8 @@ test("optional theme colors fall back to required colors without cycles", () => 
 
 test("enabled clickable foregrounds default to the appropriate theme text color", () => {
   const clickables = densityThemeVariables.filter(
-    ({ categoryPath }) => categoryPath[0] === "clickable",
+    ({ name, categoryPath }) =>
+      categoryPath[0] === "clickable" && name.endsWith("-foreground"),
   );
   for (const { name, categoryPath, fallbackTo } of clickables) {
     const [, emphasis, state] = categoryPath;

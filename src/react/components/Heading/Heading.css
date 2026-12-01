@@ -1,15 +1,5 @@
 .dn-base-ui-heading {
-  align-items: start;
-  display: flex;
-  column-gap: var(--dn-size-current-gap);
-  padding: calc(
-    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
-  );
   width: 100%;
-}
-
-.dn-base-ui-heading[data-dn-padding="false"] {
-  padding: 0;
 }
 
 .dn-base-ui-heading-content {

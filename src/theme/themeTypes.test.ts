@@ -65,3 +65,14 @@ it("keeps surface finishes optional for existing complete palettes", () => {
   expect(values[image]).toBe("none");
   expect(values[edge]).toContain("transparent");
 });
+
+it("allows typable foreground and filled clickable border defaults", () => {
+  const foreground: DensityOptionalThemeVariableName =
+    "--dn-color-typable-outline-disabled-foreground";
+  const border: DensityOptionalThemeVariableName =
+    "--dn-color-clickable-primary-selected-active-border";
+  const required = {} as Record<DensityRequiredThemeVariableName, string>;
+  const values: DensityThemeValues = required;
+  expect(values[foreground]).toBeUndefined();
+  expect(values[border]).toBeUndefined();
+});

@@ -1,3 +1,37 @@
+.dn-base-ui-chat-input-frame:has(> textarea:focus-visible) {
+  --dn-typable-background: var(
+    --dn-typable-focus-background,
+    var(--dn-color-typable-primary-focus-background)
+  );
+  --dn-typable-foreground: var(
+    --dn-typable-focus-foreground,
+    var(--dn-color-typable-primary-focus-foreground)
+  );
+  outline: 1px solid var(--dn-color-focus);
+  outline-offset: 0;
+}
+
+.dn-base-ui-chat-input-frame[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* The composer frame paints effects for its editable child, not its controls. */
+.dn-base-ui-chat-input-frame[data-dn-typable]:not(
+    [data-dn-appearance="outline"],
+    [data-dn-appearance="ghost"]
+  ):has(> textarea:focus-visible) {
+  --dn-effect-background-image: var(--dn-background-image-typable-focus, none);
+  --dn-effect-shadow-edge: var(
+    --dn-shadow-typable-focus-edge,
+    0 0 0 0 transparent
+  );
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-typable-focus-elevation,
+    0 0 0 0 transparent
+  );
+}
+
 :where([data-dn-debug-mode] .dn-base-ui-chat-input)::placeholder {
   color: var(--dn-color-debug) !important;
   opacity: 1;

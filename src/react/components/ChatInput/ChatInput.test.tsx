@@ -1,8 +1,89 @@
-import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { ChatInput } from "../../index";
 
+beforeAll(() => {
+  const style = document.createElement("style");
+  style.textContent = readFileSync(
+    "src/react/components/ChatInput/ChatInput.css",
+    "utf8",
+  );
+  document.head.append(style);
+});
+
 describe("ChatInput", () => {
+  it.each([true, false])(
+    "shows keyboard focus with border=%s",
+    async (border) => {
+      const user = userEvent.setup();
+      const { container } = render(
+        <ChatInput aria-label="Message" border={border} />,
+      );
+
+      await user.tab();
+
+      expect(document.activeElement).toBe(screen.getByRole("textbox"));
+      // jsdom caches ancestor :has styles across focus changes; match the live rules.
+      const outlines = Array.from(document.styleSheets).flatMap((sheet) =>
+        Array.from(sheet.cssRules).flatMap((rule) =>
+          rule instanceof CSSStyleRule &&
+          container.firstElementChild!.matches(rule.selectorText)
+            ? [rule.style.getPropertyValue("outline")]
+            : [],
+        ),
+      );
+      expect(outlines).toContain("1px solid var(--dn-color-focus)");
+    },
+  );
+
+  it("disables submission and the frame while keeping slot controls caller-owned", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn((event: React.FormEvent<HTMLFormElement>) =>
+      event.preventDefault(),
+    );
+    render(
+      <form onSubmit={onSubmit}>
+        <ChatInput
+          aria-label="Message"
+          disabled
+          childrenStart={<button type="button">Drafts</button>}
+        />
+      </form>,
+    );
+
+    const textarea = screen.getByRole("textbox") as HTMLTextAreaElement;
+    const send = screen.getByRole("button", {
+      name: "Send message",
+    }) as HTMLButtonElement;
+    expect(textarea.disabled).toBe(true);
+    expect(send.disabled).toBe(true);
+    expect(
+      (screen.getByRole("button", { name: "Drafts" }) as HTMLButtonElement)
+        .disabled,
+    ).toBe(false);
+    expect(getComputedStyle(textarea.parentElement!).opacity).toBe("0.7");
+    await user.click(send);
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("submits the associated form when the composer is outside it", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn((event: React.FormEvent<HTMLFormElement>) =>
+      event.preventDefault(),
+    );
+    render(
+      <>
+        <form id="message-form" onSubmit={onSubmit} />
+        <ChatInput aria-label="Message" form="message-form" />
+      </>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Send message" }));
+    expect(onSubmit).toHaveBeenCalledOnce();
+  });
+
   it("adds inset to the text area without moving the composer controls", () => {
     const { container } = render(<ChatInput aria-label="Message" />);
 
