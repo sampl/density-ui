@@ -130,6 +130,6 @@ async function declarations(directory) {
 }
 await declarations("dist");
 run("node", ["scripts/check-package.mjs"]);
-run("pnpm", ["--dir", "preview", "ts"]);
-run("pnpm", ["--dir", "theme-preview", "ts"]);
-run("pnpm", ["--dir", "core-preview", "ts"]);
+run("pnpm", ["--dir", "previews/components", "ts"]);
+run("pnpm", ["--dir", "previews/theme", "ts"]);
+run("pnpm", ["--dir", "previews/core", "ts"]);

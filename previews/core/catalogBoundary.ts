@@ -17,7 +17,7 @@ export function assertNativeCatalogBoundary(
   );
   if (!entry)
     throw new Error("The native Core catalog is missing from the build.");
-  const sourceRoot = normalize(path.resolve(appRoot, "../src"));
+  const sourceRoot = normalize(path.resolve(appRoot, "../../src"));
   const visited = new Set<string>();
   const visit = (id: string) => {
     if (visited.has(id)) return;
@@ -29,7 +29,7 @@ export function assertNativeCatalogBoundary(
       /^density-ui\/(?:react(?:\/|$)|theme(?:\/|$)|react\.css(?:\?|$))/.test(
         normalized,
       ) ||
-      /\/react\.css(?:\?|$)|\/(?:preview|theme-preview|examples|www|evals)\//.test(
+      /\/react\.css(?:\?|$)|\/(?:previews\/(?:components|theme)|examples|www|evals)\//.test(
         normalized,
       ) ||
       normalized.startsWith(`${sourceRoot}/`)

@@ -1,6 +1,6 @@
-import { getPublicExampleById, publicExamples } from "examples";
+import { getPublicExampleById, publicExamples } from "density-examples";
 
-export type { Example, ExampleId } from "examples";
+export type { Example, ExampleId } from "density-examples";
 
 export const examples = [...publicExamples].sort(
   (firstExample, secondExample) =>

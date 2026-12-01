@@ -4,7 +4,7 @@ pnpm-lock.yaml
 dist/
 build/
 coverage/
-preview/dist/
+previews/components/dist/
 *.min.js
 *.min.css
 *.bundle.js

@@ -1,4 +1,4 @@
-import { publicExampleComponents } from "examples/public-apps";
+import { publicExampleComponents } from "density-examples/public-apps";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Example, ExampleId } from "@/examples";

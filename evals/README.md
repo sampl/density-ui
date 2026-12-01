@@ -26,7 +26,7 @@ Install workspace dependencies and build the root Density package before running
 Run one prompt with explicit generator and reviewer commands:
 
 ```bash
-pnpm --filter evals evaluate -- \
+pnpm --filter density-evals evaluate -- \
   --generator-command "your-generator-command" \
   --reviewer-command "your-reviewer-command" \
   --prompt crm-customer-wizard
@@ -37,7 +37,7 @@ Commands receive exactly one JSON object on standard input and must write exactl
 For a deterministic local smoke test, use the included fixture adapters:
 
 ```bash
-pnpm --filter evals evaluate -- \
+pnpm --filter density-evals evaluate -- \
   --generator-command "node adapters/local-generator.mjs" \
   --browser-command "node adapters/local-browser.mjs" \
   --reviewer-command "node adapters/local-reviewer.mjs"
@@ -50,9 +50,9 @@ Each run creates a timestamped group in `artifacts/`. Use `--run-name <timestamp
 Inspect captured work locally:
 
 ```bash
-pnpm --filter evals gallery
-pnpm --filter evals preview -- --run <timestamped-run> --prompt crm-customer-wizard
-pnpm --filter evals demo -- --run <timestamped-run>
+pnpm --filter density-evals gallery
+pnpm --filter density-evals preview -- --run <timestamped-run> --prompt crm-customer-wizard
+pnpm --filter density-evals demo -- --run <timestamped-run>
 ```
 
 `gallery` writes `artifacts/gallery.html`. `preview` serves one generated app. `demo` serves every built app in a run in one loopback-only viewer, keeping their assets isolated.
@@ -62,12 +62,12 @@ pnpm --filter evals demo -- --run <timestamped-run>
 Run the package checks from the repository root:
 
 ```bash
-pnpm --filter evals ts
-pnpm --filter evals lint
-pnpm --filter evals spellcheck
-pnpm --filter evals format:check
-pnpm --filter evals test
-pnpm --filter evals check
+pnpm --filter density-evals ts
+pnpm --filter density-evals lint
+pnpm --filter density-evals spellcheck
+pnpm --filter density-evals format:check
+pnpm --filter density-evals test
+pnpm --filter density-evals check
 ```
 
 `check` validates the committed evaluation contracts, including prompt metadata and the six-development/two-held-out v1 split. `test` covers the runner, contracts, policy checks, gallery, demo, documentation snapshots, and local adapters. CI runs these checks through root validation. The workspace scaffold and local adapters support evaluation diagnostics. Package acceptance separately installs the actual archive into clean consumers outside the checkout.

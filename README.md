@@ -126,7 +126,8 @@ The package is ESM only. Verified integrations include framework-neutral core, T
 - The repository root owns the one distributable manifest and version. Library implementation lives under `src/core/`, `src/theme/`, and `src/react/`; those modules do not have separate package manifests.
 - Core owns component mechanics, layout, internal aliases, and token-usage lint tooling. Theme owns appearance definitions, public metadata, and non-rendering validation. React owns components, charts, private helpers, component API metadata, and React lint tooling. Keep helpers and tooling beside their owning module; source ownership does not make every file public.
 - Public entrypoints select supported exports, and library modules use relative internal imports so a clean build never depends on a preexisting distribution.
-- Private projects are the [website](www/README.md), [examples](examples/README.md), component gallery at `preview/`, Core catalog at `core-preview/`, theme preview at `theme-preview/`, and [evaluations](evals/README.md). The previews and examples are internal development dashboards. The gallery includes flat and grouped Select options, including icons that follow the selected option, plus paired leading-icon examples for Accordion, Heading, Alert, Toast, List, and Select that retain their trailing content.
+- Private projects are the [website](www/README.md), [examples](examples/README.md), component gallery at `previews/components/`, Core catalog at `previews/core/`, theme preview at `previews/theme/`, and [evaluations](evals/README.md). The previews and examples are internal development dashboards. The gallery includes flat and grouped Select options, including icons that follow the selected option, plus paired leading-icon examples for Accordion, Heading, Alert, Toast, List, and Select that retain their trailing content.
+- `previews/` groups three independent app packages: components, Core, and themes. Each keeps its own development server, commands, and tests; the grouping folder is not a package.
 - The public website includes a theme gallery that previews each built-in theme with any public app example.
 - The gallery sidebar uses List with native links. Arrow keys move focus between components, and activating a link opens its preview.
 - Core owns shared attributes, scoped aliases, layout, and interaction styling; Theme supplies appearance values and React supplies component anatomy. Core's exported row-padding values belong to component geometry and are not a shared Core CSS attribute. Combining clickable and typable attributes is currently unsupported: both primitives exclude that combination.
@@ -215,9 +216,9 @@ pnpm dev
 pnpm build:package
 pnpm build:apps
 pnpm --dir examples dev
-pnpm --dir preview dev
-pnpm --dir core-preview dev
-pnpm --dir theme-preview dev
+pnpm --dir previews/components dev
+pnpm --dir previews/core dev
+pnpm --dir previews/theme dev
 pnpm --dir www dev
 pnpm validate
 pnpm pack:local

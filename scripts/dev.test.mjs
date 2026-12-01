@@ -177,10 +177,10 @@ test("the five preview URLs have stable, distinct ports", () => {
   assert.deepEqual(
     previews.map(({ directory, port }) => [directory, port]),
     [
-      ["preview", 5173],
+      ["previews/components", 5173],
       ["examples", 5174],
-      ["theme-preview", 5175],
-      ["core-preview", 5176],
+      ["previews/theme", 5175],
+      ["previews/core", 5176],
       ["www", 7210],
     ],
   );

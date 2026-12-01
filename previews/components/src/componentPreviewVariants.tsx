@@ -21,21 +21,21 @@ import getComponentDefaultProps, {
 import { builtComponents } from "./componentIndex";
 import { getCollectionPreviewScenarios } from "./collectionPreviewScenarios";
 import { getComponentPreviewScenarios } from "./componentPreviewScenarios";
-import ButtonEmphasisExample from "../../www/src/components/examples/components/button/ButtonEmphasisExample";
-import ToggleEmphasisExample from "../../www/src/components/examples/components/toggle/ToggleEmphasisExample";
-import InheritedEmphasisScopeExample from "../../www/src/components/examples/styles/InheritedEmphasisScopeExample";
-import { coloredActivityCells } from "../../www/src/components/examples/components/heatmap/HeatmapExample";
+import ButtonEmphasisExample from "../../../www/src/components/examples/components/button/ButtonEmphasisExample";
+import ToggleEmphasisExample from "../../../www/src/components/examples/components/toggle/ToggleEmphasisExample";
+import InheritedEmphasisScopeExample from "../../../www/src/components/examples/styles/InheritedEmphasisScopeExample";
+import { coloredActivityCells } from "../../../www/src/components/examples/components/heatmap/HeatmapExample";
 
-import InfoHoverExample from "../../www/src/components/examples/components/info-hover/InfoHoverExample";
-import InfoHoverPopoverExample from "../../www/src/components/examples/components/info-hover/InfoHoverPopoverExample";
-import RulerCanvasExample from "../../www/src/components/examples/components/ruler/RulerCanvasExample";
+import InfoHoverExample from "../../../www/src/components/examples/components/info-hover/InfoHoverExample";
+import InfoHoverPopoverExample from "../../../www/src/components/examples/components/info-hover/InfoHoverPopoverExample";
+import RulerCanvasExample from "../../../www/src/components/examples/components/ruler/RulerCanvasExample";
 
-import AvatarStartContentExample from "../../www/src/components/examples/components/avatar/AvatarStartContentExample";
-import AvatarEndContentExample from "../../www/src/components/examples/components/avatar/AvatarEndContentExample";
-import AvatarLogoExample from "../../www/src/components/examples/components/avatar/AvatarLogoExample";
+import AvatarStartContentExample from "../../../www/src/components/examples/components/avatar/AvatarStartContentExample";
+import AvatarEndContentExample from "../../../www/src/components/examples/components/avatar/AvatarEndContentExample";
+import AvatarLogoExample from "../../../www/src/components/examples/components/avatar/AvatarLogoExample";
 
-import ButtonPaddingExample from "../../www/src/components/examples/components/button/ButtonPaddingExample";
-import InfoHoverOverlayPaddingExample from "../../www/src/components/examples/components/info-hover/InfoHoverOverlayPaddingExample";
+import ButtonPaddingExample from "../../../www/src/components/examples/components/button/ButtonPaddingExample";
+import InfoHoverOverlayPaddingExample from "../../../www/src/components/examples/components/info-hover/InfoHoverOverlayPaddingExample";
 
 type DocumentedProp = {
   name: string;

@@ -39,7 +39,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["preview/src/**/*.{ts,tsx}"],
+    files: ["previews/components/src/**/*.{ts,tsx}"],
     rules: {
       "density/no-rogue-inline-style-tokens": "error",
       "density/no-ui-text-style-overrides": [

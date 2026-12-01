@@ -6,7 +6,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import ThemeGalleryPreview, { ThemeExamplePicker } from "./ThemeGalleryPreview";
 import ThemeGallerySelection from "./ThemeGallerySelection";
 
-vi.mock("examples/public-apps", () => ({
+vi.mock("density-examples/public-apps", () => ({
   publicExampleComponents: {
     "ai-chat-app": () => <div>Chat preview</div>,
     "stock-trading-tool": () => <div>Trading preview</div>,

@@ -43,9 +43,9 @@
 - Website navigation/search/catalog and preview membership use the built catalog. Preview implementation also maintains imports, renderer mappings, and default fixtures separately.
 - `www/src/components/docs/ComponentApiTable.astro` renders metadata props and currently summarizes inherited APIs in prose rather than individual rows.
 - Website MDX pages and literal TSX examples are independently authored. The previous website README requested a focused example for every Density prop, but checks did not enforce that. Update that requirement to the agreed curated-example policy.
-- `preview/src/componentPreviewVariants.tsx` generates finite rows from `prop.values`, plus handwritten scenarios. Strings, numbers, nodes, collections, and callbacks need explicit samples or interaction recipes.
-- `preview/src/componentDefaultProps.tsx` supplies fixtures. `ComponentPreview.tsx` chooses renderers and stateful adapters. A fixture can override a demonstrated prop after spreading it, so a row's existence alone does not prove coverage.
-- `preview/src/Gallery.test.tsx` checked catalog/registry parity and finite variation data, not whether all final rows actually rendered or all props without finite options had a treatment.
+- `previews/components/src/componentPreviewVariants.tsx` generates finite rows from `prop.values`, plus handwritten scenarios. Strings, numbers, nodes, collections, and callbacks need explicit samples or interaction recipes.
+- `previews/components/src/componentDefaultProps.tsx` supplies fixtures. `ComponentPreview.tsx` chooses renderers and stateful adapters. A fixture can override a demonstrated prop after spreading it, so a row's existence alone does not prove coverage.
+- `previews/components/src/Gallery.test.tsx` checked catalog/registry parity and finite variation data, not whether all final rows actually rendered or all props without finite options had a treatment.
 - `www/scripts/check-component-docs.mjs` checks export/docs/catalog parity, documentation structure, and selected representative prop contracts. It used regex-based export discovery and did not prove exhaustive example coverage.
 - llms.txt and MCP documentation were marked coming soon during investigation; they were not additional authoritative API catalogs.
 
@@ -103,7 +103,7 @@
 - Observable interaction cases: Input edits and field states; NumberInput bounds/stepping/nullable values; Command open/filter/empty/select/close; context-dependent reveal and overlay fixtures. Do not count a prop assignment alone as proof of behavior.
 - Website cases: own/inherited separation, initially collapsed inherited sections, readable nested definitions, and every component page using the shared renderer. Keep Docs examples curated.
 - Run explicit `pnpm generate:component-api`, then `pnpm check:component-api`. Build the package once before checking apps against its compiled exports; coordinate with the root dev launcher to avoid concurrent distribution cleanup.
-- Available checks at handoff: `pnpm ts:library`, `pnpm --dir preview ts`, `pnpm --dir www ts`, `pnpm lint`, `pnpm spellcheck`, `pnpm format:check`, affected library unit suites, `pnpm --dir preview test`, `pnpm --dir www test`, and `pnpm --dir www check`. Confirm current scripts before running.
+- Available checks at handoff: `pnpm ts:library`, `pnpm --dir previews/components ts`, `pnpm --dir www ts`, `pnpm lint`, `pnpm spellcheck`, `pnpm format:check`, affected library unit suites, `pnpm --dir previews/components test`, `pnpm --dir www test`, and `pnpm --dir www check`. Confirm current scripts before running.
 - Use focused Vitest library suites rather than blindly running `pnpm validate` or all library tests for a unit-only check. The lint-plugin suite includes an package archive extraction and separate consumer test, and `validate` also invokes package builds. Full isolated package/browser checks are separate and were not requested for this change.
 - Preview tests currently use the `.test.tsx` suffix. Website type checking uses Astro sync and TypeScript, not Astro's complete checker. Website lint does not cover every Astro/MDX file; review those changes directly.
 - Visually check representative API references and internal previews, including Input, NumberInput, Command, one contextual prop, and nested item documentation. Preserve responsive comparison-row behavior.
@@ -123,6 +123,6 @@
 - Metadata implementation: `src/react/component-api/`; extraction and checks: `scripts/react/component-api-extractor.mjs`, its unit tests, `generate-component-api.mjs`, and `check-component-api.mjs`.
 - Build/package boundary: `scripts/build-package.mjs`, `scripts/check-package.mjs`, and the root `package.json` exports.
 - Agent guidance: `skills/resources/finding-and-using-components.md`.
-- Preview: `preview/src/componentPreviewRegistry.tsx`, `componentDefaultProps.tsx`, `componentPreviewVariants.tsx`, `ComponentPreview.tsx`, `Gallery.test.tsx`, and `componentIndex.ts`.
+- Preview: `previews/components/src/componentPreviewRegistry.tsx`, `componentDefaultProps.tsx`, `componentPreviewVariants.tsx`, `ComponentPreview.tsx`, `Gallery.test.tsx`, and `componentIndex.ts`.
 - Website: `www/src/data/componentIndex.json`, its TypeScript helper, `www/src/components/docs/ComponentApiTable.astro`, `ComponentGrid.astro`, component MDX pages, TSX examples, and `www/scripts/check-component-docs.mjs`.
 - Primary-source background: [TypeScript type erasure](https://www.typescriptlang.org/docs/handbook/2/basic-types.html), [Storybook inferred APIs plus overrides](https://storybook.js.org/docs/api/arg-types), and [Storybook JSON manifests](https://storybook.js.org/docs/ai/manifests). These informed the discussion, not a decision to adopt Storybook. Its AI manifest schema was documented as preview during the investigation.

@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
-import { densityThemes } from "../src/theme/index.mjs";
-import { validateTheme } from "../src/theme/validate.mjs";
+import { densityThemes } from "../../src/theme/index.mjs";
+import { validateTheme } from "../../src/theme/validate.mjs";
 
 const moduleId = "virtual:density-theme-color-declarations";
 const resolvedId = `\0${moduleId}`;
@@ -16,7 +16,7 @@ export function themeColorDeclarations() {
       const declarations = await Promise.all(
         densityThemes.map(async ({ id: theme }) => {
           const file = new URL(
-            `../src/theme/themes/${theme}.css`,
+            `../../src/theme/themes/${theme}.css`,
             import.meta.url,
           );
           this.addWatchFile(file.pathname);

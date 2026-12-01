@@ -237,10 +237,10 @@ function gitCommit() {
 
 function usage(selectedCommand) {
   if (selectedCommand === "gallery")
-    return "Usage: pnpm --filter evals gallery -- [--artifacts <directory>] [--output <file>]";
+    return "Usage: pnpm --filter density-evals gallery -- [--artifacts <directory>] [--output <file>]";
   if (selectedCommand === "preview")
-    return "Usage: pnpm --filter evals preview -- --run <timestamped-run> --prompt <id>";
+    return "Usage: pnpm --filter density-evals preview -- --run <timestamped-run> --prompt <id>";
   if (selectedCommand === "demo")
-    return "Usage: pnpm --filter evals demo -- --run <timestamped-run> [--port <port>]";
-  return 'Usage: pnpm --filter evals run -- --generator-command "<command>" [--reviewer-command "<command>"] [--browser-command "<command>"] [--prompt <id>] [--context bare_density|full_public_consumer_tools] [--retry] [--artifacts <directory>] [--run-name <timestamped-name>]';
+    return "Usage: pnpm --filter density-evals demo -- --run <timestamped-run> [--port <port>]";
+  return 'Usage: pnpm --filter density-evals run -- --generator-command "<command>" [--reviewer-command "<command>"] [--browser-command "<command>"] [--prompt <id>] [--context bare_density|full_public_consumer_tools] [--retry] [--artifacts <directory>] [--run-name <timestamped-name>]';
 }

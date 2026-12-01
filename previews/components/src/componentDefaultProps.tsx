@@ -7,11 +7,11 @@ import {
   View,
 } from "density-ui/react";
 import { useId, useState } from "react";
-import cameraStill from "../../www/src/components/examples/components/camera-preview/camera-still.svg";
+import cameraStill from "../../../www/src/components/examples/components/camera-preview/camera-still.svg";
 import {
   activityCells,
   sparkActivityCells,
-} from "../../www/src/components/examples/components/heatmap/HeatmapExample";
+} from "../../../www/src/components/examples/components/heatmap/HeatmapExample";
 
 export const cameraPreviewDefaultProps = {
   image: <img src={cameraStill} alt="Mountains beside a lake" />,

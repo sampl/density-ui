@@ -51,7 +51,7 @@
 - Status bar icons and labels inherit their parent panel's tertiary emphasis.
 
 - Keep this package focused on full app examples.
-- Use `pnpm --dir preview dev` from the root for the preferred internal gallery of Base UI component changes and finite prop/state variations; its Vite source is isolated in `preview/`.
+- Use `pnpm --dir previews/components dev` from the root for the preferred internal gallery of Base UI component changes and finite prop/state variations; its Vite source is isolated in `previews/components/`.
 - Its alphabetical component pages and Cmd/Ctrl-K Command palette make it the quickest way to inspect a component.
 - `www` is the user-facing marketing and documentation site; its focused component and style examples support public documentation rather than replacing the internal gallery.
 

@@ -1,4 +1,4 @@
-import { publicExampleComponents } from "examples/public-apps";
+import { publicExampleComponents } from "density-examples/public-apps";
 import { expect, test } from "vitest";
 import { examples, getExampleById } from "@/examples";
 

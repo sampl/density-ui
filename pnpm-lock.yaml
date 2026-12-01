@@ -97,11 +97,11 @@ importers:
         specifier: 2.1.9
         version: 2.1.9(@types/node@22.20.4)(jsdom@26.1.0)(lightningcss@1.33.0)
 
-  core-preview:
+  previews/core:
     dependencies:
       density-ui:
         specifier: workspace:*
-        version: link:..
+        version: link:../..
       react:
         specifier: ^19.2.4
         version: 19.3.0
@@ -213,14 +213,14 @@ importers:
         specifier: 2.1.9
         version: 2.1.9(@types/node@24.13.6)(jsdom@26.1.0)(lightningcss@1.33.0)
 
-  preview:
+  previews/components:
     dependencies:
       '@base-ui/react':
         specifier: ^1.6.0
         version: 1.8.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       density-ui:
         specifier: workspace:*
-        version: link:..
+        version: link:../..
       react:
         specifier: ^19.2.4
         version: 19.3.0
@@ -228,11 +228,11 @@ importers:
         specifier: ^19.2.4
         version: 19.3.0(react@19.3.0)
 
-  theme-preview:
+  previews/theme:
     dependencies:
       density-ui:
         specifier: workspace:*
-        version: link:..
+        version: link:../..
       react:
         specifier: ^19.2.4
         version: 19.3.0
@@ -266,7 +266,7 @@ importers:
       eslint:
         specifier: ^9.39.2
         version: 9.39.5
-      examples:
+      density-examples:
         specifier: workspace:*
         version: link:../examples
       lucide-react:

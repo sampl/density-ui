@@ -74,7 +74,7 @@ export default defineConfig({
         "@base-ui/utils",
         "@floating-ui/react-dom",
         "density-ui",
-        "examples",
+        "density-examples",
       ],
     },
     css: {

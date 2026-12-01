@@ -3,6 +3,6 @@ packages:
   - examples
   - evals
   - evals/scaffold/v1
-  - preview
-  - theme-preview
-  - core-preview
+  - previews/components
+  - previews/theme
+  - previews/core

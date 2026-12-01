@@ -98,9 +98,9 @@ words:
 ignorePaths:
   - pnpm-lock.yaml
   - src/react/component-api/generated/component-api.json
-  - preview/dist/**
-  - theme-preview/dist/**
-  - core-preview/dist/**
+  - previews/components/dist/**
+  - previews/theme/dist/**
+  - previews/core/dist/**
   - examples/dist/**
   - www/.astro/**
   - www/dist/**

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { assertNativeCatalogBoundary } from "../catalogBoundary";
 
-const root = "/repo/core-preview";
+const root = "/repo/previews/core";
 const entry = `${root}/src/catalog/catalog.ts`;
 
 function check(dependency: string, dynamic = false) {
@@ -51,8 +51,8 @@ describe("native catalog build boundary", () => {
     "/repo/node_modules/@base-ui/react/index.js",
     "/repo/src/core/index.ts",
     "/repo/src/theme/index.mjs",
-    "/repo/preview/src/Preview.tsx",
-    "/repo/theme-preview/src/specimen.ts",
+    "/repo/previews/components/src/Preview.tsx",
+    "/repo/previews/theme/src/specimen.ts",
     "/repo/examples/src/example.ts",
   ])("rejects transitive dependency %s", (dependency) => {
     expect(check(dependency)).toThrow("non-Core dependency");

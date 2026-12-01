@@ -29,7 +29,7 @@ export default function ContentExample() {
           editorial.
         </blockquote>
         <pre>
-          <code>pnpm --filter www test</code>
+          <code>pnpm --filter density-website test</code>
         </pre>
         <figure>
           <img

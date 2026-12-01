@@ -1,5 +1,5 @@
 {
-  "name": "www",
+  "name": "density-website",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -29,7 +29,7 @@
     "@base-ui/react": "^1.6.0",
     "@eslint/js": "^9.39.1",
     "astro": "^7.2.0",
-    "examples": "workspace:*",
+    "density-examples": "workspace:*",
     "eslint": "^9.39.2",
     "lucide-react": "^1.29.0",
     "react": "^19.2.4",

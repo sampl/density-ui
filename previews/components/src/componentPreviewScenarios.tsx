@@ -12,10 +12,10 @@ import {
   Window,
   Zoom,
 } from "density-ui/react";
-import ChatMessageAnimateExample from "../../www/src/components/examples/components/chat-message/ChatMessageAnimateExample";
-import MapCompassRotateExample from "../../www/src/components/examples/components/map-compass/MapCompassRotateExample";
-import StatAnimateExample from "../../www/src/components/examples/components/stat/StatAnimateExample";
-import TextAnimateExample from "../../www/src/components/examples/components/text/TextAnimateExample";
+import ChatMessageAnimateExample from "../../../www/src/components/examples/components/chat-message/ChatMessageAnimateExample";
+import MapCompassRotateExample from "../../../www/src/components/examples/components/map-compass/MapCompassRotateExample";
+import StatAnimateExample from "../../../www/src/components/examples/components/stat/StatAnimateExample";
+import TextAnimateExample from "../../../www/src/components/examples/components/text/TextAnimateExample";
 import type { ComponentPreviewVariantRow } from "./componentPreviewVariants";
 
 const formExamples: Record<

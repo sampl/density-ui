@@ -106,7 +106,7 @@ It is not the internal component-preview dashboard.
 - The homepage, examples index, and More examples lists use the same responsive spacing between cards. The examples index shows up to two cards per row and stacks them on narrow screens. Set `EXAMPLES_PER_ROW` in `src/pages/examples.astro` to `3` to fit an extra card on wide screens.
 
 - `www` is the public documentation surface.
-- For an internal, exhaustive preview while changing `density-ui/react`, run `pnpm --dir preview dev` from the root; its Vite source is isolated in `preview/`.
+- For an internal, exhaustive preview while changing `density-ui/react`, run `pnpm --dir previews/components dev` from the root; its Vite source is isolated in `previews/components/`.
 - It provides a dedicated page for every built component, lists them alphabetically, and shows their representative finite variations. Open the Command palette from the preview header search button or with Cmd/Ctrl-K to jump between components.
 - Accordion, Heading, Alert, Toast, and List slot examples show the same trailing content with and without leading icons, in both the gallery and copyable documentation examples.
 - `examples` and the `density-ui/react` preview are internal development dashboards, not public destinations.
@@ -231,7 +231,7 @@ Keep the React SSR guardrails in `astro.config.mjs`:
 - Keep linked ESM UI packages in `ssr.noExternal` so Vite can apply React dedupe during dev SSR.
 - Do not add CommonJS shims such as `use-sync-external-store` to `ssr.noExternal`; Vite will inline them as ESM and fail with `module is not defined`.
 
-- If invalid hook calls return, check `pnpm why react --filter www` and React version resolution before adding more packages to `ssr.noExternal`.
+- If invalid hook calls return, check `pnpm why react --filter density-website` and React version resolution before adding more packages to `ssr.noExternal`.
 
 - The standalone Density UI repository owns this site. Configure Cloudflare Pages to build it from the `www` workspace root.
 

@@ -22,7 +22,7 @@ The path tells the agent to load the skill directly from the checkout. Use it fo
 
 ## Browser QA
 
-- Run `pnpm dev` to build the package and start the component gallery (`preview/`), examples (`examples/`), theme preview (`theme-preview/`), Core catalog (`core-preview/`), and documentation site (`www/`). The launcher prints their local URLs. For one app, run `pnpm --dir <directory> dev`. Restart a standalone preview after library changes so it serves freshly compiled exports.
+- Run `pnpm dev` to build the package and start the component gallery (`previews/components/`), examples (`examples/`), theme preview (`previews/theme/`), Core catalog (`previews/core/`), and documentation site (`www/`). The launcher prints their local URLs. For one app, run `pnpm --dir <directory> dev`. Restart a standalone preview after library changes so it serves freshly compiled exports.
 - The Core catalog runs at `http://localhost:5176`. Its Theme and Debug controls affect only the specimens. Compare the full clickable and typable matrices, then use the separate size, state, layout, inheritance, and reveal sections for focused checks. Exercise keyboard focus and reveal with a pointer, touch, and reduced motion when changing those behaviors. The catalog intentionally preserves repeated appearances where Core attributes have no visual effect.
 - Use the relevant preview to exercise the actual change and inspect its rendered accessibility. The gallery isolates component variants, the Core catalog compares native HTML/CSS attribute behavior, the theme preview shows appearance and tokens in context, and the examples and docs show composed interfaces. Run these targeted browser checks on demand, including during maintainer QA.
 
@@ -35,5 +35,5 @@ The path tells the agent to load the skill directly from the checkout. Use it fo
 ## AI evals
 
 - The [eval suite](evals/README.md) measures how well downstream agents use the public package, consumer skill, and documentation to build desktop React interfaces. It checks build, usage, source policy, and screenshot capture, with optional visual review.
-- After `pnpm build:package`, run `pnpm --filter evals evaluate -- --generator-command "<command>" --prompt crm-customer-wizard` to evaluate one prompt. The eval README documents public contexts, reviewer and browser options, fixture adapters, and the `gallery`, `preview`, and `demo` commands for inspecting results.
+- After `pnpm build:package`, run `pnpm --filter density-evals evaluate -- --generator-command "<command>" --prompt crm-customer-wizard` to evaluate one prompt. The eval README documents public contexts, reviewer and browser options, fixture adapters, and the `gallery`, `preview`, and `demo` commands for inspecting results.
 - Eval runs are on demand and report-only. CI checks the eval tooling and committed contracts through repository validation.
