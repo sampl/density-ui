@@ -4,7 +4,8 @@
 
 - [Package guidance](../../../README.md).
 - A code workspace with independently scrolling files, changes, and commit-history accordion sections, editor tabs, terminal, and agent chat.
-- New file and Refresh changes sit in their panels outside the disclosure buttons, keeping the server-rendered controls valid for hydration.
+- New file and Refresh changes sit beside their disclosure buttons in the accordion headers, keeping the server-rendered controls valid for hydration.
+- Header actions and editor tab actions use tertiary emphasis; the window toolbar has no bottom border.
 - The Files section opens with 33 sample files in expanded folders, and the active editor shows 63 lines of sample code.
 - The eight fixed editor tabs scroll horizontally while their actions stay at the right.
 - The file tree marks the open editor file as current independently of the selected file.

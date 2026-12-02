@@ -368,6 +368,36 @@ export default function DatabaseAdminExample() {
     setDraft((previous) => ({ ...previous, [key]: value }));
   }
 
+  function renderCustomerField({
+    key,
+    label,
+  }: (typeof customerFields)[number]) {
+    return key === "plan" || key === "status" ? (
+      <Select
+        key={key}
+        label={label}
+        fieldOrientation="vertical"
+        appearance="filled"
+        emphasis="secondary"
+        items={customerSelectOptions[key]}
+        value={draft[key]}
+        onValueChange={(value) => {
+          if (typeof value === "string") updateDraft(key, value);
+        }}
+      />
+    ) : (
+      <Input
+        key={key}
+        label={label}
+        fieldOrientation="vertical"
+        emphasis="secondary"
+        type={key === "email" ? "email" : "text"}
+        value={draft[key]}
+        onChange={(event) => updateDraft(key, event.target.value)}
+      />
+    );
+  }
+
   // Keep native main/aside landmarks and form semantics alongside layout components.
   return (
     <View
@@ -438,7 +468,7 @@ export default function DatabaseAdminExample() {
             mainMinWidthRem,
             {
               minRem: inspectorMinWidthRem,
-              defaultRem: 17,
+              defaultRem: 24,
               width: paneSizes.inspector,
             },
           ),
@@ -825,34 +855,8 @@ export default function DatabaseAdminExample() {
               className="database-admin-properties"
             >
               <ScrollArea>
-                <View padding="md" gap="sm">
-                  {customerFields.map(({ key, label }) =>
-                    key === "plan" || key === "status" ? (
-                      <Select
-                        key={key}
-                        label={label}
-                        appearance="filled"
-                        emphasis="secondary"
-                        items={customerSelectOptions[key]}
-                        value={draft[key]}
-                        onValueChange={(value) => {
-                          if (typeof value === "string")
-                            updateDraft(key, value);
-                        }}
-                      />
-                    ) : (
-                      <Input
-                        key={key}
-                        label={label}
-                        emphasis="secondary"
-                        type={key === "email" ? "email" : "text"}
-                        value={draft[key]}
-                        onChange={(event) =>
-                          updateDraft(key, event.target.value)
-                        }
-                      />
-                    ),
-                  )}
+                <View layout="grid" columns={2} padding="md" gap="sm">
+                  {customerFields.map(renderCustomerField)}
                 </View>
               </ScrollArea>
               <FormActions>

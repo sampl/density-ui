@@ -8,7 +8,7 @@ import {
 } from "../../src/theme/index.mjs";
 import { validateTheme } from "../../src/theme/validate.mjs";
 
-// Effective token fingerprints retain the original palettes while allowing aliases
+// Effective token fingerprints record palette baselines while allowing aliases
 // and omitted defaults to share the same values.
 // The later item token is validated separately without changing that baseline.
 const effectiveTokens = (css) => {
@@ -37,37 +37,37 @@ const effectiveTokens = (css) => {
 
 const originalPalettes = {
   "density-modern-light":
-    "adb60818f354db7490f107d84722f4b51769c79bcc72e41f84e5911441e259dd",
+    "bf5fac07794336deb8efb1d08a3854d144c34f33a2f12743b599a972b1cce1f7",
   "density-modern-dark":
-    "b5e90ecc26268bc97be2ef6b60f6c53bf5071be9818d8a9c6bab659c72815e09",
+    "78d82e8429190ffa61cd2718caafd73a227c56d630a19052322b2fc5ce9b2c6a",
   "density-acid-dark":
-    "426df1ae66f892e3d20307326b29eac2f8926f085987cb526a8cddf3a909d6bc",
+    "7ecf47db64d7c4cdf5a4021021289048e51cfbf4939397bc983559d62f8db1d6",
   "density-one-dark-light":
-    "aef4ec74ee191c93dea6b5564f137f3502c79cf1a5f90acc5f9422a931d47f4d",
+    "d971a3af3cce781a272f76ee7ed61da23ae80ea112b1bf7be83520fba08b4e21",
   "density-one-dark-dark":
-    "a4e8a61aa0e9bde715261af8ee2c5d328e328bb3e330fad5a1865434817006b3",
+    "622e062f24f9727795384f0268be5492c0fe89caeddac3228f35cd96614d1c25",
   "density-solarized-light":
-    "a43c97b3f6e75882df6aadb09d3e56eb72337d397d33977aa35857dafb21bbf3",
+    "c3820d66f5892e0828baeb6d0bd67e967b05cbf373a2a72669eb9f5ba55cad68",
   "density-solarized-dark":
-    "75b6cb07a45d176a4aeffdd9060febf11a9c2182f71fb4f825d3cace86a8c3ab",
+    "af49f0fdf930b186c6d3ef4c48f1badb1fe1f5b7048d10262cba6a413479d59b",
   "density-gruvbox-light":
-    "a0a6a998ed07b24e39cab803988e07613b8ae3150edc946428319e046155f36d",
+    "6edf6424b32fd514da745c428c2d1c8d541252cdfbcd89faeef67cc8a13fd06c",
   "density-gruvbox-dark":
-    "d9a565daec63f66a21a5b9a2ac9ee87a3a87371b27b00d0b6a2e6694100d4f64",
+    "5068f2bded12f21635809f25d4377f58f0039c6439b04b77064661437fd0f1de",
   "density-dracula-light":
-    "d04eb51efec03e3fef05e75fdbde3a57f188b9dcc35699240c435703b40cdd23",
+    "7dafc09a276c0f7c6e2dee564807d896019f2966b9eaf0c616a8459c6245ed61",
   "density-dracula-dark":
-    "3de211c7cb2d396f4458e9c1e1033aec247ea768f4d24a90bcbccc3df5cba588",
+    "6cd09c58ea02e944eec01301d0daa4d17cb38d5d889d218e670daa2f4dbe393b",
   "density-catppuccin-light":
-    "3111897c24fccf350568ecfb9c152bc74156fb9930ffe96a38fed7f6f04d61f6",
+    "ce5e9b4f3748d288305503bcedc1e0cf4031aadfeec90cfc51d288b2af2136f2",
   "density-catppuccin-dark":
-    "f367691c15db97229409c8acb4216a61cc8ab9b1aecf6fcd37255f2bba2cb739",
+    "249f6b9cbadc5f45ca275bf4661cc24754a917ae926795cb9b17c93dfe4f9e18",
   "density-nord-light":
-    "037ff82a9e0bc1694d290ab52f0f802f1f76f966a78a752dbf37066709aace8b",
+    "409aa143b933ac7569bdf45d0ffb1f64309c013fbed6c732f4188e6973e97a21",
   "density-nord-dark":
-    "2f4fd3fd29f0451bfcf4c4bcc0cb5303c1b0bf4bea72d78b802d45431ba74d6b",
+    "2a6de7ad0aacbf2e4b2691896ae5b3807fa3de0e4b3ce4716af4b79f873ef8aa",
   "density-redmond-95":
-    "dbc46721b697f7878bc2d694a6cbe3046604916ef12e615a4caab9782a3fd74c",
+    "35d0162bf7caa080cb0ce8cfd88a5ee43335e8f57788d660079d1356db0a4be4",
 };
 
 it("exposes retained and dimensional palettes with one descriptive color mode", () => {

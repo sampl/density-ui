@@ -146,10 +146,10 @@
   --dn-color-focus-shadow: rgb(181 197 175 / 28%);
 
   /* Depth tokens */
-  --dn-color-depth--2: #141714;
-  --dn-color-depth--1: #222622;
-  --dn-color-depth-0: #343834;
-  --dn-color-depth-1: #3d433c;
+  --dn-color-depth--2: #222622;
+  --dn-color-depth--1: #343834;
+  --dn-color-depth-0: #3d433c;
+  --dn-color-depth-1: #424840;
   --dn-color-depth-2: #464d44;
   --dn-color-depth-stripe--2: initial;
   --dn-color-depth-stripe--1: initial;
@@ -169,7 +169,7 @@
 
   /* Surface and foreground tokens */
   --dn-color-item: #505a4a;
-  --dn-color-surface: #343834;
+  --dn-color-surface: #3d433c;
   --dn-color-surface-hover: #495145;
   --dn-color-surface-active: #3b4437;
   --dn-color-text: #f3f4ef;
@@ -180,17 +180,17 @@
 
   /* Typable tokens must resolve inside this scope instead of inheriting the
      light-mode values that :root has already computed. */
-  --dn-color-typable-primary-normal-background: #222622;
+  --dn-color-typable-primary-normal-background: #495145;
   --dn-color-typable-primary-normal-border: transparent;
-  --dn-color-typable-primary-focus-background: #222622;
+  --dn-color-typable-primary-focus-background: #495145;
   --dn-color-typable-primary-focus-border: transparent;
-  --dn-color-typable-primary-disabled-background: #222622;
+  --dn-color-typable-primary-disabled-background: #495145;
   --dn-color-typable-primary-disabled-border: transparent;
-  --dn-color-typable-secondary-normal-background: #222622;
+  --dn-color-typable-secondary-normal-background: #495145;
   --dn-color-typable-secondary-normal-border: transparent;
-  --dn-color-typable-secondary-focus-background: #222622;
+  --dn-color-typable-secondary-focus-background: #495145;
   --dn-color-typable-secondary-focus-border: transparent;
-  --dn-color-typable-secondary-disabled-background: #222622;
+  --dn-color-typable-secondary-disabled-background: #495145;
   --dn-color-typable-secondary-disabled-border: transparent;
   --dn-color-typable-outline-normal-background: transparent;
   --dn-color-typable-outline-normal-border: var(--dn-color-border-translucent);

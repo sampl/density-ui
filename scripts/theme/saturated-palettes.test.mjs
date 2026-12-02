@@ -104,7 +104,7 @@ it("uses white Modern light base and raised depths above cool recessed grays", (
   const tokens = themeTokens("modern", "light");
   expect(
     [-2, -1, 0, 1, 2].map((depth) => tokens.get(`--dn-color-depth-${depth}`)),
-  ).toEqual(["#f7f8f9", "#f9fafb", "#ffffff", "#ffffff", "#ffffff"]);
+  ).toEqual(["#f9fafb", "#fcfcfd", "#ffffff", "#ffffff", "#ffffff"]);
 });
 
 it("keeps Modern light raised-depth stripes visible without carrying them into dark mode", () => {
@@ -123,7 +123,7 @@ it("preserves Modern dark depths from darker recessed to lighter raised surfaces
   const depths = [-2, -1, 0, 1, 2];
   expect(
     depths.map((depth) => tokens.get(`--dn-color-depth-${depth}`)),
-  ).toEqual(["#181b1e", "#1d2024", "#24282d", "#2b3036", "#32373e"]);
+  ).toEqual(["#1d2024", "#24282d", "#2b3036", "#30353b", "#32373e"]);
   const color = palette("modern", "dark");
   const brightness = depths.map((depth) =>
     contrastRatio(color(`depth-${depth}`), [0, 0, 0, 1]),
@@ -171,12 +171,15 @@ it("uses Modern's proportional UI font while retaining Acid's explicit monospace
 
 describe("saturated Acid dark palette", () => {
   const mode = "dark";
-  it("gives Acid a near-black green base above its black recessed depths", () => {
+  it("gives Acid a near-black green base above black and green recessed depths", () => {
     const color = palette("acid", mode);
     const black = color("depth--2");
     const base = color("depth-0");
     expect(black).toEqual([0, 0, 0, 1]);
-    expect(color("depth--1")).toEqual(black);
+    expect(contrastRatio(color("depth--1"), black)).toBeGreaterThan(1);
+    expect(contrastRatio(color("depth--1"), black)).toBeLessThan(
+      contrastRatio(base, black),
+    );
     expect(base[1]).toBeGreaterThan(base[0]);
     expect(base[1]).toBeGreaterThan(base[2]);
     expect(contrastRatio(base, black)).toBeGreaterThan(1);

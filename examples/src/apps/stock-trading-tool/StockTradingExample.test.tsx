@@ -41,6 +41,7 @@ test("the terminal opens with fictional stock prices and signed changes above it
   expect(within(ticker).getByText("+1.4%")).toBeTruthy();
   expect(within(ticker).getByText("-0.6%")).toBeTruthy();
   const toolbar = screen.getByLabelText("Trading toolbar");
+  expect(toolbar.getAttribute("data-dn-border")).toBe("block-start block-end");
   expect(
     ticker.compareDocumentPosition(toolbar) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();

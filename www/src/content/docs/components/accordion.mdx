@@ -36,6 +36,7 @@ Accordion renders Base UI's accordion primitives from one `items` prop. It fills
 
 Set `padding` to `"none"`, `"sm"`, `"md"`, or `"lg"` to control both header and panel insets. The default is `"md"`; item `padding` overrides both areas for that item.
 Each item may set `chevronPosition` to `start`, `end`, or `none`; it defaults to `none`.
+Use item `headerActions` for trailing buttons or other interactive controls. These remain outside the heading and disclosure button, so activating an action does not toggle the section. Keep `childrenStart` and `childrenEnd` non-interactive.
 
 ## Bounded scrolling
 

@@ -153,9 +153,9 @@
 
   /* Depth tokens */
   --dn-color-depth--2: #000000;
-  --dn-color-depth--1: #000000;
-  --dn-color-depth-0: #010301;
-  --dn-color-depth-1: #040a04;
+  --dn-color-depth--1: #010301;
+  --dn-color-depth-0: #040a04;
+  --dn-color-depth-1: #081108;
   --dn-color-depth-2: #0b180b;
   --dn-color-depth-stripe--2: var(--dn-color-depth-1);
   --dn-color-depth-stripe--1: var(--dn-color-depth-1);
@@ -177,7 +177,7 @@
 
   /* Surface and foreground tokens */
   --dn-color-item: #0b180b;
-  --dn-color-surface: #000000;
+  --dn-color-surface: #040a04;
   --dn-color-surface-hover: #020602;
   --dn-color-surface-active: #040a04;
   --dn-color-text: #39ff14;
@@ -192,19 +192,17 @@
 
   /* Typable tokens must resolve inside this scope instead of inheriting the
      light-mode values that :root has already computed. */
-  --dn-color-typable-primary-normal-background: var(--dn-color-surface-hover);
+  --dn-color-typable-primary-normal-background: #0b180b;
   --dn-color-typable-primary-normal-border: transparent;
-  --dn-color-typable-primary-focus-background: var(--dn-color-surface-hover);
+  --dn-color-typable-primary-focus-background: #0b180b;
   --dn-color-typable-primary-focus-border: var(--dn-color-focus);
-  --dn-color-typable-primary-disabled-background: var(--dn-color-surface-hover);
+  --dn-color-typable-primary-disabled-background: #0b180b;
   --dn-color-typable-primary-disabled-border: transparent;
-  --dn-color-typable-secondary-normal-background: var(--dn-color-surface-hover);
+  --dn-color-typable-secondary-normal-background: #0b180b;
   --dn-color-typable-secondary-normal-border: transparent;
-  --dn-color-typable-secondary-focus-background: var(--dn-color-surface-hover);
+  --dn-color-typable-secondary-focus-background: #0b180b;
   --dn-color-typable-secondary-focus-border: var(--dn-color-focus);
-  --dn-color-typable-secondary-disabled-background: var(
-    --dn-color-surface-hover
-  );
+  --dn-color-typable-secondary-disabled-background: #0b180b;
   --dn-color-typable-secondary-disabled-border: transparent;
   --dn-color-typable-outline-normal-background: transparent;
   --dn-color-typable-outline-normal-border: var(--dn-color-border-translucent);

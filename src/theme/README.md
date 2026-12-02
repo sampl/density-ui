@@ -45,7 +45,8 @@
 - Set a foreground explicitly for a state that needs a different color.
 - Redmond 95 uses regular text for its gray primary controls.
 - Typable foregrounds default to the theme text color in every state; Redmond 95 overrides disabled states with gray text.
-- Primary and secondary clickable borders default to their matching state background; Redmond 95 keeps contrasting borders.
+- Primary and secondary clickable border tokens default to their matching state background; Redmond 95 supplies contrasting tokens.
+- Filled clickables keep their one-pixel border transparent across themes and states; outline controls retain their themed borders.
 - These foreground and border values are optional in custom themes; explicit values override the defaults at each theme boundary.
 - Chart axes, gridlines, and labels default to the strong border, border, and secondary text colors.
 - Negative and positive chart colors default to destructive and success.
@@ -70,6 +71,12 @@
 - Density Modern light uses pure white for the base and both raised depths, with slight cool grays for the recessed depths.
 - Raised-depth table stripes use the nearest recessed gray to stay visible.
 - Its dark depths use five distinct shades, from darker recessed surfaces to lighter raised surfaces.
+- Light palettes separate darker secondary buttons from lighter canvas surfaces; dark palettes retain their original secondary button colors.
+- Dark fields use a lighter fill of their own.
+- Primary and secondary fields share that fill in dark themes; light themes keep a light primary field and a darker secondary field.
+- Field and secondary button backgrounds use their own interaction tokens, independent of each other and of surface or depth colors.
+- Inputs keep their fill on hover; normal, focus, and disabled backgrounds are authored independently of their foregrounds and focus outlines.
+- Editor palettes retain their original canvas colors in recessed surfaces.
 - Each appearance supplies a modal backdrop color with opacity.
 - Dialog, AlertDialog, Drawer, and Command share this color.
 - Density Modern dark uses 55% black.

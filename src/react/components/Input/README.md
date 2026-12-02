@@ -11,7 +11,8 @@ Single-line text entry.
 - Input applies `data-dn-typable` for coordinated text-entry states.
 - Dimensional themes can give filled fields inset shading and gradients. Focused and disabled fields use their matching theme effects; fields with add-ons paint the effect once on the surrounding frame. Outline and ghost fields retain their existing treatment.
 - When emphasis is omitted, Input inherits ancestor emphasis or falls back to primary styling.
-- Dark primary and secondary have the same filled background without a visible border. Light primary has a light background and border; secondary has a subtle background without a visible border.
+- Filled primary and secondary fields use independent theme background colors for normal, focused, and disabled states. Tertiary uses the secondary filled recipe. These colors are separate from button fills, depth, and general surface hover colors.
+- Density Modern dark uses the same lighter gray fill for both field tiers without a visible border; light primary fields keep a light background and border. Custom themes can choose different fills for each tier and state.
 - Keyboard focus fades in a one-pixel flush outline from transparent while preserving the resting border, so the field does not gain a double focus perimeter.
 - Text inset follows the control size and theme padding factor.
 - Use the start and end slots for icons, text, or controls within the input border. Slot content sits beside the editable text, and interactive elements keep their own keyboard focus.

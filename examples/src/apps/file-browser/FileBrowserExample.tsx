@@ -992,7 +992,8 @@ export default function FileBrowserExample() {
             >
               <Select
                 aria-label="Type"
-                emphasis="secondary"
+                appearance="ghost"
+                emphasis="tertiary"
                 size="sm"
                 value={typeFilter}
                 onValueChange={(value) => {
@@ -1009,7 +1010,8 @@ export default function FileBrowserExample() {
               />
               <Select
                 aria-label="Sharing"
-                emphasis="secondary"
+                appearance="ghost"
+                emphasis="tertiary"
                 size="sm"
                 value={sharingFilter}
                 onValueChange={(value) => {
@@ -1024,7 +1026,8 @@ export default function FileBrowserExample() {
               />
               <Select
                 aria-label="Date"
-                emphasis="secondary"
+                appearance="ghost"
+                emphasis="tertiary"
                 size="sm"
                 value={dateFilter}
                 onValueChange={(value) => {

@@ -109,12 +109,12 @@ test.each([
 });
 
 test.each([
-  ["election-night", "Election night", "light"],
+  ["election-night", "Election night", "dark"],
   ["code-editor-ide", "Code editor (IDE)", "dark"],
-  ["employee-directory", "Employee directory", "light"],
-  ["company-wiki", "Company wiki", "light"],
-  ["ai-chat-app", "AI chat", "light"],
-  ["content-dashboard-cms", "Content dashboard (CMS)", "light"],
+  ["employee-directory", "Employee directory", "dark"],
+  ["company-wiki", "Company wiki", "dark"],
+  ["ai-chat-app", "AI chat", "dark"],
+  ["content-dashboard-cms", "Content dashboard (CMS)", "dark"],
   ["database-administration", "Database administration", "dark"],
   ["kanban-board", "Kanban board", "dark"],
   ["design-editor", "Design editor", "dark"],
@@ -194,7 +194,7 @@ test("sidebar and picker preserve the URL and selection across reloads and histo
   expect(window.location.hash).toBe("#preview");
   expect(window.history.state).toEqual({ preview: true });
   expect(getPreviewAppearance("Company wiki").dataset).toMatchObject({
-    dnTheme: "density-modern-light",
+    dnTheme: "density-modern-dark",
   });
   await chooseOption(
     user,
@@ -209,7 +209,7 @@ test("sidebar and picker preserve the URL and selection across reloads and histo
   );
   expect(window.location.search).toBe("?review=active&example=mars-rover");
   expect(getPreviewAppearance("Mars rover").dataset).toMatchObject({
-    dnTheme: "density-acid-dark",
+    dnTheme: "density-modern-dark",
   });
   await chooseOption(
     user,
@@ -220,7 +220,7 @@ test("sidebar and picker preserve the URL and selection across reloads and histo
   unmount();
   render(<ExampleBrowser />);
   expect(getPreviewAppearance("Mars rover").dataset).toMatchObject({
-    dnTheme: "density-acid-dark",
+    dnTheme: "density-modern-dark",
   });
   await chooseOption(
     user,
@@ -231,7 +231,7 @@ test("sidebar and picker preserve the URL and selection across reloads and histo
   window.history.back();
   await waitFor(() => {
     expect(getPreviewAppearance("Company wiki").dataset).toMatchObject({
-      dnTheme: "density-modern-light",
+      dnTheme: "density-modern-dark",
     });
   });
   window.history.back();
@@ -247,7 +247,7 @@ test("sidebar and picker preserve the URL and selection across reloads and histo
   window.history.forward();
   await waitFor(() => {
     expect(getPreviewAppearance("Mars rover").dataset).toMatchObject({
-      dnTheme: "density-acid-dark",
+      dnTheme: "density-modern-dark",
     });
   });
 });
@@ -298,8 +298,6 @@ test("picker groups public and secret examples and shares selection with navigat
     "Trading terminal",
     "AI chat",
     "Metrics dashboard",
-    "Home automation",
-    "Content dashboard (CMS)",
     "Database administration",
     "Kanban board",
     "Planting console",
@@ -318,6 +316,8 @@ test("picker groups public and secret examples and shares selection with navigat
   ).toEqual([
     "Audio workstation (DAW)",
     "Video editor",
+    "Home automation",
+    "Content dashboard (CMS)",
     "Settings page",
     "Onboarding wizard",
     "SaaS login",
@@ -373,7 +373,7 @@ test("picker groups public and secret examples and shares selection with navigat
   ).toBe(false);
   expect(picker.textContent).toBe("AI chat");
   expect(getPreviewAppearance("AI chat").getAttribute("data-dn-theme")).toBe(
-    "density-modern-light",
+    "density-modern-dark",
   );
 });
 

@@ -1,6 +1,7 @@
 // cspell:ignore MSSS
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
+import { examples, getExampleById } from "../../examples";
 
 test("the example canvas contains the interactive preview and its complete caption", () => {
   const page = readFileSync(new URL("./[id].astro", import.meta.url), "utf8");
@@ -139,3 +140,15 @@ test("the file browser renderer supports static cards and interactive detail pre
     /id === "file-browser" &&\s*\(hydrate \? <FileBrowserExample client:load \/> : <FileBrowserExample \/>\)/,
   );
 });
+
+test.each(["content-dashboard-cms", "home-automation"])(
+  "private %s stays outside website detail and inspection routes",
+  (privateId) => {
+    expect(getExampleById(privateId)).toBeUndefined();
+    expect(examples.some(({ id }) => id === privateId)).toBe(false);
+    for (const path of ["./[id].astro", "./[id]/inspect.astro"]) {
+      const page = readFileSync(new URL(path, import.meta.url), "utf8");
+      expect(page).toMatch(/return examples\.map\(\(example\) =>/);
+    }
+  },
+);

@@ -74,16 +74,16 @@
   --dn-color-clickable-primary-selected-foreground: var(--dn-color-text);
 
   /* Secondary clickable */
-  --dn-color-clickable-secondary-active-background: #a8a8a8;
+  --dn-color-clickable-secondary-active-background: #a1a1a1;
   --dn-color-clickable-secondary-active-border: #808080;
-  --dn-color-clickable-secondary-disabled-background: #c0c0c0;
+  --dn-color-clickable-secondary-disabled-background: #a8a8a8;
   --dn-color-clickable-secondary-disabled-border: #808080;
   --dn-color-clickable-secondary-disabled-foreground: #606060;
-  --dn-color-clickable-secondary-focus-background: #c0c0c0;
+  --dn-color-clickable-secondary-focus-background: #bebebe;
   --dn-color-clickable-secondary-focus-border: #808080;
-  --dn-color-clickable-secondary-hover-background: #d4d4d4;
+  --dn-color-clickable-secondary-hover-background: #bebebe;
   --dn-color-clickable-secondary-hover-border: #808080;
-  --dn-color-clickable-secondary-normal-background: #c0c0c0;
+  --dn-color-clickable-secondary-normal-background: #a8a8a8;
   --dn-color-clickable-secondary-normal-border: #808080;
   --dn-color-clickable-secondary-selected-active-background: #a8a8a8;
   --dn-color-clickable-secondary-selected-active-border: #808080;
@@ -111,11 +111,11 @@
   --dn-color-focus-shadow: rgb(0 0 128 / 20%);
 
   /* Depth tokens */
-  --dn-color-depth--2: #afafaf;
-  --dn-color-depth--1: #b6b6b6;
-  --dn-color-depth-0: #c0c0c0;
-  --dn-color-depth-1: #d4d4d4;
-  --dn-color-depth-2: #e0e0e0;
+  --dn-color-depth--2: #b6b6b6;
+  --dn-color-depth--1: #c0c0c0;
+  --dn-color-depth-0: #d4d4d4;
+  --dn-color-depth-1: #e0e0e0;
+  --dn-color-depth-2: #f0f0f0;
   --dn-color-depth-stripe--2: initial;
   --dn-color-depth-stripe--1: initial;
   --dn-color-depth-stripe-0: initial;
@@ -158,11 +158,11 @@
   --dn-color-typable-primary-disabled-background: #c0c0c0;
   --dn-color-typable-primary-disabled-border: #808080;
   --dn-color-typable-primary-disabled-foreground: #606060;
-  --dn-color-typable-secondary-normal-background: #ffffff;
+  --dn-color-typable-secondary-normal-background: #e6e6e6;
   --dn-color-typable-secondary-normal-border: #808080;
-  --dn-color-typable-secondary-focus-background: #ffffff;
+  --dn-color-typable-secondary-focus-background: #e6e6e6;
   --dn-color-typable-secondary-focus-border: #808080;
-  --dn-color-typable-secondary-disabled-background: #c0c0c0;
+  --dn-color-typable-secondary-disabled-background: #e6e6e6;
   --dn-color-typable-secondary-disabled-border: #808080;
   --dn-color-typable-secondary-disabled-foreground: #606060;
   --dn-color-typable-outline-normal-background: #ffffff;

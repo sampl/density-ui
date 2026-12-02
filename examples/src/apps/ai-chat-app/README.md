@@ -4,6 +4,7 @@
 
 - [Package guidance](../../../README.md).
 - Grouped workspace navigation, a scrolling transcript with 24 sample messages, fading overlaid composer, and a static notebook preview under a rounded document tab and new-tab button.
+- The notebook tab strip uses a base surface and meets the document without a border or gap.
 - An icon in the chat header shows where to share the conversation.
 - The sidebar keeps actions in the header, scrolls 16 sample chats in three groups, and shows a Karl Lagerfeld settings row in the footer.
 - Composer controls start with attachment, then environment, branch, and model pickers, wrapping as space narrows.

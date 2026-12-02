@@ -10,6 +10,7 @@
 - An account avatar sits at the far right.
 - The Customers panel fits its ten sample rows and centered pagination, and the query builder fills the remaining height.
 - The Row panel edits the selected sample customer locally.
+- Its wider default sidebar places every field in a two-column grid with labels above the controls.
 - Its padded fields scroll above the bottom action row.
 - Save updates the table, and Cancel restores the last saved values.
 

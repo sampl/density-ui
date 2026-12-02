@@ -20,9 +20,9 @@
 
 ## Decisions to resolve before implementation
 
-- Resolve how Select and Combobox expose an explicit vertical override for selected-value targets without unintentionally changing popup orientation. The target defaults and popup scope are settled in [Shared menu item presentation](SHARED_MENU_ITEM_PLAN.md); do not introduce an unagreed public orientation prop.
+- Resolve how Select and Combobox expose an explicit vertical override for selected-value targets without unintentionally changing popup orientation. The target defaults and popup scope are settled in [Shared menu item presentation](SHARED_MENU_ITEM_PLAN.md); do not introduce a public orientation prop without agreement.
 - Confirm the public orientation API for CameraPreview and InfoHover. InfoHover needs header forwarding without changing Heading or general Popover defaults.
-- Decide how constrained horizontal pairs divide space. Shared list rows currently ellipsize both title and subtitle without explicit title priority; there is no automatic switch to vertical at narrow widths.
+- Decide how constrained horizontal pairs divide space. Shared list rows currently truncate both title and subtitle with ellipses without explicit title priority; there is no automatic switch to vertical at narrow widths.
 - Check long Legend pairs, Timeline metadata, and trailing controls for width competition. Avoid inventing responsive stacking or new truncation rules without agreement.
 
 ## Implementation sequence

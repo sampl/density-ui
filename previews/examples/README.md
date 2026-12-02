@@ -15,7 +15,8 @@
 - The palette picker groups Light then Dark, retaining theme family order within each group.
 - The toolbar, sidebar, and frame controls use Density Modern and follow the operating system appearance.
 - Selecting a palette changes only the preview frame.
-- Opening a different example loads its default palette, including when using the browser's Back and Forward buttons.
+- Opening a different example loads its dark default palette, including when using the browser's Back and Forward buttons.
+- Acid remains selectable but is never an example default.
 - Debug enables Density’s visual diagnostics across the preview page.
 - Draft themes are marked [DRAFT] and appear in this development picker only on localhost or loopback addresses.
 - Explicit defaults still render elsewhere, including Audio workstation’s Sculpted dark, and visitors can switch to a published palette.

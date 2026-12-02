@@ -54,7 +54,7 @@
 @container employee-directory (max-width: 850px) {
   .employee-directory-workspace {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(16rem, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
   }
   .employee-directory-profile {
     border-block-start: 1px solid var(--dn-color-border);

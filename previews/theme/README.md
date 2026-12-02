@@ -7,7 +7,9 @@
 - Color, Clickable, and Typable follow.
 - Clickable and Typable group colors by emphasis and then interaction state.
 - Generated colors link to their source hue.
-- Semantic colors show whether the selected theme supplies an override or uses the default.
+- Colors with defaults show the source link without repeating the resolved value.
+- Theme overrides show their color value with a small inline override badge.
+- Swatches are inset from the tree guides for clarity.
 - The preview consumes public package exports like the gallery and examples.
 - Filter colors from the Theme preview toolbar to open the branches containing matches.
 - The test interface includes a small Canvas with map indicators and a selectable, sortable service DataTable beneath it.

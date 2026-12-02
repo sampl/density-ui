@@ -397,7 +397,7 @@ function TransitMap() {
           <CanvasOverlay
             position="top-right"
             surface="translucent"
-            padding="md"
+            padding="none"
           >
             <View
               orientation="horizontal"
@@ -422,7 +422,11 @@ function TransitMap() {
               />
             </View>
           </CanvasOverlay>
-          <CanvasOverlay position="bottom-right" surface="translucent">
+          <CanvasOverlay
+            position="bottom-right"
+            surface="translucent"
+            padding="none"
+          >
             <View padding="none" gap="none">
               <Zoom appearance="ghost" emphasis="secondary" />
               <Button

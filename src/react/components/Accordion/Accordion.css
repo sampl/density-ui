@@ -34,7 +34,7 @@
   min-height: 0;
 }
 
-.dn-base-ui-accordion .dn-base-ui-accordion-item > h3,
+.dn-base-ui-accordion-header-row > h3,
 .dn-base-ui-accordion-panel {
   margin: 0;
   padding: 0;
@@ -57,6 +57,26 @@
   .dn-base-ui-accordion-panel {
     transition: none;
   }
+}
+
+.dn-base-ui-accordion-header-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.dn-base-ui-accordion-header-row > h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dn-base-ui-accordion-header-actions {
+  /* Separate actions from the disclosure button so native controls never nest. */
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--dn-size-current-gap);
+  padding-inline-end: calc(var(--dn-padding-5) * var(--dn-padding-scale));
 }
 
 .dn-base-ui-accordion-header {
@@ -96,7 +116,8 @@
   min-width: 0;
 }
 
-.dn-base-ui-accordion-header[data-dn-border="border"] {
+.dn-base-ui-accordion-header-row[data-dn-border="border"]
+  .dn-base-ui-accordion-header {
   --dn-clickable-normal-border: transparent;
 }
 

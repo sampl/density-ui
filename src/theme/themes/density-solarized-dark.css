@@ -147,10 +147,10 @@
   --dn-color-focus-shadow: rgb(101 200 188 / 24%);
 
   /* Depth tokens */
-  --dn-color-depth--2: #00202a;
-  --dn-color-depth--1: #002b36;
-  --dn-color-depth-0: #073642;
-  --dn-color-depth-1: #103b46;
+  --dn-color-depth--2: #002b36;
+  --dn-color-depth--1: #073642;
+  --dn-color-depth-0: #103b46;
+  --dn-color-depth-1: #143e49;
   --dn-color-depth-2: #18414c;
   --dn-color-depth-stripe--2: initial;
   --dn-color-depth-stripe--1: initial;
@@ -170,8 +170,8 @@
   --dn-color-map-location: #61a8d8;
 
   /* Surface and foreground tokens */
-  --dn-color-item: #103b46;
-  --dn-color-surface: #073642;
+  --dn-color-item: #18414c;
+  --dn-color-surface: #103b46;
   --dn-color-surface-hover: #103b46;
   --dn-color-surface-active: #204752;
   --dn-color-text: #eee8d5;
@@ -186,19 +186,17 @@
 
   /* Typable tokens must resolve inside this scope instead of inheriting the
      light-mode values that :root has already computed. */
-  --dn-color-typable-primary-normal-background: var(--dn-color-surface-hover);
+  --dn-color-typable-primary-normal-background: #18414c;
   --dn-color-typable-primary-normal-border: transparent;
-  --dn-color-typable-primary-focus-background: var(--dn-color-surface-hover);
+  --dn-color-typable-primary-focus-background: #18414c;
   --dn-color-typable-primary-focus-border: var(--dn-color-focus);
-  --dn-color-typable-primary-disabled-background: var(--dn-color-surface-hover);
+  --dn-color-typable-primary-disabled-background: #18414c;
   --dn-color-typable-primary-disabled-border: transparent;
-  --dn-color-typable-secondary-normal-background: var(--dn-color-surface-hover);
+  --dn-color-typable-secondary-normal-background: #18414c;
   --dn-color-typable-secondary-normal-border: transparent;
-  --dn-color-typable-secondary-focus-background: var(--dn-color-surface-hover);
+  --dn-color-typable-secondary-focus-background: #18414c;
   --dn-color-typable-secondary-focus-border: var(--dn-color-focus);
-  --dn-color-typable-secondary-disabled-background: var(
-    --dn-color-surface-hover
-  );
+  --dn-color-typable-secondary-disabled-background: #18414c;
   --dn-color-typable-secondary-disabled-border: transparent;
   --dn-color-typable-outline-normal-background: transparent;
   --dn-color-typable-outline-normal-border: var(--dn-color-border-translucent);

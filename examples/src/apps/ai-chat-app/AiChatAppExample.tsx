@@ -709,13 +709,15 @@ export default function AiChatAppExample() {
           padding="none"
           height="full"
           className="ai-chat-notebook-panel"
+          gap="none"
         >
           <View
             className="document-tab-strip"
             orientation="horizontal"
             align="center"
             gap="xs"
-            depth={-1}
+            depth={0}
+            border="none"
             padding="none"
           >
             <Tabs

@@ -268,7 +268,7 @@ export default function StockTradingExample() {
           orientation="horizontal"
           align="center"
           justify="between"
-          border={["block-start", "block-end", "inline-start", "inline-end"]}
+          border={["block-start", "block-end"]}
           gap="xl"
         >
           <Navigation

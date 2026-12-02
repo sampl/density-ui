@@ -1,8 +1,9 @@
-# Content dashboard
+# Content dashboard (secret)
 
 <!-- cspell:ignore NAIP USGS Orthoimagery Petar Milošević singulation downforce Trolove Geograph ProtoLang -->
 
 - [Package guidance](../../../README.md).
+- A private example available in the internal browser and excluded from the public website.
 - An editorial CMS with matching search and add controls on the same surface as the article list.
 - The list of 24 articles starts at the divider beneath search and keeps space between rows.
 - The list's buttons share one Tab stop and support arrow navigation.

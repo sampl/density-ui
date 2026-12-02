@@ -6,7 +6,7 @@
 - A shared workspace combines desktop favorites and drive navigation with a nested file table and details panel.
 - Search is centered in the app toolbar beside Upgrade, settings, and the account avatar.
 - A folder trail of illustrative buttons and the item count share the compact list header above Type, Sharing, and Date selectors.
-- These selectors keep their displayed values in session state and do not filter the file tree.
+- These selectors use tertiary ghost triggers, keep their displayed values in session state, and do not filter the file tree.
 - Fourteen root entries and each folder’s children start in alphabetical name order; details name the active file in the header above a blank raised document square in a canvas and its Download action, then separate file information from quieter created and modified dates.
 - Five named sidebar navigation menus group workspace, shared files, trash, team drives, and saved favorites, with All files marked current.
 - Their native buttons remain illustrative.
