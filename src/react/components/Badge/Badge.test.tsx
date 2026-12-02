@@ -4,6 +4,16 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { Badge } from "../../index";
 
 describe("Badge", () => {
+  it("uses theme-scaled padding without changing the icon-only target", () => {
+    const styles = readFileSync("src/react/components/Badge/Badge.css", "utf8");
+    expect(styles).toMatch(
+      /\.dn-base-ui-badge\s*\{[^}]*padding:\s*0 var\(--dn-padding-3\);/s,
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-badge\[data-dn-icon-only\]\s*\{[^}]*padding:\s*0;/s,
+    );
+  });
+
   it.each([
     ["light", "#f3f4f6", "rgb(243, 244, 246)"],
     ["dark", "#343a41", "rgb(52, 58, 65)"],

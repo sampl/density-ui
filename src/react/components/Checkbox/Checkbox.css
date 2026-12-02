@@ -2,7 +2,7 @@
   display: inline-grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: calc(var(--dn-size-current-gap) * 0.875);
+  gap: var(--dn-padding-3);
   font-size: var(--dn-size-current-font);
   line-height: var(--dn-size-current-line);
   text-align: left;

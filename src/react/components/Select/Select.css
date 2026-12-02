@@ -8,9 +8,7 @@
   /* stylelint-disable-next-line density/no-rogue-tokens -- Base UI measures the Select trigger width. */
   min-width: var(--anchor-width);
   max-width: min(24rem, calc(100vw - 2rem));
-  padding: calc(
-    var(--dn-size-current-height) * 0.125 * var(--dn-padding-factor)
-  );
+  padding: var(--dn-padding-2);
   color: var(--dn-color-text);
   background: var(--dn-color-surface);
   font-family: var(--dn-font-family);
@@ -31,8 +29,7 @@
 }
 
 .dn-base-ui-select-group-label {
-  padding: calc(var(--dn-size-current-height) * 0.1875)
-    calc(var(--dn-size-current-height) * 0.3125);
+  padding: var(--dn-padding-3) var(--dn-padding-5);
 }
 
 .dn-base-ui-select-icon {

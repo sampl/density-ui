@@ -5,7 +5,7 @@ import { Breadcrumb, setDensityDebugMode } from "../../index";
 import { densitySizes } from "../../../core/index";
 
 describe("Breadcrumb", () => {
-  it("underlines hovered links and uses the size gap for leading icons", () => {
+  it("uses a compact item gap while retaining icon spacing and hovered link underlines", () => {
     const style = document.createElement("style");
     style.textContent = readFileSync(
       "src/react/components/Breadcrumb/Breadcrumb.css",
@@ -16,6 +16,10 @@ describe("Breadcrumb", () => {
       const rules = Array.from(style.sheet!.cssRules).filter(
         (rule): rule is CSSStyleRule => rule instanceof CSSStyleRule,
       );
+      const trail = rules.find(
+        (rule) => rule.selectorText === ".dn-base-ui-breadcrumb",
+      );
+      expect(trail?.style.getPropertyValue("gap")).toBe("var(--dn-padding-2)");
       const icon = rules.find(
         (rule) => rule.selectorText === ".dn-base-ui-breadcrumb-start",
       );

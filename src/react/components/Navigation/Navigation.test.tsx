@@ -125,6 +125,33 @@ describe("Navigation", () => {
     ).toBe("2xl");
   });
 
+  it.each(["none", "lg"] as const)(
+    "preserves an explicit %s gap independently of padding",
+    (gap) => {
+      render(
+        <Navigation
+          aria-label="Navigation spacing"
+          activeId="overview"
+          padding="none"
+          gap={gap}
+          items={[{ id: "overview", label: "Overview" }]}
+        />,
+      );
+      expect(screen.getByRole("list").getAttribute("data-dn-gap")).toBe(gap);
+      expect(
+        screen
+          .getByRole("button", { name: "Overview" })
+          .getAttribute("data-dn-padding"),
+      ).toBe("none");
+    },
+  );
+
+  it("uses theme-scaled horizontal gaps only when no explicit gap or physical tabs apply", () => {
+    expect(navigationStyles).toMatch(
+      /\.dn-base-ui-navigation\[data-dn-orientation="horizontal"\]\s*\.dn-base-ui-navigation-list:not\(\[data-dn-gap\]\):not\(\s*\[data-dn-navigation-variant="physical-tab"\]\s*\)\s*\{\s*gap:\s*var\(--dn-padding-2\);\s*\}/s,
+    );
+  });
+
   it("uses the requested shared tab presentation", () => {
     render(
       <Navigation
@@ -187,7 +214,7 @@ describe("Navigation", () => {
       /\.dn-base-ui-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-navigation-list\s*\{[^}]*width:\s*100%;[^}]*flex-direction:\s*column;[^}]*align-items:\s*stretch;[^}]*\}/s,
     );
     expect(navigationStyles).toMatch(
-      /\.dn-base-ui-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-navigation-list:not\(\[data-dn-gap\]\):not\(\s*\[data-dn-navigation-variant="physical-tab"\]\s*\)\s*\{[^}]*gap:\s*0\.375rem;[^}]*\}/s,
+      /\.dn-base-ui-navigation\[data-dn-orientation="vertical"\]\s*\.dn-base-ui-navigation-list:not\(\[data-dn-gap\]\):not\(\s*\[data-dn-navigation-variant="physical-tab"\]\s*\)\s*\{[^}]*gap:\s*var\(--dn-padding-3\);[^}]*\}/s,
     );
     expect(navigationStyles).toMatch(
       /\.dn-base-ui-navigation\[data-dn-orientation="vertical"\]\s*\{[^}]*width:\s*100%;[^}]*\}/s,

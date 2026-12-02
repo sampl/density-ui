@@ -153,6 +153,16 @@ describe("Tooltip", () => {
     }
   });
 
+  it("uses the compact shared padding length with the local scale", () => {
+    const styles = readFileSync(
+      "src/react/components/Tooltip/Tooltip.css",
+      "utf8",
+    );
+    expect(styles).toContain(
+      "padding: calc(var(--dn-padding-3) * var(--dn-padding-scale))",
+    );
+  });
+
   it("uses compact padding on the popup by default", async () => {
     const user = userEvent.setup();
 

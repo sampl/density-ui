@@ -218,12 +218,65 @@ function sizes(parent: HTMLElement) {
           "data-dn-orientation": "horizontal",
           "data-dn-align": "center",
           "data-dn-gap": "md",
-          "data-dn-padding": "false",
+          "data-dn-padding": "none",
           "data-dn-border": "none",
         },
         "core-fixture-size-pair",
       ),
     ),
+  );
+  parent.append(
+    element("h2", "Padding lengths", {
+      id: "size-padding-lengths-heading",
+      "data-dn-size": "xl",
+    }),
+    element(
+      "p",
+      "Shared lengths follow the current size and theme padding factor. Local padding scales the inset separately.",
+    ),
+  );
+  const paddingSample = (
+    step: number,
+    label: string,
+    attributes: Attributes,
+  ) => {
+    const sample = fixture(label, blocks().slice(0, 1), {
+      "data-dn-padding": "md",
+      "data-dn-border": "border",
+      ...attributes,
+    });
+    const inset = sample.querySelector<HTMLElement>(".core-fixture-sample")!;
+    inset.style.padding = `calc(var(--dn-padding-${step}) * var(--dn-padding-scale))`;
+    return { sample, inset };
+  };
+  row(
+    parent,
+    [1, 2, 3, 4, 5, 6, 7, 8].map(
+      (step) =>
+        paddingSample(step, `--dn-padding-${step}`, {
+          "data-catalog-padding-step": String(step),
+        }).sample,
+    ),
+  );
+  parent.append(
+    element("h2", "Theme padding factor", {
+      id: "size-padding-factor-heading",
+      "data-dn-size": "xl",
+    }),
+  );
+  row(
+    parent,
+    [0.5, 1, 2].map((factor) => {
+      const { sample, inset } = paddingSample(
+        4,
+        `--dn-padding-4 · factor ${factor}`,
+        {
+          "data-catalog-padding-factor": String(factor),
+        },
+      );
+      inset.style.setProperty("--dn-padding-factor", String(factor));
+      return sample;
+    }),
   );
 }
 

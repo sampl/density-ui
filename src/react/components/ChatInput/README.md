@@ -6,7 +6,7 @@ Message composers with inline controls.
 
 ## Implementation details
 
-- ChatInput renders a textarea composer with flush controls below it; controls retain their own inline spacing and the submit button matches the textarea size.
+- ChatInput renders a textarea composer with flush controls below it; spacing between controls follows the size and theme padding factor, and the submit button matches the textarea size.
 - Debug mode colors the composer placeholder red in both bordered and flush layouts.
 - The default bordered wrapper uses size-derived padding and medium-radius corners. The text area has additional inset inside the frame. Set `border={false}` for a flush composer.
 - Keyboard focus outlines the composer frame. Disabled composers show the disabled field treatment and disable Send; caller-provided controls keep their own disabled state.

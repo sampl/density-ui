@@ -49,6 +49,15 @@ const internalSizeVariables = internalSizeTokenNames.map((name) =>
 );
 
 const internalTokenVariables = [
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map((step) =>
+    createVariable({
+      name: `--dn-padding-${step}`,
+      category: "Padding aliases",
+      description: `Internal local padding length: ${step}/16 of the current control height, scaled by the theme padding factor.`,
+      owner: "src/core/styles/internal.css",
+      visibility: "internal",
+    }),
+  ),
   createVariable({
     name: "--dn-padding-scale",
     category: "Padding aliases",

@@ -5,6 +5,7 @@ Navigation trail rendered from an ordered list of labels, links, or custom contr
 ## Implementation details
 
 - Supports the full Density size scale for labels and spacing.
+- Compact gaps between items follow the size and theme padding factor. Leading icons retain their size-derived spacing.
 - Inherits the surrounding size when omitted; the root size is medium.
 - Use emphasis to control the text contrast. The default is primary.
 - Earlier items use the theme's step-down text color, and separators use its tertiary text color. The current page keeps the trail's text color.

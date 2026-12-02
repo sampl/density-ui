@@ -62,7 +62,7 @@
 .core-fixture-control {
   font: inherit;
   height: var(--dn-size-current-height);
-  padding: 0 calc(var(--dn-size-current-height) * 0.25);
+  padding: 0 var(--dn-padding-4);
   border-radius: var(--dn-radius-sm);
   max-width: 100%;
   min-width: 0;

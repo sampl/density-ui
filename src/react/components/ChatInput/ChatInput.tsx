@@ -49,7 +49,7 @@ const controlsRowStyle: React.CSSProperties = {
   display: "flex",
   alignItems: "center",
   justifyContent: "flex-end",
-  gap: "0.5rem",
+  gap: "var(--dn-padding-5)",
   width: "100%",
 };
 
@@ -105,8 +105,7 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
         };
     const borderedStyle = border
       ? {
-          padding:
-            "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))",
+          padding: "var(--dn-padding-4)",
         }
       : null;
 
@@ -128,9 +127,7 @@ export const ChatInput = React.forwardRef<HTMLTextAreaElement, ChatInputProps>(
           style={{
             ...textareaStyle,
             boxSizing: border ? "border-box" : undefined,
-            padding: border
-              ? "calc(var(--dn-size-current-height) * 0.125 * var(--dn-padding-factor))"
-              : 0,
+            padding: border ? "var(--dn-padding-2)" : 0,
             ...style,
           }}
           {...textareaProps}

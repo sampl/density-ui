@@ -46,7 +46,7 @@ describe("Combobox", () => {
       /\.dn-base-ui-combobox-popup\s*\{[^}]*font-family:\s*var\(--dn-font-family\)/s,
     );
     expect(styles).toMatch(
-      /\.dn-base-ui-combobox-popup\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\)/s,
+      /\.dn-base-ui-combobox-popup\s*\{[^}]*padding:\s*var\(--dn-padding-4\)/s,
     );
   });
 

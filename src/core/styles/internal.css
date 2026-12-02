@@ -1114,6 +1114,34 @@
   font-family: var(--dn-font-family-mono);
 }
 
+/* Resolve lengths locally so nested sizes and theme-factor overrides stay independent. */
+:where(*) {
+  --dn-padding-1: calc(
+    var(--dn-size-current-height) * 1 / 16 * var(--dn-padding-factor)
+  );
+  --dn-padding-2: calc(
+    var(--dn-size-current-height) * 2 / 16 * var(--dn-padding-factor)
+  );
+  --dn-padding-3: calc(
+    var(--dn-size-current-height) * 3 / 16 * var(--dn-padding-factor)
+  );
+  --dn-padding-4: calc(
+    var(--dn-size-current-height) * 4 / 16 * var(--dn-padding-factor)
+  );
+  --dn-padding-5: calc(
+    var(--dn-size-current-height) * 5 / 16 * var(--dn-padding-factor)
+  );
+  --dn-padding-6: calc(
+    var(--dn-size-current-height) * 6 / 16 * var(--dn-padding-factor)
+  );
+  --dn-padding-7: calc(
+    var(--dn-size-current-height) * 7 / 16 * var(--dn-padding-factor)
+  );
+  --dn-padding-8: calc(
+    var(--dn-size-current-height) * 8 / 16 * var(--dn-padding-factor)
+  );
+}
+
 /* A zero-specificity fallback also lets explicit padding work on the document root. */
 :where(:root) {
   --dn-padding-scale: 1;

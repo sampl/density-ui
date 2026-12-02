@@ -204,10 +204,10 @@ describe("Tree", () => {
   it("sizes row insets and nested guides from the shared padding scale", () => {
     const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
     expect(styles).toMatch(
-      /--dn-tree-row-padding-block:\s*calc\([^;]*0\.125[^;]*--dn-padding-scale/s,
+      /--dn-tree-row-padding-block:\s*calc\([^;]*--dn-padding-2[^;]*--dn-padding-scale/s,
     );
     expect(styles).toMatch(
-      /--dn-tree-row-padding-inline:\s*calc\([^;]*0\.25[^;]*--dn-padding-scale/s,
+      /--dn-tree-row-padding-inline:\s*calc\([^;]*--dn-padding-4[^;]*--dn-padding-scale/s,
     );
     expect(styles).toContain("padding-block: var(--dn-tree-row-padding-block)");
     expect(styles).toContain(

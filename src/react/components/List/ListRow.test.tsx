@@ -254,7 +254,7 @@ describe("ListRow", () => {
     );
 
     expect(listItemStyles).toMatch(
-      /\.dn-base-ui-list-item\s*\{[^}]*padding:\s*0\s+calc\(\s*var\(--dn-size-current-height\) \* 0\.3125 \* var\(--dn-padding-factor\) \*\s*var\(--dn-padding-scale\)\s*\);/s,
+      /\.dn-base-ui-list-item\s*\{[^}]*padding:\s*0\s+calc\(\s*var\(--dn-padding-5\) \* var\(--dn-padding-scale\)\s*\);/s,
     );
   });
 

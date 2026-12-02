@@ -95,7 +95,7 @@ describe("View presentation styles", () => {
   });
 
   it.each(["none", "sm", "md", "lg"])(
-    "consumes inherited %s padding only on layouts",
+    "consumes local %s padding only on layouts",
     (preset) => {
       const view = document.createElement("div");
       view.setAttribute("data-dn-padding", preset);
@@ -105,7 +105,7 @@ describe("View presentation styles", () => {
         "var(--dn-padding-scale)",
       );
       expect(matchedDeclarations(view, "padding").at(-1)).toContain(
-        "var(--dn-size-current-height)",
+        "var(--dn-padding-4)",
       );
     },
   );

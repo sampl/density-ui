@@ -2,7 +2,7 @@
 .dn-base-ui-dropdown-menu-popup {
   box-sizing: border-box;
   display: grid;
-  gap: calc(var(--dn-size-current-gap) * 0.35);
+  gap: var(--dn-padding-1);
   min-width: min(
     calc(var(--dn-size-current-height) * 6),
     /* stylelint-disable-next-line density/no-rogue-tokens -- Base UI measures the width available to the menu. */
@@ -14,10 +14,7 @@
   max-height: var(--available-height);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: calc(
-    var(--dn-size-current-height) * 0.1875 * var(--dn-padding-factor) *
-      var(--dn-padding-scale)
-  );
+  padding: calc(var(--dn-padding-3) * var(--dn-padding-scale));
   color: var(--dn-color-text);
   font-family: var(--dn-font-family);
 }

@@ -4,23 +4,18 @@
   line-height: var(--dn-size-current-line);
   min-height: var(--dn-size-current-height);
   min-width: 0;
-  padding: calc(
-      var(--dn-size-current-height) * 0.1875 * var(--dn-padding-factor)
-    )
-    calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor));
+  padding: var(--dn-padding-3) var(--dn-padding-4);
   width: 100%;
 }
 
 .dn-base-ui-combobox-popup {
   display: grid;
-  gap: calc(var(--dn-size-current-gap) * 0.35);
+  gap: var(--dn-padding-1);
   /* stylelint-disable-next-line density/no-rogue-tokens -- Base UI measures the Combobox anchor width. */
   min-width: var(--anchor-width);
   max-width: min(24rem, calc(100vw - 2rem));
   max-height: min(20rem, calc(100vh - 2rem));
-  padding: calc(
-    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
-  );
+  padding: var(--dn-padding-4);
   overflow-y: auto;
   overscroll-behavior: contain;
   color: var(--dn-color-text);
@@ -30,7 +25,7 @@
 
 .dn-base-ui-combobox-list {
   display: grid;
-  gap: calc(var(--dn-size-current-gap) * 0.35);
+  gap: var(--dn-padding-1);
 }
 
 .dn-base-ui-combobox-item {

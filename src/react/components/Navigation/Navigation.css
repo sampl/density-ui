@@ -24,7 +24,7 @@
   .dn-base-ui-navigation-list:not([data-dn-gap]):not(
     [data-dn-navigation-variant="physical-tab"]
   ) {
-  gap: 0.25rem;
+  gap: var(--dn-padding-2);
 }
 
 .dn-base-ui-navigation[data-dn-orientation="vertical"] {
@@ -42,7 +42,7 @@
   .dn-base-ui-navigation-list:not([data-dn-gap]):not(
     [data-dn-navigation-variant="physical-tab"]
   ) {
-  gap: 0.375rem;
+  gap: var(--dn-padding-3);
 }
 
 .dn-base-ui-navigation-item {
@@ -59,11 +59,7 @@
   font-size: var(--dn-size-current-font);
   height: var(--dn-size-current-height);
   line-height: var(--dn-size-current-line);
-  padding: 0
-    calc(
-      var(--dn-size-current-height) * 0.3125 * var(--dn-padding-factor) *
-        var(--dn-padding-scale)
-    );
+  padding: 0 calc(var(--dn-padding-5) * var(--dn-padding-scale));
   text-align: left;
   text-decoration: none;
 }

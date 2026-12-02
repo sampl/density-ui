@@ -477,17 +477,17 @@ describe("Table", () => {
     );
   });
 
-  it("uses private size-and-factor padding ratios for wrapper and cells", () => {
+  it("uses shared padding lengths for wrapper and cells", () => {
     const tableStyles = readFileSync(
       "./src/react/components/Table/Table.css",
       "utf8",
     );
 
     expect(tableStyles).toMatch(
-      /\.dn-base-ui-table-wrapper\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\) \* 0\.25 \* var\(--dn-padding-factor\) \*\s*var\(--dn-padding-scale\)\s*\);/s,
+      /\.dn-base-ui-table-wrapper\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-padding-4\) \* var\(--dn-padding-scale\)\s*\);/s,
     );
     expect(tableStyles).toMatch(
-      /\.dn-base-ui-table :is\(th, td\)\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\) \* 0\.125 \* var\(--dn-padding-factor\) \*\s*var\(--dn-padding-scale\)/s,
+      /\.dn-base-ui-table :is\(th, td\)\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-padding-2\) \* var\(--dn-padding-scale\)/s,
     );
   });
 

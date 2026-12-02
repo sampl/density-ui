@@ -10,6 +10,7 @@ Structured tabular data.
 - Set `scroll={false}` when a surrounding container should scroll the whole table. The table uses normal header positioning and participates in the surrounding scroll with its rows.
 - Optional `emphasis` accepts primary, secondary, and tertiary for body text and icons; omit it to preserve inherited presentation. Headers keep their secondary text, and cell content can override its own emphasis.
 - `padding` accepts `none`, `sm`, `md`, or `lg` and defaults to `md`. It scales size-derived cell insets and, with a border, the outer inset. Borderless tables have no outer inset. DataTable pagination uses the same scale.
+- Table cells and sortable headers share inset lengths; DataTable row sizing includes those same vertical insets so padding changes preserve the content budget.
 - Column headers, row headers, and data cells align their content to the top by default.
 - Rows keep accepting React nodes; cell descriptors may override `padding` with the same four values. Omitted cell padding uses the table’s inset. Nested components retain their own padding defaults.
 - Name the native table with `aria-label` or link it to a visible heading with `aria-labelledby`. Set `rowHeader` on a column to render its body cells as native row headers while keeping body-cell typography.

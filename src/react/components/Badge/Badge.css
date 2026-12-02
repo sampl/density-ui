@@ -13,7 +13,7 @@
   line-height: var(--dn-size-step-down-line);
   max-width: 100%;
   min-height: calc(var(--dn-size-current-height) * 0.75);
-  padding: 0 calc(var(--dn-size-current-height) * 0.1875);
+  padding: 0 var(--dn-padding-3);
   vertical-align: middle;
   white-space: nowrap;
 }

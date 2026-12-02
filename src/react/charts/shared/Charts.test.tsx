@@ -758,14 +758,14 @@ describe("charts", () => {
     expect(paddedBars).toEqual(plainBars);
   });
 
-  it("uses a private size-and-factor padding ratio for chart frames", () => {
+  it("uses the shared padding length for chart frames", () => {
     const chartCss = readFileSync(
       "./src/react/charts/shared/Chart.css",
       "utf8",
     );
 
     expect(chartCss).toMatch(
-      /\.dn-base-ui-chart\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\) \* 0\.25 \* var\(--dn-padding-factor\)\s*\*\s*var\(--dn-padding-scale\)\s*\);/s,
+      /\.dn-base-ui-chart\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-padding-4\) \* var\(--dn-padding-scale\)\s*\);/s,
     );
   });
 

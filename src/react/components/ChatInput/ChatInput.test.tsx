@@ -91,19 +91,15 @@ describe("ChatInput", () => {
     expect(composer.hasAttribute("data-dn-typable")).toBe(true);
     expect(composer.getAttribute("data-dn-padding")).toBeNull();
     expect(composer.getAttribute("data-dn-radius")).toBe("md");
-    expect(composer.style.padding).toBe(
-      "calc(var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor))",
-    );
+    expect(composer.style.padding).toBe("var(--dn-padding-4)");
     const textarea = screen.getByRole("textbox", { name: "Message" });
-    expect(textarea.style.padding).toBe(
-      "calc(var(--dn-size-current-height) * 0.125 * var(--dn-padding-factor))",
-    );
+    expect(textarea.style.padding).toBe("var(--dn-padding-2)");
     expect(textarea.style.boxSizing).toBe("border-box");
     expect(composer.style.gap).toBe("0");
     expect(
       screen.getByRole("button", { name: "Send message" }).parentElement?.style
         .gap,
-    ).toBe("0.5rem");
+    ).toBe("var(--dn-padding-5)");
   });
 
   it("passes appearance and emphasis to the composer wrapper", () => {

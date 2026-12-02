@@ -15,11 +15,7 @@
   );
   justify-content: center;
   line-height: var(--dn-size-current-line);
-  padding: 0
-    calc(
-      var(--dn-size-current-height) * 0.3125 * var(--dn-padding-factor) *
-        var(--dn-padding-scale)
-    );
+  padding: 0 calc(var(--dn-padding-5) * var(--dn-padding-scale));
   text-decoration: none;
   white-space: nowrap;
 }

@@ -7,6 +7,7 @@
 - Core owns shared attributes, scoped aliases, layout, and interaction styling; Theme supplies appearance values and React supplies component anatomy.
 - Inline-style linting accepts color tokens, including named hues, and checks literal colors in color, border, shadow, and other color-bearing properties and token fallbacks.
 - Padding is local through `data-dn-padding`: none, sm, md, and lg multiply component-owned insets by 0, 0.75, 1, and 1.5. Native layouts default to no padding; explicit values affect their own anatomy without changing descendant components.
+- Shared internal padding lengths cover every step from one through eight sixteenths of the current control height, scaled by the theme padding factor; local padding values apply separately. Standard height-based insets and selected component gaps share these lengths across layouts and component anatomy. Gap-based insets, special message proportions, and fixed control targets retain their own geometry.
 - Combining clickable and typable attributes is currently unsupported: both primitives exclude that combination.
 - Keyboard focus uses a one-pixel outline with no offset across shared clickable controls, fields, and selectable cards.
 - Fields preserve their resting border under focus and fade their focus outline in from transparent.

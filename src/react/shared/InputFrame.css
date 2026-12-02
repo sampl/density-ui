@@ -5,9 +5,7 @@
   min-width: 0;
   min-height: var(--dn-size-current-height);
   width: 100%;
-  padding-inline: calc(
-    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor)
-  );
+  padding-inline: var(--dn-padding-4);
   font-family: var(--dn-font-family);
   font-size: var(--dn-size-current-font);
   line-height: var(--dn-size-current-line);

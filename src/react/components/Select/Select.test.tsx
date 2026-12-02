@@ -200,6 +200,16 @@ describe("Select", () => {
     },
   ];
 
+  it("scales group-label insets with the same theme padding lengths as options", () => {
+    const styles = readFileSync(
+      "src/react/components/Select/Select.css",
+      "utf8",
+    );
+    expect(styles).toMatch(
+      /\.dn-base-ui-select-group-label\s*\{\s*padding:\s*var\(--dn-padding-3\) var\(--dn-padding-5\);/,
+    );
+  });
+
   it("renders accessible option groups while preserving the selected label", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
@@ -409,7 +419,7 @@ describe("Select", () => {
     expect(
       readFileSync("./src/react/components/Select/Select.css", "utf8"),
     ).toMatch(
-      /\.dn-base-ui-select-popup\s*\{[^}]*padding:\s*calc\(\s*var\(--dn-size-current-height\)\s*\*\s*0\.125\s*\*\s*var\(--dn-padding-factor\)\s*\)/,
+      /\.dn-base-ui-select-popup\s*\{[^}]*padding:\s*var\(--dn-padding-2\)/,
     );
   });
 

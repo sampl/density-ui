@@ -172,7 +172,54 @@ describe("native Core catalog", () => {
     ).not.toBeNull();
   });
 
-  it("keeps Size dedicated to the eight pairs and groups states with each primitive", () => {
+  it("shows all shared padding lengths beside the Size comparison", () => {
+    const { host } = mount();
+    const size = host.querySelector<HTMLElement>("#sizes-states")!;
+    expect(
+      within(size).getByRole("heading", { name: "Padding lengths", level: 2 })
+        .id,
+    ).toBe("size-padding-lengths-heading");
+    const samples = size.querySelectorAll<HTMLElement>(
+      "[data-catalog-padding-step]",
+    );
+    expect(samples).toHaveLength(8);
+    for (const [index, sample] of [...samples].entries()) {
+      expect(sample.getAttribute("data-catalog-padding-step")).toBe(
+        String(index + 1),
+      );
+      expect(sample.getAttribute("data-dn-padding")).toBe("md");
+      expect(sample.style.padding).toBe(
+        `calc(var(--dn-padding-${index + 1}) * var(--dn-padding-scale))`,
+      );
+    }
+    expect(size.querySelectorAll('[data-dn-padding="false"]')).toHaveLength(0);
+  });
+
+  it("demonstrates local theme padding factors without changing the size pairs", () => {
+    const { host } = mount();
+    const samples = host.querySelectorAll<HTMLElement>(
+      "#sizes-states [data-catalog-padding-factor]",
+    );
+    expect(samples).toHaveLength(3);
+    for (const [index, sample] of [...samples].entries()) {
+      const factor = [0.5, 1, 2][index];
+      expect(sample.style.getPropertyValue("--dn-padding-factor")).toBe(
+        String(factor),
+      );
+      expect(sample.style.padding).toBe(
+        "calc(var(--dn-padding-4) * var(--dn-padding-scale))",
+      );
+      expect(sample.getAttribute("data-dn-padding")).toBe("md");
+    }
+    for (const pair of host.querySelectorAll<HTMLElement>(
+      ".core-fixture-size-pair",
+    )) {
+      expect(pair.style.getPropertyValue("--dn-padding-factor")).toBe("");
+      expect(pair.getAttribute("data-dn-padding")).toBe("none");
+    }
+  });
+
+  it("compares the eight size pairs and groups states with each primitive", () => {
     const { host } = mount();
     const size = host.querySelector<HTMLElement>("#sizes-states")!;
     expect(
@@ -199,7 +246,7 @@ describe("native Core catalog", () => {
     expect(within(size).getAllByRole("textbox")).toHaveLength(8);
     expect(
       size.querySelector(
-        "[disabled], [data-disabled], [data-selected], [data-pressed], textarea, h2",
+        "[disabled], [data-disabled], [data-selected], [data-pressed], textarea",
       ),
     ).toBeNull();
     const clickable = host.querySelector<HTMLElement>("#clickable")!;

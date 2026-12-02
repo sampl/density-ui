@@ -39,8 +39,8 @@
   /* A size-derived content budget plus the same vertical insets owned by each td. */
   /* stylelint-disable density/no-rogue-tokens */
   height: calc(
-    var(--dn-size-current-height) * 1.25 + var(--dn-size-current-height) *
-      0.25 * var(--dn-padding-factor) * var(--dn-padding-scale)
+    var(--dn-size-current-height) * 1.25 + var(--dn-padding-4) *
+      var(--dn-padding-scale)
   );
   /* stylelint-enable density/no-rogue-tokens */
 }
@@ -100,17 +100,11 @@
   /* Move the table inset into the button so its complete cell is interactive. */
   /* stylelint-disable density/no-rogue-tokens */
   min-height: calc(
-    var(--dn-size-current-height) + var(--dn-size-current-height) * 0.25 *
-      var(--dn-padding-factor) * var(--dn-padding-scale)
+    var(--dn-size-current-height) + var(--dn-padding-4) *
+      var(--dn-padding-scale)
   );
-  padding: calc(
-      var(--dn-size-current-height) * 0.125 * var(--dn-padding-factor) *
-        var(--dn-padding-scale)
-    )
-    calc(
-      var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor) *
-        var(--dn-padding-scale)
-    );
+  padding: calc(var(--dn-padding-2) * var(--dn-padding-scale))
+    calc(var(--dn-padding-4) * var(--dn-padding-scale));
   /* stylelint-enable density/no-rogue-tokens */
   font: inherit;
 }

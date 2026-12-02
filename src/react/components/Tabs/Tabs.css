@@ -7,10 +7,7 @@
   flex-wrap: nowrap;
   align-items: center;
   width: 100%;
-  padding: calc(
-    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor) *
-      var(--dn-padding-scale)
-  );
+  padding: calc(var(--dn-padding-4) * var(--dn-padding-scale));
 }
 
 .dn-base-ui-tabs-list:not([data-dn-gap]) {
@@ -98,11 +95,7 @@
   height: var(--dn-size-current-height);
   line-height: var(--dn-size-current-line);
   min-width: 0;
-  padding: 0
-    calc(
-      var(--dn-size-current-height) * 0.3125 * var(--dn-padding-factor) *
-        var(--dn-padding-scale)
-    );
+  padding: 0 calc(var(--dn-padding-5) * var(--dn-padding-scale));
   text-align: start;
   width: fit-content;
   max-width: 24rem;

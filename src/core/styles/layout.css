@@ -102,8 +102,5 @@
 }
 
 :where([data-dn-layout]) {
-  padding: calc(
-    var(--dn-size-current-height) * 0.25 * var(--dn-padding-factor) *
-      var(--dn-padding-scale)
-  );
+  padding: calc(var(--dn-padding-4) * var(--dn-padding-scale));
 }

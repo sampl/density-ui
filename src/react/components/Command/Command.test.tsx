@@ -29,8 +29,8 @@ const commandItems: CommandGroup[] = [
 ];
 
 describe("Command", () => {
-  it.each(["none", "sm", "md", "lg"] as const)(
-    "keeps a single padding budget for %s search and results",
+  it.each([undefined, "none", "sm", "md", "lg"] as const)(
+    "matches Dialog outer padding with %s padding while retaining row alignment",
     async (padding) => {
       const style = document.createElement("style");
       style.textContent =
@@ -49,13 +49,15 @@ describe("Command", () => {
           />,
         );
         const popup = await screen.findByRole("dialog");
-        expect(getComputedStyle(popup).padding).toBe("0px");
-        expect(popup.getAttribute("data-dn-padding")).toBe(padding);
+        expect(getComputedStyle(popup).padding).toBe(
+          "calc(var(--dn-padding-6) * var(--dn-padding-scale))",
+        );
+        expect(popup.getAttribute("data-dn-padding")).toBe(padding ?? "md");
         expect(
           screen
             .getByRole("option", { name: "Search docs" })
             .getAttribute("data-dn-padding"),
-        ).toBe(padding);
+        ).toBe(padding ?? "md");
       } finally {
         style.remove();
       }

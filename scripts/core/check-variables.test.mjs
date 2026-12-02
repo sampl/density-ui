@@ -9,6 +9,7 @@ import os from "node:os";
 import path from "node:path";
 import stylelint from "stylelint";
 import { inspectVariables, validateVariables } from "./check-variables.mjs";
+import { densityVariables } from "../../src/core/variables.mjs";
 import densityStylelintRule from "../../src/core/tooling/stylelint-density-colors.mjs";
 
 const modernStyles = async () =>
@@ -375,11 +376,14 @@ test("size-aware components consume inherited typography, height, and padding", 
   );
   assert.match(
     button,
-    /padding:\s*0\s+calc\(\s*var\(--dn-size-current-height\)/,
+    /padding:\s*0\s+calc\(var\(--dn-padding-5\) \* var\(--dn-padding-scale\)\)/,
   );
   assert.match(input, /height: var\(--dn-size-current-height\)/);
-  assert.match(input, /padding:\s*calc\(\s*var\(--dn-size-current-height\)/);
-  assert.match(textarea, /padding:\s*calc\(\s*var\(--dn-size-current-height\)/);
+  assert.match(input, /padding:\s*var\(--dn-padding-3\) var\(--dn-padding-4\)/);
+  assert.match(
+    textarea,
+    /padding:\s*var\(--dn-padding-3\) var\(--dn-padding-4\)/,
+  );
 });
 
 test("surface utilities expose every public border, radius, and shadow value", async () => {
@@ -672,7 +676,31 @@ test("padding uses a local scale independent of the size scope", async () => {
   }
   assert.match(
     layout,
-    /padding:\s*calc\([^;]*var\(--dn-size-current-height\)[^;]*var\(--dn-padding-factor\)[^;]*var\(--dn-padding-scale\)/s,
+    /padding:\s*calc\(var\(--dn-padding-4\) \* var\(--dn-padding-scale\)\)/s,
   );
   assert.doesNotMatch(layout, /padding:\s*(?:0\.5|0\.75|1)rem/);
+});
+
+test("shared padding lengths recompute from each element's size and theme factor", async () => {
+  const mechanics = await readFile(
+    new URL("../../src/core/styles/internal.css", import.meta.url),
+    "utf8",
+  );
+  const localTokens = mechanics.match(/:where\(\*\)\s*\{([^}]+)\}/s)?.[1];
+  assert.ok(localTokens, "padding lengths must resolve on every element");
+  for (const step of [1, 2, 3, 4, 5, 6, 7, 8]) {
+    const name = `--dn-padding-${step}`;
+    const declaration = localTokens.match(
+      new RegExp(`${name}:\\s*calc\\(([^;]+)\\);`),
+    )?.[1];
+    assert.ok(declaration, name);
+    assert.equal(
+      declaration.replace(/\s+/g, " ").trim(),
+      `var(--dn-size-current-height) * ${step} / 16 * var(--dn-padding-factor)`,
+    );
+    assert.doesNotMatch(declaration, /--dn-padding-scale/);
+    const token = densityVariables.find((token) => token.name === name);
+    assert.equal(token?.visibility, "internal");
+    assert.equal(token?.owner, "src/core/styles/internal.css");
+  }
 });

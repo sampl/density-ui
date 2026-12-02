@@ -45,6 +45,8 @@
 - Filtering an open popup does not replay its entry.
 - React exposes single-component APIs with controlled interactive state, data-driven collection items, and explicit overlay triggers.
 - Padding is local to each component: none, sm, md, and lg scale size- and theme-derived insets by 0, 0.75, 1, and 1.5. View defaults to none; padded components default to md. Parent padding does not change descendant components.
+- Standard height-based insets consume shared Core padding lengths, including intrinsic text-entry spacing. Navigation default item gaps, ChatInput control gaps, checkbox and radio control-to-text gaps, and compact menu and option-group gaps use the same lengths to follow size and theme padding. Text-entry controls retain their existing API without a padding prop. Special message proportions, gap-based insets, and fixed icon targets keep their own geometry.
+- Repository lint warns for each remaining default-gap reference in production component, shared, and chart source. Use shared padding lengths for spacing; review geometry and public gap behavior before migrating a warning. Core size context and explicit gap APIs remain supported.
 - Keep compound Base UI parts private.
 - InfoHover owns a circled information trigger: brief tooltips open on hover or focus; rich popovers open on activation.
 - Other overlays retain explicit caller-owned triggers.

@@ -18,6 +18,7 @@ The path tells the agent to load the skill directly from the checkout. Use it fo
 - `pnpm validate` runs types, lint, spelling, formatting, tests, and repository contract checks. Use `pnpm ts`, `pnpm lint`, `pnpm spellcheck`, `pnpm format:check`, `pnpm test`, and `pnpm check` to run those stages individually.
 - `pnpm test` runs Vitest at the root and in the supporting projects. Tests alongside code in `src/` cover component behavior, Core styling and lint rules, and theme validation and contrast. Tests in `scripts/` cover build and development tooling. Supporting project tests cover their own UI or tooling, including the eval runner and its fixtures. Use `pnpm exec vitest run <test-path>` for a focused root test.
 - `pnpm check` verifies repository contracts such as CSS variables, icons, component API metadata, and legacy attributes, along with supporting project checks. `pnpm build:apps` checks the supporting apps' production builds.
+- `pnpm check:component-spacing` reports remaining current-gap references in production React components, shared helpers, and charts, with source locations and occurrence/file counts. It runs during `pnpm lint`; findings are warnings and do not fail the check. Tests, generated files, documentation, and Core defaults are excluded.
 - [CI](.github/workflows/ci.yml) runs `pnpm validate`, `pnpm build:apps`, and the package acceptance workflow below on pull requests targeting `main` and pushes to `main`.
 
 ## Browser QA

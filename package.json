@@ -21,7 +21,7 @@
     "ts": "pnpm build:package && pnpm ts:library && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./previews/theme --filter ./previews/components --filter ./previews/core --filter ./previews/examples run ts",
     "test:library": "vitest run",
     "test": "pnpm test:library && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./previews/theme --filter ./previews/components --filter ./previews/core --filter ./previews/examples run test",
-    "lint": "eslint src scripts && stylelint \"src/**/*.css\" && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./previews/theme --filter ./previews/components --filter ./previews/core --filter ./previews/examples run lint",
+    "lint": "eslint src scripts && stylelint \"src/**/*.css\" && pnpm check:component-spacing && pnpm -r --filter ./www --filter ./examples --filter ./evals --filter ./previews/theme --filter ./previews/components --filter ./previews/core --filter ./previews/examples run lint",
     "spellcheck": "cspell . --no-progress",
     "format": "prettier --ignore-unknown --write .",
     "format:check": "prettier --ignore-unknown --check .",
@@ -34,7 +34,8 @@
     "generate:theme-types": "node scripts/theme/generate-types.mjs",
     "check:theme-types": "node scripts/theme/generate-types.mjs --check",
     "generate:semantic-colors": "node scripts/theme/generate-semantic-colors.mjs",
-    "check:semantic-colors": "node scripts/theme/generate-semantic-colors.mjs --check"
+    "check:semantic-colors": "node scripts/theme/generate-semantic-colors.mjs --check",
+    "check:component-spacing": "node scripts/react/check-component-spacing.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
