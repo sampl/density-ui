@@ -32,6 +32,70 @@ function mount() {
 }
 
 describe("native Core catalog", () => {
+  it("pairs every specimen label with its example in an accessible comparison table", () => {
+    const { host } = mount();
+    for (const { id } of catalogSections) {
+      const section = host.querySelector<HTMLElement>(`#${id}`)!;
+      const labels = section.querySelectorAll(".core-fixture-label");
+      expect(labels.length).toBeGreaterThan(0);
+      for (const label of labels) {
+        const header = label.parentElement!;
+        expect(header.tagName).toBe("TH");
+        expect(header.getAttribute("scope")).toBe("row");
+        const row = header.parentElement!;
+        expect(row.tagName).toBe("TR");
+        expect(row.children).toHaveLength(2);
+        const cell = row.children[1];
+        expect(cell.tagName).toBe("TD");
+        expect(cell.querySelector(".core-fixture-sample")).not.toBeNull();
+        expect(cell.querySelector(".core-fixture-label")).toBeNull();
+        const table = header.closest("table")!;
+        for (const id of table.getAttribute("aria-labelledby")!.split(" ")) {
+          expect(section.querySelector(`[id="${id}"]`)?.matches("h1, h2")).toBe(
+            true,
+          );
+        }
+      }
+    }
+  });
+
+  it.each([
+    [
+      "Typography Size data-dn-size",
+      densitySizes.map((size) => `data-dn-size="${size}"`),
+    ],
+    [
+      "Size Padding lengths",
+      Array.from({ length: 8 }, (_, index) => `--dn-padding-${index + 1}`),
+    ],
+    [
+      "Layout Layout and orientation",
+      densityLayouts.flatMap((layout) =>
+        densityOrientations.map(
+          (orientation) =>
+            `data-dn-layout="${layout}" · data-dn-orientation="${orientation}"`,
+        ),
+      ),
+    ],
+  ])(
+    "shows %s labels beside their examples in a native table",
+    (name, labels) => {
+      const { host } = mount();
+      const table = within(host).getByRole("table", { name });
+      const rows = within(table).getAllByRole("row");
+      expect(rows).toHaveLength(labels.length);
+      for (const [index, row] of rows.entries()) {
+        const header = within(row).getByRole("rowheader");
+        const cell = within(row).getByRole("cell");
+        expect(header.textContent).toBe(labels[index]);
+        expect(header.getAttribute("scope")).toBe("row");
+        expect([...row.children]).toEqual([header, cell]);
+        expect(cell.querySelector(".core-fixture-sample")).not.toBeNull();
+        expect(cell.querySelector(".core-fixture-label")).toBeNull();
+      }
+    },
+  );
+
   it("renders all 81 clickable combinations exactly once with matching Core attributes", () => {
     const { host } = mount();
     const expected: string[] = [];
@@ -60,39 +124,51 @@ describe("native Core catalog", () => {
       '[data-catalog-matrix="clickable"]',
     )) {
       expect(
-        within(table as HTMLElement).getAllByRole("columnheader"),
-      ).toHaveLength(4);
+        within(table as HTMLElement)
+          .getAllByRole("columnheader")
+          .map((heading) => heading.textContent),
+      ).toEqual(["", ...densityEmphases]);
       expect(
         within(table as HTMLElement).getAllByRole("rowheader"),
       ).toHaveLength(9);
     }
   });
 
-  it("compares nine typable emphasis and appearance combinations with one color diagnostic", () => {
+  it("compares nine typable emphasis and appearance combinations without color notes", () => {
     const { host } = mount();
     const section = host.querySelector<HTMLElement>("#typable")!;
     const catalog = within(section);
-    expect(catalog.getAllByText("Color has no effect")).toHaveLength(1);
-    expect(catalog.getAllByRole("table")).toHaveLength(3);
+    expect(host.textContent).not.toContain("Color has no effect");
+    expect(
+      section.querySelectorAll('[data-catalog-matrix="typable"]'),
+    ).toHaveLength(1);
     expect(section.querySelectorAll("[data-catalog-combination]")).toHaveLength(
       9,
     );
     expect(section.querySelector("[data-dn-color]")).toBeNull();
+    const table = catalog.getByRole("table", {
+      name: "Typable Appearance data-dn-appearance",
+    });
+    expect(within(table).getAllByRole("row")).toHaveLength(4);
+    expect(
+      within(table)
+        .getAllByRole("columnheader")
+        .map((heading) => heading.textContent),
+    ).toEqual(["", ...densityEmphases]);
+    expect(
+      within(table)
+        .getAllByRole("rowheader")
+        .map((heading) => heading.textContent),
+    ).toEqual(densityAppearances);
+    expect(within(table).getAllByRole("cell")).toHaveLength(9);
     const combinations: string[] = [];
     for (const appearance of densityAppearances) {
-      const table = catalog.getByRole("table", {
-        name: `Typable data-dn-appearance="${appearance}"`,
-      });
-      expect(within(table).getAllByRole("row")).toHaveLength(2);
-      expect(
-        within(table)
-          .getAllByRole("columnheader")
-          .map((heading) => heading.textContent),
-      ).toEqual(["primary", "secondary", "tertiary"]);
-      expect(within(table).queryByRole("rowheader")).toBeNull();
-      expect(within(table).getAllByRole("cell")).toHaveLength(3);
+      const row = within(table).getByRole("rowheader", {
+        name: appearance,
+      }).parentElement!;
+      expect(within(row).getAllByRole("cell")).toHaveLength(3);
       for (const emphasis of densityEmphases) {
-        const input = within(table).getByRole("textbox", {
+        const input = within(row).getByRole("textbox", {
           name: `${emphasis} ${appearance}`,
         });
         expect(input.getAttribute("data-dn-emphasis")).toBe(emphasis);
@@ -170,6 +246,37 @@ describe("native Core catalog", () => {
     expect(
       host.querySelector('[data-dn-reveal-layout="reserve"]'),
     ).not.toBeNull();
+  });
+
+  it("outlines surface specimens while preserving the Border comparison", () => {
+    const { host } = mount();
+    const surfaces = within(host.querySelector<HTMLElement>("#surfaces")!);
+    for (const name of [
+      "Depth data-dn-depth",
+      "Radius data-dn-radius",
+      "Shadow data-dn-shadow",
+      "Nested depth data-dn-depth",
+    ]) {
+      const table = surfaces.getByRole("table", { name: `Surfaces ${name}` });
+      const samples = table.querySelectorAll(".core-fixture-surface");
+      expect(samples.length).toBeGreaterThan(0);
+      for (const sample of samples) {
+        expect(sample.getAttribute("data-dn-border")).toBe("border");
+      }
+    }
+    const borders = surfaces.getByRole("table", {
+      name: "Surfaces Border data-dn-border",
+    });
+    expect(
+      [...borders.querySelectorAll(".core-fixture-sample")].map((sample) =>
+        sample.getAttribute("data-dn-border"),
+      ),
+    ).toEqual([
+      null,
+      ...densityBorders,
+      ...densityBorderEdges,
+      "block-end inline-start",
+    ]);
   });
 
   it("shows all shared padding lengths beside the Size comparison", () => {
@@ -292,9 +399,9 @@ describe("native Core catalog", () => {
       [clickable, "button"],
       [typable, "input"],
     ] as const) {
-      const defaults = within(section).getByText(
-        "unset emphasis / appearance",
-      ).parentElement!;
+      const defaults = within(section)
+        .getByText("unset emphasis / appearance")
+        .closest("tr")!;
       expect(defaults.querySelectorAll("button,input")).toHaveLength(1);
       expect(defaults.querySelector(kind)).not.toBeNull();
     }
@@ -321,17 +428,26 @@ describe("native Core catalog", () => {
     }
   });
 
-  it("uses larger section headings and named matrix subheadings without resizing specimens", () => {
+  it("keeps catalog headings outside Density styling while preserving specimens", () => {
     const { host } = mount();
     const catalog = within(host);
-    for (const { title } of catalogSections) {
-      expect(
-        catalog
-          .getByRole("heading", { name: title, level: 1 })
-          .getAttribute("data-dn-size"),
-      ).toBe("3xl");
+    host.setAttribute("data-dn-debug-mode", "");
+    for (const heading of host.querySelectorAll(
+      ".core-catalog-section > h1, .core-catalog-section > h2",
+    )) {
+      for (const node of [heading, ...heading.querySelectorAll("*")]) {
+        expect(
+          [...node.attributes].some(({ name }) => name.startsWith("data-dn-")),
+        ).toBe(false);
+      }
     }
-    expect(host.querySelectorAll("[data-catalog-matrix]")).toHaveLength(6);
+    expect(
+      host.querySelector(".core-fixture-sample [data-dn-title-pair-title]"),
+    ).not.toBeNull();
+    expect(
+      host.querySelector('.core-fixture-sample[data-dn-size="xl"]'),
+    ).not.toBeNull();
+    expect(host.querySelectorAll("[data-catalog-matrix]")).toHaveLength(4);
     expect(host.querySelector("caption")).toBeNull();
     for (const [id, title, detail] of [
       [
@@ -340,22 +456,34 @@ describe("native Core catalog", () => {
         'data-dn-appearance="filled"',
       ],
       ["layout-wrap-heading", "Wrap", "data-dn-wrap"],
+      ["typable-appearance-heading", "Appearance", "data-dn-appearance"],
     ]) {
       const heading = host.querySelector(`#${id}`)!;
-      expect(heading.hasAttribute("data-dn-title-pair")).toBe(true);
-      expect(heading.getAttribute("data-dn-orientation")).toBe("horizontal");
       expect(
-        heading.querySelector("[data-dn-title-pair-title]")?.textContent,
+        heading.querySelector(".core-catalog-heading-title")?.textContent,
       ).toBe(title);
       expect(
-        heading.querySelector("[data-dn-title-pair-subtitle]")?.textContent,
+        heading.querySelector(".core-catalog-heading-detail")?.textContent,
       ).toBe(detail);
     }
     for (const kind of ["clickable", "typable"]) {
-      for (const appearance of densityAppearances) {
-        const heading = host.querySelector(`#${kind}-${appearance}-heading`)!;
+      for (const appearance of kind === "clickable"
+        ? densityAppearances
+        : [undefined]) {
+        const heading = host.querySelector(
+          `#${kind}-${appearance ?? "appearance"}-heading`,
+        )!;
         expect(heading.tagName).toBe("H2");
-        expect(heading.getAttribute("data-dn-size")).toBe("xl");
+        expect(
+          heading.querySelector(".core-catalog-heading-title")?.textContent,
+        ).toBe(appearance ? `Appearance ${appearance}` : "Appearance");
+        expect(
+          heading.querySelector(".core-catalog-heading-detail")?.textContent,
+        ).toBe(
+          appearance
+            ? `data-dn-appearance="${appearance}"`
+            : "data-dn-appearance",
+        );
         const table = catalog.getByRole("table", {
           name: `${kind === "clickable" ? "Clickable" : "Typable"} ${heading.textContent}`,
         });

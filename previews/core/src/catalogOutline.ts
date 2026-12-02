@@ -20,7 +20,7 @@ export function readCatalogOutline(host: HTMLElement): CatalogOutlineEntry[] {
         ).map((heading) => ({
           id: heading.id,
           title:
-            heading.querySelector(":scope > [data-dn-title-pair-title]")
+            heading.querySelector(":scope > .core-catalog-heading-title")
               ?.textContent ??
             heading.textContent ??
             "",

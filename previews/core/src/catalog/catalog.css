@@ -16,12 +16,33 @@
 
 .core-catalog-section > h1 {
   margin: 0 0 1rem;
+  color: var(--dn-color-text);
+  font-size: var(--dn-size-3xl-font);
   font-weight: 500;
+  line-height: var(--dn-size-3xl-line);
 }
 
 .core-catalog-section > h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
   margin: 0 0 0.5rem;
+  color: var(--dn-color-text);
+  font-size: var(--dn-size-xl-font);
   font-weight: 500;
+  line-height: var(--dn-size-xl-line);
+}
+
+.core-catalog-heading-title,
+.core-catalog-heading-detail {
+  line-height: 1.15;
+}
+
+.core-catalog-heading-detail {
+  color: var(--dn-color-text-tertiary);
+  font-family: var(--dn-font-family-mono);
+  font-size: var(--dn-size-sm-font);
+  font-weight: 400;
 }
 
 .core-matrix-scroll {
@@ -59,6 +80,20 @@
   min-width: 12rem;
 }
 
+.core-comparison {
+  table-layout: fixed;
+  min-width: 36rem;
+}
+
+.core-comparison th {
+  width: 35%;
+  vertical-align: top;
+}
+
+.core-comparison .core-fixture-label {
+  display: block;
+}
+
 .core-fixture-control {
   font: inherit;
   height: var(--dn-size-current-height);
@@ -91,23 +126,7 @@ textarea.core-fixture-control {
   padding-block: 0.375rem;
 }
 
-.core-catalog-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  margin-block-end: 1.25rem;
-  align-items: flex-start;
-}
-
-#typography > .core-catalog-row:not(:last-child) {
-  padding-block-end: 1.25rem;
-  border-block-end: 1px solid var(--dn-color-border);
-}
-
 .core-fixture {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
   max-width: 100%;
   min-width: 0;
 }

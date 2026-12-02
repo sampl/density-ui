@@ -37,7 +37,7 @@ it("derives a nested sidebar outline from the mounted h1 and h2 headings", () =>
       `a[href="#${heading.id}"]`,
     )!;
     expect(link.textContent).toBe(
-      heading.querySelector("[data-dn-title-pair-title]")?.textContent ??
+      heading.querySelector(".core-catalog-heading-title")?.textContent ??
         heading.textContent,
     );
     const parentSection = heading.closest("section")!;
@@ -53,6 +53,13 @@ it("derives a nested sidebar outline from the mounted h1 and h2 headings", () =>
   expect(
     navigation.querySelector('a[href="#layout-wrap-heading"]')?.textContent,
   ).toBe("Wrap");
+  const typableLinks = navigation
+    .querySelector('a[href="#typable"]')!
+    .parentElement!.querySelectorAll(":scope > ul a");
+  expect([...typableLinks].map((link) => link.textContent)).toEqual([
+    "Appearance",
+    "States",
+  ]);
 });
 
 it("lists every Layout subgroup and restores direct subgroup navigation", () => {
@@ -79,7 +86,7 @@ it("lists every Layout subgroup and restores direct subgroup navigation", () => 
         name: title === "Wrap" ? "Wrap data-dn-wrap" : title,
       });
       expect(heading.id).toBe(id);
-      expect(heading.getAttribute("data-dn-size")).toBe("xl");
+      expect(heading.hasAttribute("data-dn-size")).toBe(false);
       expect(
         within(navigation)
           .getByRole("link", { name: title })
@@ -123,7 +130,7 @@ it("lists every Surface subgroup and restores direct subgroup navigation", () =>
         name: `${title} data-dn-${attribute}`,
       });
       expect(heading.id).toBe(id);
-      expect(heading.getAttribute("data-dn-orientation")).toBe("horizontal");
+      expect(heading.hasAttribute("data-dn-orientation")).toBe(false);
       expect(
         navigation.getByRole("link", { name: title }).getAttribute("href"),
       ).toBe(`#${id}`);
@@ -169,7 +176,7 @@ it("lists every Typography subgroup and restores direct subgroup navigation", ()
         name: `${title} ${detail}`,
       });
       expect(heading.id).toBe(id);
-      expect(heading.getAttribute("data-dn-orientation")).toBe("horizontal");
+      expect(heading.hasAttribute("data-dn-orientation")).toBe(false);
       expect(
         navigation
           .getAllByRole("link", { name: title })
@@ -221,7 +228,7 @@ it("lists every Inheritance case and restores direct case navigation", () => {
         name: `${title} ${detail}`,
       });
       expect(heading.id).toBe(id);
-      expect(heading.getAttribute("data-dn-orientation")).toBe("horizontal");
+      expect(heading.hasAttribute("data-dn-orientation")).toBe(false);
       expect(
         navigation
           .getAllByRole("link", { name: title })
@@ -244,20 +251,20 @@ it("lists every Inheritance case and restores direct case navigation", () => {
 it("restores and highlights a direct matrix fragment and follows hash changes", () => {
   const previous = window.location.href;
   const scroll = vi.spyOn(Element.prototype, "scrollIntoView");
-  window.history.replaceState(null, "", "#typable-outline-heading");
+  window.history.replaceState(null, "", "#typable-appearance-heading");
   try {
     const { container } = render(<CorePreview />);
     const navigation = screen.getByRole("navigation", {
       name: "Core sections",
     });
     expect(scroll.mock.instances[0]).toBe(
-      container.querySelector("#typable-outline-heading"),
+      container.querySelector("#typable-appearance-heading"),
     );
     expect(
       navigation
         .querySelector('[aria-current="location"]')
         ?.getAttribute("href"),
-    ).toBe("#typable-outline-heading");
+    ).toBe("#typable-appearance-heading");
     window.history.replaceState(null, "", "#layout");
     fireEvent(window, new HashChangeEvent("hashchange"));
     expect(

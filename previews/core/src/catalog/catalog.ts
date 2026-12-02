@@ -93,10 +93,37 @@ function blocks() {
     }),
   );
 }
-function row(parent: HTMLElement, children: Node[]) {
-  const node = element("div", "", { class: "core-catalog-row" });
-  node.append(...children);
-  parent.append(node);
+function row(parent: HTMLElement, fixtures: HTMLElement[]) {
+  // Consecutive fixture groups share a table to keep each subsection together.
+  const previous = parent.lastElementChild;
+  let body = previous?.querySelector<HTMLTableSectionElement>(
+    ":scope > .core-comparison > tbody",
+  );
+  if (!body) {
+    const heading =
+      parent.querySelector(":scope > h2[id]:last-of-type") ??
+      parent.querySelector(":scope > h1[id]")!;
+    const table = element("table", "", {
+      class: "core-matrix core-comparison",
+      "aria-labelledby": [
+        ...new Set([`${parent.id}-heading`, heading.id]),
+      ].join(" "),
+    });
+    body = element("tbody");
+    table.append(body);
+    const scroller = element("div", "", { class: "core-matrix-scroll" });
+    scroller.append(table);
+    parent.append(scroller);
+  }
+  for (const item of fixtures) {
+    const tr = element("tr");
+    const label = element("th", "", { scope: "row" });
+    label.append(item.querySelector(".core-fixture-label")!);
+    const sample = element("td");
+    sample.append(item);
+    tr.append(label, sample);
+    body.append(tr);
+  }
 }
 function titlePair(orientation = "vertical") {
   const pair = element("div", "", {
@@ -111,42 +138,28 @@ function titlePair(orientation = "vertical") {
 }
 
 function subheading(title: string, detail: string, id: string) {
-  const heading = element("h2", "", {
-    id,
-    "data-dn-size": "xl",
-    "data-dn-title-pair": "",
-    "data-dn-orientation": "horizontal",
-  });
+  const heading = element("h2", "", { id });
   heading.append(
-    element("span", title, { "data-dn-title-pair-title": "" }),
+    element("span", title, { class: "core-catalog-heading-title" }),
     document.createTextNode(" "),
-    element("span", detail, { "data-dn-title-pair-subtitle": "" }),
+    element("span", detail, { class: "core-catalog-heading-detail" }),
   );
   return heading;
 }
 
 function matrices(parent: HTMLElement, kind: "clickable" | "typable") {
-  if (kind === "typable")
+  for (const matrixAppearance of kind === "typable"
+    ? [undefined]
+    : densityAppearances) {
+    const headingId = `${kind}-${matrixAppearance ?? "appearance"}-heading`;
     parent.append(
-      element("p", "Color has no effect", {
-        "data-dn-size": "sm",
-        "data-dn-emphasis": "secondary",
-      }),
-    );
-  for (const appearance of densityAppearances) {
-    const headingId = `${kind}-${appearance}-heading`;
-    parent.append(
-      kind === "clickable" && appearance === "filled"
-        ? subheading(
-            "Appearance filled",
-            'data-dn-appearance="filled"',
-            headingId,
-          )
-        : element(
-            "h2",
-            `data-dn-appearance="${appearance}"${kind === "clickable" && appearance === "ghost" ? " · Color has no effect" : ""}`,
-            { id: headingId, "data-dn-size": "xl" },
-          ),
+      subheading(
+        matrixAppearance ? `Appearance ${matrixAppearance}` : "Appearance",
+        matrixAppearance
+          ? `data-dn-appearance="${matrixAppearance}"`
+          : "data-dn-appearance",
+        headingId,
+      ),
     );
     const table = element("table", "", {
       class: "core-matrix",
@@ -155,10 +168,7 @@ function matrices(parent: HTMLElement, kind: "clickable" | "typable") {
     });
     const head = element("thead");
     const headings = element("tr");
-    if (kind === "clickable")
-      headings.append(
-        element("th", "data-dn-color / data-dn-emphasis", { scope: "col" }),
-      );
+    headings.append(element("th", "", { scope: "col" }));
     headings.append(
       ...densityEmphases.map((emphasis) =>
         element("th", emphasis, { scope: "col" }),
@@ -166,12 +176,19 @@ function matrices(parent: HTMLElement, kind: "clickable" | "typable") {
     );
     head.append(headings);
     const body = element("tbody");
-    for (const color of kind === "typable"
-      ? [undefined]
+    for (const value of kind === "typable"
+      ? densityAppearances
       : [undefined, ...densityColors]) {
-      const tr = element("tr");
-      if (kind === "clickable")
-        tr.append(element("th", color ?? "unset", { scope: "row" }));
+      const color = kind === "clickable" ? value : undefined;
+      const appearance = kind === "typable" ? value! : matrixAppearance!;
+      const tr = element("tr", "", {
+        id: kind === "typable" ? `typable-${appearance}-heading` : undefined,
+      });
+      tr.append(
+        element("th", kind === "typable" ? appearance : (color ?? "unset"), {
+          scope: "row",
+        }),
+      );
       for (const emphasis of densityEmphases) {
         const td = element("td");
         td.append(
@@ -228,7 +245,6 @@ function sizes(parent: HTMLElement) {
   parent.append(
     element("h2", "Padding lengths", {
       id: "size-padding-lengths-heading",
-      "data-dn-size": "xl",
     }),
     element(
       "p",
@@ -261,7 +277,6 @@ function sizes(parent: HTMLElement) {
   parent.append(
     element("h2", "Theme padding factor", {
       id: "size-padding-factor-heading",
-      "data-dn-size": "xl",
     }),
   );
   row(
@@ -427,6 +442,7 @@ function surfaces(parent: HTMLElement) {
         [
           element("div", String(depth), {
             "data-dn-depth": String(depth),
+            "data-dn-border": "border",
             class: "core-fixture-surface",
           }),
         ],
@@ -463,7 +479,12 @@ function surfaces(parent: HTMLElement) {
             ? "data-dn-border unset"
             : `data-dn-${attribute}="${value}"`,
           [element("span", value ?? "unset")],
-          { [`data-dn-${attribute}`]: value, "data-dn-depth": "-1" },
+          {
+            // Border examples override the outline to preserve their exact edges.
+            "data-dn-border": "border",
+            [`data-dn-${attribute}`]: value,
+            "data-dn-depth": "-1",
+          },
           "core-fixture-surface",
         ),
       ),
@@ -478,17 +499,20 @@ function surfaces(parent: HTMLElement) {
   );
   const nested = element("div", "depth 1", {
     "data-dn-depth": "1",
+    "data-dn-border": "border",
     class: "core-fixture-surface",
   });
   nested.append(
     element("div", "depth -1", {
       "data-dn-depth": "-1",
+      "data-dn-border": "border",
       class: "core-fixture-surface",
     }),
   );
   row(parent, [
     fixture("data-dn-depth=" + '"-1" → "1" → "-1"', [nested], {
       "data-dn-depth": "-1",
+      "data-dn-border": "border",
     }),
   ]);
 }
@@ -497,7 +521,6 @@ function layouts(parent: HTMLElement) {
   parent.append(
     element("h2", "Layout and orientation", {
       id: "layout-orientation-heading",
-      "data-dn-size": "xl",
     }),
   );
   row(
@@ -536,7 +559,6 @@ function layouts(parent: HTMLElement) {
     parent.append(
       element("h2", attribute === "justify" ? "Justify" : "Align", {
         id: `layout-${attribute}-heading`,
-        "data-dn-size": "xl",
       }),
     );
     row(
@@ -555,9 +577,7 @@ function layouts(parent: HTMLElement) {
       ),
     );
   }
-  parent.append(
-    element("h2", "Gap", { id: "layout-gap-heading", "data-dn-size": "xl" }),
-  );
+  parent.append(element("h2", "Gap", { id: "layout-gap-heading" }));
   row(
     parent,
     densityGaps.map((gap) =>
@@ -571,7 +591,6 @@ function layouts(parent: HTMLElement) {
   parent.append(
     element("h2", "Padding", {
       id: "layout-padding-heading",
-      "data-dn-size": "xl",
     }),
   );
   row(
@@ -589,9 +608,7 @@ function layouts(parent: HTMLElement) {
       ),
     ),
   );
-  parent.append(
-    element("h2", "Flex", { id: "layout-flex-heading", "data-dn-size": "xl" }),
-  );
+  parent.append(element("h2", "Flex", { id: "layout-flex-heading" }));
   row(
     parent,
     densityOrientations.map((orientation) => {
@@ -812,9 +829,7 @@ export function mountCoreCatalog(host: HTMLElement): () => void {
       class: "core-catalog-section",
       "aria-labelledby": `${id}-heading`,
     });
-    section.append(
-      element("h1", title, { id: `${id}-heading`, "data-dn-size": "3xl" }),
-    );
+    section.append(element("h1", title, { id: `${id}-heading` }));
     builders[id](section);
     applyDisabledSemantics(section);
     fragment.append(section);
