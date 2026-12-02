@@ -14,7 +14,6 @@ const exampleIds = exampleOptions.map(({ id }) => id);
 <SiteLayout title="Themes" description="Preview Density themes in interactive examples.">
   <Section as="main" width="wide">
     <div class="theme-gallery">
-      <h1 class="www-heading-1">Find a theme that suits your brand</h1>
       <ThemeGallerySelection client:load>
         <InteractiveExampleWrapper
           theme={defaultThemeGalleryThemeId}

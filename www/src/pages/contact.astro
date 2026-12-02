@@ -4,14 +4,37 @@ import Section from "@/components/website/Section.astro";
 ---
 
 <SiteLayout title="Contact" description="Contact the Density team.">
-  <Section as="main" width="narrow">
-    <h1 class="www-heading-1">Contact</h1>
-    <p class="www-intro">Density is in early-stage development.</p>
-    <p class="www-intro">
-      Request alpha access, share questions, or give feedback here!
-    </p>
-    <div class="www-actions">
-      <a class="www-button" href="mailto:sam@directedworks.com">Send an email</a>
+  <Section as="main" width="narrow" padding="large">
+    <div class="contact-content">
+      <h1 class="www-heading-1">Contact</h1>
+      <p class="www-intro">Density is in early-stage development.</p>
+      <p class="www-intro">
+        Request alpha access, share questions, or give feedback here!
+      </p>
+      <div class="www-actions contact-actions">
+        <a class="www-button" href="mailto:sam@directedworks.com">Send an email</a>
+      </div>
     </div>
   </Section>
 </SiteLayout>
+
+<style>
+  .contact-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact-actions {
+    justify-content: center;
+  }
+
+  .contact-content .www-intro:first-of-type {
+    margin-block-end: 0;
+  }
+
+  .contact-content .www-intro + .www-intro {
+    margin-block-start: 0;
+  }
+</style>

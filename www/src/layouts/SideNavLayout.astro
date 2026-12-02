@@ -95,63 +95,14 @@ const {
     text-decoration: none;
   }
 
-  :global(:is(.side-nav-sidebar, .docs-mobile-nav__sidebar)) :global(.side-nav-top-level) {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: var(--text-size-md);
-    font-weight: 650;
-    margin-top: 8px;
-    padding: 7px 8px;
-  }
-
-  :global(:is(.side-nav-sidebar, .docs-mobile-nav__sidebar)) :global(.side-nav-top-level:first-child) {
-    margin-top: 0;
-  }
-
-  :global(:is(.side-nav-sidebar, .docs-mobile-nav__sidebar)) :global(.side-nav-top-level-icon) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 16px;
-    height: 16px;
-    color: var(--muted);
-    flex: 0 0 auto;
-  }
-
-  :global(:is(.side-nav-sidebar, .docs-mobile-nav__sidebar)) :global(.side-nav-top-level-icon svg) {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.4;
-  }
-
   :global(:is(.side-nav-sidebar, .docs-mobile-nav__sidebar)) :global(.side-nav-section-label) {
-    margin: 14px 0 0;
-    padding-top: 0;
-    padding-bottom: 0;
+    margin: 20px 0 6px;
+    padding-inline: 8px;
+    color: var(--subtle);
   }
 
-  :global(:is(.side-nav-sidebar, .docs-mobile-nav__sidebar)) :global(.side-nav-child-link),
-  :global(:is(.side-nav-sidebar, .docs-mobile-nav__sidebar)) :global(.side-nav-child-label) {
-    margin-left: 24px;
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-
-  :global(:is(.side-nav-sidebar, .docs-mobile-nav__sidebar)) :global(.side-nav-group-children) {
-    margin: 0;
-  }
-
-  :global(:is(.side-nav-sidebar, .docs-mobile-nav__sidebar)) :global(.side-nav-group-children summary) {
-    color: var(--text-muted);
-    cursor: pointer;
-    font-size: var(--text-size-xs);
-    margin-left: 24px;
-    padding: 2px 8px 4px;
+  :global(:is(.side-nav-sidebar, .docs-mobile-nav__sidebar)) :global(.side-nav-section-label:first-child) {
+    margin-block-start: 0;
   }
 
   :global(:is(.side-nav-sidebar, .docs-mobile-nav__sidebar)) :global(.side-nav-child-link) {

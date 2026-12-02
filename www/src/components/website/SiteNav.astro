@@ -81,21 +81,29 @@ const docsSearchIndex = createDocsSearchIndex(await getCollection("docs"));
     top: 0;
     z-index: 50;
     isolation: isolate;
+  }
+
+  .site-header::before,
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 -30%;
+    pointer-events: none;
+  }
+
+  .site-header::after {
+    z-index: -2;
     background: linear-gradient(180deg, var(--nav-background-start) 0%, var(--nav-background-end) 100%);
   }
 
   /* Progressive blur: full strength at the top, fading to none at the bottom edge,
      so the bar has no hard line where the blur stops. */
   .site-header::before {
-    content: "";
-    position: absolute;
-    inset: 0;
     z-index: -1;
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
-    pointer-events: none;
   }
 
   :global(html) {

@@ -96,6 +96,9 @@ test("footer navigation uses the text tiers for labels, links and interaction", 
 });
 
 test("the footer starts with a marquee linking to every built component", () => {
+  expect(footer).toMatch(
+    /\.site-footer\s*\{[^}]*margin-top: auto;[^}]*padding-block-start: clamp\(72px, 9vw, 120px\);/,
+  );
   expect(footer).toContain(
     'import { getBuiltComponentLinks } from "@/data/componentIndex";',
   );

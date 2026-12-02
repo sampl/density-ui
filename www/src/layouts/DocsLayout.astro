@@ -43,7 +43,7 @@ const showTableOfContents = entry.id !== "components" && entry.id !== "component
       </Fragment>
     )
   }
-  <DocsContent docs={docs} entry={entry}>
+  <DocsContent docs={docs} entry={entry} showTitle={!headings.some((heading) => heading.depth === 1)}>
     <slot />
   </DocsContent>
 </SideNavLayout>

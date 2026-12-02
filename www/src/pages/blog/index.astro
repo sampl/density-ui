@@ -29,7 +29,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
                   src={post.data.image}
                   alt={post.data.imageAlt}
                   widths={[640, 1280, 1672]}
-                  sizes="(min-width: 900px) 836px, 100vw"
+                  sizes="(min-width: 900px) 720px, 100vw"
                 />
                 <div class="post-copy">
                   <p class="post-date www-eyebrow">
@@ -63,7 +63,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
 <style>
   .blog-index {
     margin: 0 auto;
-    max-width: 836px;
+    max-width: 720px;
   }
   .blog-index-eyebrow {
     margin: 0;
@@ -97,7 +97,6 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
     aspect-ratio: 16 / 9;
     object-fit: cover;
     object-position: left top;
-    border: 1px solid var(--border);
     border-radius: 8px;
   }
   .post-date {

@@ -53,7 +53,7 @@
   - A static SVG mark.
   - An animated pixel-tile version (a React SVG that builds the all-caps Density name from reusable 10×10 pixel glyph data, replaying a randomized tile appearance on hover or keyboard focus) that lives in `PixelLogo.tsx`.
 
-- The site header stays at the top while scrolling on every screen size, over a gradient whose blur also fades out progressively, so there is no hard edge.
+- The site header stays at the top while scrolling on every screen size, over a gradient whose blur also fades out progressively, so there is no hard edge. The fade extends 30% below the header without changing its height or blocking page interactions.
 - The wordmark sits at the start, primary links in the middle (one shared pill background slides behind the hovered or focused link and rests on the current section, fading out on pages outside the nav sections; it jumps instead of sliding with reduced motion), and an icon-only search button, a GitHub link to `sampl/density-ui`, and a primary "Join the waitlist" button to Contact at the end.
 - The header GitHub icon, footer GitHub link, and theme CSS source caption are commented out until launch.
 - Other sticky elements offset themselves by `--site-header-height`.
@@ -66,6 +66,7 @@
 - It highlights the current section on desktop and mobile, including when viewing a detail page.
 
 - The footer puts the wordmark and tagline at the start of its top row and the appearance controls at the end.
+- Generous responsive space above the whole footer separates its marquee from page content; short pages still keep the footer at the bottom of the viewport.
 - The footer fills the screen width with side padding. Docs, Product, Components, Examples, Themes, and Connect follow as six equal columns, becoming two rows of three at 900px and three rows of two at 420px.
 - Components, Examples, and Themes each list their first five entries, then a "See all components…", "See all examples…", or "See all themes…" link.
 - Connect links to GitHub, LinkedIn, and Twitter in new tabs.
@@ -85,7 +86,7 @@
 
 ## Pages
 
-- **Homepage** (`/`) opens with the Hero on the grid background (a centered, upright "see it in action" link with a straight down arrow that bobs on hover scrolls to the example below): the headline on the left, the introduction, joined actions, and "Works with" with the agent logos centered under the actions on the right, and a live Trading terminal with an always-on loupe.
+- **Homepage** (`/`) opens with the Hero on the grid background (a centered, upright "see it in action" link in the small monospace eyebrow style, with a straight down arrow that bobs on hover and scrolls to the example below): the headline on the left, the introduction, joined actions, and "Works with" with the agent logos centered under the actions on the right, and a live Trading terminal with an always-on loupe.
 - Two feature blocks (dots, then plain) alternate copy and app screenshots that bleed off the screen edge and fade toward it.
 - The design editor screenshot uses its dark theme in both website appearances.
 - A Components section (lighter, hidden for now in a comment in `index.astro`) with a "Browse components ↗" link shows build-time stats: built components, published themes, color tokens in the theme catalog, and test cases counted across the repository's test files (`src/utils/repoStats.ts`).
@@ -93,9 +94,9 @@
 - **Website components** (`/components/`) shows working previews of Astro components used by the website, including every section background, button variant, and size, the wordmark, marketing sections with each FeatureBlock layout and Showcase tilt, bleed, and fade option, the newer marketing blocks, shared typography, and docs controls.
 - Open it by direct URL.
 - The site omits it from navigation and the sitemap and asks search engines to skip indexing it.
-- **Contact** (`/contact/`) is the contact page.
+- **Contact** (`/contact/`) centers its heading, body, and email action in a narrow column with generous responsive padding above and below.
 - **Pricing** (`/pricing/`) uses the standard wide content sections for its centered heading, Open source, Pro, and Enterprise tiers, shared features, featured call to action for hands-on design support from Density's creator, FAQ, and closing call to action (Join the waitlist, See examples). The FAQ and call-to-action copy keep narrower reading widths.
-- Open source comes first, then Pro and Enterprise. The tier cards use three columns on large screens, two on intermediate screens, and stack on mobile. Each card presents its name and description above its price and action; buttons align across each desktop row.
+- Open source comes first, then Pro and Enterprise. All three tier cards share one row from tablet widths and stack individually on small screens. Each card presents its name and description above its price and action; buttons align across each desktop row.
 - Open source is Free and links to installation docs through "Install now". Pro is $199/year per seat, with 199 larger than the currency and billing text and the dollar sign aligned at the top, and links to Contact through "Get Pro".
 - Open source permits non-commercial, open source projects; Pro includes a commercial license and uses the primary action style.
 - Enterprise is for larger teams who need custom implementations and/or 10+ seats. It shows "Custom" in the same large price style as "Free" and links to Contact through a secondary "Contact" button.
@@ -105,12 +106,12 @@
 - The FAQ is built with `FaqAccordion` (`src/components/website/FaqAccordion.tsx`), a marketing-styled accordion built directly on `@base-ui/react` rather than the `density-ui/react` package's dense-UI `Accordion`.
 - **Examples** (`/examples/`) lists compact IDE, trading terminal, AI chat, metrics dashboard, and Kanban board patterns.
 - The index uses large application demos without debug or light/dark toggles.
-- **Themes** (`/themes/`) opens on Density Modern light.
+- **Themes** (`/themes/`) opens directly on the theme picker and example preview, without a large page heading, in Density Modern light.
 - The theme list shows dark themes, then light themes, as one unlabeled list of pill-shaped options with no gaps; an option shows a background and border only when selected or hovered.
 - The theme picker sits beside the preview on wide screens and scrolls horizontally above it on mobile.
 - The footer opens the gallery with the linked theme selected.
 - Previous theme URLs redirect to the gallery and preserve their chosen example.
-- **Documentation** (`/docs/`) has Introduction, Tools, Components, and Advanced navigation, including a mobile current-page button that opens a side drawer with the same sidebar content (no filter; search lives in the site header) and a Cmd/Ctrl-K title-and-summary search palette from the shared header.
+- **Documentation** (`/docs/`) has Welcome, Tools, Components, and Advanced navigation, including a mobile current-page button that opens a side drawer with the same sidebar content (no filter; search lives in the site header) and a Cmd/Ctrl-K title-and-summary search palette from the shared header.
 - Docs pages use link cards with optional embedded media, subtitles, body text, and icons for component previews and introduction links; previous/next navigation uses compact chevron links.
 - **Introduction** (`/docs/`) is a short documentation landing page with links to What's in the box, Key concepts, Installation, and Configuration, in that order.
 - **What's in the box** (`/docs/introduction/whats-in-the-box/`) explains the component library, AI tooling, advanced Density core, and full app examples, with a link to the examples gallery and an embedded Trading terminal.
@@ -129,16 +130,17 @@
 - An explicit draft default retains its marked name without becoming a selectable choice.
 - Documentation previews start in Modern dark unless they supply an explicit palette.
 - Each preview keeps its selection independently.
-- **Advanced** (`/docs/advanced/`, Beta) shows how to build custom components with the attribute API and documents Density CSS attributes for color, depth, border, radius, shadow, emphasis, size, typography, clickable and typable field states, and contextual reveal behavior.
-- **Components** (`/docs/components/`) lists built components alphabetically by display name, with compact, non-interactive previews that fit on mobile.
+- **Core CSS** (`/docs/advanced/`, Beta) shows how to build custom components with the attribute API and documents Density CSS attributes for color, depth, border, radius, shadow, emphasis, size, typography, clickable and typable field states, and contextual reveal behavior.
+- **All components** (`/docs/components/`) lists built components alphabetically by display name, with compact, non-interactive previews that fit on mobile.
 - The component index supplies membership, names, categories, aliases, and routes for the public catalog, as well as membership and names for the internal preview.
 - Component docs provide card descriptions.
 - The catalog uses the table-of-contents space for three cards per row on wide desktop screens.
-- **Tools** (`/docs/tools/`) lists [Agents.md](/docs/tools/agents/), [Code review](/docs/tools/code-review/), [Coverage](/docs/tools/coverage/), [Linting](/docs/tools/code-checks/), [llms.txt](/docs/tools/llms-txt/), [MCP server](/docs/tools/mcp-server/), [Skills](/docs/tools/agent-skills/), and [Visual debug mode](/docs/tools/debugger/) in alphabetical order.
+- The **Tools** navigation category lists [Agents.md](/docs/tools/agents/), [Code review](/docs/tools/code-review/), [Coverage](/docs/tools/coverage/), [Linting](/docs/tools/code-checks/), [llms.txt](/docs/tools/llms-txt/), [MCP server](/docs/tools/mcp-server/), [Skills](/docs/tools/agent-skills/), and [Visual debug mode](/docs/tools/debugger/) in alphabetical order.
 - Coverage and MCP server titles and navigation entries carry a coming soon badge.
 - **Agents.md** and **Code review** provide copyable instructions for using the Density skill during UI edits and running its QA flow during review.
 - **Skills** (`/docs/tools/agent-skills/`) documents direct installation from GitHub and the bundled copy.
-- Installation and Skills show a shared neutral private-beta alert below the page title, with a link to Contact.
+- Every docs page shows a shared pill-shaped private-alpha notice below its category and page heading, before the body, with a subtle alert icon; the whole notice links to Contact.
+- The notice and optional hero eyebrow share the website Alert background, pill radius, and border; the notice keeps body typography.
 
 ## Examples and previews
 
@@ -199,9 +201,9 @@
 - The Other common props table links to component docs for rounding, spacing, borders, orientation, and start and end content.
 - What's in the box keeps the component example, mixed component group, and custom CSS composition example, and embeds the responsive Trading terminal with debug and theme controls.
 - Full app examples live in the sibling `examples` package and are imported by the site.
-- The homepage, examples index, and More examples lists use the same responsive spacing between cards.
-- The examples index shows up to two cards per row and stacks them on narrow screens.
-- Set `EXAMPLES_PER_ROW` in `src/pages/examples.astro` to `3` to fit an extra card on wide screens.
+- The examples index and More examples lists share one example per row: a preview on the left and the name, description, and available comparison products in a right column occupying about 40% of the row.
+- Each row has a top border, aligns its copy with the preview top, and uses the shared monospace eyebrow style for comparison products.
+- Rows stack preview above copy on narrow screens and share responsive spacing. The homepage keeps its compact linked example cells.
 
 - `www` is the public documentation surface.
 - For an internal, exhaustive preview while changing `density-ui/react`, run `pnpm --dir previews/components dev` from the root; its Vite source is isolated in `previews/components/`.
@@ -227,10 +229,10 @@
 - On example detail pages, the toolbar, interactive app, and caption sit directly on the page background, with no surface or borders around them.
 - The title, example, and More examples sections have no borders.
 - Spacing around the headings sits within their sections, and content aligns through all three sections.
-- Full-app example cards round the preview and place the title below it on the page background.
-- Hovering anywhere on the card lifts the title slightly and reveals the dark Preview overlay in both website modes.
-- The overlay also appears when its link receives keyboard focus.
-- With reduced motion enabled, the overlay appears instantly and the title stays in place.
+- Full-app example rows place square previews and copy directly on the page background.
+- Hovering or focusing anywhere in a row reveals the dark Preview overlay in both website modes.
+- Preview and title links open the example detail page; preview apps stay inert.
+- With reduced motion enabled, the overlay appears instantly.
 - Component docs use a full-width, generously padded neutral `data-dn-depth="0"` surface without an extra layout surface around each component.
 - The component catalog uses the same surface in a compact centered layout.
 - Non-doc previews opt out with `showSurface={false}`.
@@ -267,7 +269,7 @@
 - Individual example pages have a primary “Copy code” link with a copy icon in the toolbar.
 - It currently opens Contact.
 - Individual example pages show comparable product names as plain text below the caption, prefixed with “Compare to:”.
-- The names come from the shared example descriptions and render in the initial HTML; cards omit this line.
+- The names come from the shared example descriptions and render in the initial HTML on detail pages and example list rows. Examples without comparison products omit this line.
 - The Planting console detail page identifies its generated stills and credits the rear camera photo with source and license links.
 - The Mars rover detail page credits its five archived images and links to their sources.
 - Component docs examples keep their natural size.
@@ -343,9 +345,13 @@
 - The docs use an Astro content collection in `src/content/docs`.
 - The website build generates `dist/llms.txt` and a Markdown reference beside each published component page.
 - From the repo root, run `pnpm --dir www build`, then `pnpm --dir www exec astro preview` and open `/llms.txt` on the preview server.
-- Docs pages render through a catch-all route with a persistent side nav for Introduction, Tools, Components, Advanced, and their child pages.
+- Docs pages render through a catch-all route with plain category headings styled as eyebrows for Welcome, Tools, Components, and Advanced.
+- Introduction is the first Welcome child, All components is the first Components child, and Core CSS is the Advanced child. Their existing URLs stay unchanged.
+- Tools has no index page; its former URL redirects to Skills.
+- The shared docs and blog table of contents shows section links without a visible Contents label.
 - Former Foundations URLs redirect to Key concepts and its Size, Color, and Visual emphasis sections using static HTML redirects.
 - Docs may mark an entry as `comingSoon` to show a compact "Soon" badge in navigation and the full "Coming soon" badge beside a docs-page title.
+- Page headings and sidebar links reuse the same status badge, with body typography and normal letter spacing independent of surrounding headings.
 - Desktop docs nav stays sticky with the page content, and the docs layout drops secondary table-of-contents navigation before the main content gets squeezed on narrower screens.
 - The docs sidebar and mobile drawer lists have no extra padding above or below their links.
 - The shared header search uses the same built navigation entries with their content-collection titles, descriptions, URLs, sections, and optional component-index aliases; aliases affect matching only, so results continue to display their documentation title and summary.
@@ -364,6 +370,7 @@
 ## Blog
 
 - The blog index and posts use the same framed section as other public pages, with a narrower reading column inside.
+- The blog index centers its images, copy, and heading in a column capped at 720px, with responsive side gutters.
 - Blog posts are Astro content-collection MDX entries.
 - Their table of contents is visible on desktop and hidden on mobile.
 - Set `draft: true` to keep a post out of the index and generated post pages.
@@ -399,6 +406,7 @@ Keep the React SSR guardrails in `astro.config.mjs`:
 - Website headings and body text use the Inter and system font stack through separate tokens.
 - Only the logo uses locally hosted [DINish v4.007](https://github.com/playbeing/dinish/releases/tag/v4.007).
 - Article typography uses native CSS `@scope`, ending at shared preview boundaries.
+- Inline docs and blog text links inherit the surrounding color with dotted underlines and use primary text color on hover or keyboard focus; keyboard focus also keeps a visible outline.
 - Browsers must support `@scope`; there is no legacy fallback.
 
 Visual inspiration:

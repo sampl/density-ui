@@ -87,6 +87,23 @@ const { variant, docs } = Astro.props;
       color: var(--text);
     }
 
+    /* Plain article links keep their text context; UI links own their styling. */
+    :is(p, li, td, th) a[href]:not([class]) {
+      color: inherit;
+      text-decoration: underline dotted;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    :is(p, li, td, th) a[href]:not([class]):is(:hover, :focus-visible) {
+      color: var(--text);
+    }
+
+    :is(p, li, td, th) a[href]:not([class]):focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
     strong {
       color: var(--text);
       font-weight: 500;

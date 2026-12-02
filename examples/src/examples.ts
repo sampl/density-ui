@@ -116,7 +116,7 @@ export const allExamples: readonly Example[] = [
       "An internal handbook with nested page navigation and an onboarding guide.",
     explanation:
       "This example pairs a compact wiki tree and page toolbar with a focused reading area for long-form documentation.",
-    comparators: ["Notion", "Confluence"],
+    comparators: ["Notion", "Confluence", "Obsidian"],
     component: CompanyWikiExample,
   },
   {
@@ -237,6 +237,7 @@ export const allExamples: readonly Example[] = [
       "A dense engineering board with project navigation, issue cards, and workflow totals.",
     explanation:
       "This example uses layered Density views for four workflow columns and their cards, with project context, priorities, assignees, and story points visible at a glance.",
+    comparators: ["Jira", "Trello", "Linear"],
     component: KanbanBoardExample,
   },
   {
@@ -258,6 +259,7 @@ export const allExamples: readonly Example[] = [
       "A wide in-cab precision planting display with field guidance and row health.",
     explanation:
       "A tractor operator console pairs a field map with an auto steer toggle, sample planting readings, and a blocked-row alert. The demo works offline.",
+    comparators: ["John Deere Operations Center"],
     component: AgriculturePlantingExample,
   },
   {
@@ -268,6 +270,7 @@ export const allExamples: readonly Example[] = [
       "A scientific driving console with rover cameras, route planning, telemetry, and robotic arm controls.",
     explanation:
       "A static rover scene pairs offline Mars imagery with planned collection stops, mapping overlays, simultaneous drive and robotic arm controls, and fixed power and communication readings.",
+    comparators: ["NASA", "Tesla ERP"],
     component: MarsRoverExample,
   },
   {
@@ -304,6 +307,8 @@ export const allExamples: readonly Example[] = [
       "Firefox",
       "Opera",
       "Microsoft Edge",
+      "Dia",
+      "Arc",
     ],
     component: WebBrowserExample,
   },
@@ -315,6 +320,11 @@ export const allExamples: readonly Example[] = [
       "A fictional presidential election dashboard with state results and a path to 270 electoral votes.",
     explanation:
       "An election-night snapshot keeps forecast odds, reported vote leads, and called electoral votes distinct, with a state map, polls, and recent election news.",
+    comparators: [
+      "The New York Times",
+      "CNN Magic Wall",
+      "The Wall Street Journal",
+    ],
     component: ElectionNightExample,
   },
   {
@@ -336,7 +346,7 @@ export const allExamples: readonly Example[] = [
       "A document workspace with a formatting toolbar, annotations, and a paged brief.",
     explanation:
       "A visual document editor pairs a compact formatting toolbar with a long-form project brief and document annotations. Formatting, editing, and collaboration controls remain illustrative.",
-    comparators: ["Google Docs", "Microsoft Word"],
+    comparators: ["Google Docs", "Microsoft Word", "Mac Pages"],
     component: DocumentEditorExample,
   },
   {
@@ -347,7 +357,12 @@ export const allExamples: readonly Example[] = [
       "A workspace for browsing nested folders, finding files, and inspecting details.",
     explanation:
       "An interactive file table combines expandable folders, sibling sorting, recursive search, and a file details panel with familiar desktop and shared-drive navigation.",
-    comparators: ["Finder", "Google Drive"],
+    comparators: [
+      "Mac Finder",
+      "Google Drive",
+      "Dropbox",
+      "Windows File Explorer",
+    ],
     component: FileBrowserExample,
   },
 ];

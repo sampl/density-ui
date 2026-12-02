@@ -13,7 +13,7 @@ const { label = "Try Me", targetId } = Astro.props;
   href={targetId ? `#${targetId}` : undefined}
   data-try-me-target={targetId}
 >
-  <span>{label}</span>
+  <span class="www-eyebrow">{label}</span>
   <svg
     aria-hidden="true"
     width="12"
@@ -51,9 +51,11 @@ const { label = "Try Me", targetId } = Astro.props;
     margin-inline: auto;
     color: var(--muted);
     cursor: pointer;
-    font-size: calc(var(--text-size-body) * 0.6);
-    font-weight: 500;
     text-decoration: none;
+  }
+
+  .try-me-arrow span {
+    color: inherit;
   }
 
   .try-me-arrow:hover,

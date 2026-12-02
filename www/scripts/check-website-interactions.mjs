@@ -34,7 +34,7 @@ const [
   homepage,
   pagination,
   paginationLink,
-  toolsIndex,
+  astroConfig,
   agents,
   agentSkills,
   debuggerPage,
@@ -62,7 +62,7 @@ const [
   readPackageFile("src/pages/index.astro"),
   readPackageFile("src/components/docs/DocsPagination.astro"),
   readPackageFile("src/components/docs/DocsPaginationLink.astro"),
-  readPackageFile("src/content/docs/tools/index.mdx"),
+  readPackageFile("astro.config.mjs"),
   readPackageFile("src/content/docs/tools/agents.mdx"),
   readPackageFile("src/content/docs/tools/agent-skills.mdx"),
   readPackageFile("src/content/docs/tools/debugger.mdx"),
@@ -181,8 +181,8 @@ expectNoMatch(
 );
 expectMatch(
   docsSidebar,
-  /group\.topLevel\.data\.beta[\s\S]*ComingSoonBadge label="Beta"/,
-  "desktop docs navigation marks the advanced group as beta",
+  /doc\.data\.beta[\s\S]*ComingSoonBadge label="Beta"/,
+  "desktop docs navigation marks the Core CSS child as beta",
 );
 expectMatch(
   docsLayout,
@@ -249,7 +249,7 @@ expectMatch(
 );
 expectMatch(
   docsContent,
-  /entry\.data\.comingSoon[\s\S]*"Coming soon"[\s\S]*entry\.data\.beta[\s\S]*"Beta"[\s\S]*<h1 class="docs-page-title">[\s\S]*entry\.data\.title[\s\S]*<ComingSoonBadge label=\{pageStatusLabel\} \/>/,
+  /entry\.data\.comingSoon[\s\S]*"Coming soon"[\s\S]*entry\.data\.beta[\s\S]*"Beta"[\s\S]*<DocsPageHeading class="docs-page-title">[\s\S]*entry\.data\.title[\s\S]*<ComingSoonBadge label=\{pageStatusLabel\} \/>/,
   "status-marked docs render their standard title and badge from frontmatter",
 );
 expectMatch(
@@ -269,8 +269,8 @@ expectMatch(
 );
 expectMatch(
   docsSidebar,
-  /Settings2[\s\S]*advanced: Settings2/,
-  "advanced docs navigation uses the settings-2 icon",
+  /<h2 class="side-nav-section-label www-eyebrow">\{group\.label\}<\/h2>/,
+  "docs categories use plain eyebrow headings",
 );
 expectNoMatch(
   docsSidebar,
@@ -348,32 +348,19 @@ expectMatch(
   "Linting documents the public Density CSS and Base UI lint plugins",
 );
 
-for (const route of [
-  "/docs/tools/agents/",
-  "/docs/tools/agent-skills/",
-  "/docs/tools/debugger/",
-  "/docs/tools/code-checks/",
-  "/docs/tools/code-review/",
-  "/docs/tools/coverage/",
-  "/docs/tools/mcp-server/",
-]) {
-  expectMatch(
-    toolsIndex,
-    new RegExp(`href="${route}"`),
-    `tools index links to ${route}`,
-  );
-}
-
-expectNoMatch(
-  toolsIndex,
-  /\/docs\/tools\/tests\//,
-  "Tools omits the Tests link",
+expectMatch(
+  astroConfig,
+  /"\/docs\/tools\/": "\/docs\/tools\/agent-skills\/"/,
+  "the removed Tools index redirects to Skills",
 );
 const toolDocFileNames = await readdir(
   new URL("src/content/docs/tools/", packageDirectoryUrl),
 );
-if (toolDocFileNames.includes("tests.mdx")) {
+if (
+  toolDocFileNames.includes("tests.mdx") ||
+  toolDocFileNames.includes("index.mdx")
+) {
   throw new Error(
-    "Website interaction contract failed: Tools omits the Tests page",
+    "Website interaction contract failed: Tools omits the Tests and empty index pages",
   );
 }
