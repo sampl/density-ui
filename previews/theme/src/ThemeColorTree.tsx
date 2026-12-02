@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Text, Tree, type TreeItem } from "density-ui/react";
+import { Badge, Text, Tree, type TreeItem } from "density-ui/react";
 import {
   densityGeneratedThemeVariables,
   densityThemeVariables,
@@ -90,13 +90,14 @@ export function ThemeColorTree({
         const value =
           values[color.name] ||
           (stripeUsesFallback && source ? values[source] : undefined);
+        const isDefault = !generated && (usesFallback || stripeUsesFallback);
+        const isOverride =
+          !generated && !!source && !!omittedOverrides && !isDefault;
         const relation = generated
           ? "Generated from"
           : !omittedOverrides
             ? "Override status unknown · defaults to"
-            : usesFallback || stripeUsesFallback
-              ? "Defaults to"
-              : "Overridden · defaults to";
+            : "Defaults to";
 
         return {
           id: color.name,
@@ -115,10 +116,17 @@ export function ThemeColorTree({
               </span>
               <span className="theme-color-details">
                 <code>{color.name}</code>
-                <span className="theme-color-value">
-                  {value || "Unresolved"}
-                </span>
-                {source && (
+                {!isDefault && (
+                  <span className="theme-color-value">
+                    {value || "Unresolved"}
+                    {isOverride && (
+                      <Badge size="2xs" emphasis="secondary">
+                        override
+                      </Badge>
+                    )}
+                  </span>
+                )}
+                {source && !isOverride && (
                   <span className="theme-color-relationship">
                     {relation}{" "}
                     <a

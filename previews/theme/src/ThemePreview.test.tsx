@@ -401,8 +401,14 @@ describe("Theme preview", () => {
       />,
     );
     expect(screen.getByText("Defaults to")).toBeTruthy();
+    expect(screen.queryByText("#e00")).toBeNull();
+    expect(screen.queryByText("override", { exact: true })).toBeNull();
+    expect(screen.getByRole("link", { name: "red" })).toBeTruthy();
     rerender(<ThemeColorTree {...props} omittedOverrides={[]} />);
-    expect(screen.getByText("Overridden · defaults to")).toBeTruthy();
+    const value = screen.getByText("#e00");
+    expect(within(value).getByText("override", { exact: true })).toBeTruthy();
+    expect(screen.queryByText("Defaults to")).toBeNull();
+    expect(screen.queryByRole("link", { name: "red" })).toBeNull();
     rerender(<ThemeColorTree {...props} />);
     expect(
       screen.getByText("Override status unknown · defaults to"),
