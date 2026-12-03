@@ -1,3 +1,4 @@
+import { readStylesForJsdom } from "../../test/readStyles";
 import { render, screen } from "@testing-library/react";
 import { createRef, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -74,7 +75,7 @@ describe("Text", () => {
       "src/core/styles/internal.css",
       "src/react/components/Text/Text.css",
     ]
-      .map((file) => readFileSync(file, "utf8"))
+      .map(readStylesForJsdom)
       .join("\n");
     document.head.append(styles);
 
@@ -268,7 +269,7 @@ it("highlights ordinary text and titles inside scroll surfaces only in debug mod
     "src/react/components/ScrollArea/ScrollArea.css",
     "src/react/components/Text/Text.css",
   ]
-    .map((file) => readFileSync(file, "utf8"))
+    .map(readStylesForJsdom)
     .join("\n");
   document.head.append(styles);
   try {

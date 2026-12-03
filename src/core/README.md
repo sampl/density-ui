@@ -30,6 +30,15 @@
 - Hidden targets that collapse release their space when the fade finishes.
 - Keyboard focus reveals content immediately, and reduced motion uses instant changes.
 
+- Debug mode adds CSS-only hover labels listing each element's own known Density attributes inline as suffix=value, without the data-dn- prefix or quotes; empty markers show suffix=.
+- Labels use hot pink, 8px browser monospace text over the local theme’s depth-zero background at 80% opacity, without a border or padding.
+- Labels prefer the space above each element with a small gap, try below when needed, and flip horizontally near viewport edges. If no placement fits, the browser retains the preferred position.
+- Only the deepest hovered eligible element shows a label; excluded native fields and media leave the nearest eligible wrapper label visible.
+- Labels use CSS anchor positioning and require browser support for anchor names, scopes, and anchored fixed positioning. Existing debug highlights remain available without it.
+- Native form fields, replaced media, void elements, SVG, and MathML cannot host these labels; inspect a surrounding eligible element instead.
+- Inspection preserves layout, pointer interactions, and built-in component decoration. Transformed ancestors and stacking contexts can still constrain labels; custom consumer pseudo-elements may conflict.
+- CSS cannot enumerate arbitrary attribute names. The explicit supported list covers library attributes and is checked against production source when new attributes are introduced.
+
 ## TODO
 
 ### Later

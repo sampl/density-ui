@@ -1,3 +1,4 @@
+import { readStylesForJsdom } from "../../test/readStyles";
 import { render, screen, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -240,7 +241,7 @@ describe("Breadcrumb", () => {
         "src/react/components/Breadcrumb/Breadcrumb.css",
         "src/core/styles/debug.css",
       ]
-        .map((file) => readFileSync(file, "utf8"))
+        .map(readStylesForJsdom)
         .join("\n");
       document.head.append(style);
 

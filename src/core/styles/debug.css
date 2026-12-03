@@ -53,3 +53,783 @@
 ) {
   stroke: var(--dn-color-debug) !important;
 }
+
+/* Anchor positioning keeps inspection from changing positioned layouts. */
+@supports (anchor-name: --dn-debug-target) and (anchor-scope: --dn-debug-target)
+  and (position-anchor: --dn-debug-target) and (position-area: top span-right)
+  and (position-try-fallbacks: flip-block) {
+  :where([data-dn-debug-mode], [data-dn-debug-mode] *):is(
+      [data-dn-active],
+      [data-dn-align],
+      [data-dn-appearance],
+      [data-dn-author],
+      [data-dn-avatar-ring],
+      [data-dn-border],
+      [data-dn-button-square],
+      [data-dn-chart-color],
+      [data-dn-chart-mark],
+      [data-dn-chart-slice],
+      [data-dn-chart-spark],
+      [data-dn-choice-card],
+      [data-dn-choice-has-subtitle],
+      [data-dn-choice-has-title],
+      [data-dn-clickable],
+      [data-dn-color],
+      [data-dn-debug-mode],
+      [data-dn-depth],
+      [data-dn-dismissable],
+      [data-dn-dividers],
+      [data-dn-emphasis],
+      [data-dn-empty],
+      [data-dn-fade-direction],
+      [data-dn-field-control-align],
+      [data-dn-field-hint-placement],
+      [data-dn-field-orientation],
+      [data-dn-flex],
+      [data-dn-font-family],
+      [data-dn-gap],
+      [data-dn-hierarchy],
+      [data-dn-icon],
+      [data-dn-icon-only],
+      [data-dn-indicator-style],
+      [data-dn-justify],
+      [data-dn-layout],
+      [data-dn-legend-color],
+      [data-dn-legend-orientation],
+      [data-dn-mac-traffic-light],
+      [data-dn-mac-traffic-light-variant],
+      [data-dn-mac-traffic-lights-variant],
+      [data-dn-map-marker-label-position],
+      [data-dn-meter-amount],
+      [data-dn-meter-fill],
+      [data-dn-meter-orientation],
+      [data-dn-meter-segmented],
+      [data-dn-meter-separated],
+      [data-dn-meter-track],
+      [data-dn-navigation-variant],
+      [data-dn-orientation],
+      [data-dn-padding],
+      [data-dn-pagination-style],
+      [data-dn-pulse],
+      [data-dn-radius],
+      [data-dn-resize-rail-orientation],
+      [data-dn-reveal],
+      [data-dn-reveal-layout],
+      [data-dn-reveal-target],
+      [data-dn-row-action],
+      [data-dn-row-hover],
+      [data-dn-row-interactive],
+      [data-dn-semantic-surface],
+      [data-dn-separator-gap],
+      [data-dn-shadow],
+      [data-dn-show-indicator],
+      [data-dn-size],
+      [data-dn-stat-value-group],
+      [data-dn-table-scroll],
+      [data-dn-tabs-equal-width],
+      [data-dn-tabs-label-title],
+      [data-dn-tabs-style],
+      [data-dn-text-title],
+      [data-dn-text-wrap],
+      [data-dn-theme],
+      [data-dn-title-pair],
+      [data-dn-title-pair-subtitle],
+      [data-dn-title-pair-title],
+      [data-dn-toggle-square],
+      [data-dn-tree-row],
+      [data-dn-typable],
+      [data-dn-view-align-content],
+      [data-dn-view-grid-columns],
+      [data-dn-view-grid-rows],
+      [data-dn-view-height],
+      [data-dn-view-justify-items],
+      [data-dn-view-overflow],
+      [data-dn-view-overflow-x],
+      [data-dn-view-overflow-y],
+      [data-dn-window-action],
+      [data-dn-window-maximized],
+      [data-dn-window-os-controls],
+      [data-dn-wrap],
+      [data-dn-zebra]
+    ):not(
+      input,
+      textarea,
+      select,
+      img,
+      video,
+      audio,
+      canvas,
+      iframe,
+      object,
+      embed,
+      area,
+      base,
+      br,
+      col,
+      hr,
+      link,
+      meta,
+      param,
+      source,
+      track,
+      wbr,
+      svg,
+      svg *,
+      math,
+      math *,
+      script,
+      style,
+      template
+    ) {
+    /* Each target describes itself; ancestor fragments must not leak inward. */
+    --dn-debug-attribute-active: "";
+    --dn-debug-attribute-align: "";
+    --dn-debug-attribute-appearance: "";
+    --dn-debug-attribute-author: "";
+    --dn-debug-attribute-avatar-ring: "";
+    --dn-debug-attribute-border: "";
+    --dn-debug-attribute-button-square: "";
+    --dn-debug-attribute-chart-color: "";
+    --dn-debug-attribute-chart-mark: "";
+    --dn-debug-attribute-chart-slice: "";
+    --dn-debug-attribute-chart-spark: "";
+    --dn-debug-attribute-choice-card: "";
+    --dn-debug-attribute-choice-has-subtitle: "";
+    --dn-debug-attribute-choice-has-title: "";
+    --dn-debug-attribute-clickable: "";
+    --dn-debug-attribute-color: "";
+    --dn-debug-attribute-debug-mode: "";
+    --dn-debug-attribute-depth: "";
+    --dn-debug-attribute-dismissable: "";
+    --dn-debug-attribute-dividers: "";
+    --dn-debug-attribute-emphasis: "";
+    --dn-debug-attribute-empty: "";
+    --dn-debug-attribute-fade-direction: "";
+    --dn-debug-attribute-field-control-align: "";
+    --dn-debug-attribute-field-hint-placement: "";
+    --dn-debug-attribute-field-orientation: "";
+    --dn-debug-attribute-flex: "";
+    --dn-debug-attribute-font-family: "";
+    --dn-debug-attribute-gap: "";
+    --dn-debug-attribute-hierarchy: "";
+    --dn-debug-attribute-icon: "";
+    --dn-debug-attribute-icon-only: "";
+    --dn-debug-attribute-indicator-style: "";
+    --dn-debug-attribute-justify: "";
+    --dn-debug-attribute-layout: "";
+    --dn-debug-attribute-legend-color: "";
+    --dn-debug-attribute-legend-orientation: "";
+    --dn-debug-attribute-mac-traffic-light: "";
+    --dn-debug-attribute-mac-traffic-light-variant: "";
+    --dn-debug-attribute-mac-traffic-lights-variant: "";
+    --dn-debug-attribute-map-marker-label-position: "";
+    --dn-debug-attribute-meter-amount: "";
+    --dn-debug-attribute-meter-fill: "";
+    --dn-debug-attribute-meter-orientation: "";
+    --dn-debug-attribute-meter-segmented: "";
+    --dn-debug-attribute-meter-separated: "";
+    --dn-debug-attribute-meter-track: "";
+    --dn-debug-attribute-navigation-variant: "";
+    --dn-debug-attribute-orientation: "";
+    --dn-debug-attribute-padding: "";
+    --dn-debug-attribute-pagination-style: "";
+    --dn-debug-attribute-pulse: "";
+    --dn-debug-attribute-radius: "";
+    --dn-debug-attribute-resize-rail-orientation: "";
+    --dn-debug-attribute-reveal: "";
+    --dn-debug-attribute-reveal-layout: "";
+    --dn-debug-attribute-reveal-target: "";
+    --dn-debug-attribute-row-action: "";
+    --dn-debug-attribute-row-hover: "";
+    --dn-debug-attribute-row-interactive: "";
+    --dn-debug-attribute-semantic-surface: "";
+    --dn-debug-attribute-separator-gap: "";
+    --dn-debug-attribute-shadow: "";
+    --dn-debug-attribute-show-indicator: "";
+    --dn-debug-attribute-size: "";
+    --dn-debug-attribute-stat-value-group: "";
+    --dn-debug-attribute-table-scroll: "";
+    --dn-debug-attribute-tabs-equal-width: "";
+    --dn-debug-attribute-tabs-label-title: "";
+    --dn-debug-attribute-tabs-style: "";
+    --dn-debug-attribute-text-title: "";
+    --dn-debug-attribute-text-wrap: "";
+    --dn-debug-attribute-theme: "";
+    --dn-debug-attribute-title-pair: "";
+    --dn-debug-attribute-title-pair-subtitle: "";
+    --dn-debug-attribute-title-pair-title: "";
+    --dn-debug-attribute-toggle-square: "";
+    --dn-debug-attribute-tree-row: "";
+    --dn-debug-attribute-typable: "";
+    --dn-debug-attribute-view-align-content: "";
+    --dn-debug-attribute-view-grid-columns: "";
+    --dn-debug-attribute-view-grid-rows: "";
+    --dn-debug-attribute-view-height: "";
+    --dn-debug-attribute-view-justify-items: "";
+    --dn-debug-attribute-view-overflow: "";
+    --dn-debug-attribute-view-overflow-x: "";
+    --dn-debug-attribute-view-overflow-y: "";
+    --dn-debug-attribute-window-action: "";
+    --dn-debug-attribute-window-maximized: "";
+    --dn-debug-attribute-window-os-controls: "";
+    --dn-debug-attribute-wrap: "";
+    --dn-debug-attribute-zebra: "";
+
+    /* Reuse eligibility so native fields do not hide their wrapper's label. */
+    &:hover:not(:has(&:hover)) {
+      anchor-name: --dn-debug-target;
+      anchor-scope: --dn-debug-target;
+
+      /* Preserve connectors, meter separators, and selection rings. */
+      &:not(
+          .dn-base-ui-timeline-item,
+          .dn-base-ui-meter-fill,
+          .dn-base-ui-command-group
+        )::before,
+      &:is(
+          .dn-base-ui-timeline-item,
+          .dn-base-ui-meter-fill,
+          .dn-base-ui-command-group
+        )::after {
+        all: initial;
+        position: fixed;
+        position-anchor: --dn-debug-target;
+        position-area: top span-right;
+        position-try-fallbacks:
+          flip-block,
+          flip-inline,
+          flip-block flip-inline;
+        margin-block: 2px;
+        z-index: 2147483647;
+        display: block;
+        box-sizing: border-box;
+        width: max-content;
+        max-width: min(32rem, 90vw);
+        background: color-mix(
+          in srgb,
+          var(--dn-color-depth-0) 80%,
+          transparent
+        );
+        /* stylelint-disable-next-line density/no-rogue-tokens -- Fixed diagnostic text intentionally ignores theme styling. */
+        color: hotpink;
+        font-family: monospace;
+        /* stylelint-disable-next-line density/no-rogue-tokens -- Fixed diagnostic text intentionally ignores theme styling. */
+        font-size: 8px;
+        line-height: 1.4;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        direction: ltr;
+        pointer-events: none;
+        content: var(--dn-debug-attribute-active)
+          var(--dn-debug-attribute-align) var(--dn-debug-attribute-appearance)
+          var(--dn-debug-attribute-author) var(--dn-debug-attribute-avatar-ring)
+          var(--dn-debug-attribute-border)
+          var(--dn-debug-attribute-button-square)
+          var(--dn-debug-attribute-chart-color)
+          var(--dn-debug-attribute-chart-mark)
+          var(--dn-debug-attribute-chart-slice)
+          var(--dn-debug-attribute-chart-spark)
+          var(--dn-debug-attribute-choice-card)
+          var(--dn-debug-attribute-choice-has-subtitle)
+          var(--dn-debug-attribute-choice-has-title)
+          var(--dn-debug-attribute-clickable) var(--dn-debug-attribute-color)
+          var(--dn-debug-attribute-debug-mode) var(--dn-debug-attribute-depth)
+          var(--dn-debug-attribute-dismissable)
+          var(--dn-debug-attribute-dividers) var(--dn-debug-attribute-emphasis)
+          var(--dn-debug-attribute-empty)
+          var(--dn-debug-attribute-fade-direction)
+          var(--dn-debug-attribute-field-control-align)
+          var(--dn-debug-attribute-field-hint-placement)
+          var(--dn-debug-attribute-field-orientation)
+          var(--dn-debug-attribute-flex) var(--dn-debug-attribute-font-family)
+          var(--dn-debug-attribute-gap) var(--dn-debug-attribute-hierarchy)
+          var(--dn-debug-attribute-icon) var(--dn-debug-attribute-icon-only)
+          var(--dn-debug-attribute-indicator-style)
+          var(--dn-debug-attribute-justify) var(--dn-debug-attribute-layout)
+          var(--dn-debug-attribute-legend-color)
+          var(--dn-debug-attribute-legend-orientation)
+          var(--dn-debug-attribute-mac-traffic-light)
+          var(--dn-debug-attribute-mac-traffic-light-variant)
+          var(--dn-debug-attribute-mac-traffic-lights-variant)
+          var(--dn-debug-attribute-map-marker-label-position)
+          var(--dn-debug-attribute-meter-amount)
+          var(--dn-debug-attribute-meter-fill)
+          var(--dn-debug-attribute-meter-orientation)
+          var(--dn-debug-attribute-meter-segmented)
+          var(--dn-debug-attribute-meter-separated)
+          var(--dn-debug-attribute-meter-track)
+          var(--dn-debug-attribute-navigation-variant)
+          var(--dn-debug-attribute-orientation)
+          var(--dn-debug-attribute-padding)
+          var(--dn-debug-attribute-pagination-style)
+          var(--dn-debug-attribute-pulse) var(--dn-debug-attribute-radius)
+          var(--dn-debug-attribute-resize-rail-orientation)
+          var(--dn-debug-attribute-reveal)
+          var(--dn-debug-attribute-reveal-layout)
+          var(--dn-debug-attribute-reveal-target)
+          var(--dn-debug-attribute-row-action)
+          var(--dn-debug-attribute-row-hover)
+          var(--dn-debug-attribute-row-interactive)
+          var(--dn-debug-attribute-semantic-surface)
+          var(--dn-debug-attribute-separator-gap)
+          var(--dn-debug-attribute-shadow)
+          var(--dn-debug-attribute-show-indicator)
+          var(--dn-debug-attribute-size)
+          var(--dn-debug-attribute-stat-value-group)
+          var(--dn-debug-attribute-table-scroll)
+          var(--dn-debug-attribute-tabs-equal-width)
+          var(--dn-debug-attribute-tabs-label-title)
+          var(--dn-debug-attribute-tabs-style)
+          var(--dn-debug-attribute-text-title)
+          var(--dn-debug-attribute-text-wrap) var(--dn-debug-attribute-theme)
+          var(--dn-debug-attribute-title-pair)
+          var(--dn-debug-attribute-title-pair-subtitle)
+          var(--dn-debug-attribute-title-pair-title)
+          var(--dn-debug-attribute-toggle-square)
+          var(--dn-debug-attribute-tree-row) var(--dn-debug-attribute-typable)
+          var(--dn-debug-attribute-view-align-content)
+          var(--dn-debug-attribute-view-grid-columns)
+          var(--dn-debug-attribute-view-grid-rows)
+          var(--dn-debug-attribute-view-height)
+          var(--dn-debug-attribute-view-justify-items)
+          var(--dn-debug-attribute-view-overflow)
+          var(--dn-debug-attribute-view-overflow-x)
+          var(--dn-debug-attribute-view-overflow-y)
+          var(--dn-debug-attribute-window-action)
+          var(--dn-debug-attribute-window-maximized)
+          var(--dn-debug-attribute-window-os-controls)
+          var(--dn-debug-attribute-wrap) var(--dn-debug-attribute-zebra);
+      }
+    }
+
+    &:where([data-dn-active]) {
+      --dn-debug-attribute-active: "active=" attr(data-dn-active) " ";
+    }
+
+    &:where([data-dn-align]) {
+      --dn-debug-attribute-align: "align=" attr(data-dn-align) " ";
+    }
+
+    &:where([data-dn-appearance]) {
+      --dn-debug-attribute-appearance: "appearance=" attr(data-dn-appearance)
+        " ";
+    }
+
+    &:where([data-dn-author]) {
+      --dn-debug-attribute-author: "author=" attr(data-dn-author) " ";
+    }
+
+    &:where([data-dn-avatar-ring]) {
+      --dn-debug-attribute-avatar-ring: "avatar-ring=" attr(data-dn-avatar-ring)
+        " ";
+    }
+
+    &:where([data-dn-border]) {
+      --dn-debug-attribute-border: "border=" attr(data-dn-border) " ";
+    }
+
+    &:where([data-dn-button-square]) {
+      --dn-debug-attribute-button-square: "button-square="
+        attr(data-dn-button-square) " ";
+    }
+
+    &:where([data-dn-chart-color]) {
+      --dn-debug-attribute-chart-color: "chart-color=" attr(data-dn-chart-color)
+        " ";
+    }
+
+    &:where([data-dn-chart-mark]) {
+      --dn-debug-attribute-chart-mark: "chart-mark=" attr(data-dn-chart-mark)
+        " ";
+    }
+
+    &:where([data-dn-chart-slice]) {
+      --dn-debug-attribute-chart-slice: "chart-slice=" attr(data-dn-chart-slice)
+        " ";
+    }
+
+    &:where([data-dn-chart-spark]) {
+      --dn-debug-attribute-chart-spark: "chart-spark=" attr(data-dn-chart-spark)
+        " ";
+    }
+
+    &:where([data-dn-choice-card]) {
+      --dn-debug-attribute-choice-card: "choice-card=" attr(data-dn-choice-card)
+        " ";
+    }
+
+    &:where([data-dn-choice-has-subtitle]) {
+      --dn-debug-attribute-choice-has-subtitle: "choice-has-subtitle="
+        attr(data-dn-choice-has-subtitle) " ";
+    }
+
+    &:where([data-dn-choice-has-title]) {
+      --dn-debug-attribute-choice-has-title: "choice-has-title="
+        attr(data-dn-choice-has-title) " ";
+    }
+
+    &:where([data-dn-clickable]) {
+      --dn-debug-attribute-clickable: "clickable=" attr(data-dn-clickable) " ";
+    }
+
+    &:where([data-dn-color]) {
+      --dn-debug-attribute-color: "color=" attr(data-dn-color) " ";
+    }
+
+    &:where([data-dn-debug-mode]) {
+      --dn-debug-attribute-debug-mode: "debug-mode=" attr(data-dn-debug-mode)
+        " ";
+    }
+
+    &:where([data-dn-depth]) {
+      --dn-debug-attribute-depth: "depth=" attr(data-dn-depth) " ";
+    }
+
+    &:where([data-dn-dismissable]) {
+      --dn-debug-attribute-dismissable: "dismissable=" attr(data-dn-dismissable)
+        " ";
+    }
+
+    &:where([data-dn-dividers]) {
+      --dn-debug-attribute-dividers: "dividers=" attr(data-dn-dividers) " ";
+    }
+
+    &:where([data-dn-emphasis]) {
+      --dn-debug-attribute-emphasis: "emphasis=" attr(data-dn-emphasis) " ";
+    }
+
+    &:where([data-dn-empty]) {
+      --dn-debug-attribute-empty: "empty=" attr(data-dn-empty) " ";
+    }
+
+    &:where([data-dn-fade-direction]) {
+      --dn-debug-attribute-fade-direction: "fade-direction="
+        attr(data-dn-fade-direction) " ";
+    }
+
+    &:where([data-dn-field-control-align]) {
+      --dn-debug-attribute-field-control-align: "field-control-align="
+        attr(data-dn-field-control-align) " ";
+    }
+
+    &:where([data-dn-field-hint-placement]) {
+      --dn-debug-attribute-field-hint-placement: "field-hint-placement="
+        attr(data-dn-field-hint-placement) " ";
+    }
+
+    &:where([data-dn-field-orientation]) {
+      --dn-debug-attribute-field-orientation: "field-orientation="
+        attr(data-dn-field-orientation) " ";
+    }
+
+    &:where([data-dn-flex]) {
+      --dn-debug-attribute-flex: "flex=" attr(data-dn-flex) " ";
+    }
+
+    &:where([data-dn-font-family]) {
+      --dn-debug-attribute-font-family: "font-family=" attr(data-dn-font-family)
+        " ";
+    }
+
+    &:where([data-dn-gap]) {
+      --dn-debug-attribute-gap: "gap=" attr(data-dn-gap) " ";
+    }
+
+    &:where([data-dn-hierarchy]) {
+      --dn-debug-attribute-hierarchy: "hierarchy=" attr(data-dn-hierarchy) " ";
+    }
+
+    &:where([data-dn-icon]) {
+      --dn-debug-attribute-icon: "icon=" attr(data-dn-icon) " ";
+    }
+
+    &:where([data-dn-icon-only]) {
+      --dn-debug-attribute-icon-only: "icon-only=" attr(data-dn-icon-only) " ";
+    }
+
+    &:where([data-dn-indicator-style]) {
+      --dn-debug-attribute-indicator-style: "indicator-style="
+        attr(data-dn-indicator-style) " ";
+    }
+
+    &:where([data-dn-justify]) {
+      --dn-debug-attribute-justify: "justify=" attr(data-dn-justify) " ";
+    }
+
+    &:where([data-dn-layout]) {
+      --dn-debug-attribute-layout: "layout=" attr(data-dn-layout) " ";
+    }
+
+    &:where([data-dn-legend-color]) {
+      --dn-debug-attribute-legend-color: "legend-color="
+        attr(data-dn-legend-color) " ";
+    }
+
+    &:where([data-dn-legend-orientation]) {
+      --dn-debug-attribute-legend-orientation: "legend-orientation="
+        attr(data-dn-legend-orientation) " ";
+    }
+
+    &:where([data-dn-mac-traffic-light]) {
+      --dn-debug-attribute-mac-traffic-light: "mac-traffic-light="
+        attr(data-dn-mac-traffic-light) " ";
+    }
+
+    &:where([data-dn-mac-traffic-light-variant]) {
+      --dn-debug-attribute-mac-traffic-light-variant: "mac-traffic-light-variant="
+        attr(data-dn-mac-traffic-light-variant) " ";
+    }
+
+    &:where([data-dn-mac-traffic-lights-variant]) {
+      --dn-debug-attribute-mac-traffic-lights-variant: "mac-traffic-lights-variant="
+        attr(data-dn-mac-traffic-lights-variant) " ";
+    }
+
+    &:where([data-dn-map-marker-label-position]) {
+      --dn-debug-attribute-map-marker-label-position: "map-marker-label-position="
+        attr(data-dn-map-marker-label-position) " ";
+    }
+
+    &:where([data-dn-meter-amount]) {
+      --dn-debug-attribute-meter-amount: "meter-amount="
+        attr(data-dn-meter-amount) " ";
+    }
+
+    &:where([data-dn-meter-fill]) {
+      --dn-debug-attribute-meter-fill: "meter-fill=" attr(data-dn-meter-fill)
+        " ";
+    }
+
+    &:where([data-dn-meter-orientation]) {
+      --dn-debug-attribute-meter-orientation: "meter-orientation="
+        attr(data-dn-meter-orientation) " ";
+    }
+
+    &:where([data-dn-meter-segmented]) {
+      --dn-debug-attribute-meter-segmented: "meter-segmented="
+        attr(data-dn-meter-segmented) " ";
+    }
+
+    &:where([data-dn-meter-separated]) {
+      --dn-debug-attribute-meter-separated: "meter-separated="
+        attr(data-dn-meter-separated) " ";
+    }
+
+    &:where([data-dn-meter-track]) {
+      --dn-debug-attribute-meter-track: "meter-track=" attr(data-dn-meter-track)
+        " ";
+    }
+
+    &:where([data-dn-navigation-variant]) {
+      --dn-debug-attribute-navigation-variant: "navigation-variant="
+        attr(data-dn-navigation-variant) " ";
+    }
+
+    &:where([data-dn-orientation]) {
+      --dn-debug-attribute-orientation: "orientation=" attr(data-dn-orientation)
+        " ";
+    }
+
+    &:where([data-dn-padding]) {
+      --dn-debug-attribute-padding: "padding=" attr(data-dn-padding) " ";
+    }
+
+    &:where([data-dn-pagination-style]) {
+      --dn-debug-attribute-pagination-style: "pagination-style="
+        attr(data-dn-pagination-style) " ";
+    }
+
+    &:where([data-dn-pulse]) {
+      --dn-debug-attribute-pulse: "pulse=" attr(data-dn-pulse) " ";
+    }
+
+    &:where([data-dn-radius]) {
+      --dn-debug-attribute-radius: "radius=" attr(data-dn-radius) " ";
+    }
+
+    &:where([data-dn-resize-rail-orientation]) {
+      --dn-debug-attribute-resize-rail-orientation: "resize-rail-orientation="
+        attr(data-dn-resize-rail-orientation) " ";
+    }
+
+    &:where([data-dn-reveal]) {
+      --dn-debug-attribute-reveal: "reveal=" attr(data-dn-reveal) " ";
+    }
+
+    &:where([data-dn-reveal-layout]) {
+      --dn-debug-attribute-reveal-layout: "reveal-layout="
+        attr(data-dn-reveal-layout) " ";
+    }
+
+    &:where([data-dn-reveal-target]) {
+      --dn-debug-attribute-reveal-target: "reveal-target="
+        attr(data-dn-reveal-target) " ";
+    }
+
+    &:where([data-dn-row-action]) {
+      --dn-debug-attribute-row-action: "row-action=" attr(data-dn-row-action)
+        " ";
+    }
+
+    &:where([data-dn-row-hover]) {
+      --dn-debug-attribute-row-hover: "row-hover=" attr(data-dn-row-hover) " ";
+    }
+
+    &:where([data-dn-row-interactive]) {
+      --dn-debug-attribute-row-interactive: "row-interactive="
+        attr(data-dn-row-interactive) " ";
+    }
+
+    &:where([data-dn-semantic-surface]) {
+      --dn-debug-attribute-semantic-surface: "semantic-surface="
+        attr(data-dn-semantic-surface) " ";
+    }
+
+    &:where([data-dn-separator-gap]) {
+      --dn-debug-attribute-separator-gap: "separator-gap="
+        attr(data-dn-separator-gap) " ";
+    }
+
+    &:where([data-dn-shadow]) {
+      --dn-debug-attribute-shadow: "shadow=" attr(data-dn-shadow) " ";
+    }
+
+    &:where([data-dn-show-indicator]) {
+      --dn-debug-attribute-show-indicator: "show-indicator="
+        attr(data-dn-show-indicator) " ";
+    }
+
+    &:where([data-dn-size]) {
+      --dn-debug-attribute-size: "size=" attr(data-dn-size) " ";
+    }
+
+    &:where([data-dn-stat-value-group]) {
+      --dn-debug-attribute-stat-value-group: "stat-value-group="
+        attr(data-dn-stat-value-group) " ";
+    }
+
+    &:where([data-dn-table-scroll]) {
+      --dn-debug-attribute-table-scroll: "table-scroll="
+        attr(data-dn-table-scroll) " ";
+    }
+
+    &:where([data-dn-tabs-equal-width]) {
+      --dn-debug-attribute-tabs-equal-width: "tabs-equal-width="
+        attr(data-dn-tabs-equal-width) " ";
+    }
+
+    &:where([data-dn-tabs-label-title]) {
+      --dn-debug-attribute-tabs-label-title: "tabs-label-title="
+        attr(data-dn-tabs-label-title) " ";
+    }
+
+    &:where([data-dn-tabs-style]) {
+      --dn-debug-attribute-tabs-style: "tabs-style=" attr(data-dn-tabs-style)
+        " ";
+    }
+
+    &:where([data-dn-text-title]) {
+      --dn-debug-attribute-text-title: "text-title=" attr(data-dn-text-title)
+        " ";
+    }
+
+    &:where([data-dn-text-wrap]) {
+      --dn-debug-attribute-text-wrap: "text-wrap=" attr(data-dn-text-wrap) " ";
+    }
+
+    &:where([data-dn-theme]) {
+      --dn-debug-attribute-theme: "theme=" attr(data-dn-theme) " ";
+    }
+
+    &:where([data-dn-title-pair]) {
+      --dn-debug-attribute-title-pair: "title-pair=" attr(data-dn-title-pair)
+        " ";
+    }
+
+    &:where([data-dn-title-pair-subtitle]) {
+      --dn-debug-attribute-title-pair-subtitle: "title-pair-subtitle="
+        attr(data-dn-title-pair-subtitle) " ";
+    }
+
+    &:where([data-dn-title-pair-title]) {
+      --dn-debug-attribute-title-pair-title: "title-pair-title="
+        attr(data-dn-title-pair-title) " ";
+    }
+
+    &:where([data-dn-toggle-square]) {
+      --dn-debug-attribute-toggle-square: "toggle-square="
+        attr(data-dn-toggle-square) " ";
+    }
+
+    &:where([data-dn-tree-row]) {
+      --dn-debug-attribute-tree-row: "tree-row=" attr(data-dn-tree-row) " ";
+    }
+
+    &:where([data-dn-typable]) {
+      --dn-debug-attribute-typable: "typable=" attr(data-dn-typable) " ";
+    }
+
+    &:where([data-dn-view-align-content]) {
+      --dn-debug-attribute-view-align-content: "view-align-content="
+        attr(data-dn-view-align-content) " ";
+    }
+
+    &:where([data-dn-view-grid-columns]) {
+      --dn-debug-attribute-view-grid-columns: "view-grid-columns="
+        attr(data-dn-view-grid-columns) " ";
+    }
+
+    &:where([data-dn-view-grid-rows]) {
+      --dn-debug-attribute-view-grid-rows: "view-grid-rows="
+        attr(data-dn-view-grid-rows) " ";
+    }
+
+    &:where([data-dn-view-height]) {
+      --dn-debug-attribute-view-height: "view-height=" attr(data-dn-view-height)
+        " ";
+    }
+
+    &:where([data-dn-view-justify-items]) {
+      --dn-debug-attribute-view-justify-items: "view-justify-items="
+        attr(data-dn-view-justify-items) " ";
+    }
+
+    &:where([data-dn-view-overflow]) {
+      --dn-debug-attribute-view-overflow: "view-overflow="
+        attr(data-dn-view-overflow) " ";
+    }
+
+    &:where([data-dn-view-overflow-x]) {
+      --dn-debug-attribute-view-overflow-x: "view-overflow-x="
+        attr(data-dn-view-overflow-x) " ";
+    }
+
+    &:where([data-dn-view-overflow-y]) {
+      --dn-debug-attribute-view-overflow-y: "view-overflow-y="
+        attr(data-dn-view-overflow-y) " ";
+    }
+
+    &:where([data-dn-window-action]) {
+      --dn-debug-attribute-window-action: "window-action="
+        attr(data-dn-window-action) " ";
+    }
+
+    &:where([data-dn-window-maximized]) {
+      --dn-debug-attribute-window-maximized: "window-maximized="
+        attr(data-dn-window-maximized) " ";
+    }
+
+    &:where([data-dn-window-os-controls]) {
+      --dn-debug-attribute-window-os-controls: "window-os-controls="
+        attr(data-dn-window-os-controls) " ";
+    }
+
+    &:where([data-dn-wrap]) {
+      --dn-debug-attribute-wrap: "wrap=" attr(data-dn-wrap) " ";
+    }
+
+    &:where([data-dn-zebra]) {
+      --dn-debug-attribute-zebra: "zebra=" attr(data-dn-zebra) " ";
+    }
+  }
+}

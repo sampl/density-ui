@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
+import { readStylesForJsdom } from "./test/readStyles";
 import { Avatar } from "./components/Avatar/Avatar";
 import { Badge } from "./components/Badge/Badge";
 import { ChatInput } from "./components/ChatInput/ChatInput";
@@ -30,7 +31,7 @@ test("debug mode highlights unstyled badges and border-only views", () => {
     "src/core/styles/debug.css",
     "src/react/components/Badge/Badge.css",
   ]
-    .map((file) => readFileSync(file, "utf8"))
+    .map(readStylesForJsdom)
     .join("\n");
   document.head.append(styles);
 
@@ -65,7 +66,7 @@ test("debug mode highlights supporting menu text and separators", async () => {
     "src/react/components/Command/Command.css",
     "src/react/components/ContextMenu/ContextMenu.css",
   ]
-    .map((file) => readFileSync(file, "utf8"))
+    .map(readStylesForJsdom)
     .join("\n");
   document.head.append(styles);
 
@@ -147,7 +148,7 @@ test("debug mode highlights tree guides and text entry placeholders", () => {
     "src/react/components/ChatInput/ChatInput.css",
     "src/react/components/Tree/Tree.css",
   ]
-    .map((file) => readFileSync(file, "utf8"))
+    .map(readStylesForJsdom)
     .join("\n");
   document.head.append(styles);
 
@@ -233,7 +234,7 @@ test("debug mode overrides stepped foregrounds inside component scopes", () => {
     "src/react/components/Select/Select.css",
     "src/core/styles/debug.css",
   ]
-    .map((file) => readFileSync(file, "utf8"))
+    .map(readStylesForJsdom)
     .join("\n");
   document.head.append(styles);
 
@@ -328,7 +329,7 @@ test("debug mode highlights switch labels, tracks, and thumbs", () => {
     "src/core/styles/debug.css",
     "src/react/components/Switch/Switch.css",
   ]
-    .map((file) => readFileSync(file, "utf8"))
+    .map(readStylesForJsdom)
     .join("\n");
   document.head.append(styles);
 
