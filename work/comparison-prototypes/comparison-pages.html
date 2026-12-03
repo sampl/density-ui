@@ -5,7 +5,7 @@
   </div>
   <template id="comparison-page-template">
     <article class="dc-page">
-      <nav class="dc-nav" aria-label="Website preview"><span class="dc-wordmark">density<span class="dc-alpha">Alpha</span></span><span class="dc-navlinks">Docs<span>Examples</span><span>Themes</span><span>Blog</span></span></nav>
+      <nav class="dc-nav" aria-label="Website preview"><span class="dc-wordmark">density<span class="dc-alpha">Alpha</span></span><span class="dc-nav-links">Docs<span>Examples</span><span>Themes</span><span>Blog</span></span></nav>
       <main class="dc-main">
         <div class="dc-breadcrumb">Compare / <span data-tool-name></span></div>
         <header class="dc-header">
@@ -17,7 +17,7 @@
           <figure><div class="dc-picture dc-placeholder"><i data-lucide="image" aria-hidden="true"></i><strong><span data-tool-name></span> screenshot</strong><span>Product screenshot to be selected</span></div><figcaption><strong data-tool-name></strong></figcaption></figure>
         </section>
         <section class="dc-comparison" aria-label="Comparison table" aria-live="polite">
-          <div class="dc-sectionhead"><h2>At a glance</h2><span class="dc-caption">A practical comparison</span></div>
+          <div class="dc-section-head"><h2>At a glance</h2><span class="dc-caption">A practical comparison</span></div>
           <table><caption class="dc-sr">Density and <span data-tool-name></span> feature comparison</caption><thead><tr><th scope="col">What matters</th><th scope="col">Density</th><th scope="col" data-tool-name></th></tr></thead><tbody data-table-rows></tbody></table>
           <p class="dc-review">Draft copy for layout review. Feature-level details to be reviewed before publishing.</p>
         </section>
@@ -32,7 +32,7 @@
   #density-comparison-options .dc-nav {display:flex;align-items:center;justify-content:space-between;padding:22px 34px;border-bottom:1px solid var(--dc-line);gap:20px;}
   #density-comparison-options .dc-wordmark {font-size:24px;font-weight:600;letter-spacing:-1.3px;display:flex;gap:9px;align-items:center;}
   #density-comparison-options .dc-alpha {font:10px/1.4 monospace;letter-spacing:0;color:var(--dc-muted);border:1px solid var(--dc-line);padding:2px 4px;}
-  #density-comparison-options .dc-navlinks {display:flex;gap:22px;color:var(--dc-muted);font-size:12px;}
+  #density-comparison-options .dc-nav-links {display:flex;gap:22px;color:var(--dc-muted);font-size:12px;}
   #density-comparison-options .dc-main {padding:32px 44px 0;max-width:1000px;margin:auto;}
   #density-comparison-options .dc-breadcrumb {font-size:12px;color:var(--dc-muted);margin-bottom:36px;}
   #density-comparison-options .dc-header {display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:32px;}
@@ -54,7 +54,7 @@
   #density-comparison-options .dc-placeholder strong span {font-size:15px;}
   #density-comparison-options figcaption {display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--dc-muted);}
   #density-comparison-options figcaption strong {color:var(--dc-fg);font-weight:500;}
-  #density-comparison-options .dc-sectionhead {display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:15px;}
+  #density-comparison-options .dc-section-head {display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:15px;}
   #density-comparison-options .dc-caption {font:11px/1.5 monospace;color:var(--dc-muted);}
   #density-comparison-options table {width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;}
   #density-comparison-options th,#density-comparison-options td {text-align:left;vertical-align:top;padding:15px 16px;border-bottom:1px solid var(--dc-line);overflow-wrap:anywhere;}
@@ -70,14 +70,14 @@
     #density-comparison-options .dc-page {min-height:1250px;}
     #density-comparison-options .dc-main {padding:24px 18px 0;}
     #density-comparison-options .dc-nav {padding:18px;}
-    #density-comparison-options .dc-navlinks {display:none;}
+    #density-comparison-options .dc-nav-links {display:none;}
     #density-comparison-options .dc-header {display:block;}
     #density-comparison-options h1 {font-size:34px;}
     #density-comparison-options .dc-images {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:16px;margin-bottom:32px;}
     #density-comparison-options figure {display:block;grid-column:1 !important;grid-row:auto;}
     #density-comparison-options figcaption {padding-top:10px;}
     #density-comparison-options .dc-versus {grid-column:1;grid-row:auto;}
-    #density-comparison-options .dc-sectionhead {align-items:flex-start;flex-direction:column;gap:6px;}
+    #density-comparison-options .dc-section-head {align-items:flex-start;flex-direction:column;gap:6px;}
     #density-comparison-options th,#density-comparison-options td {padding:12px 7px;font-size:12px;}
   }
 </style>
