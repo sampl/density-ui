@@ -4,6 +4,7 @@
 
 - [Package guidance](../../../README.md).
 - An audio workstation with transport controls, tracks, effects chain, and a full-width technical session status bar.
+- Scoped custom-style exceptions retain the precise resize-rail seam budget, bounded track and channel geometry, audio clip colors, and meter dimensions.
 
 ## TODO
 

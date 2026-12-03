@@ -666,11 +666,10 @@ export default function IdeExample() {
             aria-label="Workspace views"
             padding="md"
             size="sm"
-            className="ide-global-navigation"
             orientation="vertical"
             align="center"
             justify="between"
-            border="none"
+            border="inline-end"
             gap="xl"
           >
             <View
@@ -920,11 +919,8 @@ export default function IdeExample() {
             layout="grid"
             padding="none"
             gap="none"
-            className={
-              terminalHeight === undefined
-                ? "ide-editor-panel"
-                : "ide-editor-panel ide-editor-panel-resized"
-            }
+            className="ide-editor-panel"
+            overflowY={terminalHeight === undefined ? undefined : "auto"}
             // eslint-disable-next-line examples/no-raw-styles -- Apply the saved terminal height to the editor's bottom grid track.
             style={
               terminalHeight === undefined

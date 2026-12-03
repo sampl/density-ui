@@ -19,4 +19,4 @@
 
 Retained one-off styles (replace when Density supports the same presentation without changing the examples):
 
-- **Company wiki**. Responsive workspace tracks, article scroll bounds, dividers, notification dot positioning, and article insets, icon sizing, and spacing.
+- **Company wiki**. Responsive workspace tracks, dividers, notification dot positioning, and article insets, icon sizing, and spacing.

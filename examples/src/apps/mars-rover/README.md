@@ -5,6 +5,8 @@
 - [Package guidance](../../../README.md).
 - A dense scientific desktop console with a rover integrated into an offline Mars landscape, picture-in-picture cameras, a top-down route map, and completed and upcoming collection stops.
 - The main rover view, camera strip, and route map share a Density ScrollArea.
+- Header sizing uses Density layout props.
+- Scoped custom-style exceptions preserve the terrain and route artwork, compact telemetry without column headers, bounded panels, and responsive control geometry.
 - The drive overlay pairs a large four-button direction pad with obstacle avoidance and a numeric speed limit.
 - A borderless table below the inputs shows ground speed, steering, and wheel slip.
 - Speed, waypoint distance, and elevation sit at the bottom right.

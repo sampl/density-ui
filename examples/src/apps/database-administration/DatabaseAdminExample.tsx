@@ -420,7 +420,7 @@ export default function DatabaseAdminExample() {
         orientation="vertical"
         align="center"
         justify="between"
-        border="none"
+        border="inline-end"
         gap="xl"
       >
         <View orientation="vertical" align="center" gap="none" padding="none">
@@ -766,6 +766,7 @@ export default function DatabaseAdminExample() {
             padding="md"
             overflow="hidden"
             className="database-admin-table-panel"
+            align="center"
           >
             <View
               align="center"
@@ -797,7 +798,6 @@ export default function DatabaseAdminExample() {
               role="group"
               padding="none"
               flex="fixed"
-              className="database-admin-pagination"
               width="auto"
             >
               <Pagination

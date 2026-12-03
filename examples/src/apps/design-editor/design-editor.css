@@ -1,6 +1,8 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The design workspace needs a query container independent of the hosting preview. */
 .design-example-shell {
   container-type: inline-size;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The two resizable inspectors need bounded tracks around the minimum canvas area. */
 .design-example-workspace {
   --design-properties-track: clamp(
     14rem,
@@ -19,22 +21,19 @@
   flex: 1;
   min-block-size: 24rem;
 }
-.design-example-layers {
-  flex: 1;
-  min-block-size: 0;
-}
-.design-example-layer-scroll {
-  min-block-size: 0;
-}
+/* stylelint-disable-next-line examples/no-custom-styles -- The short page list needs a bounded maximum height; ScrollArea has no dimension props. */
 .design-example-pages-scroll {
   max-block-size: 6rem;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The asset list needs a separate maximum height; ScrollArea has no dimension props. */
 .design-example-assets-scroll {
   max-block-size: 8rem;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Inactive page dots use tertiary text contrast rather than Indicator status or chart hues; Indicator has no emphasis prop. */
 .design-example-page-indicator-inactive {
   color: var(--dn-color-text-tertiary);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The authored design frame must stay centered and inset within its canvas. */
 .design-example-frame-wrap {
   position: absolute;
   max-width: min(36rem, calc(100% - 2rem));
@@ -42,15 +41,18 @@
   top: 50%;
   transform: translate(-50%, -50%);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The authored SVG illustration scales to its frame while keeping its intrinsic proportions. */
 .design-example-landscape {
   width: 100%;
   height: auto;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Inspector row icons must keep their intrinsic size beside shrinking fields; Lucide exposes no flex sizing prop. */
 .design-example-paint-row > svg {
   flex: none;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native color field must flex from a zero basis at control height without intrinsic minimums or resizing; ColorPicker has no layout sizing props. */
 .design-example-paint-row .design-example-paint-color {
   flex: 1 1 0;
   block-size: var(--dn-size-current-height);
@@ -59,25 +61,30 @@
   resize: none;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The stroke-width input needs a two-character width beside its unit suffix. */
 .design-example-paint-row .design-example-stroke-width {
   inline-size: 2ch;
 }
 
 @container (width < 58rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .design-example-workspace {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
     flex: 1 0 auto;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .design-example-workspace > .example-resize-rail {
     display: none;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .design-example-layer-scroll {
     block-size: 16rem;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .design-example-canvas {
     min-height: 28rem;
   }

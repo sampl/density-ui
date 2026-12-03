@@ -244,7 +244,6 @@ export default function ContentDashboardExample() {
                     emphasis="secondary"
                     placeholder="Search..."
                     size="md"
-                    className="content-dashboard-article-search-input"
                   />
                 </View>
                 <Button

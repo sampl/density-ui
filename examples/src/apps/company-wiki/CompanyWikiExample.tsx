@@ -8,7 +8,6 @@ import {
   Input,
   Text,
   List,
-  ScrollArea,
   Select,
   Separator,
   Tree,
@@ -283,7 +282,7 @@ export default function CompanyWikiExample() {
                   ]}
                 />
               </View>
-              <Separator className="company-wiki-favorites-divider" />
+              <Separator render={<View flex="fixed" />} />
               <View gap="sm" padding="none">
                 <Text size="xs" title emphasis="secondary">
                   Pages
@@ -427,7 +426,7 @@ export default function CompanyWikiExample() {
               </Button>
             </View>
           </View>
-          <ScrollArea className="company-wiki-article-scroll">
+          <View flex="grow" scroll gap="none">
             <Content
               aria-label={onboardingTitle}
               className="company-wiki-article"
@@ -531,7 +530,7 @@ export default function CompanyWikiExample() {
                 starts.
               </p>
             </Content>
-          </ScrollArea>
+          </View>
         </View>
       </View>
     </View>

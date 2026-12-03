@@ -24,7 +24,9 @@
     "test": "vitest run",
     "check": "pnpm ts && pnpm lint",
     "ts": "tsc --noEmit",
-    "lint": "eslint . && stylelint \"src/**/*.css\"",
+    "lint": "eslint . && pnpm lint:css",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "lint:css:audit": "stylelint --config stylelint.audit.config.mjs \"src/**/*.css\"",
     "spellcheck": "cspell --config ../cspell.config.yaml . --no-progress",
     "format": "prettier --ignore-path ../.prettierignore --ignore-unknown --write .",
     "format:check": "prettier --ignore-path ../.prettierignore --ignore-unknown --check ."

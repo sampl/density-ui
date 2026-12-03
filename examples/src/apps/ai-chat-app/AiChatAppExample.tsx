@@ -260,7 +260,6 @@ export default function AiChatAppExample() {
           height="full"
           gap="none"
           rows={["auto", "fill", "auto"]}
-          className="ai-chat-sidebar-content"
         >
           <View
             padding="md"
@@ -281,7 +280,7 @@ export default function AiChatAppExample() {
                 ),
               }))}
             />
-            <Separator className="ai-chat-sidebar-divider" />
+            <Separator />
           </View>
           <View
             border="none"
@@ -460,7 +459,7 @@ export default function AiChatAppExample() {
             scrollAnchor="bottom"
             showReturnToBottom
             height="full"
-            className="ai-chat-messages"
+            flex="fill"
           >
             <View
               layout="grid"

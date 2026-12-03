@@ -1,3 +1,4 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- Both View and Window roots fill bounded hosts and shrink on both axes; Window has no height or minimum-size presentation props. */
 .example-app-root,
 .dn-base-ui-window.example-app-root {
   block-size: 100%;
@@ -5,11 +6,13 @@
   min-inline-size: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Shared toolbar clusters keep a content-sized maximum while shrinking with the available row; View has no maximum-width prop. */
 .example-bar-group {
   max-inline-size: max-content;
   min-inline-size: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Centered bars keep intrinsic minimum side tracks and grid-item centering; View fill tracks intentionally shrink and have no item-alignment prop. */
 .example-centered-bar {
   grid-auto-flow: row;
   /* Keep the outer tracks' intrinsic minimums around a content-sized middle. */
@@ -18,23 +21,28 @@
   justify-items: center;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Edge groups keep a compact column gap and can shrink independently inside the centered toolbar tracks. */
 .example-centered-bar > div {
   column-gap: 0.375rem;
   min-width: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The leading group aligns to its own grid edge while the center group stays centered; View has no self-alignment prop. */
 :where(.example-centered-bar) > :first-child {
   justify-self: start;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The trailing group aligns to its own grid edge while the center group stays centered; View has no self-alignment prop. */
 :where(.example-centered-bar) > :last-child {
   justify-self: end;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Compact context meters match control height rather than the standard radial chart width; MeterRadial has no diameter prop. */
 .example-context-meter.dn-base-ui-radial-meter {
   inline-size: var(--dn-size-current-height);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The compact context ring keeps a constant thin SVG stroke; MeterRadial has no stroke-width prop. */
 .example-context-meter
   :is(.dn-base-ui-meter-ring-track, .dn-base-ui-meter-ring-fill) {
   stroke-width: 2px;

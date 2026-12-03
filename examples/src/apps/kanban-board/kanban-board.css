@@ -1,23 +1,15 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The resizable project sidebar keeps a bounded non-shrinking flex basis unavailable in View sizing presets. */
 .kanban-example .kanban-sidebar {
   flex: 0 0 var(--kanban-sidebar-track, clamp(10rem, 17%, 13rem));
 }
 
-.kanban-example .kanban-sidebar-scroll,
-.kanban-example .kanban-board-scroll,
-.kanban-example .kanban-column-scroll {
-  flex: 1;
-  min-height: 0;
-}
-
-.kanban-example .kanban-main {
-  min-width: 0;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- Toolbar actions and counts need automatic leading margins to occupy the opposite row edge; View has no auto-margin prop. */
 .kanban-example .kanban-board-actions,
 .kanban-example .kanban-board-summary {
   margin-inline-start: auto;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Board metadata clusters need content-sized maximum widths; View has no maximum-width prop. */
 .kanban-example .kanban-board-actions,
 .kanban-example .kanban-board-summary,
 .kanban-example .kanban-filter-controls,
@@ -25,12 +17,14 @@
   max-width: max-content;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The horizontal board viewport must pass its bounded height to independently scrolling columns; ScrollArea has no content-height prop. */
 .kanban-example
   .kanban-board-scroll
   .dn-base-ui-scroll-area-content:has(> .kanban-board) {
   height: 100%;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Workflow tracks need minimum card widths interleaved with one-pixel dividers and a separate top inset. */
 .kanban-example .kanban-board {
   grid-template-columns: repeat(3, minmax(12.5rem, 1fr) 1px) minmax(
       12.5rem,
@@ -40,17 +34,15 @@
   padding-block-start: 0.75rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The board uses a common compact icon size with fixed flex sizing; Density does not own Lucide icon geometry. */
 .kanban-example svg.lucide {
   flex: none;
   inline-size: var(--dn-size-sm-font);
   block-size: var(--dn-size-sm-font);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Sidebar icons use a slightly larger scale than card metadata; Density does not own Lucide icon geometry. */
 .kanban-example .kanban-sidebar-item svg {
   inline-size: 1rem;
   block-size: 1rem;
-}
-
-.kanban-example .kanban-priority-icon {
-  color: var(--dn-color-yellow);
 }

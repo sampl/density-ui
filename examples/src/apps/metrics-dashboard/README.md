@@ -5,6 +5,7 @@
 - [Package guidance](../../../README.md).
 - Icon-led operational navigation, time-range controls, compact request and latency distribution charts, a P95 latency comparison by service, a segmented network utilization dial, stacked disk storage with a matching chart-color legend, a 20-entry alert timeline, and a 22-row service health table.
 - The body scrolls in a Density ScrollArea on either axis, with the top toolbar and status bar fixed in the preview.
+- Chart content uses its intrinsic grid sizing. Scoped custom-style exceptions retain minimum dashboard tracks, spanning panel placement, the fixed network dial, and alert foregrounds unavailable through Indicator color presets.
 
 ## TODO
 
@@ -12,4 +13,4 @@
 
 Retained one-off styles (replace when Density supports the same presentation without changing the examples):
 
-- **Metrics dashboard**. Control columns and right padding, scroll bounds, main dimensions, and the six-column metric layout. Chart columns and dimensions, left-chart alignment and shrink limit, resource sizing, resource and alert card placement, and alert colors by severity.
+- **Metrics dashboard**. Control columns and right padding, scroll bounds, main dimensions, and the six-column metric layout. Chart columns and dimensions, resource sizing, resource and alert card placement, and alert colors by severity.

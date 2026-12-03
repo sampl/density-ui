@@ -1,24 +1,24 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The article pane keeps a twelve-rem minimum and a shrinkable list below its native header. */
 .content-dashboard-article-sidebar {
   grid-template-rows: auto 1fr;
   min-width: 12rem;
   min-height: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native sidebar header needs its authored ten-pixel inset and layout-affecting divider. */
 .content-dashboard-article-sidebar-header {
   padding: 0.625rem;
   border-bottom: 1px solid var(--dn-color-border);
 }
 
-.content-dashboard-article-search-input {
-  min-width: 0;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- The scrolling article list starts directly at its header divider while retaining side and bottom insets. */
 .content-dashboard-article-list {
   align-content: start;
   min-height: 0;
   padding-block-start: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native main landmark needs a twenty-rem minimum and a bounded editor row; View has no semantic-element override. */
 .content-dashboard-main {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -26,6 +26,7 @@
   min-height: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native editor header combines asymmetric six/eight-pixel insets with a layout-affecting divider. */
 .content-dashboard-editor-header {
   display: flex;
   align-items: center;
@@ -35,40 +36,48 @@
   border-bottom: 1px solid var(--dn-color-border);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native editing form keeps a sixteen-pixel inset unavailable at its inherited component size. */
 .content-dashboard-form {
   padding: 1rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The subtitle field needs a fixed four-rem minimum and disabled manual resizing. */
 .content-dashboard-short-text-area {
   min-height: 4rem;
   resize: none;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The body field needs a separate ten-rem minimum and disabled manual resizing. */
 .content-dashboard-body-text-area {
   min-height: 10rem;
   resize: none;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native file label needs a six-pixel grid gap while retaining its implicit input association. */
 .content-dashboard-thumbnail-field {
   display: grid;
   gap: 0.375rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native file chooser retains the surrounding typography and theme foreground without becoming a text field. */
 .content-dashboard-file-input {
   font: inherit;
   color: var(--dn-color-text);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The preview keeps a twenty-three-rem minimum beside the resizable editor. */
 .content-dashboard-preview-panel {
   min-width: 23rem;
   min-height: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native preview header uses a twelve-pixel inset and a layout-affecting divider. */
 .content-dashboard-preview-header {
   padding: 0.75rem;
   border-bottom: 1px solid var(--dn-color-border);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The semantic Content article needs a top-packed grid and its own fixed editorial spacing. */
 .content-dashboard-preview-article {
   display: grid;
   gap: 0.625rem;
@@ -76,6 +85,7 @@
   padding: 1rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The article hero image keeps a twelve-rem cover crop and a layout-affecting border. */
 .content-dashboard-preview-article .content-dashboard-preview-image {
   width: 100%;
   height: 12rem;

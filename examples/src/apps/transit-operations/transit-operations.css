@@ -1,33 +1,38 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The console establishes the container used by its narrow-map breakpoint. */
 .transit-shell {
   container-type: inline-size;
 }
-.transit-shell > * {
-  min-inline-size: 0;
-}
+/* stylelint-disable-next-line examples/no-custom-styles -- The header and footer scroll roots keep fixed content-based flex sizes; ScrollArea has no flex presentation prop. */
 .transit-header,
 .transit-footer {
   flex: none;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The header must stay below 27% of short console frames while retaining its minimum readable height. */
 .transit-header {
   border-block-end: 1px solid var(--dn-color-border);
   max-block-size: max(3.5rem, 27%);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The statistics row needs a 32rem minimum track before its custom scrollbar takes over. */
 .transit-header-row {
   grid-template-columns: max-content minmax(32rem, 1fr);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The footer scroll region keeps all status labels on one line; ScrollArea has no text-wrap prop. */
 .transit-title-toolbar,
 .transit-footer {
   white-space: nowrap;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The status line preserves its intrinsic width inside the horizontal scrollbar. */
 .transit-status-bar {
   min-inline-size: max-content;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The map and table tracks combine saved pane heights with a one-pixel resize rail. */
 .transit-workspace {
   grid-template-rows: minmax(0, 3fr) 1px var(
       --transit-trains-track,
       minmax(0, 2fr)
     );
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The alert track clamps saved pane widths against the geographic canvas minimum. */
 .transit-map-band {
   grid-template-columns:
     minmax(0, 1fr) 1px
@@ -37,23 +42,29 @@
       calc(100% - 18rem - 1px)
     );
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The workspace needs explicit shrink bounds for its implicit grid column; child ScrollArea and Canvas roots have no minimum-width prop. */
 .transit-workspace > * {
   min-inline-size: 0;
 }
 @container (max-width: 32rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- The alert track clamps saved pane widths against the geographic canvas minimum. */
   .transit-map-band {
     grid-template-columns: minmax(0, 1fr) min(20rem, 35%);
   }
+  /* stylelint-disable-next-line examples/no-custom-styles -- The narrow-map breakpoint removes the resize rail when the alert track becomes proportional. */
   .transit-map-band > .example-resize-rail {
     display: none;
   }
+  /* stylelint-disable-next-line examples/no-custom-styles -- Only narrow maps need an alert divider after hiding the resize rail. */
   .transit-sidebar {
     border-inline-start: 1px solid var(--dn-color-border);
   }
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The two-axis alert scrollbar fills its bounded sidebar; ScrollArea has no height prop and View scrolling cannot express both axes. */
 .transit-sidebar-scroll {
   block-size: 100%;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The map water tint must match the SVG water outside the geographic land paths. */
 .transit-map {
   background: color-mix(
     in oklch,
@@ -61,11 +72,13 @@
     var(--dn-color-map-location) 9%
   );
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The geographic SVG fills and positions itself against the Canvas scene. */
 .transit-map-scene {
   position: absolute;
   inline-size: 100%;
   block-size: 100%;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The geographic water shapes use the same tinted fill as the Canvas background. */
 .transit-water {
   fill: color-mix(
     in oklch,
@@ -73,17 +86,20 @@
     var(--dn-color-map-location) 9%
   );
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The bundled borough geometry needs SVG fills and coastline strokes. */
 .transit-land {
   fill: var(--dn-color-depth--1);
   stroke: var(--dn-color-border-strong);
   stroke-width: 1;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The custom water pattern uses a faint geographic SVG stroke. */
 .transit-water-wave {
   fill: none;
   stroke: var(--dn-color-map-location);
   stroke-width: 1;
   opacity: 0.12;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The subway SVG needs a wider surface-colored stroke behind each route. */
 .transit-route-casing {
   fill: none;
   stroke: var(--dn-color-depth-0);
@@ -91,6 +107,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Geographic subway alignments need rounded SVG route strokes. */
 .transit-track {
   fill: none;
   stroke: currentColor;
@@ -100,69 +117,85 @@
 }
 /* Fixed route identity colors from MTA Colors 3uhz-sej2, verified 2026-11-05.
    Keep these independent of theme health/chart colors across every route appearance. */
+/* stylelint-disable-next-line examples/no-custom-styles -- Official MTA route identity must stay red across themes. */
 .transit-line-red {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official red route color. */
   --transit-route-color: #d82233;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Official MTA route identity must stay green across themes. */
 .transit-line-green {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official green route color. */
   --transit-route-color: #009952;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Official MTA route identity must stay purple across themes. */
 .transit-line-purple {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official purple route color. */
   --transit-route-color: #9a38a1;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Official MTA route identity must stay blue across themes. */
 .transit-line-blue {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official blue route color. */
   --transit-route-color: #0062cf;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Official MTA route identity must stay orange across themes. */
 .transit-line-orange {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official orange route color. */
   --transit-route-color: #eb6800;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Official MTA route identity must stay yellow across themes. */
 .transit-line-yellow {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official yellow route color. */
   --transit-route-color: #f6bc26;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Official MTA route identity must stay light green across themes. */
 .transit-line-light-green {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official light green route color. */
   --transit-route-color: #799534;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Official MTA route identity must stay brown across themes. */
 .transit-line-brown {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official brown route color. */
   --transit-route-color: #8e5c33;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Official MTA route identity must stay gray across themes. */
 .transit-line-gray {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official gray route color. */
   --transit-route-color: #7c858c;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Official MTA route identity must stay teal across themes. */
 .transit-line-teal {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official teal route color. */
   --transit-route-color: #008eb7;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Staten Island Railway keeps its published identity across themes. */
 .transit-line-sir {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the official Staten Island Railway route color. */
   --transit-route-color: #08179c;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Train markers and route paths share their official MTA identity color. */
 .transit-track,
 .transit-vehicle {
   color: var(--transit-route-color);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Official route badges use the MTA palette rather than theme status colors. */
 .transit-route-badge.dn-base-ui-badge {
   background: var(--transit-route-color);
   color: var(--dn-color-depth-0);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- SVG train labels retain the compact bold route identity typeface. */
 .transit-route-glyph,
 .transit-vehicle text {
   font-family: Helvetica, Arial, sans-serif;
   font-weight: bold;
   font-size: var(--dn-size-xs-font);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Station geography needs outlined SVG circles that remain legible over routes. */
 .transit-stations {
   fill: var(--dn-color-depth-0);
   stroke: var(--dn-color-text-secondary);
   stroke-width: 1.3;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Geographic SVG labels need an outlined text halo over the map geometry. */
 .transit-map-labels,
 .transit-station-labels {
   fill: var(--dn-color-text-secondary);
@@ -173,29 +206,31 @@
   font-family: var(--dn-font-family);
   font-size: var(--dn-size-xs-font);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- District SVG labels use larger tracked text to distinguish them from stations. */
 .transit-district-label {
   font-size: var(--dn-size-md-font);
   letter-spacing: 2px;
 }
-.transit-station-labels {
-  font-size: var(--dn-size-xs-font);
-}
+/* stylelint-disable-next-line examples/no-custom-styles -- Train positions need official-color SVG circles with a contrasting outline. */
 .transit-vehicle-marker {
   fill: currentColor;
   stroke: var(--dn-color-depth-0);
   stroke-width: 2;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Delayed train positions use small outlined SVG warning dots. */
 .transit-delay-dot {
   fill: var(--dn-color-yellow);
   stroke: var(--dn-color-depth-0);
   stroke-width: 1.5;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The selected train is located by a dashed SVG ring. */
 .transit-selected-ring {
   fill: none;
   stroke: var(--dn-color-yellow);
   stroke-width: 2;
   stroke-dasharray: 3 3;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The location dot is centered within a geographic SVG foreignObject. */
 .transit-selected-dot {
   position: absolute;
   inset-inline-start: 50%;
@@ -203,23 +238,28 @@
   transform: translate(-50%, -50%);
   opacity: 0.45;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The selected train callout needs an SVG surface and warning outline. */
 .transit-map-callout rect {
   fill: var(--dn-color-depth-0);
   stroke: var(--dn-color-yellow);
   stroke-width: 1;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The selected train callout uses SVG text rather than HTML typography. */
 .transit-map-callout text {
   fill: var(--dn-color-text);
   font-family: var(--dn-font-family-mono);
   font-size: var(--dn-size-xs-font);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Service alerts retain a two-pixel warning-colored leading rule rather than View’s standard one-pixel neutral border. */
 .transit-alert {
   border-inline-start: 2px solid var(--dn-color-yellow);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The footer scrollbar owns a layout-affecting top border; ScrollArea has no border prop. */
 .transit-footer {
   border-block-start: 1px solid var(--dn-color-border);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Occupancy meters keep a three-rem footprint beside their percentages; MeterLinear has no width prop. */
 .transit-load-meter {
   inline-size: 3rem;
 }

@@ -1,7 +1,9 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The trading layout responds to its preview width through its own query container. */
 .stock-trading {
   container: stock-trading / inline-size;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The resizable watch list needs bounded unequal tracks beside the chart workspace. */
 .stock-trading-workspace {
   grid-template-columns:
     clamp(
@@ -12,50 +14,61 @@
     auto minmax(0, 1fr);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native watch-list cells keep prices on one line while the table scrolls; Table has no cell white-space prop. */
 .stock-trading-watch-list-content td {
   white-space: nowrap;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Watch-list sparklines need a fixed compact width unavailable in their presentation props. */
 .stock-trading-sparkline {
   min-inline-size: 3rem;
   max-inline-size: 3rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The news row retains a fixed height below the chart track. */
 .stock-trading-main {
   grid-template-rows: minmax(0, 1fr) 10rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Trade controls keep a column gap twice the inherited theme gap; View named gaps cannot preserve this dynamic relationship. */
 .stock-trading-company-actions {
   column-gap: calc(2 * var(--dn-size-current-gap));
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The company identity keeps its max-content flex basis beside its trade controls; View flex presets use automatic or zero bases. */
 .stock-trading-company-identity {
   flex-basis: max-content;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The article needs a positioned anchor for its bottom fade overlay. */
 .stock-trading-article {
   position: relative;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The fade action needs its own bottom-centered placement within the overlay. */
 .stock-trading-article-fade button {
   place-self: end center;
   margin-block-end: 0.75rem;
 }
 
 @container stock-trading (width < 34rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .stock-trading-workspace {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) minmax(0, 3fr);
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .stock-trading-workspace > .example-resize-rail {
     display: none;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .stock-trading-main {
     grid-template-rows: minmax(0, 1fr) 8rem;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .stock-trading-toolbar {
     /* Switch the desktop status grid to a wrapping row in narrow previews. */
     display: flex;
@@ -63,24 +76,29 @@
     row-gap: var(--dn-size-current-gap);
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .stock-trading-toolbar > div,
   .stock-trading-toolbar .dn-base-ui-navigation-list {
     flex-wrap: wrap;
   }
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The ticker strip uses vertical-only inherited-gap insets; Marquee has no directional padding prop. */
 .stock-trading-ticker {
   padding-block: var(--dn-size-current-gap);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The chart card anchors its overlaid header independently of chart layout. */
 .stock-trading-chart-card {
   position: relative;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The overlaid price header needs a bottom-only inset independent of chart spacing; View has no directional padding prop. */
 .stock-trading-chart-header {
   padding-bottom: 0.625rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The volume chart needs a capped proportional track below the price chart. */
 .stock-trading-chart-stack {
   grid-template-rows: minmax(0, 1fr) minmax(0, min(80px, 30%));
 }

@@ -1,10 +1,13 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The directory needs its own query scope and an anchor for its frame-contained toast. */
 .employee-directory {
   container: employee-directory / inline-size;
   position: relative;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The top bar spans the rail and content tracks; View has no grid-placement prop. */
 .employee-directory-top-bar {
   grid-column: 1 / -1;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The resizable profile keeps a one-third default and bounded minimum width beside the table. */
 .employee-directory-workspace {
   grid-template-columns:
     minmax(0, 1fr) auto
@@ -14,10 +17,8 @@
       calc(100% - 26rem - 1px)
     );
 }
-.employee-directory-table {
-  height: 100%;
-}
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Feedback must stay inside the example frame with an inset and a width bounded by that frame. */
 .employee-directory-toast {
   position: absolute;
   inset-block-end: var(--dn-size-current-gap);
@@ -25,19 +26,18 @@
   max-width: min(24rem, calc(100% - var(--dn-size-current-gap) * 2));
   z-index: 3;
 }
-.employee-directory-profile-scroll {
-  flex: 1;
-  min-height: 0;
-}
+/* stylelint-disable-next-line examples/no-custom-styles -- The profile portrait exceeds the standard avatar scale while following the control height. */
 .employee-directory-profile-avatar {
   /* Keep the profile portrait larger while following Density size steps. */
   width: calc(var(--dn-size-current-height) + 1.75rem);
   height: calc(var(--dn-size-current-height) + 1.75rem);
   flex: none;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The enlarged profile portrait keeps initials at the inherited text size; Avatar has no independent fallback typography prop. */
 .employee-directory-profile-avatar .dn-base-ui-avatar-fallback {
   font-size: var(--dn-size-current-font);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The profile table keeps accessible headings visually clipped; Table has no hidden-header presentation prop. */
 .employee-directory-sr-only {
   position: absolute;
   width: 1px;
@@ -47,52 +47,59 @@
   white-space: nowrap;
 }
 @container employee-directory (width > 850px) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .employee-directory-workspace {
     padding-block-start: 0;
   }
 }
 @container employee-directory (max-width: 850px) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .employee-directory-workspace {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
   }
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .employee-directory-profile {
     border-block-start: 1px solid var(--dn-color-border);
   }
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .employee-directory-workspace > .example-resize-rail {
     display: none;
   }
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Long attribute values must wrap at arbitrary characters; Text has no overflow-wrap option. */
 .employee-directory-profile-value {
   overflow-wrap: anywhere;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The visually hidden profile headings must not leave a divider above the first attribute. */
 .employee-directory-profile-attributes thead tr {
   border-block-end: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The visually hidden profile headings must not reserve visible cell padding. */
 .employee-directory-profile-attributes thead th {
   padding-block: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The toolbar reserves a control-height row and a trailing inset so selection leaves pagination in place. */
 .employee-directory-list-toolbar {
   column-gap: 1rem;
   height: calc(var(--dn-size-current-height) + var(--dn-size-current-gap) * 2);
   padding-inline-end: var(--dn-size-current-gap);
 }
-.employee-directory-list-toolbar > :first-child,
-.employee-directory-selection-scroll {
-  width: 100%;
-}
+/* stylelint-disable-next-line examples/no-custom-styles -- Search stays at the end of its track with a bounded width; View has no self-alignment or maximum-width prop. */
 .employee-directory-list-toolbar > :last-child {
   justify-self: end;
   max-width: 14rem;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Selected-row actions retain their full content width inside a horizontal scroll area. */
 .employee-directory-bulk {
   width: max-content;
 }
 @container employee-directory (max-width: 650px) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .employee-directory-list-toolbar {
     /* Reserve two fixed rows at narrow widths. */
     grid-template-columns: minmax(0, 1fr);
@@ -102,9 +109,11 @@
       var(--dn-size-current-height) * 2 + var(--dn-size-current-gap)
     );
   }
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .employee-directory-list-toolbar > :first-child {
     grid-row: 1;
   }
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .employee-directory-list-toolbar > :last-child {
     grid-row: 2;
     max-width: none;
@@ -112,11 +121,13 @@
   }
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Profile insets exceed View padding presets while retaining the inherited text and control sizes. */
 .employee-directory-profile-content {
   /* Generous profile insets keep the inherited text and control sizes unchanged. */
   padding: calc(var(--dn-size-current-gap) * 4);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The portrait and identity gap exceeds named View gaps without increasing descendant control sizes. */
 .employee-directory-profile-identity {
   gap: calc(var(--dn-size-current-gap) * 4);
 }

@@ -304,7 +304,7 @@ function StudyHistory() {
       role="region"
       aria-label="Study history"
       radius="sm"
-      className="protolang-panel"
+      border={["block-start", "block-end", "inline-start", "inline-end"]}
       depth={0}
       gap="sm"
     >
@@ -358,7 +358,7 @@ function VocabularyPanel({
       role="region"
       aria-label="Recent vocabulary"
       radius="sm"
-      className="protolang-panel"
+      border={["block-start", "block-end", "inline-start", "inline-end"]}
       depth={0}
       gap="sm"
     >
@@ -436,7 +436,7 @@ function SkillsPanel() {
       role="region"
       aria-label="Skill balance"
       radius="sm"
-      className="protolang-panel"
+      border={["block-start", "block-end", "inline-start", "inline-end"]}
       depth={0}
       gap="sm"
     >
@@ -470,7 +470,7 @@ function TensesPanel() {
       role="region"
       aria-label="Verb tenses"
       radius="sm"
-      className="protolang-panel"
+      border={["block-start", "block-end", "inline-start", "inline-end"]}
       depth={0}
       gap="sm"
     >
@@ -526,7 +526,7 @@ function QuickReview({
       role="region"
       aria-label="Quick review"
       radius="sm"
-      className="protolang-panel"
+      border={["block-start", "block-end", "inline-start", "inline-end"]}
       depth={0}
       gap="sm"
     >
@@ -647,7 +647,7 @@ function QuickChat() {
       role="region"
       aria-label="Practice chat"
       radius="sm"
-      className="protolang-panel"
+      border={["block-start", "block-end", "inline-start", "inline-end"]}
       depth={0}
       gap="sm"
     >
@@ -869,7 +869,7 @@ function ActivityPanel({
       role="region"
       aria-label={entry.title}
       radius="sm"
-      className="protolang-panel"
+      border={["block-start", "block-end", "inline-start", "inline-end"]}
       depth={0}
       gap="sm"
     >
@@ -981,7 +981,7 @@ export default function ProtoLangExample() {
           >
             <View
               flex="fixed"
-              className="protolang-toolbar-pair"
+              width="auto"
               orientation="horizontal"
               align="center"
               padding="none"
@@ -1001,7 +1001,7 @@ export default function ProtoLangExample() {
             </Badge>
             <View
               flex="fixed"
-              className="protolang-toolbar-pair"
+              width="auto"
               orientation="horizontal"
               align="center"
               padding="none"
@@ -1169,7 +1169,12 @@ export default function ProtoLangExample() {
                     role="region"
                     aria-label="Language progress"
                     radius="sm"
-                    className="protolang-panel"
+                    border={[
+                      "block-start",
+                      "block-end",
+                      "inline-start",
+                      "inline-end",
+                    ]}
                     depth={0}
                     gap="sm"
                   >
@@ -1261,7 +1266,12 @@ export default function ProtoLangExample() {
                   role="region"
                   aria-label="Practice queue"
                   radius="sm"
-                  className="protolang-panel"
+                  border={[
+                    "block-start",
+                    "block-end",
+                    "inline-start",
+                    "inline-end",
+                  ]}
                   depth={0}
                   gap="sm"
                 >
@@ -1306,7 +1316,12 @@ export default function ProtoLangExample() {
                   role="region"
                   aria-label="Library"
                   radius="sm"
-                  className="protolang-panel"
+                  border={[
+                    "block-start",
+                    "block-end",
+                    "inline-start",
+                    "inline-end",
+                  ]}
                   depth={0}
                   gap="sm"
                 >
@@ -1319,7 +1334,12 @@ export default function ProtoLangExample() {
                   role="region"
                   aria-label="Media"
                   radius="sm"
-                  className="protolang-panel"
+                  border={[
+                    "block-start",
+                    "block-end",
+                    "inline-start",
+                    "inline-end",
+                  ]}
                   depth={0}
                   gap="sm"
                 >

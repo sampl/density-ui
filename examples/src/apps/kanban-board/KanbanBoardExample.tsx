@@ -7,7 +7,6 @@ import {
   Indicator,
   Text,
   List,
-  ScrollArea,
   Select,
   Separator,
   Stat,
@@ -967,7 +966,7 @@ function WorkspaceSidebar({ id }: { id: string }) {
       <View padding="md" orientation="horizontal" align="center" size="md">
         <StudioMark label="Relay" />
       </View>
-      <ScrollArea className="kanban-sidebar-scroll">
+      <View flex="fill" scroll gap="none">
         <View padding="md" gap="3xl">
           {sidebarGroups.map(({ name, items }) => (
             <View
@@ -984,7 +983,7 @@ function WorkspaceSidebar({ id }: { id: string }) {
             </View>
           ))}
         </View>
-      </ScrollArea>
+      </View>
       <View padding="md" role="group" aria-label="Sidebar footer" gap="none">
         <SidebarItems items={sidebarFooterItems} emphasis="tertiary" />
       </View>
@@ -1024,7 +1023,7 @@ function IssueCard({ issue }: { issue: Issue }) {
             <Stat size="xs" emphasis="secondary" value={issueId} monospace />
             {issue.priority === "High" && (
               <TriangleAlert
-                className="kanban-priority-icon"
+                color="var(--dn-color-yellow)"
                 role="img"
                 aria-label="High priority"
               />
@@ -1107,13 +1106,13 @@ function BoardColumn({ column, cards }: { column: Column; cards: Issue[] }) {
           {cards.length}
         </Badge>
       </View>
-      <ScrollArea className="kanban-column-scroll">
+      <View flex="fill" scroll gap="none">
         <View padding="md" gap="sm">
           {cards.map((card) => (
             <IssueCard key={`${card.project}-${card.number}`} issue={card} />
           ))}
         </View>
-      </ScrollArea>
+      </View>
       <View
         padding="md"
         role="group"
@@ -1171,7 +1170,7 @@ export default function KanbanBoardExample() {
         border="none"
         role="region"
         aria-label="Engineering board"
-        className="kanban-main"
+        flex="fill"
         depth={0}
         gap="none"
         padding="none"
@@ -1218,7 +1217,13 @@ export default function KanbanBoardExample() {
         </View>
         <View depth={-1} flex="fill" gap="none" padding="none">
           <BoardFilters />
-          <ScrollArea orientation="horizontal" className="kanban-board-scroll">
+          <View
+            flex="fill"
+            scroll
+            orientation="horizontal"
+            gap="none"
+            className="kanban-board-scroll"
+          >
             <View
               role="group"
               aria-label="Issue board"
@@ -1241,7 +1246,7 @@ export default function KanbanBoardExample() {
                 </Fragment>
               ))}
             </View>
-          </ScrollArea>
+          </View>
         </View>
       </View>
     </View>

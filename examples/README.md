@@ -143,16 +143,18 @@
 
 - Catalog and rendered-markup tests import examples through Vitest’s module pipeline without starting a separate Vite server.
 - `pnpm lint` imports the public Density CSS and Base UI lint plugins.
+- `pnpm lint:css` errors on custom CSS blocks and token violations without a scoped exception; `pnpm lint` includes this check.
+- `pnpm lint:css:audit` shows all CSS violations as warnings, including explained exceptions. Unexplained and unnecessary suppressions remain errors in both checks.
 - CheckboxCards and RadioCards reject statically visible interactive item content as a lint error.
 - Review custom component internals and imported or dynamic content separately.
 - When an example needs a style that Density cannot express, raise the proposed exception or shared component change with the project owner.
-- Leave the warning visible until the owner approves an exception.
+- Leave the lint finding visible until the owner approves an exception.
 - Density lint checks flag literal colors and font sizes in inline styles and example stylesheets.
 - Stylesheets can use local custom properties for runtime values.
 - Base UI warns about uncontrolled interactive props.
 - Regression tests prevent authored Density CSS attributes in the examples while allowing components to emit them internally.
 
-- Examples also add warning-only checks that keep these full product surfaces from recreating the design system:
+- Examples also add checks that keep these full product surfaces from recreating the design system. JavaScript and TypeScript checks warn; unsuppressed stylesheet violations error:
   - Avoid custom style objects, raw JSX style props, direct DOM style writes (including custom-property setters), embedded style elements, and custom CSS blocks. The checks cover example entry files and helpers in JavaScript and TypeScript, including JSX and TSX, and their stylesheets. The development browser and frame live in the separate preview package; tests are outside these example-specific checks.
   - Use `View` instead of layout HTML elements (`div`, `section`, `main`, `header`, `footer`, `article`, `aside`, and `nav`).
 - Start with a public Density API.
@@ -161,6 +163,7 @@
 - Any raw styling it needs follows the same exception rules.
 - Suppress only explicitly approved exceptions.
 - Scope the lint comment to the reported line and explain the example-specific need in your own words.
+- Authored SVG maps, code-editor syntax, editorial typography, and bounded responsive workspaces keep explained exceptions where Density has no equivalent presentation API.
 - Existing examples remain in scope so warnings show where Density component or presentation APIs could replace custom styling.
 
 ## Repository development

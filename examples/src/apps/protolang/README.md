@@ -7,6 +7,7 @@
 - The toolbar groups the activity streak with the Elo rating and B1 level.
 - The Overview scrolls independently below it, with Resume lesson in the greeting header, a small Study history heatmap with 90 daily activity squares across seven rows, and tense scores.
 - Skill balance compares listening, speaking, reading, and writing in a stacked horizontal meter with a labeled legend.
+- Study cards share Density borders; compact tables, chart measures, and the narrow sidebar keep the workspace’s specific geometry.
 - The Recent vocabulary table shows six words per page with mastery trends, part of speech, and per-word practice actions.
 - Quick review uses the selected vocabulary word.
 - Review progress stays in the current session.

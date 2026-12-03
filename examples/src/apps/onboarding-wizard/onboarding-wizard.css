@@ -1,34 +1,37 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The onboarding layout needs a query container scoped to the preview width. */
 .onboarding-wizard {
   container-type: inline-size;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The branded top bar combines fixed vertical insets with container-relative horizontal gutters. */
 .onboarding-wizard .onboarding-wizard-top {
   padding: 0.625rem clamp(1rem, 4cqi, 2.5rem);
 }
 
-.onboarding-wizard .onboarding-wizard-cluster {
-  flex: 0 0 max-content;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- The setup stage grows without shrinking its form and keeps fluid container-relative insets. */
 .onboarding-wizard .onboarding-wizard-stage {
   flex: 1 0 auto;
   padding: clamp(1rem, 4cqi, 2rem);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The step rail needs a fixed track and a bounded form width unavailable in View track presets. */
 .onboarding-wizard .onboarding-wizard-panel {
   grid-template-columns: 14rem minmax(0, 1fr);
   max-width: 68rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The setup rail uses fluid container-relative insets beyond the named padding presets. */
 .onboarding-wizard .onboarding-wizard-sidebar {
   padding: clamp(0.875rem, 2.1cqi, 1.4rem);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Static progress rows track the inherited control gap; List exposes fixed named gaps rather than the current-size gap. */
 .onboarding-wizard-steps {
   gap: var(--dn-size-current-gap);
 }
 
 /* Setup steps show progress without offering navigation. */
+/* stylelint-disable-next-line examples/no-custom-styles -- Static setup steps need a two-rem row and fixed horizontal insets without interactive control chrome. */
 .onboarding-wizard .onboarding-wizard-steps .onboarding-wizard-step {
   background: transparent;
   border: 0;
@@ -38,48 +41,48 @@
   padding-inline: 0.625rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The current static setup step needs its own hover-surface highlight without interactive selection behavior. */
 .onboarding-wizard
   .onboarding-wizard-steps
   .onboarding-wizard-step[aria-current="step"] {
   background: var(--dn-color-surface-hover);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Upcoming setup steps use a thin hollow progress ring instead of a filled indicator. */
 .onboarding-wizard .onboarding-wizard-dot-upcoming {
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--dn-color-text-tertiary);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The current setup step uses a thicker accent progress ring instead of a filled indicator. */
 .onboarding-wizard .onboarding-wizard-dot-current {
   background: transparent;
   box-shadow: inset 0 0 0 2px var(--dn-color-accent);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The form content and actions share fluid container-relative insets beyond the padding presets. */
 .onboarding-wizard .onboarding-wizard-content,
 .onboarding-wizard .onboarding-wizard-actions {
   padding: clamp(0.875rem, 2.8cqi, 1.575rem);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Goal cards keep a separate twelve-pixel lead-in below the introduction. */
 .onboarding-wizard .onboarding-wizard-choices {
   margin-top: 0.75rem;
 }
 
-.onboarding-wizard .onboarding-wizard-choice-icon {
-  color: var(--dn-color-text-secondary);
-}
-
-.onboarding-wizard .onboarding-wizard-choice-description {
-  display: block;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- The form action row has its own fourteen-pixel vertical inset independent of the fluid side gutters. */
 .onboarding-wizard .onboarding-wizard-actions {
   padding-block: 0.875rem;
 }
 
 @container (max-width: 42rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .onboarding-wizard .onboarding-wizard-panel {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .onboarding-wizard .onboarding-wizard-sidebar {
     border-inline-end: 0;
     border-bottom: 1px solid var(--dn-color-border);
@@ -87,6 +90,7 @@
 }
 
 @container (max-width: 34rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .onboarding-wizard .onboarding-wizard-choices {
     /* Override the row-count layout when two cards no longer fit. */
     grid-template-columns: minmax(0, 1fr) !important;

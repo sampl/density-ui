@@ -1,4 +1,5 @@
 /* Annotation quotes keep Content's blockquote anatomy without its centered reading inset. */
+/* stylelint-disable-next-line examples/no-custom-styles -- Annotation quotes keep Content blockquote typography while clearing its centered reading inset. */
 .document-editor-comment-quote {
   margin-inline: 0;
   padding-inline: 0;

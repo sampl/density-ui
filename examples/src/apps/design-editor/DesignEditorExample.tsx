@@ -575,7 +575,7 @@ export default function DesignEditorExample() {
             role="group"
             aria-label="Layers"
             gap="sm"
-            className="design-example-layers"
+            flex="fill"
           >
             <SectionHeader title="Layers" addLabel="Add layer">
               <Button

@@ -1,45 +1,53 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The close button aligns itself to the end of the inspector title row; Close has no self-alignment prop. */
 .database-admin-inspector-close {
   align-self: flex-end;
-  flex: 0 0 auto;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The database icon rail spans both the header and workspace using named grid areas and a fixed rail width. */
 .database-admin-shell {
   grid-template-areas: "rail header" "rail workspace";
   grid-template-columns: 3rem minmax(0, 1fr);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native banner occupies the header grid area and owns its divider and horizontal overflow. */
 .database-admin-top-bar {
   border-bottom: 1px solid var(--dn-color-border);
   grid-area: header;
   overflow-x: auto;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The workspace occupies the second named shell area beside the full-height icon rail. */
 .database-admin-workspace {
   grid-area: workspace;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The icon navigation occupies the named rail area spanning both shell rows. */
 .database-admin-global-navigation {
-  border-right: 1px solid var(--dn-color-border);
   grid-area: rail;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The schema pane retains a minimum width independently of its saved resize track. */
 .database-admin-sidebar {
   min-width: 12rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The schema tree keeps a half-rem outer inset independently of its row padding. */
 .database-admin-schema-tree {
   padding: 0.5rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Recent saved-query activity retains its fixed blue sample color across themes. */
 .database-admin-recent-query-dot {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Keep the sample query's recent-activity marker blue across themes. */
   background-color: #3b82f6;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Inactive query markers use the disabled foreground rather than a theme chart or status color. */
 .database-admin-quiet-query-dot {
   background-color: var(--dn-color-clickable-ghost-disabled-foreground);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native main landmark combines a content-sized results track with a shrinkable query track and resize rail. */
 .database-admin-main-area {
   display: grid;
   background: var(--dn-color-surface-raised);
@@ -47,14 +55,17 @@
   overflow-y: auto;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The query panel removes only vertical padding while retaining its horizontal preset inset; View has no axis padding props. */
 .database-admin-query-panel {
   padding-block: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The query builder needs a half-rem vertical inset without adding horizontal padding. */
 .database-admin-query-body {
   padding-block: 0.5rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The query row needs a strong outline, a fixed SQL-keyword track, and asymmetric compact insets. */
 .database-admin-query-line {
   border: 1px solid var(--dn-color-border-strong);
   border-radius: 0.375rem;
@@ -62,17 +73,20 @@
   padding: 0.125rem 0.5rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Nested AND conditions overlap the parent row spacing and reserve a one-rem connector gutter. */
 .database-admin-condition-group {
   padding-inline-start: 1rem;
   margin-block-start: -0.25rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Each nested condition anchors its connector geometry and reserves space above and beside the row. */
 .database-admin-condition-item {
   padding-block-start: 0.25rem;
   padding-inline-start: 1rem;
   position: relative;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The nested-query connector is an absolute vertical strong-border hairline. */
 .database-admin-condition-guide {
   position: absolute;
   inset-block-start: 0;
@@ -81,10 +95,12 @@
   border-inline-start: 1px solid var(--dn-color-border-strong);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The final AND connector ends at its row midpoint rather than continuing below the query. */
 .database-admin-condition-item:last-child .database-admin-condition-guide {
   bottom: calc(50% - 0.125rem);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The nested-query horizontal connector meets the padded row midpoint. */
 .database-admin-condition-branch {
   position: absolute;
   inset-inline-start: 0;
@@ -94,32 +110,34 @@
   border-block-start: 1px solid var(--dn-color-border-strong);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The content-sized customer results track must not exceed the workspace height. */
 .database-admin-table-panel {
   max-height: 100%;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The customer-results title has unequal top and bottom insets outside View padding presets. */
 .database-admin-panel-title {
   padding: 0.25rem 0.25rem 0.5rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Customer cells must stay on one line; Table has no text-wrap presentation prop. */
 .database-admin-customer-table {
   white-space: nowrap;
 }
 
-.database-admin-pagination {
-  align-self: center;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- The native row-details landmark keeps a minimum width and clips its bounded edit form. */
 .database-admin-record-inspector {
   min-width: 14rem;
   overflow: hidden;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The row title occupies the first grid cell while the close control occupies the second. */
 .database-admin-inspector-header {
   grid-area: 1 / 1;
   align-self: center;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native edit form spans both inspector columns and divides a scrollable field track from fixed actions. */
 .database-admin-properties {
   border-top: 1px solid var(--dn-color-border);
   display: grid;

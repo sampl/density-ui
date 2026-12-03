@@ -1,17 +1,16 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The wiki needs a query scope tied to the preview rather than the browser viewport. */
 .company-wiki {
   container: company-wiki / inline-size;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The resizable sidebar needs bounded tracks around the article minimum width. */
 .company-wiki-workspace {
   grid-template-columns:
     clamp(12rem, var(--wiki-sidebar-width, 15rem), calc(100% - 23rem - 1px))
     auto minmax(0, 1fr);
 }
 
-.company-wiki-favorites-divider {
-  flex-shrink: 0;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- Page emoji need a fixed em-based alignment box in both favorite and tree rows. */
 .company-wiki-page-icon {
   display: inline-block;
   inline-size: 1.25em;
@@ -19,56 +18,61 @@
   text-align: center;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The notification button anchors the unread dot within its own bounds. */
 .company-wiki-notifications {
   position: relative;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The unread dot needs an offset relative to the notification icon. */
 .company-wiki-notification-dot {
   position: absolute;
   inset-block-end: calc(50% - 7px);
   inset-inline-end: calc(50% - 8px);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The current page matches the preceding secondary labels; changing Breadcrumb emphasis would also lower the preceding labels to tertiary. */
 .company-wiki-toolbar .dn-base-ui-breadcrumb {
   color: var(--dn-color-text-secondary);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Edit status must truncate with an ellipsis; Text has no truncation presentation prop. */
 .company-wiki-edit-status {
   min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.company-wiki-article-scroll {
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- The reading surface uses fluid asymmetric article insets unavailable in Content props. */
 .company-wiki-article {
   width: 100%;
   padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The article emoji uses an editorial size above the standard Text scale. */
 .company-wiki-article-icon {
   display: block;
   font-size: calc(var(--dn-size-current-height) * 1.25);
   line-height: 1;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The article icon and title need less spacing than Content assigns to ordinary headings. */
 .company-wiki-article-icon + h1 {
   margin-block-start: var(--dn-size-current-gap);
 }
 
 @container company-wiki (width < 40rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .company-wiki-workspace {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 18rem minmax(22rem, 1fr);
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .company-wiki-workspace > .example-resize-rail {
     display: none;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .company-wiki-sidebar {
     border-block-end: 1px solid var(--dn-color-border);
   }

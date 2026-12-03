@@ -1,3 +1,4 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- Keep the resizable saved-places track and minimum map width; View track presets cannot express these bounds. */
 .map-example-shell {
   grid-template-columns: var(--map-saved-places-track, 15rem) 1px minmax(
       40rem,
@@ -5,11 +6,13 @@
     );
   grid-template-rows: minmax(24rem, 1fr);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The authored SVG must cover the canvas without participating in its layout. */
 .map-example-scene {
   position: absolute;
   width: 100%;
   height: 100%;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The map water needs an SVG fill mixed from the theme surface and location colors. */
 .map-example-water {
   fill: color-mix(
     in oklch,
@@ -17,11 +20,13 @@
     var(--dn-color-map-location) 25%
   );
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- These decorative map paths need SVG stroke geometry rather than a layout component. */
 .map-example-water-lines,
 .map-example-park-paths {
   fill: none;
   stroke-width: 1;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The illustrated water lines use their own SVG stroke color. */
 .map-example-water-lines {
   stroke: color-mix(
     in oklch,
@@ -29,56 +34,69 @@
     var(--dn-color-map-location) 40%
   );
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The authored shoreline and piers need coordinated SVG fill and outline geometry. */
 .map-example-piers,
 .map-example-land {
   fill: var(--dn-color-depth-0);
   stroke: var(--dn-color-border-strong);
   stroke-width: 1.4;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The authored park shapes need SVG fills and outlines from the green theme tokens. */
 .map-example-parks {
   fill: var(--dn-color-green-background);
   stroke: var(--dn-color-green-border);
   stroke-width: 0.8;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The park paths need a themed SVG stroke. */
 .map-example-park-paths {
   stroke: var(--dn-color-green-border);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The authored building shapes use a recessed SVG fill. */
 .map-example-buildings {
   fill: var(--dn-color-depth--1);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The street drawing needs rounded SVG joins and caps. */
 .map-example-roads {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The local-road casing has an authored SVG width distinct from its center. */
 .map-example-local-road-edge {
   stroke: var(--dn-color-border);
   stroke-width: 7;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The local-road center has an authored SVG width and fill. */
 .map-example-local-road {
   stroke: var(--dn-color-depth-1);
   stroke-width: 5;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The main-road casing has an authored SVG width distinct from local roads. */
 .map-example-main-road-edge {
   stroke: var(--dn-color-border-strong);
   stroke-width: 12;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The main-road center needs its own SVG width and theme color. */
 .map-example-main-road {
   stroke: var(--dn-color-depth-2);
   stroke-width: 10;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The highway casing needs an authored SVG width. */
 .map-example-highway-edge {
   stroke: var(--dn-color-border-strong);
   stroke-width: 18;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The highway center needs its own SVG width and raised surface color. */
 .map-example-highway {
   stroke: var(--dn-color-depth-2);
   stroke-width: 15;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The illustrated highway median needs a thin SVG stroke. */
 .map-example-highway-median {
   stroke: var(--dn-color-border);
   stroke-width: 1;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- SVG labels need an outline painted behind their text for legibility on the map. */
 .map-example-labels,
 .map-example-places {
   fill: var(--dn-color-text-secondary);
@@ -89,16 +107,19 @@
   font-family: var(--dn-font-family);
   font-size: var(--dn-size-xs-font);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- District names need map-specific SVG typography distinct from ordinary UI labels. */
 .map-example-district-label {
   font-size: var(--dn-size-sm-font);
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Place markers are authored SVG circles with themed fills and outlines. */
 .map-example-places circle {
   fill: var(--dn-color-text-secondary);
   stroke: var(--dn-color-surface);
   stroke-width: 1.5;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The selected route needs a continuous rounded SVG stroke through the authored map. */
 .map-example-route {
   fill: none;
   stroke: var(--dn-color-map-location);
@@ -106,11 +127,13 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The route endpoint needs its own SVG outline width. */
 .map-example-route-end {
   fill: none;
   stroke: var(--dn-color-map-location);
   stroke-width: 4;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The location dot must sit at the authored center of the map rather than in layout flow. */
 .map-example-location {
   position: absolute;
   left: 50%;

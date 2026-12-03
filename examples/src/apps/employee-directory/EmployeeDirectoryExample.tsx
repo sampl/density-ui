@@ -1232,10 +1232,7 @@ export default function EmployeeDirectoryExample() {
             border="none"
             gap="xl"
           >
-            <ScrollArea
-              orientation="horizontal"
-              className="employee-directory-selection-scroll"
-            >
+            <ScrollArea orientation="horizontal">
               {selectedRowIds.length === 0 ? (
                 <Text emphasis="secondary" wrap={false}>
                   {employees.length} employees
@@ -1295,7 +1292,6 @@ export default function EmployeeDirectoryExample() {
             onSelectedRowIdsChange={setSelectedRowIds}
             hover
             dividers
-            className="employee-directory-table"
             emptyState={{
               title: "No employees found",
               subtitle: "Try a different name, role, or department.",
@@ -1326,7 +1322,7 @@ export default function EmployeeDirectoryExample() {
           padding="none"
           gap="none"
         >
-          <ScrollArea className="employee-directory-profile-scroll">
+          <View flex="fill" scroll gap="none">
             <View
               className="employee-directory-profile-content"
               padding="none"
@@ -1380,7 +1376,7 @@ export default function EmployeeDirectoryExample() {
                 items={employeeHistory(profile)}
               />
             </View>
-          </ScrollArea>
+          </View>
         </View>
       </View>
       {announcement && (

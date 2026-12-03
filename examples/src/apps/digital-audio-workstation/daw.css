@@ -1,22 +1,27 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The two resize rails share a precise workspace seam gap used in the saved-pane width budget. */
 .daw-grid {
   column-gap: 0.28125rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Track rows must shrink within the bounded workspace independently of their intrinsic content height. */
 .daw-track-list {
   align-content: stretch;
   min-height: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Track controls retain a two-and-a-quarter-rem minimum and a layout-affecting channel border. */
 .daw-track-row {
   min-height: 2.25rem;
   border: 1px solid var(--dn-color-border);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The timeline keeps a sixteen-rem editing minimum beside the two resizable audio panels. */
 .daw-timeline {
   min-width: 16rem;
   min-height: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Each clip lane uses fixed five-pixel insets and the same minimum row height as its track controls. */
 .daw-clip-lane {
   display: block;
   min-height: 2.25rem;
@@ -24,6 +29,7 @@
   border: 1px solid var(--dn-color-border);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Audio clips retain fixed asymmetric insets and the specimen track color mixed with the active theme. */
 .daw-clip {
   display: block;
   padding: 0.3125rem 0.5rem;
@@ -31,23 +37,27 @@
   background: color-mix(in srgb, var(--dn-color-accent) 34%, #1f7a6d);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The mixer needs four channels with a two-and-a-quarter-rem minimum per channel. */
 .daw-mixer {
   grid-template-columns: repeat(4, minmax(2.25rem, 1fr));
   min-width: 10rem;
   min-height: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Mixer channels center their items and use narrow asymmetric insets around the channel border. */
 .daw-channel {
   justify-items: center;
   padding: 0.5rem 0.25rem;
   border: 1px solid var(--dn-color-border);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The specimen audio meter has a fixed four-and-a-half-rem height and minimum rail thickness. */
 .daw-meter {
   min-width: 0.75rem;
   height: 4.5rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The sample audio fill uses its track-level height and a custom theme-mixed mixer color. */
 .daw-meter-fill {
   display: block;
   width: 100%;
@@ -55,15 +65,18 @@
   background: color-mix(in srgb, var(--dn-color-accent) 28%, #2f7d32);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The effects heading keeps a nine-rem track beside the four flexible effect cards. */
 .daw-effects-panel {
   grid-template-columns: 9rem minmax(0, 1fr);
   min-height: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The effects heading stays packed against the top of its stretched grid area. */
 .daw-effects-header {
   align-content: start;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The nested technical status cluster must shrink below its text width without growing into the centered status track; View has no minimum-width-only prop. */
 .daw-status-bar-cluster {
   min-width: 0;
 }

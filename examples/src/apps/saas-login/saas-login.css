@@ -1,54 +1,66 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The login layout needs a query container scoped to its own preview width. */
 .saas-login {
   container-type: inline-size;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The split screen grows without shrinking below the intrinsic login form height; View grow mode allows shrinking. */
 .saas-login .saas-login-columns {
   flex: 1 0 auto;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The authentication pane needs fluid preview-width insets rather than fixed Density padding presets. */
 .saas-login .saas-login-auth {
   padding: clamp(0.625rem, 2cqi, 1.75rem);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The centered login form needs a bounded reading width and row spacing above the largest named View gap. */
 .saas-login .saas-login-form {
   align-self: center;
   max-width: 22rem;
   row-gap: 1rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Credentials begin after an extra inherited-gap inset beneath the welcome heading; View has no block-margin prop. */
 .saas-login .saas-login-credentials {
   margin-block-start: calc(2 * var(--dn-size-current-gap));
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The chart introduction needs a separate reading measure and spacing above the largest named View gap. */
 .saas-login .saas-login-overview {
   max-width: 25rem;
   /* Twice the largest Density gap. */
   row-gap: 1.25rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The illustration pane uses larger fluid preview-width insets unavailable in View padding presets. */
 .saas-login .saas-login-preview {
   padding: clamp(1.75rem, 5.5cqi, 4.5rem);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The login action has an extra inherited-gap top margin within the credential group; Button has no margin prop. */
 .saas-login .saas-login-submit {
   margin-block-start: var(--dn-size-current-gap);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The entire two-sided login divider row needs inherited-gap outer margins; View has no margin prop. */
 .saas-login .saas-login-divider {
   margin-block: var(--dn-size-current-gap);
 }
 
 @container (max-width: 22rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .saas-login .saas-login-footer {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @container (max-width: 50rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .saas-login .saas-login-columns {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .saas-login .saas-login-preview {
     border-inline-start: 0;
     border-top: 1px solid var(--dn-color-border);

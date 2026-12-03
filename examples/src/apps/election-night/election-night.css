@@ -1,3 +1,4 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The newspaper masthead bundles its licensed Chomsky typeface. */
 @font-face {
   font-family: Chomsky;
   src: url("./assets/chomsky.woff2") format("woff2");
@@ -5,95 +6,114 @@
   font-display: swap;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The dashboard establishes the container for its newspaper layout breakpoints. */
 .election-app {
   container-type: inline-size;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The newspaper page retains its centered 1360px editorial measure and fixed gutters. */
 .election-layout {
   max-inline-size: 1360px;
   margin-inline: auto;
   padding-inline: 20px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native newspaper headings need zero margins while retaining their authored weights and line heights; Text title would also change typography. */
 .election-app :is(h1, h2, h3) {
   margin: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Newspaper headlines require the editorial serif face and tight letter spacing. */
 .election-app .election-editorial {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 700;
   letter-spacing: -0.035em;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Editorial section labels use tracked uppercase text outside the component typography scale. */
 .election-app .election-kicker {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The two newspaper masthead rows keep a fixed minimum print-like rhythm. */
 .election-masthead {
   min-block-size: 38px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The responsive masthead must keep its wordmark and utility actions on one line. */
 .election-masthead :is(.election-wordmark, .election-kicker, button) {
   white-space: nowrap;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The newspaper masthead needs a one-rem top margin independent of its inner toolbar padding. */
 .election-news-toolbar {
   margin-block-start: 1rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The newspaper wordmark requires its licensed face and oversized display typography. */
 .election-app .election-wordmark {
   font-family: Chomsky, Georgia, serif;
   font-size: calc(var(--dn-size-3xl-font) * 1.25);
   font-weight: 400;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native news-category anchors omit resting underlines without adopting button chrome. */
 .election-news-categories a {
   text-decoration: none;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native news-category anchors reveal underlines for hover and keyboard focus; Text has no link-decoration prop. */
 .election-news-categories a:is(:hover, :focus-visible) {
   text-decoration: underline;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The race toolbar packs items against their grid-track starts; View has no grid item-justification prop. */
 .election-race-toolbar {
   column-gap: 0.5rem;
   justify-items: start;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Both race toolbar groups need an explicit zero minimum so scrolling tabs can shrink; View has no minimum-width prop. */
 .election-race-toolbar > div {
-  column-gap: 0.375rem;
   min-width: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The race tabs must stretch into their explicitly allocated newspaper grid track. */
 .election-race-toolbar > :nth-child(2) {
   /* Let the scrollable race tabs use the rest of the row. */
   justify-self: stretch;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The editorial title has unequal outer margins and a sixteen-pixel column gap beyond the named View gaps. */
 .election-title-row {
   margin-block: 24px 14px;
   column-gap: 16px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The editorial result headline exceeds the standard text scale and adapts at the narrow breakpoint. */
 .election-app .election-title {
   font-size: calc(var(--dn-size-3xl-font) * 1.8);
   line-height: calc(var(--dn-size-3xl-line) * 1.45);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The snapshot time keeps a flex auto margin so it reaches the trailing edge after the wrapping title and badge. */
 .election-clock {
   margin-inline-start: auto;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The editorial vote meter needs asymmetric block insets tied to its inherited Density gap. */
 .election-count {
   padding-block: 14px calc(16px + var(--dn-size-current-gap));
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The electoral header uses a twelve-pixel column gap beyond the named View gap scale. */
 .election-count-header {
   column-gap: 12px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The opposing candidate is explicitly placed at the far end of the three-track electoral meter. */
 .election-candidate-name.republican {
   grid-column: 3;
   grid-row: 1;
@@ -101,11 +121,13 @@
   text-align: end;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Candidate names retain their intrinsic width inside the electoral meter grid. */
 .election-candidate-name {
   min-inline-size: 0;
   max-inline-size: max-content;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Editorial electoral counts exceed the standard Stat typography scale and adapt at breakpoints. */
 .election-app .election-called-stat {
   /* The editorial count exceeds the standard Stat scale. */
   --dn-size-current-font: calc(var(--dn-size-3xl-font) * 1.8);
@@ -115,26 +137,31 @@
   margin-block-start: 8px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The uncalled total occupies the center track between both candidates. */
 .election-uncalled {
   grid-column: 2;
   grid-row: 1;
   text-align: center;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Candidate portraits use editorial dimensions that decrease with the dashboard width. */
 .election-app .election-portrait {
   inline-size: 51px;
   block-size: 51px;
   flex: 0 0 auto;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Candidate identity remains blue across map shapes and editorial result text. */
 .election-app .democratic {
   color: var(--dn-color-blue);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Candidate identity remains red across map shapes and editorial result text. */
 .election-app .republican {
   color: var(--dn-color-red);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The national electoral SVG meter uses a custom thin display proportion. */
 .election-meter {
   display: block;
   inline-size: 100%;
@@ -143,28 +170,34 @@
   block-size: 11px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The uncalled electoral SVG segments use the theme border fill. */
 .election-meter-base {
   fill: var(--dn-color-border);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The electoral SVG meter shares the Democratic candidate identity fill. */
 .election-meter-dem {
   fill: var(--dn-color-blue);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The electoral SVG meter shares the Republican candidate identity fill. */
 .election-meter-rep {
   fill: var(--dn-color-red);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The 270-vote threshold needs a non-scaling SVG marker stroke. */
 .election-meter-target {
   stroke: var(--dn-color-text);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The editorial columns use a weighted main track and minimum-width returns column, collapsing on narrow frames. */
 .election-workspace {
   grid-template-columns: minmax(0, 1.85fr) minmax(234px, 1fr);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The newspaper panels use a sixteen-pixel gap without increasing internal control sizes. */
 .election-workspace,
 .election-main-column,
 .election-side-column {
@@ -172,39 +205,42 @@
   gap: 16px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The newspaper forecast retains four-pixel corners independently of theme-specific View radius scales. */
 .election-forecast {
   border-radius: 4px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Newspaper panel headers use a fixed minimum height and asymmetric six-by-ten-pixel insets. */
 .election-panel-heading {
   min-block-size: 36px;
   padding: 6px 10px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The heading text and mode selector need explicit shrink bounds; neither Text nor ToggleGroup exposes minimum width. */
 .election-panel-heading > :first-child {
   min-inline-size: 0;
 }
 
-.election-panel-heading > :last-child:not(:first-child) {
-  flex: 0 0 auto;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- The map Canvas follows the bundled state geometry aspect ratio. */
 .election-app .election-map-plot {
   aspect-ratio: 985 / 619;
   block-size: auto;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The state SVG fills the aspect-ratio map Canvas. */
 .election-map {
   display: block;
   inline-size: 100%;
   block-size: 100%;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Focusable SVG state groups provide their own pointer and outlined focus treatment. */
 .election-state {
   cursor: pointer;
   outline: none;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Unreported SVG state shapes need a theme-derived fill and non-scaling boundaries. */
 .election-state > path,
 .election-state > circle {
   fill: color-mix(in srgb, var(--dn-color-text) 27%, var(--dn-color-border));
@@ -213,14 +249,17 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Called SVG state shapes use their candidate identity as the fill. */
 .election-state.called > :is(path, circle) {
   fill: currentColor;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Leading SVG state shapes use a lighter candidate mix than called states. */
 .election-state.leading > :is(path, circle) {
   fill: color-mix(in srgb, currentColor 37%, var(--dn-color-border));
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Active SVG state boundaries need a non-scaling outline independent of map zoom. */
 .election-state-outline > :is(path, circle) {
   fill: none;
   stroke: var(--dn-color-text);
@@ -229,6 +268,7 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- SVG state coordinates host overflowing HTML labels without intercepting state interactions. */
 .election-map-marker {
   /* The SVG coordinate hosts an overflowing HTML label without intercepting the state. */
   overflow: visible;
@@ -236,21 +276,25 @@
   pointer-events: none;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The map legend centers its wrapping items with asymmetric seven-by-eight-pixel insets; Legend has no alignment or padding props. */
 .election-legend {
   justify-content: center;
   padding: 7px 8px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The unreported legend swatch must match the custom unreported SVG state fill. */
 .election-legend .dn-base-ui-legend-indicator[data-dn-legend-color="neutral"] {
   color: color-mix(in srgb, var(--dn-color-text) 27%, var(--dn-color-border));
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Leading-state legend swatches must match the lighter custom SVG state fill. */
 .election-legend
   .dn-base-ui-legend-item:nth-child(even)
   .dn-base-ui-legend-indicator {
   background: color-mix(in srgb, currentColor 37%, var(--dn-color-border));
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The map state detail card is positioned and bounded within the map surface. */
 .election-state-card {
   position: absolute;
   z-index: 1;
@@ -263,63 +307,76 @@
   pointer-events: none;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Candidate totals and shares align to their column ends; Table has no column-alignment prop. */
 .election-state-table :is(th, td):not(:first-child) {
   text-align: end;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The returns panel anchors its state detail card relative to the selected row. */
 .election-all-states-panel {
   position: relative;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Table state cards need a higher stacking layer and container-relative bounds. */
 .election-all-states-panel .election-state-card {
   max-inline-size: min(275px, calc(100cqi - 32px));
   z-index: 2;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The returns row highlights keyboard focus on its state detail trigger. */
 .election-all-states-table tbody tr:hover,
 .election-all-states-table tbody tr:has(.election-state-name:focus-visible) {
   background: var(--dn-color-surface-active);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The compact inline vote and reporting groups use six-pixel gaps without introducing block-level View boxes into the table content. */
 .election-share-cell,
 .election-reporting {
   display: inline-flex;
   gap: 6px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native inline vote-share group aligns its SVG bar and percentage without changing its inline formatting box. */
 .election-share-cell {
   align-items: center;
   justify-content: end;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Vote and reporting labels reserve four characters for aligned percentages. */
 .election-share-cell > :last-child,
 .election-reporting > :last-child {
   min-inline-size: 4ch;
   text-align: end;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Compact candidate-share SVG bars keep their table-specific proportions. */
 .election-share-bar {
   inline-size: 36px;
   block-size: 5px;
   border-radius: 2px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Candidate-share SVG segments inherit their row candidate identity. */
 .election-share-fill {
   fill: currentColor;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The reporting progress indicator needs a fixed compact width beside percentages. */
 .election-reporting-bar {
   inline-size: 36px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Polling sparklines scale against the narrow returns column with fixed minimum and maximum widths. */
 .election-all-states-table .election-polling-trend {
   inline-size: clamp(2.5rem, 5.5cqi, 4rem);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The forecast meter keeps a two-pixel block margin independent of its thickness and surrounding panel spacing. */
 .election-odds {
   margin-block: 2px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The newspaper returns table uses tighter editorial cell padding than the component scale. */
 .election-all-states-table :is(th, td) {
   padding: 3px 6px;
   font-size: inherit;
@@ -328,70 +385,85 @@
   white-space: nowrap;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The first newspaper returns column aligns with the panel editorial inset. */
 .election-all-states-table :is(th, td):first-child {
   padding-inline-start: 10px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The final newspaper returns column keeps its outer inset and numeric alignment. */
 .election-all-states-table :is(th, td):last-child {
   padding-inline-end: 10px;
   text-align: end;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The editorial returns table needs a bottom rule after every row, including its last; Table dividers omit that final rule. */
 .election-all-states-table tr {
   border-block-end: 1px solid var(--dn-color-border);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native row headings inherit candidate colors with the newspaper table weight. */
 .election-all-states-table tbody th {
   color: inherit;
   font-weight: 550;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The compact newspaper table uses smaller bold column headings. */
 .election-all-states-table thead th {
   color: var(--dn-color-text-secondary);
   font-size: var(--dn-size-2xs-font);
   font-weight: bold;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Electoral totals keep a five-pixel inline offset after the state button; Text has no margin prop. */
 .election-elector-label {
   margin-inline-start: 5px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The compact newspaper footnote aligns with the same six-by-ten-pixel panel insets. */
 .election-panel-foot {
   padding: 6px 10px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Static news category navigation reveals only the fragment-targeted preview. */
 .election-section-preview:not(:target) {
   display: none;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Fragment-targeted news previews retain one-rem outer block margins without changing their internal insets. */
 .election-section-preview {
   margin-block: 16px;
 }
 
 @container (max-width: 610px) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- The editorial columns use a weighted main track and minimum-width returns column, collapsing on narrow frames. */
   .election-workspace {
     grid-template-columns: 1fr;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- Narrow editorial columns flatten so the news feed can follow the state returns. */
   .election-main-column,
   .election-side-column {
     display: contents;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- The narrow newspaper layout moves the news feed below state returns. */
   .election-main-column > :last-child {
     order: 1;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- Candidate portraits use editorial dimensions that decrease with the dashboard width. */
   .election-app .election-portrait {
     inline-size: 34px;
     block-size: 34px;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- Editorial electoral counts exceed the standard Stat typography scale and adapt at breakpoints. */
   .election-app .election-called-stat {
     --dn-size-current-font: calc(var(--dn-size-3xl-font) * 1.25);
     --dn-size-current-line: calc(var(--dn-size-3xl-line) * 1.2);
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- Candidate headline typography steps down in the narrow newspaper layout. */
   .election-candidate-name h2 {
     font-size: var(--dn-size-2xl-font);
     line-height: var(--dn-size-2xl-line);
@@ -399,20 +471,24 @@
 }
 
 @container (max-width: 760px) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- The newspaper masthead changes track placement and rhythm at its narrow breakpoint. */
   .election-news-toolbar {
     grid-template-columns: minmax(0, 1fr) minmax(0, auto);
     padding-block-start: 5px;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- Narrow mastheads move newspaper categories into a full-width second row. */
   .election-news-toolbar > :nth-child(2) {
     grid-area: 2 / 1 / 3 / -1;
     justify-self: stretch;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- Narrow mastheads keep account actions in the remaining top-row track. */
   .election-news-toolbar > :nth-child(3) {
     grid-column: 2;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- The narrow newspaper category row wraps and retains its own bottom inset. */
   .election-news-categories {
     flex-wrap: wrap;
     padding-block-end: 5px;
@@ -420,24 +496,29 @@
 }
 
 @container (max-width: 385px) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- The editorial result headline exceeds the standard text scale and adapts at the narrow breakpoint. */
   .election-app .election-title {
     font-size: calc(var(--dn-size-3xl-font) * 1.4);
     line-height: calc(var(--dn-size-3xl-line) * 1.2);
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- Editorial electoral counts exceed the standard Stat typography scale and adapt at breakpoints. */
   .election-app .election-called-stat {
     --dn-size-current-font: var(--dn-size-3xl-font);
     --dn-size-current-line: var(--dn-size-3xl-line);
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- The newspaper wordmark requires its licensed face and oversized display typography. */
   .election-app .election-wordmark {
     font-size: var(--dn-size-xl-font);
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- The smallest electoral header omits its redundant label to preserve the count. */
   .election-uncalled > :first-child {
     display: none;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- Candidate portraits use editorial dimensions that decrease with the dashboard width. */
   .election-app .election-portrait {
     inline-size: 23px;
     block-size: 23px;

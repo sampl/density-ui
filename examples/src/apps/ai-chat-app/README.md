@@ -18,4 +18,4 @@
 
 Retained one-off styles (replace when Density supports the same presentation without changing the examples):
 
-- **AI chat**. Shell columns, sidebar shrink limits, divider color, and chat-item indentation. Chat and notebook pane bounds, scrolling, notebook border, and copy spacing. Message viewport and transcript spacing, plus composer overlay position, fade size, centered width, and padding.
+- **AI chat**. Shell columns, sidebar shrink limits, and chat-item indentation. Chat and notebook pane bounds, scrolling, notebook border, and copy spacing. Message viewport and transcript spacing, plus composer overlay position, fade size, centered width, and padding.

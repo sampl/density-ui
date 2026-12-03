@@ -27,4 +27,4 @@
 
 Retained one-off styles (replace when Density supports the same presentation without changing the examples):
 
-- **Employee directory**: Table and profile scroll bounds, responsive two-thirds/one-third profile grid and narrow stacking, profile divider on narrow layouts, large profile avatar, compact name button, and screen-reader-only table headings.
+- **Employee directory**: Responsive two-thirds/one-third profile grid and narrow stacking, profile divider on narrow layouts, large profile avatar, compact name button, and screen-reader-only table headings.

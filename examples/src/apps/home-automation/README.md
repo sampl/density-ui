@@ -14,6 +14,7 @@
 - Weather anchors the temperature forecast and hourly precipitation bars at the bottom of the card.
 - Media and weather panels use Density's flex sizing while custom styles keep the album artwork's responsive geometry.
 - The status bar starts with the system status badge and ends with gray CPU, memory, and network sparklines.
+- Status metric groups use Density automatic width. Scoped custom-style exceptions retain the responsive dashboard tracks, room drawing and occupant coordinates, album proportions, and compact status charts.
 
 <!-- cspell:ignore Aiony Haust Jurica Koletić -->
 

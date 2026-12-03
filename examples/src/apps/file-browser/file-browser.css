@@ -1,9 +1,11 @@
 /* Canvas has no preferred height; keep this small preview sized by the control scale. */
+/* stylelint-disable-next-line examples/no-custom-styles -- The blank-document canvas needs a height derived from the surrounding control scale. */
 .file-browser-document-preview {
   block-size: calc(var(--dn-size-current-height) * 5);
 }
 
 /* View has no square geometry or shadow prop; only the blank document needs these styles. */
+/* stylelint-disable-next-line examples/no-custom-styles -- The blank page needs a square aspect ratio, bounded width, and paper shadow unavailable in View props. */
 .file-browser-document-sheet {
   max-inline-size: calc(var(--dn-size-current-height) * 3.5);
   aspect-ratio: 1;

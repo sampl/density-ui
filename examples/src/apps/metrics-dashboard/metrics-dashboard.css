@@ -1,55 +1,56 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The toolbar search keeps a thirteen-rem track and an extra trailing inset beside its compact actions. */
 .metrics-dashboard-controls {
   grid-template-columns: 13rem auto auto auto auto auto;
   padding-right: 0.5rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The scrolled dashboard keeps a forty-eight-rem minimum for its dense chart and metric layout. */
 .metrics-dashboard-main {
   min-width: 48rem;
   min-height: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Six summary metrics keep eight-rem minimum tracks before the dashboard scrolls sideways. */
 .metrics-dashboard-metric-grid {
   grid-template-columns: repeat(6, minmax(8rem, 1fr));
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The chart layout reserves a fourteen-rem resource column and gives the chart column a larger fractional share. */
 .metrics-dashboard-chart-grid {
   grid-template-columns: minmax(0, 2fr) minmax(14rem, 0.72fr);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The chart and service panel spans both resource and alert rows in the first grid column. */
 .metrics-dashboard-left-column-panel {
   grid-column: 1;
   grid-row: 1 / 3;
 }
 
-.metrics-dashboard-left-column-content {
-  align-content: start;
-  min-width: 0;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- Resource readings occupy the upper cell of the second chart-grid column. */
 .metrics-dashboard-resource-metrics-card {
   grid-column: 2;
   grid-row: 1;
   min-height: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The alert timeline occupies the lower cell of the second chart-grid column. */
 .metrics-dashboard-alert-timeline-card {
   grid-column: 2;
   grid-row: 2;
 }
 
-.metrics-dashboard-chart {
-  min-height: 0;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- The network dial uses a capped 180-pixel diameter independent of its inherited text size. */
 .metrics-dashboard-network-meter.dn-base-ui-radial-meter {
   width: 180px;
   max-width: 100%;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Critical alert dots use the full theme text foreground, which Indicator color presets do not expose. */
 .metrics-dashboard-critical-alert.dn-base-ui-indicator {
   color: var(--dn-color-text);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Other alert dots use the theme accent, which Indicator color presets do not expose. */
 .metrics-dashboard-alert.dn-base-ui-indicator {
   color: var(--dn-color-accent);
 }

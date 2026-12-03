@@ -9,3 +9,5 @@
 - Favorites show GitHub, Gmail, AP News, and NYC 311 with their official favicons.
 - The icons share the Add shortcut tile surface, and the GitHub mark follows the theme foreground.
 - Recent pages are temporarily hidden, with their implementation and sample data retained as comments.
+
+- Custom styles retain browser-specific chrome tracks, pill inputs, favorite tile anatomy, official favicon artwork, and the new-tab page’s responsive proportions. The address and search adornments retain their exact overlay insets; built-in Input slots would change their spacing and field height.

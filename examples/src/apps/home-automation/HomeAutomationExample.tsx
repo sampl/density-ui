@@ -691,13 +691,7 @@ export default function HomeAutomationExample() {
         </View>
       </View>
 
-      <View
-        depth={0}
-        className="home-automation-status-bar"
-        padding="none"
-        border="border"
-        emphasis="tertiary"
-      >
+      <View depth={0} padding="none" border="border" emphasis="tertiary">
         <View
           padding="md"
           className="home-automation-status-layout"
@@ -729,7 +723,7 @@ export default function HomeAutomationExample() {
           >
             {systemMetrics.map(({ label, unit, samples }) => (
               <View
-                className="home-automation-system-metric"
+                width="auto"
                 key={label}
                 orientation="horizontal"
                 align="center"

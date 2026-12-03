@@ -26,3 +26,5 @@
 - Candidate portraits from the shared catalog sit at opposite ends of the forecast.
 - The bundled SVG map uses U.S. Census Bureau 2017 state boundaries from [U.S. Atlas v3.0.1](https://github.com/topojson/us-atlas/tree/v3.0.1) under its [ISC license](https://github.com/topojson/us-atlas/blob/v3.0.1/LICENSE).
 - The masthead uses the unmodified [Chomsky webfont](https://github.com/ctrlcctrlv/chomsky/blob/30d941bc825bdb488e36622e86ed913271fe1837/dist/Chomsky.woff2) by Fredrick R. Brennan, bundled under the [SIL Open Font License 1.1](assets/chomsky-OFL.txt).
+
+- Custom styles retain the newspaper typography, editorial dimensions, SVG election graphics, pinned state cards, compact returns table, and responsive column placement. Their scoped lint exceptions explain the presentation that Density cannot express.

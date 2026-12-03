@@ -1,42 +1,52 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The browser chrome establishes the width container used by its compact navigation layout. */
 .dn-base-ui-window.web-browser {
   container-type: inline-size;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The window body scrolls its new-tab content; Window has no body overflow prop. */
 .web-browser .dn-base-ui-window-body {
   overflow: auto;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The shared tab strip tint must be cleared over the native-style window header. */
 .web-browser .web-browser-tab-strip {
   background: transparent;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The browser tab group has a capped shrinking basis while leaving room for the new-tab and profile buttons. */
 .web-browser-tabs {
   flex: 0 1 33rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The profile stays at the far edge of the tab strip using a flex auto margin. */
 .web-browser .web-browser-profile {
   margin-inline-start: auto;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The centered address track has a maximum width and matching minimum side tracks with asymmetric chrome insets. */
 .web-browser .web-browser-navigation {
   grid-template-columns: minmax(8rem, 1fr) minmax(0, 44rem) minmax(8rem, 1fr);
   padding: 0.5rem 0.875rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Both navigation groups retain content-sized maximum widths; View has no maximum-width prop. */
 .web-browser .web-browser-navigation-start,
 .web-browser .web-browser-navigation-end {
   max-width: max-content;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The browser action group must align itself within its own grid track; View has no grid self-alignment prop. */
 .web-browser .web-browser-navigation-end {
   justify-self: end;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The existing address and search artwork needs positioning anchors to preserve its custom insets; Input slots use different geometry. */
 .web-browser-address,
 .web-browser-search {
   position: relative;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The decorative field icons preserve their tertiary foreground and decorative overlay layer; Input slots would change the existing field geometry. */
 .web-browser-address > svg,
 .web-browser-search > svg {
   color: var(--dn-color-text-tertiary);
@@ -45,65 +55,78 @@
   z-index: 1;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The address icon keeps its ten-pixel chrome inset, which Input slots cannot set independently. */
 .web-browser-address > svg {
   inset-inline-start: 0.625rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The large search icon keeps its sixteen-pixel inset rather than the Input slot padding. */
 .web-browser-search > svg {
   inset-inline-start: 1rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The address and search fields require pill outlines; Input has no radius prop. */
 .web-browser .web-browser-address input,
 .web-browser .web-browser-search input {
-  width: 100%;
   border-radius: 999px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The address text reserves equal two-rem insets for its overlaid icon and bookmark action. */
 .web-browser .web-browser-address input {
   padding-inline: 2rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The bookmark action overlays the field at its two-pixel edge inset; an Input end slot would change the field height and spacing. */
 .web-browser-address > button {
   position: absolute;
   inset-inline-end: 0.125rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The large search text reserves space for its separately positioned icon; Input slots cannot preserve the same inset. */
 .web-browser .web-browser-search input {
   padding-inline-start: 2.85rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The new-tab content retains width-responsive gutters and an unshrinkable content-based flex basis. */
 .web-browser .web-browser-page {
   flex: 1 0 auto;
   padding: 1rem clamp(0.75rem, 4cqi, 2.5rem);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The new-tab group has a capped reading width and container-responsive section spacing. */
 .web-browser .web-browser-content {
   gap: clamp(2.5rem, 5.5cqi, 3.5rem);
   max-width: 34rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The heading needs centered multi-line text; Heading and Text do not expose text alignment. */
 .web-browser-search-section {
   text-align: center;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The tab SVG artwork has a compact favicon footprint and theme-derived glyph color. */
 .web-browser .web-browser-site-icon {
   width: 1.125rem;
   height: 1.125rem;
   color: var(--dn-color-depth-0);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The tab notes favicon needs its own SVG accent tile. */
 .web-browser-site-notes > rect {
   fill: var(--dn-color-accent);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The tab calendar favicon needs its own SVG green tile. */
 .web-browser-site-calendar > rect {
   fill: var(--dn-color-green);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The retained design favicon artwork needs its own SVG yellow tile. */
 .web-browser-site-design > rect {
   fill: var(--dn-color-yellow);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Browser favorite tiles use a vertical multi-line button anatomy with a custom minimum hit area. */
 .web-browser .web-browser-shortcut {
   flex-direction: column;
   height: auto;
@@ -113,6 +136,7 @@
   text-align: center;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Favorite artwork needs square centered tiles with a custom accent-tinted surface. */
 .web-browser-shortcut-icon {
   display: grid;
   width: 2.5rem;
@@ -127,38 +151,45 @@
   color: var(--dn-color-text);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Official site icons and the GitHub mask share a fixed footprint inside the favorite tiles. */
 .web-browser-shortcut-icon > img,
 .web-browser-shortcut-github {
   width: 1.375rem;
   height: 1.375rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The official GitHub favicon mask follows the tile foreground in both theme modes. */
 .web-browser-shortcut-github {
   /* The official favicon's silhouette follows the tile foreground in both modes. */
   background-color: currentColor;
   mask: url("./assets/github.ico") center / contain no-repeat;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The commented recent-pages specimen retains its rounded List frame and fractional inset; List has no radius prop. */
 .web-browser .web-browser-recent-pages {
   border-radius: var(--dn-radius-xl);
   padding: 0.3rem;
 }
 
 @container (max-width: 24rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .web-browser .web-browser-favorites {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .web-browser .web-browser-navigation {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     padding-inline: 0.5rem;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .web-browser .web-browser-navigation-start,
   .web-browser .web-browser-navigation-end {
     gap: 0;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .web-browser .web-browser-address {
     grid-column: 1 / -1;
     grid-row: 2;

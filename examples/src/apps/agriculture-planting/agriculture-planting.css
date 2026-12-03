@@ -1,70 +1,83 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The cab uses its own query container so the example responds to its preview width. */
 .planting-shell {
   container-type: inline-size;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The cab header must preserve the same wide minimum as the field and planter rows. */
 .planting-header {
   min-width: 68rem;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The cab needs unequal bounded map and readings tracks with a fixed minimum operating area. */
 .planting-workspace {
   grid-template-columns: minmax(40rem, 2.2fr) minmax(22rem, 1fr);
   min-width: 68rem;
   flex: 1 0 0;
   min-block-size: 32rem;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The map and camera tracks need separate minimum dimensions unavailable in View track presets. */
 .planting-map-column {
   grid-template-rows: minmax(22rem, 1fr) minmax(6rem, auto);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The field scene needs a minimum height to keep the tractor and overlays legible. */
 .planting-canvas {
   min-block-size: 22rem;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Field completion keeps a green fill independent of health controls; Progress has no explicit color prop. */
 .planting-field-progress .dn-base-ui-progress-indicator {
   background: var(--dn-color-green);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The cab readout explicitly permits charts to shrink below their intrinsic width; View has no standalone minimum-width prop. */
 .planting-readings {
   min-width: 0;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The sidebar Tabs must fill the bounded column with a fixed tab row above a shrinking readout panel; Tabs has no flex or panel-track props. */
 .planting-readings-tabs {
   flex: 1;
   min-height: 0;
   grid-template-rows: auto minmax(0, 1fr);
 }
-.planting-readings-panel {
-  height: 100%;
-}
+/* stylelint-disable-next-line examples/no-custom-styles -- The authored field SVG covers the canvas without taking space from its overlays. */
 .planting-scene {
   position: absolute;
   width: 100%;
   height: 100%;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The field boundary is authored SVG geometry with its own translucent fill and outline. */
 .planting-field {
   fill: color-mix(in oklch, var(--dn-color-yellow-border), transparent 93%);
   stroke: var(--dn-color-yellow);
   stroke-width: 3;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The authored coverage polygons need a translucent SVG fill. */
 .planting-coverage,
 .planting-active-coverage {
   fill: color-mix(in oklch, var(--dn-color-green), transparent 60%);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Completed passes need a subdued SVG stroke distinct from planned passes. */
 .planting-completed-lines {
   stroke: var(--dn-color-green-border);
   stroke-width: 2;
   opacity: 0.75;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Planned passes need dashed SVG strokes with their own opacity. */
 .planting-planned-lines {
   stroke: var(--dn-color-text-tertiary);
   stroke-width: 2;
   stroke-dasharray: 8 9;
   opacity: 0.65;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The current guidance pass needs an SVG stroke in the location color. */
 .planting-active-line {
   stroke: var(--dn-color-map-location);
   stroke-width: 3;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The headland boundary needs its own dashed SVG outline. */
 .planting-headland {
   fill: none;
   stroke: var(--dn-color-text-tertiary);
   stroke-width: 1.5;
   stroke-dasharray: 4 5;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- SVG field labels need an outline painted behind their text for legibility over imagery. */
 .planting-map-labels {
   fill: var(--dn-color-text);
   font-family: var(--dn-font-family);
@@ -74,43 +87,52 @@
   stroke-width: 3;
   stroke-linejoin: round;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The secondary field caption is SVG text with a separate typography scale. */
 .planting-map-subtitle {
   font-size: var(--dn-size-sm-font);
   fill: var(--dn-color-text-secondary);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The heading cone is an authored translucent SVG shape. */
 .planting-heading-cone {
   fill: color-mix(in oklch, var(--dn-color-map-location), transparent 85%);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The illustrated planter frame needs an SVG outline rather than a UI border. */
 .planting-implement {
   fill: none;
   stroke: var(--dn-color-text);
   stroke-width: 5;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Healthy planter units need themed SVG fills and outlines. */
 .planting-planter-unit {
   fill: var(--dn-color-green);
   stroke: var(--dn-color-surface);
   stroke-width: 1.5;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The blocked planter unit needs a distinct SVG fill and outline. */
 .planting-blocked-unit {
   fill: var(--dn-color-red);
   stroke: var(--dn-color-surface);
   stroke-width: 1.5;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The current-location marker must remain centered on the active field pass. */
 .planting-location {
   position: absolute;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The planter strip must match the wide cab minimum and leave a one-pixel seam. */
 .planting-row-strip {
   min-width: 68rem;
   margin-block-start: 1px;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Planter row cells use explicit success foregrounds, fills, outlines, and vertical-only insets; View has no semantic surface recipe prop. */
 .planting-row {
   padding-block: var(--dn-size-current-gap);
   background: var(--dn-color-green-background);
   outline: 1px solid var(--dn-color-green-border);
   color: var(--dn-color-green-foreground);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The row-unit glyph needs authored SVG stroke geometry. */
 .planting-row-indicator path {
   fill: none;
   stroke: var(--dn-color-green-foreground);
@@ -118,18 +140,22 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- A blocked planter row needs a destructive surface and outline distinct from healthy row cells; View has no semantic surface recipe prop. */
 .planting-row-blocked {
   background: var(--dn-color-red-background);
   outline: 1px solid var(--dn-color-red-border);
   color: var(--dn-color-red-foreground);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The blocked row-unit glyph needs a destructive SVG stroke. */
 .planting-row-blocked .planting-row-indicator path {
   stroke: var(--dn-color-red-foreground);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The WebGL tractor fills its map marker and must not intercept map input. */
 .planting-tractor-3d {
   height: 100%;
   pointer-events: none;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The native text fallback fills the WebGL marker and centers wrapped text on both axes; Text has no layout or text-alignment props. */
 .planting-tractor-fallback {
   display: grid;
   height: 100%;

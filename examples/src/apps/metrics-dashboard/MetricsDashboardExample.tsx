@@ -460,11 +460,7 @@ export default function MetricsDashboardExample() {
               className="metrics-dashboard-left-column-panel"
               aria-label="Metrics charts and service health"
             >
-              <View
-                layout="grid"
-                padding="none"
-                className="metrics-dashboard-left-column-content"
-              >
+              <View layout="grid" padding="none">
                 <AreaChart
                   aria-label="Requests over the last four hours"
                   title="Requests"
@@ -474,7 +470,6 @@ export default function MetricsDashboardExample() {
                   size="xs"
                   emphasis="secondary"
                   height={100}
-                  className="metrics-dashboard-chart"
                   yDomain="data"
                   childrenEnd={
                     <ToggleGroup
@@ -498,7 +493,6 @@ export default function MetricsDashboardExample() {
                   size="xs"
                   emphasis="secondary"
                   height={75}
-                  className="metrics-dashboard-chart"
                   childrenEnd={
                     <ToggleGroup
                       aria-label="P95 latency time range"

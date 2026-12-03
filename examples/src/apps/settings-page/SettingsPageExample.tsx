@@ -153,11 +153,10 @@ function SettingsContent() {
       padding="none"
     >
       <View
-        padding="md"
+        padding="lg"
         border="none"
         aria-label="Settings sidebar"
         role="complementary"
-        className="settings-example-sidebar"
         depth={0}
         gap="xl"
         scroll

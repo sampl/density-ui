@@ -9,6 +9,7 @@
 - The list's buttons share one Tab stop and support arrow navigation.
 - The editor and preview bodies scroll independently below fixed headers.
 - The central form uses medium-sized text fields.
+- Scoped custom-style exceptions preserve native form and landmark layout, fixed editorial insets, text-area bounds, and the preview image crop.
 
 ## TODO
 
@@ -16,4 +17,4 @@
 
 Retained one-off styles (replace when Density supports the same presentation without changing the examples):
 
-- **Content dashboard**. Workspace columns, panel borders, sidebar sizing and header padding, search and article-list shrink limits, and list alignment. Editor scroll bounds, header spacing, form padding, textarea sizing and resize behavior, and file-input font and color. Preview bounds, header border and padding, article alignment and padding, and image crop, sizing, and border.
+- **Content dashboard**. Workspace columns, panel borders, sidebar sizing and header padding, article-list shrink limits, and list alignment. Editor scroll bounds, header spacing, form padding, textarea sizing and resize behavior, and file-input font and color. Preview bounds, header border and padding, article alignment and padding, and image crop, sizing, and border.

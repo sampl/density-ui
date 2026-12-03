@@ -342,6 +342,7 @@ function DriveControls() {
           size="lg"
           flex="fixed"
           className="mars-direction-pad"
+          width="auto"
           columns={["auto", "auto", "auto"]}
           layout="grid"
         >
@@ -666,7 +667,14 @@ export default function MarsRoverExample() {
         className="mars-topbar"
         overflowX="auto"
       >
-        <View orientation="horizontal" align="center" padding="none" gap="sm">
+        <View
+          orientation="horizontal"
+          align="center"
+          padding="none"
+          gap="sm"
+          flex="fixed"
+          width="auto"
+        >
           <img src={nasaLogo} alt="NASA" className="mars-nasa-logo" />
           <Heading
             padding="none"
@@ -680,6 +688,8 @@ export default function MarsRoverExample() {
           align="center"
           padding="none"
           className="mars-topbar-status"
+          flex="fixed"
+          width="auto"
         >
           <Stat size="xs" fontFamily="mono" value="SOL 1,248 · 10:42:18 LMST" />
           <Badge

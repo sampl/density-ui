@@ -1,66 +1,71 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- Named width queries adapt this dashboard to its embedded preview rather than the browser window. */
 .home-automation-shell {
   container: home-automation / inline-size;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The navigation keeps a thirteen-rem track beside the flexible dashboard. */
 .home-automation-workspace {
   grid-template-columns: 13rem minmax(0, 1fr);
 }
 
-.home-automation-status-bar {
-  grid-column: 1 / -1;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- The status bar needs an empty center track and a shrinkable content-sized metric track. */
 .home-automation-status-layout {
   grid-template-columns: max-content 1fr minmax(0, max-content);
   grid-template-areas: "start center end";
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The system badge occupies the first named status track while the center remains empty. */
 .home-automation-status-start {
   grid-area: start;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- System metrics occupy the last named status track while the center remains empty. */
 .home-automation-status-end {
   grid-area: end;
 }
 
-.home-automation-system-metric {
-  max-inline-size: max-content;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- The status sparklines keep a compact fixed width beside their metric labels. */
 .home-automation-status-bar .home-automation-system-spark {
   inline-size: 2.5rem;
   flex: none;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Dashboard insets scale with preview width while maintaining its authored card spacing. */
 .home-automation-dashboard {
   gap: 1.25rem;
   padding-block: clamp(1rem, 1.75cqi, 1.5rem);
   padding-inline: clamp(1rem, 2.5cqi, 2rem);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The room plan and weather flank a wider media track with a minimum control width. */
 .home-automation-overview {
   grid-template-columns: minmax(0, 1fr) minmax(22rem, 1.35fr) minmax(0, 1fr);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Forecast charts anchor at the bottom of the weather card below variable-height conditions. */
 .home-automation-forecasts {
   margin-block-start: auto;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Volume controls wrap from a six-rem basis beside the fixed playback controls. */
 .home-automation-volume {
   flex: 1 1 6rem;
   min-inline-size: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The volume icon keeps its legible size when the control row narrows. */
 .home-automation-volume > svg {
   flex-shrink: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Album geometry uses this size-query container and a minimum height for the playback controls. */
 .home-automation-media-content {
   column-gap: 1rem;
   container-type: size;
   min-block-size: 8.5rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Album artwork fits the card height while reserving horizontal space for playback controls. */
 .home-automation-album {
   align-self: center;
   flex: none;
@@ -70,6 +75,7 @@
   block-size: auto;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The floor-plan canvas has its own minimum scene height and rounded outlined frame. */
 .home-automation-canvas {
   border-radius: var(--dn-radius-xl);
   min-block-size: 12rem;
@@ -77,12 +83,14 @@
   outline: 1px solid var(--dn-color-border);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The floor-plan scene measures both available axes independently of the canvas controls. */
 .home-automation-floor-viewport {
   position: absolute;
   inset: 0;
   container-type: size;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The complete house stays centered and proportionally fitted within both scene dimensions. */
 .home-automation-floor {
   position: absolute;
   inset-block-start: 50%;
@@ -93,16 +101,19 @@
   aspect-ratio: 320 / 172;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The SVG floor drawing fills the same coordinate box used to position occupant portraits. */
 .home-automation-floor-drawing {
   display: block;
   inline-size: 100%;
   block-size: 100%;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The SVG house interior uses a raised surface fill distinct from the surrounding scene. */
 .home-automation-floor-fill {
   fill: var(--dn-color-depth-1);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Architectural wall paths need thick square-ended SVG strokes. */
 .home-automation-floor-walls {
   fill: none;
   stroke: var(--dn-color-border-strong);
@@ -110,71 +121,84 @@
   stroke-linecap: square;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Door arcs use thinner SVG strokes than the architectural walls. */
 .home-automation-floor-doors {
   fill: none;
   stroke: var(--dn-color-border-strong);
   stroke-width: 1;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Occupant portraits anchor to floor-plan coordinates and stay bounded within their rooms. */
 .home-automation-location {
   position: absolute;
   max-inline-size: 30%;
   translate: -50% -50%;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Living-room occupants are positioned over their room in the authored house geometry. */
 .home-automation-room-living {
   left: 22%;
   top: 51%;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Kitchen occupants are positioned over their room in the authored house geometry. */
 .home-automation-room-kitchen {
   left: 54.7%;
   top: 37%;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Office occupants are positioned over their room in the authored house geometry. */
 .home-automation-room-office {
   left: 82.5%;
   top: 37%;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Two occupants share one bounded room marker without stretching their square portraits. */
 .home-automation-location > .dn-base-ui-avatar:not(:only-child) {
   max-inline-size: calc((100% - 0.25rem) / 2);
   block-size: auto;
   aspect-ratio: 1;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Active lamp artwork uses the matching chart hue to distinguish the fixed on state. */
 .home-automation-light-on {
   color: var(--dn-color-chart-series-4);
 }
 
 @container home-automation (max-width: 65rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- Overview card tracks change at this dashboard-specific container breakpoint. */
   .home-automation-overview {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 1.25rem;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- The floor plan spans both overview tracks when the remaining cards move below it. */
   .home-automation-floor-section {
     grid-column: 1 / -1;
   }
 }
 
 @container home-automation (43rem <= width <= 49rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- Overview card tracks change at this dashboard-specific container breakpoint. */
   .home-automation-overview {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- The narrow two-card layout reduces the artwork-to-controls gap before stacking. */
   .home-automation-media-content {
     column-gap: 0.5rem;
   }
 }
 
 @container home-automation (width < 43rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- Overview card tracks change at this dashboard-specific container breakpoint. */
   .home-automation-overview {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @container home-automation (max-width: 49rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- Climate and light cards switch to two tracks at the dashboard breakpoint. */
   .home-automation-monitoring,
   .home-automation-lights {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -182,17 +206,20 @@
 }
 
 @container home-automation (width <= 620px) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- Compact previews stack navigation above the scrolling dashboard. */
   .home-automation-workspace {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- Stacked navigation moves its divider and reduces its surrounding inset. */
   .home-automation-sidebar {
     border-inline-end: 0;
     border-block-end: 1px solid var(--dn-color-border);
     padding: 0.5rem;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- Stacked navigation wraps its items horizontally within the narrow preview. */
   .home-automation-sidebar
     nav.dn-base-ui-navigation
     .dn-base-ui-navigation-list {
@@ -200,6 +227,7 @@
     gap: 0.25rem;
   }
 
+  /* stylelint-disable-next-line examples/no-custom-styles -- Compact navigation controls need narrower insets to fit the wrapped labels. */
   .home-automation-sidebar .dn-base-ui-navigation-control {
     padding-inline: 0.25rem;
   }

@@ -1,42 +1,42 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The toolbar search needs a bounded fluid width unavailable in Input presentation props. */
 .ide-toolbar-search {
   width: min(26rem, 100%);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The project sidebar keeps a minimum readable width while allowing its bounded accordion sections to shrink; View has no minimum-size props. */
 .ide-sidebar {
   min-width: 12rem;
   min-height: 0;
 }
 
-.ide-global-navigation {
-  border-right: 1px solid var(--dn-color-border);
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- The file-tree panel needs asymmetric insets to align tree icons with staging controls. */
 .ide-accordion-panel {
   padding: 0.375rem 0 0.5rem 0.25rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- File labels retain left text alignment inside native tree-row controls; Tree has no row text-alignment prop. */
 .ide-file-tree .dn-base-ui-tree-row {
   text-align: left;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Staging section headings need a top-only inset independent of their title typography; Text has no padding prop. */
 .ide-change-label {
   padding-top: 0.25rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The editor retains a minimum code width and a separate fixed terminal track. */
 .ide-editor-panel {
   grid-template-rows: minmax(0, 1fr) 1px 9rem;
   min-width: 26rem;
   min-height: 0;
 }
 
-.ide-editor-panel-resized {
-  overflow-y: auto;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- The tab actions need horizontal-only insets while sharing the tab-strip height. */
 .ide-tab-actions {
   padding: 0 0.5rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native pre/code content keeps the specimen syntax font, line spacing, and base color. */
 .ide-editor {
   margin: 0;
   padding: 1rem;
@@ -46,18 +46,21 @@
   line-height: 1.6;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The editor scroll viewport must fill its bounded panel; ScrollArea has no dimension props. */
 .ide-scroll-area {
   height: 100%;
   width: 100%;
 }
 
 /* Keep code lines as phrasing content so the editor remains valid pre/code markup. */
+/* stylelint-disable-next-line examples/no-custom-styles -- Native code lines need a line-number track while remaining valid pre/code phrasing content. */
 .ide-code-line {
   display: grid;
   grid-template-columns: 3rem minmax(0, 1fr);
   min-width: max-content;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Line numbers need an unselectable, right-aligned gutter independent of source text. */
 .ide-line-number {
   padding-right: 1rem;
   color: color-mix(in srgb, var(--dn-color-text) 38%, transparent);
@@ -65,10 +68,12 @@
   user-select: none;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The terminal header must shrink beneath tab content width so its tab strip scrolls; View has no standalone minimum-width prop. */
 .ide-terminal-toolbar {
   min-width: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native terminal output keeps the specimen syntax font, line spacing, and base color. */
 .ide-terminal {
   margin: 0;
   padding: 0.75rem;
@@ -78,55 +83,66 @@
   line-height: 1.5;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native code and terminal tokens retain the authored syntax palette; Text emphasis cannot distinguish syntax categories. */
 .ide-code-keyword {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Keep keywords distinct in the specimen's syntax palette. */
   color: #ff5f7a;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native code and terminal tokens retain the authored syntax palette; Text emphasis cannot distinguish syntax categories. */
 .ide-code-identifier {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Keep identifiers distinct in the specimen's syntax palette. */
   color: #9b7cff;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native code and terminal tokens retain the authored syntax palette; Text emphasis cannot distinguish syntax categories. */
 .ide-code-tag {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Use the specimen's fixed color for markup tags. */
   color: #4ea1ff;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native code and terminal tokens retain the authored syntax palette; Text emphasis cannot distinguish syntax categories. */
 .ide-code-attribute {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Use the specimen's fixed color for markup attributes. */
   color: #b58cff;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native code and terminal tokens retain the authored syntax palette; Text emphasis cannot distinguish syntax categories. */
 .ide-code-string {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Use the specimen's fixed color for string literals. */
   color: #7cc7ff;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native code and terminal tokens retain the authored syntax palette; Text emphasis cannot distinguish syntax categories. */
 .ide-code-prompt {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Keep the terminal prompt's fixed syntax color. */
   color: #b58cff;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native code and terminal tokens retain the authored syntax palette; Text emphasis cannot distinguish syntax categories. */
 .ide-code-flag {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Keep command flags distinct in the specimen's terminal palette. */
   color: #4ea1ff;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Native code and terminal tokens retain the authored syntax palette; Text emphasis cannot distinguish syntax categories. */
 .ide-code-success {
   /* stylelint-disable-next-line density/no-rogue-tokens -- Preserve the terminal specimen's fixed successful-output color. */
   color: #7bd88f;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The agent conversation needs a bounded minimum pane width. */
 .ide-agent-sidebar {
   min-width: 14rem;
   min-height: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native submit form owns the divider above the agent composer; View cannot render a form. */
 .ide-agent-composer {
   border-top: 1px solid var(--dn-color-border);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The rail footer centers each control inside its grid track; View has no grid-item-alignment prop. */
 .ide-global-nav-footer {
   justify-items: center;
 }

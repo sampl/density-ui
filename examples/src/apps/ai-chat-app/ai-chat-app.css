@@ -1,52 +1,45 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The native complementary sidebar keeps its minimum reading width; View presentation props cannot style this landmark. */
 .ai-chat-sidebar {
   min-width: 12rem;
 }
 
-.ai-chat-sidebar-content {
-  min-height: 0;
-}
-
-.ai-chat-sidebar-divider {
-  background: var(--dn-color-border);
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- Nested chat rows reserve a fixed icon-alignment inset; List has no per-item indentation prop. */
 .ai-chat-item-indent {
   width: 14px;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native main landmark keeps a minimum conversation width separate from its internal scroll bounds. */
 .ai-chat-panel {
   min-width: 20rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The native notebook landmark keeps a minimum reading width beside the conversation. */
 .ai-chat-notebook-sidebar {
   min-width: 16rem;
 }
 
-.ai-chat-notebook-panel {
-  min-height: 0;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- The notebook supplies its own inner layout padding and clears Content reading insets to avoid applying them twice. */
 .ai-chat-notebook-article {
   padding: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- Notebook prose needs start-aligned grid content; View has no grid-content-alignment prop. */
 .ai-chat-notebook-content {
   align-content: start;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The final notebook paragraph is nested inside a layout View, so Content direct-child margin trimming does not apply. */
 .ai-chat-notebook-content > .ai-chat-notebook-last-paragraph {
   margin-bottom: 0;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The conversation body anchors the overlaid composer and allows the native main landmark to shrink around it. */
 .ai-chat-body {
   position: relative;
   min-width: 0;
 }
 
-.ai-chat-messages {
-  min-height: 0;
-}
-
+/* stylelint-disable-next-line examples/no-custom-styles -- The transcript needs a bounded centered reading measure and bottom clearance for its overlaid composer. */
 .ai-chat-messages-content {
   align-content: start;
   max-width: 37.5rem;
@@ -54,11 +47,13 @@
   padding-bottom: 7rem;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The composer fade follows the full conversation width while clearing its one-pixel border. */
 .ai-chat-body > .ai-chat-composer-fade.dn-base-ui-fade {
   inset-inline: 1px;
   width: 100%;
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The overlaid composer needs a centered bounded reading width and asymmetric insets unavailable in View props. */
 .ai-chat-composer {
   align-self: end;
   width: 100%;
@@ -68,6 +63,7 @@
 }
 
 /* The notebook toolbar shares the document surface without the browser tab tint. */
+/* stylelint-disable-next-line examples/no-custom-styles -- The notebook overrides the shared browser tab tint with its own document surface without affecting the browser example. */
 .ai-chat-notebook-panel > .document-tab-strip {
   background: var(--dn-color-depth-0);
 }

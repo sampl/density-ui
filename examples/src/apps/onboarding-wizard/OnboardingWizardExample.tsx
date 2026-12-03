@@ -98,7 +98,8 @@ export default function OnboardingWizardExample() {
         padding="none"
       >
         <View
-          className="onboarding-wizard-cluster"
+          flex="fixed"
+          width="auto"
           orientation="horizontal"
           align="center"
           gap="sm"
@@ -211,22 +212,24 @@ export default function OnboardingWizardExample() {
                         align="start"
                         padding="none"
                       >
-                        <Icon
-                          aria-hidden="true"
-                          className="onboarding-wizard-choice-icon"
-                          size={32}
-                        />
-                        <span>
+                        <View emphasis="secondary" gap="none" width="auto">
+                          <Icon
+                            aria-hidden="true"
+                            className="onboarding-wizard-choice-icon"
+                            size={32}
+                          />
+                        </View>
+                        <Text as="div">
                           <Text title>{title}</Text>
                           <Text
                             id={`${titleId}-choice-${index}`}
-                            className="onboarding-wizard-choice-description"
+                            as="div"
                             emphasis="secondary"
                             size="sm"
                           >
                             {description}
                           </Text>
-                        </span>
+                        </Text>
                       </View>
                     ),
                   }),

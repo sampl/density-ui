@@ -1,15 +1,15 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- Size queries keep the rover scene responsive to its bounded preview frame. */
 .mars-shell {
   container-type: size;
 }
 /* cspell:ignore topbar */
+/* stylelint-disable-next-line examples/no-custom-styles -- The resizable mission column needs a clamped saved width beside the terrain view. */
 .mars-workspace {
   grid-template-columns:
     minmax(0, 1fr) 1px
     clamp(16rem, var(--mars-sidebar-width, 22rem), calc(100% - 24rem - 1px));
 }
-.mars-visual-workspace {
-  min-block-size: 0;
-}
+/* stylelint-disable-next-line examples/no-custom-styles -- The three scrolled visual panels need terrain-specific minimum and container-relative row heights. */
 .mars-visual-workspace
   > .dn-base-ui-view-scroll-area
   > .dn-base-ui-scroll-area-viewport
@@ -19,9 +19,11 @@
   grid-template-rows: minmax(28rem, 1fr) 11rem max(15rem, 12cqw);
   min-block-size: 100%;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The external camera scene keeps enough height for its two control overlays. */
 .mars-rover-viewport {
   min-block-size: 23rem;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The photograph and its SVG annotations must share the same absolute cover crop. */
 .mars-rover-image,
 .mars-scene-hud {
   position: absolute;
@@ -29,9 +31,11 @@
   block-size: 100%;
   object-fit: cover;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Terrain annotations must not intercept drive controls or camera pointer input. */
 .mars-scene-hud {
   pointer-events: none;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- This dashed SVG path depicts the planned traverse over the terrain photograph. */
 .mars-scene-route {
   fill: none;
   stroke: var(--dn-color-map-location);
@@ -39,33 +43,40 @@
   stroke-dasharray: 8 9;
   opacity: 0.7;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- SVG corner marks identify the science target in the rover photograph. */
 .mars-science-marker {
   fill: none;
   stroke: var(--dn-color-yellow);
   stroke-width: 2;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Adjacent cameras need a dividing edge without wrappers that change their stretch sizing. */
 .mars-camera + .mars-camera {
   border-inline-start: 1px solid var(--dn-color-border);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The route SVG fills the map scene independently of the anchored map controls. */
 .mars-topography {
   position: absolute;
   inline-size: 100%;
   block-size: 100%;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- A translucent SVG ground tint keeps the orbital map readable. */
 .mars-map-ground {
   fill: var(--dn-color-depth--1);
   opacity: 0.35;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Contour paths depict terrain elevations inside the illustrative SVG map. */
 .mars-contours {
   fill: none;
   stroke: var(--dn-color-border-strong);
   stroke-width: 1.2;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The SVG map grid uses a thinner stroke than the contour paths. */
 .mars-grid-line {
   fill: none;
   stroke: var(--dn-color-border);
   stroke-width: 0.5;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- SVG traverse paths need rounded non-scaling strokes at every map size. */
 .mars-map-tracks,
 .mars-map-planned {
   fill: none;
@@ -75,108 +86,132 @@
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The dashed SVG stroke distinguishes planned travel from completed travel. */
 .mars-map-planned {
   stroke-dasharray: 7 5;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Map labels must extend beyond their small SVG foreign-object coordinate boxes. */
 .mars-waypoint {
   overflow: visible;
 }
 /* The markers share the SVG transform so their labels grow with the map. */
+/* stylelint-disable-next-line examples/no-custom-styles -- Marker text compensates for the SVG coordinate scale so it matches the map labels. */
 .mars-waypoint .dn-base-ui-map-marker-label {
   font-size: calc(var(--dn-size-2xs-font) * 0.55);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- SVG terrain labels need fill and font styling outside the HTML Text component. */
 .mars-map-labels {
   fill: var(--dn-color-text-secondary);
   font: var(--dn-size-xs-font) var(--dn-font-family-mono);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The map location widget occupies a fixed SVG coordinate box without a surface fill. */
 .mars-map-position {
   inline-size: 36px;
   block-size: 36px;
   background: transparent;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The route panel must shrink below its timeline content inside the scrolling mission sidebar. */
 .mars-route-plan {
   min-block-size: 0;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Route tasks use a bounded eleven-rem viewport beside the other mission controls. */
 .mars-route-list {
   block-size: 11rem;
   min-block-size: 0;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The NASA image needs a fixed logo footprint and preserved image proportions. */
 .mars-nasa-logo {
   inline-size: 3rem;
   block-size: 2.5rem;
   object-fit: contain;
 }
 /* Keep science readings independently scrollable alongside the other controls. */
+/* stylelint-disable-next-line examples/no-custom-styles -- Both science wrappers must shrink independently of the bounded readings viewport. */
 .mars-science-payload,
 .mars-payload-content {
   min-block-size: 0;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Science readings use an eight-rem viewport to leave room for the other mission panels. */
 .mars-payload-scroll {
   block-size: 8rem;
   min-block-size: 0;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The four-way drive buttons are centered within their authored placement grid. */
 .mars-direction-pad {
-  max-inline-size: max-content;
   justify-items: center;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The forward button occupies the top center of the four-way drive pad. */
 .mars-direction-pad > :first-child {
   grid-column: 2;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The left button occupies the middle left of the four-way drive pad. */
 .mars-direction-pad > :nth-child(2) {
   grid-column: 1;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The right button occupies the middle right of the four-way drive pad. */
 .mars-direction-pad > :nth-child(3) {
   grid-column: 3;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The backward button occupies the bottom center of the four-way drive pad. */
 .mars-direction-pad > :last-child {
   grid-column: 2;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The compact speed input has a fixed width beside its field label. */
 .mars-drive-controls .dn-base-ui-input-frame {
   inline-size: 5rem;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The native telemetry table keeps row-header semantics without adding component column headers. */
 .mars-drive-telemetry {
   border-collapse: collapse;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Telemetry row headers fill the remaining width and retain the compact inherited text weight. */
 .mars-drive-telemetry th {
   inline-size: 100%;
   font-weight: inherit;
   text-align: start;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Numeric telemetry values align on the right before their separate unit column. */
 .mars-drive-telemetry td:nth-child(2) {
   text-align: end;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The compact unit column needs one small inset without padding the telemetry rows. */
 .mars-drive-telemetry td:last-child {
   padding-inline-start: calc(var(--dn-size-current-height) * 0.25);
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The WebGL arm preview keeps a fixed height within the mission sidebar. */
 .mars-arm-3d {
   block-size: 7rem;
 }
 
-.mars-topbar > * {
-  flex: 0 0 max-content;
-}
+/* stylelint-disable-next-line examples/no-custom-styles -- The sol and link group stays at the trailing edge even when the header wraps. */
 .mars-topbar-status {
   margin-inline-start: auto;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- Mission header and footer labels remain unbroken within their horizontal scrolling regions. */
 .mars-topbar,
 .mars-footer {
   white-space: nowrap;
 }
+/* stylelint-disable-next-line examples/no-custom-styles -- The full mission status row keeps its content width so the footer can scroll horizontally. */
 .mars-status-row {
   min-inline-size: max-content;
 }
 @container (max-width: 56rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- Narrow consoles stack the visual workspace and mission sidebar instead of resizing columns. */
   .mars-workspace {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
     flex: 1 0 auto;
   }
+  /* stylelint-disable-next-line examples/no-custom-styles -- The mission resize rail is unavailable when its two panes stack vertically. */
   .mars-workspace > .example-resize-rail {
     display: none;
   }
+  /* stylelint-disable-next-line examples/no-custom-styles -- The stacked visual workspace uses the preview height to bound its camera and map scroll region. */
   .mars-visual-workspace {
     block-size: max(16rem, 85cqh);
   }
+  /* stylelint-disable-next-line examples/no-custom-styles -- Stacked mission controls need a top divider only at the narrow console breakpoint. */
   .mars-right-sidebar {
     border-block-start: 1px solid var(--dn-color-border);
   }

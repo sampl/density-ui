@@ -568,7 +568,7 @@ function PlantingSidebar() {
                 padding="none"
                 scroll
                 scrollbarVisibility="always"
-                className="planting-readings-panel"
+                height="full"
               >
                 <PlantingReadings />
               </View>
@@ -582,7 +582,7 @@ function PlantingSidebar() {
                 padding="none"
                 scroll
                 scrollbarVisibility="always"
-                className="planting-readings-panel"
+                height="full"
               >
                 <PlantingPrescription />
               </View>

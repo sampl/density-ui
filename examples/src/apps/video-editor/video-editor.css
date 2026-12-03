@@ -1,3 +1,4 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- The media browser and preview need bounded unequal tracks and a minimum timeline workspace width. */
 .video-editor-workspace {
   --video-media-track: minmax(14rem, 1fr);
 
@@ -11,6 +12,7 @@
  * The video needs an intrinsic aspect ratio, which Density presentation props
  * do not express. The surrounding View supplies the surface background.
  */
+/* stylelint-disable-next-line examples/no-custom-styles -- Native video needs an intrinsic 16:9 aspect ratio unavailable in Density presentation props. */
 .video-editor-preview {
   width: 100%;
   aspect-ratio: 16 / 9;

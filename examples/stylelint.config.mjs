@@ -2,17 +2,12 @@
 
 export default {
   plugins: ["density-ui/stylelint", "./stylelint-density-examples.mjs"],
-  reportDescriptionlessDisables: [true, { severity: "warning" }],
-  reportNeedlessDisables: [true, { severity: "warning" }],
+  defaultSeverity: "error",
+  reportDescriptionlessDisables: [true, { severity: "error" }],
+  reportNeedlessDisables: [true, { severity: "error" }],
   rules: {
-    "density/no-rogue-tokens": [
-      true,
-      { enforceVariableContract: false, severity: "warning" },
-    ],
-    "examples/no-custom-styles": [true, { severity: "warning" }],
-    "comment-word-disallowed-list": [
-      [/^stylelint-disable(?:\s|$)/u],
-      { severity: "warning" },
-    ],
+    "density/no-rogue-tokens": [true, { enforceVariableContract: false }],
+    "examples/no-custom-styles": true,
+    "comment-word-disallowed-list": [[/^stylelint-disable(?:\s|$)/u]],
   },
 };
