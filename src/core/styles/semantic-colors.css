@@ -5,6 +5,7 @@
     --dn-color-destructive: var(--dn-color-red);
     --dn-color-warning: var(--dn-color-yellow);
     --dn-color-success: var(--dn-color-green);
+    --dn-color-border-strong: var(--dn-color-border);
     --dn-color-chart-axis: var(--dn-color-border-strong);
     --dn-color-chart-grid: var(--dn-color-border);
     --dn-color-chart-label: var(--dn-color-text-secondary);

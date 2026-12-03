@@ -59,7 +59,7 @@ export default function ExampleBrowser() {
   const pickerThemes = getDensityThemePickerThemes(
     typeof location === "undefined" ? "" : location.hostname,
   );
-  const themeItems = (["light", "dark"] as const).map((colorMode) => ({
+  const themeItems = (["dark", "light"] as const).map((colorMode) => ({
     label: colorMode === "light" ? "Light" : "Dark",
     items: pickerThemes
       .filter((theme) => theme.colorMode === colorMode)

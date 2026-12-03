@@ -502,7 +502,6 @@ test("typables default to primary colors while preserving emphasis overrides", a
   assert.match(theme, /--dn-color-surface: #2b3036;/);
   assert.match(theme, /--dn-color-border: #3a4047;/);
   for (const token of [
-    "border-translucent",
     "skeleton-translucent",
     "surface-hover-translucent",
     "surface-selected-translucent",
@@ -552,7 +551,7 @@ test("typable primary and secondary share borderless dark treatment and retain f
       assert.equal(token(light, "primary", "normal", "background"), "#ffffff");
       assert.equal(
         token(light, "primary", "normal", "border"),
-        "var(--dn-color-border-translucent)",
+        "var(--dn-color-border)",
       );
       for (const state of ["normal", "focus", "disabled"]) {
         assert.equal(token(light, "secondary", state, "background"), "#f3f4f6");
@@ -566,7 +565,7 @@ test("typable primary and secondary share borderless dark treatment and retain f
       for (const state of ["normal", "focus", "disabled"]) {
         assert.equal(
           token(dark, emphasis, state, "background"),
-          themeName === "modern" ? "#343a41" : "#0b180b",
+          themeName === "modern" ? "#343a41" : "#0d1d0d",
         );
         assert.equal(
           token(dark, emphasis, state, "border"),

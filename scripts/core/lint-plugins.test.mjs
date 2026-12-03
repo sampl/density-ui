@@ -28,15 +28,15 @@ test("publishes lint plugins and theme metadata through supported exports", () =
   ]);
   assert.equal(typeof densityStylelintPlugin, "object");
   assert.ok(densityStylelintPlugin.ruleName);
-  assert.equal(densityThemes.length, 19);
+  assert.equal(densityThemes.length, 20);
   assert.deepEqual(densityThemes[0], {
     id: "density-modern-light",
     name: "Density Modern light",
     colorMode: "light",
   });
   assert.deepEqual(densityThemes.at(-1), {
-    id: "density-sculpted-dark",
-    name: "[DRAFT] Sculpted dark",
+    id: "density-onyx-dark",
+    name: "Onyx",
     colorMode: "dark",
     draft: true,
   });

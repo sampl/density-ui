@@ -18,7 +18,7 @@ it.each(densityThemes)("defines the backdrop for each $id palette", (theme) => {
     );
   });
   expect(values).toEqual([
-    theme.id === "density-modern-dark"
+    ["density-modern-dark", "density-onyx-dark"].includes(theme.id)
       ? "rgb(0 0 0 / 55%)"
       : theme.id === "density-studio-light"
         ? "rgb(0 0 0 / 40%)"

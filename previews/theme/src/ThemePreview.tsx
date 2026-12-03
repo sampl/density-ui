@@ -38,7 +38,7 @@ export function ThemePreview({
   hostname = window.location.hostname,
 }: { hostname?: string } = {}) {
   const pickerThemes = getDensityThemePickerThemes(hostname);
-  const themeOptions = (["light", "dark"] as const).map((colorMode) => ({
+  const themeOptions = (["dark", "light"] as const).map((colorMode) => ({
     label: colorMode === "light" ? "Light" : "Dark",
     items: pickerThemes
       .filter((theme) => theme.colorMode === colorMode)

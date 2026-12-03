@@ -171,11 +171,16 @@ it("uses Modern's proportional UI font while retaining Acid's explicit monospace
 
 describe("saturated Acid dark palette", () => {
   const mode = "dark";
-  it("gives Acid a near-black green base above black and green recessed depths", () => {
+  it("gives Acid five green depths above black in increasing brightness", () => {
     const color = palette("acid", mode);
-    const black = color("depth--2");
+    const black = [0, 0, 0, 1];
     const base = color("depth-0");
-    expect(black).toEqual([0, 0, 0, 1]);
+    for (const depth of [-2, -1, 0, 1, 2]) {
+      const [red, green, blue] = color(`depth-${depth}`);
+      expect(red).toBeGreaterThan(0);
+      expect(green).toBeGreaterThan(red);
+      expect(green).toBeGreaterThan(blue);
+    }
     expect(contrastRatio(color("depth--1"), black)).toBeGreaterThan(1);
     expect(contrastRatio(color("depth--1"), black)).toBeLessThan(
       contrastRatio(base, black),

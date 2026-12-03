@@ -13,7 +13,7 @@
 - Plain theme wrappers preserve the surrounding painted surface; an explicit depth selects a surface from the local palette.
 - Acid is dark-only and keeps `density-acid-dark`.
 - Its former light variant has been removed; import the dark stylesheet when using Acid.
-- Load `themes.css` for all 19 palettes or a matching standalone stylesheet for one palette.
+- Load `themes.css` for all 20 palettes or a matching standalone stylesheet for one palette.
 - Runtime switching needs all selectable palettes loaded before first paint.
 - Static HTML and SSR with server-readable preferences render the concrete ID initially; CSR and browser-only preferences resolve synchronously before the loading shell paints.
 - Hydrated UI adopts that selection.
@@ -27,9 +27,11 @@
 - Filled clickables rise at rest and recess when pressed or selected; fields retain inset edges.
 - Optional image variables still support surface and field gradients in custom themes.
 - Outline and ghost controls retain their existing treatments.
-- Studio light, Studio dark, and Sculpted dark are labeled `[DRAFT]`.
-- Website pickers omit drafts on every host.
-- Development preview pickers show them only on `localhost` (including `localhost.`), `127.0.0.1`, or IPv6 loopback `::1`.
+- Studio light, Studio, and Sculpted retain their `[DRAFT]` labels.
+- All light themes except Density Modern light are hidden through the draft visibility setting; Onyx is hidden too.
+- Existing Studio and Sculpted drafts retain their `[DRAFT]` labels; newly hidden themes retain their ordinary names.
+- Website pickers omit hidden themes on every host.
+- Development preview pickers show hidden themes only on `localhost` (including `localhost.`), `127.0.0.1`, or IPv6 loopback `::1`.
 - Explicit theme IDs and application defaults remain usable on every host, including published examples.
 - Author complete, independently loadable palettes in CSS.
 - Each theme must provide every required value.
@@ -45,6 +47,10 @@
 - Set a foreground explicitly for a state that needs a different color.
 - Redmond 95 uses regular text for its gray primary controls.
 - Typable foregrounds default to the theme text color in every state; Redmond 95 overrides disabled states with gray text.
+- Views and separators share the regular border color; quoted passages use the strong border.
+- Strong borders default to the regular border when omitted; built-in themes retain their explicit strong colors.
+- Outline fields keep separate resting and disabled border variables that reference the strong border; focus indicators remain independent.
+- The former translucent border variable has been removed; custom themes and styles should use the regular border or a dedicated field border variable.
 - Primary and secondary clickable border tokens default to their matching state background; Redmond 95 supplies contrasting tokens.
 - Filled clickables keep their one-pixel border transparent across themes and states; outline controls retain their themed borders.
 - These foreground and border values are optional in custom themes; explicit values override the defaults at each theme boundary.
@@ -71,6 +77,9 @@
 - Density Modern light uses pure white for the base and both raised depths, with slight cool grays for the recessed depths.
 - Raised-depth table stripes use the nearest recessed gray to stay visible.
 - Its dark depths use five distinct shades, from darker recessed surfaces to lighter raised surfaces.
+- Onyx retains Modern’s typography and accents, with darker neutral charcoal surfaces and rounder corners.
+- One Dark, Solarized, Gruvbox, Dracula, and Catppuccin dark use subdued general borders; Nord, Studio, and Sculpted dark use slightly lighter general borders.
+- Theme names omit the trailing dark mode label; the One Dark family name remains intact.
 - Light palettes separate darker secondary buttons from lighter canvas surfaces; dark palettes retain their original secondary button colors.
 - Dark fields use a lighter fill of their own.
 - Primary and secondary fields share that fill in dark themes; light themes keep a light primary field and a darker secondary field.
@@ -79,7 +88,7 @@
 - Editor palettes retain their original canvas colors in recessed surfaces.
 - Each appearance supplies a modal backdrop color with opacity.
 - Dialog, AlertDialog, Drawer, and Command share this color.
-- Density Modern dark uses 55% black.
+- Density Modern dark and Onyx use 55% black.
 - The other built-in appearances use the theme text color at 22% opacity, which is also the fallback when no backdrop color is in scope.
 - The dependency-free theme catalog describes nested categories, required and optional inputs, fallback references, literal defaults, generated colors, and known foreground/background relationships.
 - Regenerate its TypeScript declarations with `pnpm generate:theme-types` and its semantic CSS defaults with `pnpm generate:semantic-colors` after catalog changes.
@@ -106,8 +115,9 @@
 - Acid dark uses fluorescent palette hues and positive and negative chart accents.
 - Acid uses the same proportional UI typeface as Density Modern, retaining monospace for code and explicitly requested mono text.
 - Secondary and outline controls, disabled fills, focus indicators, and subtle shadows use its green palette instead of neutral grays.
+- Acid’s five depth surfaces and neutral field backgrounds use subtle dark greens without pure black.
 - Supporting text keeps the primary green’s saturation while stepping down in brightness; disabled foregrounds follow the matching text tier.
-- The theme test suite audits solid color contrast across all 19 shipped palettes.
+- The theme test suite audits solid color contrast across all 20 shipped palettes.
 - Striped tables use a readable neighboring surface and can skip repeated colors when a theme reuses a depth fill.
 
 ## TODO

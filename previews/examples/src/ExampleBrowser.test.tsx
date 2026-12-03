@@ -54,12 +54,14 @@ test("online DAW keeps its draft default while offering only public themes", asy
   expect(getPreviewAppearance("Audio workstation (DAW)").dataset.dnTheme).toBe(
     "density-sculpted-dark",
   );
-  expect(theme.textContent).toBe("[DRAFT] Sculpted dark");
+  expect(theme.textContent).toBe("[DRAFT] Sculpted");
   await user.click(theme);
   for (const name of [
     "[DRAFT] Studio light",
-    "[DRAFT] Studio dark",
-    "[DRAFT] Sculpted dark",
+    "Nord light",
+    "Onyx",
+    "[DRAFT] Studio",
+    "[DRAFT] Sculpted",
   ])
     expect(screen.queryByRole("option", { name })).toBeNull();
   expect(getPreviewAppearance("Audio workstation (DAW)").dataset.dnTheme).toBe(
@@ -70,7 +72,7 @@ test("online DAW keeps its draft default while offering only public themes", asy
     "density-sculpted-dark",
   );
   await user.click(theme);
-  await user.click(screen.getByRole("option", { name: "Density Modern dark" }));
+  await user.click(screen.getByRole("option", { name: "Density Modern" }));
   expect(getPreviewAppearance("Audio workstation (DAW)").dataset.dnTheme).toBe(
     "density-modern-dark",
   );
@@ -83,8 +85,10 @@ test("localhost example pickers offer draft themes", async () => {
   await user.click(screen.getByRole("combobox", { name: "Theme" }));
   for (const name of [
     "[DRAFT] Studio light",
-    "[DRAFT] Studio dark",
-    "[DRAFT] Sculpted dark",
+    "Nord light",
+    "Onyx",
+    "[DRAFT] Studio",
+    "[DRAFT] Sculpted",
   ])
     expect(screen.getByRole("option", { name })).toBeTruthy();
 });
@@ -126,7 +130,7 @@ test.each([
     dnTheme: `density-modern-${mode}`,
   });
   expect(screen.getByRole("combobox", { name: "Theme" }).textContent).toBe(
-    `Density Modern ${mode}`,
+    "Density Modern",
   );
 });
 
@@ -135,13 +139,13 @@ test.each([
     "stock-trading-tool",
     "Trading terminal",
     "density-modern-dark",
-    "Density Modern dark",
+    "Density Modern",
   ],
   [
     "digital-audio-workstation",
     "Audio workstation (DAW)",
     "density-sculpted-dark",
-    "[DRAFT] Sculpted dark",
+    "[DRAFT] Sculpted",
   ],
 ])(
   "%s uses its default theme on initial load and return",
@@ -258,7 +262,7 @@ test("keeping the same example preserves its appearance overrides", async () => 
   await chooseOption(
     user,
     screen.getByRole("combobox", { name: "Theme" }),
-    "Acid dark",
+    "Acid",
   );
 
   const sidebar = screen.getByRole("complementary", { name: "Examples" });
@@ -387,6 +391,9 @@ test("grouped palette controls scope the preview and keep debug independent", as
   await user.click(theme);
   const light = await screen.findByRole("group", { name: "Light" });
   const dark = screen.getByRole("group", { name: "Dark" });
+  expect(
+    dark.compareDocumentPosition(light) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
   expect(within(light).getAllByRole("option")).toHaveLength(
     getDensityThemePickerThemes(location.hostname).filter(
       ({ colorMode }) => colorMode === "light",
@@ -482,6 +489,6 @@ test("Redmond is one selectable palette without recoloring the body", async () =
   await chooseOption(user, theme, "Redmond 95");
   expect(preview.dataset.dnTheme).toBe("density-redmond-95");
   expect(document.body.dataset.dnTheme).toBe("density-modern-light");
-  await chooseOption(user, theme, "Density Modern dark");
+  await chooseOption(user, theme, "Density Modern");
   expect(preview.dataset.dnTheme).toBe("density-modern-dark");
 });

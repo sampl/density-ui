@@ -12,14 +12,15 @@
 - Secret examples support these internal links and remain excluded from the public website.
 - The Example preview toolbar groups example selection and frame controls on the left.
 - Theme and Debug sit on the right.
-- The palette picker groups Light then Dark, retaining theme family order within each group.
+- The palette picker groups Dark then Light, retaining theme family order within each group.
 - The toolbar, sidebar, and frame controls use Density Modern and follow the operating system appearance.
 - Selecting a palette changes only the preview frame.
 - Opening a different example loads its dark default palette, including when using the browser's Back and Forward buttons.
 - Acid remains selectable but is never an example default.
 - Debug enables Density’s visual diagnostics across the preview page.
-- Draft themes are marked [DRAFT] and appear in this development picker only on localhost or loopback addresses.
-- Explicit defaults still render elsewhere, including Audio workstation’s Sculpted dark, and visitors can switch to a published palette.
+- Hidden themes appear in this development picker only on localhost or loopback addresses.
+- Every light theme except Density Modern light, plus Studio, Sculpted, and Onyx, uses draft visibility; existing [DRAFT] name markers remain.
+- Explicit defaults still render elsewhere, including Audio workstation’s Sculpted, and visitors can switch to a published palette.
 - Website pickers omit drafts on every host.
 - The top bar’s zoom dropdown changes the example’s layout width and zoom together so it fills the same preview width.
 - For example, 50% gives the app twice the layout width.

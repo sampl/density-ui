@@ -35,7 +35,7 @@ test("theme catalog owns only unique public appearance values with editor metada
       ({ fallbackTo, initialValue }) =>
         !fallbackTo && initialValue === undefined,
     ).length,
-    147,
+    145,
   );
   assert.ok(Object.isFrozen(densityThemeVariables));
   for (const variable of densityThemeVariables) {
@@ -156,7 +156,7 @@ test("optional theme colors fall back to required colors without cycles", () => 
       )
       .map(({ name }) => name),
   );
-  assert.equal(optional.length, 65);
+  assert.equal(optional.length, 66);
   for (const { name, fallbackTo } of optional) {
     const seen = new Set([name]);
     let source = fallbackTo;
@@ -333,7 +333,7 @@ test.each(densityThemes.map(({ id, colorMode }) => [id, colorMode]))(
 );
 
 test("built-in theme metadata and generated declarations stay consistent", async () => {
-  assert.equal(densityThemes.length, 19);
+  assert.equal(densityThemes.length, 20);
   const actual = await readFile(
     new URL("../../src/theme/index.d.ts", import.meta.url),
     "utf8",

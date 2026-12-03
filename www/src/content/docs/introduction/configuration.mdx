@@ -10,7 +10,7 @@ import CodeBlock from "@/components/CodeBlock.astro";
 
 ## Built-in themes
 
-Density includes 19 standalone palettes across Density Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, Nord, Redmond 95, Studio, and Sculpted. Import `density-ui/core.css` first, followed by `density-ui/themes.css` for all palettes. Modern light is the default. Select a complete palette with `data-dn-theme`, such as `density-modern-light` or `density-modern-dark`. Acid is dark-only and keeps `density-acid-dark`. Redmond 95 keeps the ID `density-redmond-95` and supplies a light palette.
+Density includes 20 standalone palettes across Density Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, Nord, Redmond 95, Studio, Sculpted, and Onyx. Import `density-ui/core.css` first, followed by `density-ui/themes.css` for all palettes. Modern light is the default. Select a complete palette with `data-dn-theme`, such as `density-modern-light` or `density-modern-dark`. Acid is dark-only and keeps `density-acid-dark`. Redmond 95 keeps the ID `density-redmond-95` and supplies a light palette.
 
 For one palette, import its stylesheet instead of the aggregate. Load both stylesheets before rendering when the application can switch between them:
 
@@ -21,6 +21,8 @@ import "density-ui/themes/density-modern-dark.css";
 import "density-ui/react.css";`}
   lang="tsx"
 />
+
+Website pickers offer dark themes first, followed by Density Modern light. Other light themes, Studio, Sculpted, and Onyx use hidden draft visibility. Internal development pickers include hidden themes on localhost or loopback addresses; explicit IDs and authored defaults work everywhere. Onyx uses neutral charcoal surfaces and rounder corners than Density Modern. Acid uses subtle dark-green backgrounds.
 
 Use `density-ui/theme` for IDs, display names, and each palette's descriptive `colorMode`. Application preferences such as System, Light, and Dark map to concrete palette IDs; Density does not resolve preferences.
 
@@ -90,12 +92,9 @@ lang="css"
 ## Dimensional surfaces
 
 Studio light and dark use gray surfaces with restrained gradients and crisp edges.
-Sculpted dark uses a stronger molded finish. Select `density-studio-light`,
+Sculpted uses a stronger molded finish. Select `density-studio-light`,
 `density-studio-dark`, or `density-sculpted-dark` to try them. Their standalone
-stylesheets use the matching theme IDs. These three palettes are marked
-`[DRAFT]`. Internal development pickers offer them on localhost or loopback
-addresses. Website pickers omit drafts on every host, including localhost.
-Explicit theme IDs and authored defaults still work.
+stylesheets use the matching theme IDs. Studio light, Studio, and Sculpted retain their `[DRAFT]` display-name markers.
 
 Depth selects the surface color, optional gradient, edge shadows, and outer
 elevation together. Negative depths look inset; positive depths look raised.

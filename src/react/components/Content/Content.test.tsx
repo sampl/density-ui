@@ -6,6 +6,23 @@ import { Content } from "../../index";
 describe("Content", () => {
   it("exports the public component", () => expect(Content).toBeDefined());
 
+  it("shares regular dividers with surfaces and reserves strong borders for quotes", () => {
+    const contentStyles = readFileSync(
+      "./src/react/components/Content/Content.css",
+      "utf8",
+    );
+
+    expect(contentStyles).toMatch(
+      /\.dn-base-ui-content hr\s*\{[^}]*background:\s*var\(--dn-color-border\);/s,
+    );
+    expect(contentStyles).toMatch(
+      /\.dn-base-ui-content :is\(th, td\)\s*\{[^}]*border-bottom:\s*1px solid var\(--dn-color-border\);/s,
+    );
+    expect(contentStyles).toMatch(
+      /\.dn-base-ui-content blockquote\s*\{[^}]*border-left:\s*2px solid var\(--dn-color-border-strong\);/s,
+    );
+  });
+
   it("marks its prose root for component-owned typography", () => {
     render(<Content>Read me</Content>);
 

@@ -28,7 +28,7 @@
 .dn-base-ui-content hr {
   height: 1px;
   border: 0;
-  background: var(--dn-color-border-translucent);
+  background: var(--dn-color-border);
   margin: calc(var(--dn-size-current-gap) * 4) 0;
 }
 .dn-base-ui-content > :first-child {
@@ -66,7 +66,7 @@
 .dn-base-ui-content blockquote {
   padding-left: var(--dn-size-current-gap);
   color: var(--dn-color-text-secondary);
-  border-left: 2px solid var(--dn-color-border-translucent);
+  border-left: 2px solid var(--dn-color-border-strong);
 }
 .dn-base-ui-content table {
   width: 100%;
@@ -75,7 +75,7 @@
 .dn-base-ui-content :is(th, td) {
   padding: calc(var(--dn-size-current-gap) * 0.5);
   text-align: left;
-  border-bottom: 1px solid var(--dn-color-border-translucent);
+  border-bottom: 1px solid var(--dn-color-border);
 }
 .dn-base-ui-content th {
   color: var(--dn-color-text);

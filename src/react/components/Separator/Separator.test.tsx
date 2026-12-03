@@ -5,6 +5,31 @@ import { describe, expect, it } from "vitest";
 import { Separator, setDensityDebugMode } from "../../index";
 
 describe("Separator", () => {
+  it("shares the regular border color with View outlines and edges", () => {
+    const surfaceStyles = readFileSync("src/core/styles/internal.css", "utf8");
+    const separatorStyles = readFileSync(
+      "src/react/components/Separator/Separator.css",
+      "utf8",
+    );
+
+    expect(surfaceStyles).toMatch(
+      /\[data-dn-border="border"\][^}]*outline:\s*1px solid var\(--dn-color-border\);/s,
+    );
+    for (const edge of [
+      "block-start",
+      "block-end",
+      "inline-start",
+      "inline-end",
+    ]) {
+      expect(surfaceStyles).toMatch(
+        new RegExp(
+          `border-${edge}:\\s*1px solid[^;]*var\\(--dn-color-border\\)`,
+        ),
+      );
+    }
+    expect(separatorStyles).toMatch(/background:\s*var\(--dn-color-border\);/);
+  });
+
   it("colors horizontal and vertical hairlines in debug mode", () => {
     const style = document.createElement("style");
     style.textContent = readFileSync(
@@ -24,9 +49,7 @@ describe("Separator", () => {
       const backgrounds = () =>
         separators.map((separator) => getComputedStyle(separator).background);
       const normal = backgrounds();
-      expect(normal).toEqual(
-        separators.map(() => "var(--dn-color-border-translucent)"),
-      );
+      expect(normal).toEqual(separators.map(() => "var(--dn-color-border)"));
 
       setDensityDebugMode(true);
       expect(backgrounds()).toEqual(
@@ -104,7 +127,7 @@ describe("Separator", () => {
     );
 
     expect(separatorStyles).toMatch(
-      /\.dn-base-ui-separator\s*\{[^}]*border:\s*0;[^}]*background:\s*var\(--dn-color-border-translucent\);/s,
+      /\.dn-base-ui-separator\s*\{[^}]*border:\s*0;[^}]*background:\s*var\(--dn-color-border\);/s,
     );
   });
 

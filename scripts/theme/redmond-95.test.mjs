@@ -110,7 +110,12 @@ describe("Redmond 95", () => {
 
   it("advertises light-only support with immutable metadata", () => {
     const theme = densityThemes.find((entry) => entry.id === id);
-    expect(theme).toEqual({ id, name: "Redmond 95", colorMode: "light" });
+    expect(theme).toEqual({
+      id,
+      name: "Redmond 95",
+      colorMode: "light",
+      draft: true,
+    });
     for (const entry of densityThemes.filter((entry) => entry.id !== id)) {
       expect(["light", "dark"]).toContain(entry.colorMode);
     }

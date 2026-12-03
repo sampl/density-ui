@@ -427,10 +427,17 @@ it.each([
   expect(picker.textContent).toBe("Density Modern light");
   await user.click(picker);
   await screen.findByRole("option", { name: "Density Modern light" });
+  const dark = screen.getByRole("group", { name: "Dark" });
+  const light = screen.getByRole("group", { name: "Light" });
+  expect(
+    dark.compareDocumentPosition(light) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
   for (const name of [
+    "Nord light",
+    "Onyx",
     "[DRAFT] Studio light",
-    "[DRAFT] Studio dark",
-    "[DRAFT] Sculpted dark",
+    "[DRAFT] Studio",
+    "[DRAFT] Sculpted",
   ])
     expect(screen.queryByRole("option", { name }) !== null).toBe(local);
 });
@@ -441,24 +448,24 @@ it("retains an explicitly selected draft after its picker option is hidden", asy
   const picker = screen.getByRole("combobox", { name: "Theme" });
   await user.click(picker);
   await user.click(
-    await screen.findByRole("option", { name: "[DRAFT] Sculpted dark" }),
+    await screen.findByRole("option", { name: "[DRAFT] Sculpted" }),
   );
   expect(screen.getByRole("combobox", { name: "Theme" }).textContent).toBe(
-    "[DRAFT] Sculpted dark",
+    "[DRAFT] Sculpted",
   );
   rerender(<CorePreview hostname="densityui.com" />);
   expect(screen.getByRole("combobox", { name: "Theme" }).textContent).toBe(
-    "[DRAFT] Sculpted dark",
+    "[DRAFT] Sculpted",
   );
   expect(
     container.querySelector(".core-catalog")?.getAttribute("data-dn-theme"),
   ).toBe("density-sculpted-dark");
   await user.click(screen.getByRole("combobox", { name: "Theme" }));
   await screen.findByRole("option", { name: "Density Modern light" });
-  expect(
-    screen.queryByRole("option", { name: "[DRAFT] Sculpted dark" }),
-  ).toBeNull();
-  await user.keyboard("{Home}{Enter}");
+  expect(screen.queryByRole("option", { name: "[DRAFT] Sculpted" })).toBeNull();
+  await user.click(
+    screen.getByRole("option", { name: "Density Modern light" }),
+  );
   expect(screen.getByRole("combobox", { name: "Theme" }).textContent).toBe(
     "Density Modern light",
   );

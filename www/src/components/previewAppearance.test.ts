@@ -14,8 +14,8 @@ function previewFixture(themeId = "density-modern-dark") {
   const shell = document.createElement("div");
   shell.innerHTML = `
     <select data-dn-theme-picker>
-      <optgroup label="Light"><option value="density-modern-light">Density Modern light</option><option value="density-redmond-95">Redmond 95</option></optgroup>
-      <optgroup label="Dark"><option value="density-modern-dark">Density Modern dark</option></optgroup>
+      <optgroup label="Dark"><option value="density-modern-dark">Density Modern</option><option value="density-acid-dark">Acid</option></optgroup>
+      <optgroup label="Light"><option value="density-modern-light">Density Modern light</option></optgroup>
     </select>
     <div data-dn-theme-preview data-dn-theme="${themeId}"></div>`;
   initializePreviewAppearance(shell);
@@ -30,17 +30,17 @@ test("the grouped picker adopts the initial palette and changes only the theme I
   expect(theme.value).toBe("density-modern-dark");
   expect(
     [...theme.querySelectorAll("optgroup")].map(({ label }) => label),
-  ).toEqual(["Light", "Dark"]);
-  theme.value = "density-redmond-95";
+  ).toEqual(["Dark", "Light"]);
+  theme.value = "density-acid-dark";
   theme.dispatchEvent(new Event("change"));
-  expect(preview.dataset.dnTheme).toBe("density-redmond-95");
+  expect(preview.dataset.dnTheme).toBe("density-acid-dark");
   expect(preview.hasAttribute("data-dn-color-mode")).toBe(false);
 });
 
 test("each preview keeps an independent palette", () => {
   const first = previewFixture();
   const second = previewFixture();
-  first.theme.value = "density-redmond-95";
+  first.theme.value = "density-acid-dark";
   first.theme.dispatchEvent(new Event("change"));
   expect(second.preview.dataset.dnTheme).toBe("density-modern-dark");
   expect(document.body.dataset.dnTheme).toBeUndefined();
@@ -59,7 +59,7 @@ test.each(["https://densityui.com/", "http://localhost:7210/"])(
     vi.stubGlobal("location", new URL(url));
     const { preview, theme } = previewFixture("density-sculpted-dark");
     expect(preview.dataset.dnTheme).toBe("density-sculpted-dark");
-    expect(theme.selectedOptions[0].textContent).toBe("[DRAFT] Sculpted dark");
+    expect(theme.selectedOptions[0].textContent).toBe("[DRAFT] Sculpted");
     expect(theme.selectedOptions[0].hidden).toBe(true);
     expect(theme.selectedOptions[0].disabled).toBe(true);
     expect(

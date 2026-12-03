@@ -37,37 +37,37 @@ const effectiveTokens = (css) => {
 
 const originalPalettes = {
   "density-modern-light":
-    "bf5fac07794336deb8efb1d08a3854d144c34f33a2f12743b599a972b1cce1f7",
+    "2bb84ba6c95bfcac278657e7d8bf6839b4cd8773913ebac93e2c7b06103b98e1",
   "density-modern-dark":
-    "78d82e8429190ffa61cd2718caafd73a227c56d630a19052322b2fc5ce9b2c6a",
+    "b2e273d2fcac768365b55046a2a54cd02467582453340ba8ff94f0027402608e",
   "density-acid-dark":
-    "7ecf47db64d7c4cdf5a4021021289048e51cfbf4939397bc983559d62f8db1d6",
+    "23ad397de18052b0f6ac6a0d51896cd5877a65fdf9a33bf703899d727f3de3c1",
   "density-one-dark-light":
-    "d971a3af3cce781a272f76ee7ed61da23ae80ea112b1bf7be83520fba08b4e21",
+    "1941e8557ac2fcac2f4627af1c88d6ebea6c9c05418f3cd0da088fb7c9bd691a",
   "density-one-dark-dark":
-    "622e062f24f9727795384f0268be5492c0fe89caeddac3228f35cd96614d1c25",
+    "2eadd9dd3f9470e003a4e40004e6b2b05e98fe96ef25b5762024936f184f4356",
   "density-solarized-light":
-    "c3820d66f5892e0828baeb6d0bd67e967b05cbf373a2a72669eb9f5ba55cad68",
+    "737cdf86686f4dbf122ea5908292bcf390834c7db201b58242773e58d288a3cd",
   "density-solarized-dark":
-    "af49f0fdf930b186c6d3ef4c48f1badb1fe1f5b7048d10262cba6a413479d59b",
+    "c85319a5bc3eafded0a75045ddc11bf8db03d358013d516a48752ecc5b9b403d",
   "density-gruvbox-light":
-    "6edf6424b32fd514da745c428c2d1c8d541252cdfbcd89faeef67cc8a13fd06c",
+    "5567c4964a64a1aa397cbe27de4c694b10772bd268352d4feee8b77a654cbbf4",
   "density-gruvbox-dark":
-    "5068f2bded12f21635809f25d4377f58f0039c6439b04b77064661437fd0f1de",
+    "46cecfd75d60ab9d49ebb1679b5dd4e905811a94341b224c0a3e4fefbc3d4ee5",
   "density-dracula-light":
-    "7dafc09a276c0f7c6e2dee564807d896019f2966b9eaf0c616a8459c6245ed61",
+    "d0b707e4efb0f0c3242fe78aca01588a30bf603380fa3c1425719fe0f008b01a",
   "density-dracula-dark":
-    "6cd09c58ea02e944eec01301d0daa4d17cb38d5d889d218e670daa2f4dbe393b",
+    "a27ebed83c3e7cdfc613c6f033c6e3e2278bb02cfef2ad7214ce1a0f62619a65",
   "density-catppuccin-light":
-    "ce5e9b4f3748d288305503bcedc1e0cf4031aadfeec90cfc51d288b2af2136f2",
+    "57c818d66aa7bcb2d1bb892e69bfdb20c0b33b385c3efdc45a24b92fedcca780",
   "density-catppuccin-dark":
-    "249f6b9cbadc5f45ca275bf4661cc24754a917ae926795cb9b17c93dfe4f9e18",
+    "283460e233c98470fdda8f9b9c6b96f5030730421bb1602ecb3b1261c5512759",
   "density-nord-light":
-    "409aa143b933ac7569bdf45d0ffb1f64309c013fbed6c732f4188e6973e97a21",
+    "4fc4debf78959549e3ba7edef4aa637fc62539bdf82e829bb3bf7316c410f9e9",
   "density-nord-dark":
-    "2a6de7ad0aacbf2e4b2691896ae5b3807fa3de0e4b3ce4716af4b79f873ef8aa",
+    "31ff28ab8f51ac1b35fa9fd76a41ef1d102515e75268bf86ed9acf8976339b5c",
   "density-redmond-95":
-    "35d0162bf7caa080cb0ce8cfd88a5ee43335e8f57788d660079d1356db0a4be4",
+    "738e8dd1e3b634956bf0cd7188b6acce971424ea7217d13313e327370436ae62",
 };
 
 it("exposes retained and dimensional palettes with one descriptive color mode", () => {
@@ -77,6 +77,7 @@ it("exposes retained and dimensional palettes with one descriptive color mode", 
       "density-studio-light",
       "density-studio-dark",
       "density-sculpted-dark",
+      "density-onyx-dark",
     ].sort(),
   );
   for (const theme of densityThemes) {
@@ -118,7 +119,7 @@ it.each(Object.entries(originalPalettes))(
 it("removes Acid light while retaining the original Acid dark identity and export", async () => {
   expect(densityThemes.find(({ id }) => id === "density-acid-dark")).toEqual({
     id: "density-acid-dark",
-    name: "Acid dark",
+    name: "Acid",
     colorMode: "dark",
   });
   expect(densityThemes.some(({ id }) => id === "density-acid-light")).toBe(
@@ -148,5 +149,5 @@ it("removes Acid light while retaining the original Acid dark identity and expor
   ).toHaveLength(9);
   expect(
     densityThemes.filter(({ colorMode }) => colorMode === "dark"),
-  ).toHaveLength(10);
+  ).toHaveLength(11);
 });

@@ -3,7 +3,7 @@
   height: 1px;
   margin: 0;
   border: 0;
-  background: var(--dn-color-border-translucent);
+  background: var(--dn-color-border);
 }
 
 :where([data-dn-debug-mode]) .dn-base-ui-separator {

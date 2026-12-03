@@ -156,7 +156,8 @@
     "./themes/density-redmond-95.css": "./dist/themes/density-redmond-95.css",
     "./themes/density-studio-light.css": "./dist/themes/density-studio-light.css",
     "./themes/density-studio-dark.css": "./dist/themes/density-studio-dark.css",
-    "./themes/density-sculpted-dark.css": "./dist/themes/density-sculpted-dark.css"
+    "./themes/density-sculpted-dark.css": "./dist/themes/density-sculpted-dark.css",
+    "./themes/density-onyx-dark.css": "./dist/themes/density-onyx-dark.css"
   },
   "bin": {
     "density-theme-check": "./dist/theme/cli.js"

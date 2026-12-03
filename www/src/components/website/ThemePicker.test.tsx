@@ -13,7 +13,9 @@ import { renderToString } from "react-dom/server";
 import { afterEach, expect, test, vi } from "vitest";
 import ThemePicker from "./ThemePicker";
 
-const [modern, acid, oneDark] = densityThemes;
+const modern = densityThemes.find(({ id }) => id === "density-modern-light")!;
+const acid = densityThemes.find(({ id }) => id === "density-acid-dark")!;
+const oneDark = densityThemes.find(({ id }) => id === "density-one-dark-dark")!;
 
 function mountPicker(initialThemeId = modern.id) {
   const onCommit = vi.fn();
@@ -109,7 +111,7 @@ test("online pickers hide drafts without changing an explicitly selected draft",
   for (const { name } of densityThemes.filter(({ draft }) => draft))
     expect(screen.queryByRole("button", { name })).toBeNull();
   expect(preview.dataset.theme).toBe("density-sculpted-dark");
-  fireEvent.click(screen.getByRole("button", { name: "Density Modern dark" }));
+  fireEvent.click(screen.getByRole("button", { name: "Density Modern" }));
   expect(preview.dataset.theme).toBe("density-modern-dark");
   expect(onCommit).toHaveBeenCalledWith("density-modern-dark");
 });
@@ -157,3 +159,17 @@ test.each(["densityui.com", "localhost"])(
     expect(recoverableError).not.toHaveBeenCalled();
   },
 );
+
+test("dark choices precede the sole published light theme", () => {
+  mountPicker();
+  const buttons = screen.getAllByRole("button");
+  const themes = getDensityThemePickerThemes("");
+  expect(buttons.map((button) => button.textContent)).toEqual(
+    ["dark", "light"].flatMap((mode) =>
+      themes
+        .filter(({ colorMode }) => colorMode === mode)
+        .map(({ name }) => name),
+    ),
+  );
+  expect(buttons.at(-1)?.textContent).toBe("Density Modern light");
+});

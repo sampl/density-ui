@@ -11,7 +11,6 @@
   --dn-color-accent-active: #111827;
   --dn-color-border: #e5e7eb;
   --dn-color-border-strong: #d1d5db;
-  --dn-color-border-translucent: rgb(17 24 39 / 10%);
   --dn-color-skeleton-translucent: rgb(17 24 39 / 6%);
   --dn-color-surface-hover-translucent: rgb(17 24 39 / 3%);
   --dn-color-surface-selected-translucent: rgb(17 24 39 / 6%);
@@ -144,13 +143,11 @@
 :where([data-dn-theme="density-modern-light"]) {
   /* Typable interaction tokens resolve against the nearest theme palette. */
   --dn-color-typable-primary-normal-background: #ffffff;
-  --dn-color-typable-primary-normal-border: var(--dn-color-border-translucent);
+  --dn-color-typable-primary-normal-border: var(--dn-color-border);
   --dn-color-typable-primary-focus-background: #ffffff;
   --dn-color-typable-primary-focus-border: var(--dn-color-focus);
   --dn-color-typable-primary-disabled-background: #f9fafb;
-  --dn-color-typable-primary-disabled-border: var(
-    --dn-color-border-translucent
-  );
+  --dn-color-typable-primary-disabled-border: var(--dn-color-border);
   --dn-color-typable-secondary-normal-background: #f3f4f6;
   --dn-color-typable-secondary-normal-border: transparent;
   --dn-color-typable-secondary-focus-background: #f3f4f6;
@@ -158,13 +155,11 @@
   --dn-color-typable-secondary-disabled-background: #f3f4f6;
   --dn-color-typable-secondary-disabled-border: transparent;
   --dn-color-typable-outline-normal-background: transparent;
-  --dn-color-typable-outline-normal-border: var(--dn-color-border-translucent);
+  --dn-color-typable-outline-normal-border: var(--dn-color-border-strong);
   --dn-color-typable-outline-focus-background: transparent;
   --dn-color-typable-outline-focus-border: var(--dn-color-focus);
   --dn-color-typable-outline-disabled-background: var(--dn-color-surface-hover);
-  --dn-color-typable-outline-disabled-border: var(
-    --dn-color-border-translucent
-  );
+  --dn-color-typable-outline-disabled-border: var(--dn-color-border-strong);
   --dn-color-typable-ghost-normal-background: transparent;
   --dn-color-typable-ghost-normal-border: transparent;
   --dn-color-typable-ghost-focus-background: transparent;

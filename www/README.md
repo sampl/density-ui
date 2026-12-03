@@ -136,11 +136,12 @@
 - **Installation** (`/docs/introduction/installation/`) walks users through downloading a verified GitHub Actions artifact, installing it, and checking their setup.
 - **Configuration** (`/docs/introduction/configuration/`) explains scoped Density CSS property customization, links to the complete theme reference, and covers explicit built-in theme loading and complete-theme validation.
 - Configuration documents the required neutral item fill for avatars, neutral badges, keyboard shortcuts, and default indicators, separately from container surfaces and depth.
-- Interactive documentation examples use one palette picker, grouped Light then Dark, with 16 published palettes on every host, including localhost.
-- Studio light/dark and Sculpted dark are marked [DRAFT].
+- Interactive documentation examples use one palette picker, grouped Dark then Light, with nine published palettes on every host, including localhost.
+- Every light palette except Density Modern light, plus Studio, Sculpted, and Onyx, stays hidden using draft visibility.
+- Studio light, Studio, and Sculpted retain their [DRAFT] name markers.
 - Drafts stay available as explicit defaults and direct theme URLs, but website pickers and footer links always omit them.
-- An explicit draft default retains its marked name without becoming a selectable choice.
-- Documentation previews start in Modern dark unless they supply an explicit palette.
+- An explicit hidden default retains its name without becoming a selectable choice.
+- Documentation previews start in Density Modern unless they supply an explicit palette.
 - Each preview keeps its selection independently.
 - **Core CSS** (`/docs/advanced/`, Beta) shows how to build custom components with the attribute API and documents Density CSS attributes for color, depth, border, radius, shadow, emphasis, size, typography, clickable and typable field states, and contextual reveal behavior.
 - **All components** (`/docs/components/`) lists built components alphabetically by display name, with compact, non-interactive previews that fit on mobile.
@@ -254,10 +255,10 @@
 - Full-app example detail pages include an Inspect toggle that starts off.
 - The circular loupe follows the pointer and shows a separately rendered, enlarged view of the example in its original state.
 - Cards, detail pages, and standard full-app embeds open in each example’s default palette.
-- Election night opens in Density Modern light and Trading terminal opens in Density Modern dark.
+- Election night opens in Density Modern light and Trading terminal opens in Density Modern.
 - Website appearance settings leave the previews in their own themes.
 - Detail page controls override the preview for the current visit.
-- The homepage theme slider shows the same IDE in Density Modern Dark on the left and Acid Dark on the right.
+- The homepage theme slider shows the same IDE in Density Modern on the left and Acid on the right.
 - It starts halfway across the frame.
 - Hovering with a mouse or pen moves the divider directly; touch drags the scrubber, and the keyboard steps it.
 - The reveal, divider, and scrubber stop together 26px from either edge, keeping the scrubber and its focus ring inside the frame.

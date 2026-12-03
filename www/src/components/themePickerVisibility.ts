@@ -7,7 +7,7 @@ export function initializeNativeThemePicker(
   const themes = getDensityThemePickerThemes("");
   const document = picker.ownerDocument;
   picker.replaceChildren();
-  for (const colorMode of ["light", "dark"]) {
+  for (const colorMode of ["dark", "light"]) {
     const group = document.createElement("optgroup");
     group.label = colorMode === "light" ? "Light" : "Dark";
     for (const theme of themes.filter(

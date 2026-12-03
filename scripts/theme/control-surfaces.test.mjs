@@ -21,6 +21,15 @@ const buttonStates = [
   "selected-active",
 ];
 const darkButtonBackgrounds = {
+  "density-onyx-dark": [
+    "#292929",
+    "#383838",
+    "#383838",
+    "#383838",
+    "#292929",
+    "#383838",
+    "#383838",
+  ],
   "density-modern-dark": [
     "#343a41",
     "#484f58",

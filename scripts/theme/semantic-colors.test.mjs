@@ -21,6 +21,7 @@ it("declares color defaults at theme boundaries below authored styles", async ()
     new Map([...defaults].filter(([name]) => name.startsWith("--dn-color-"))),
   ).toEqual(
     new Map([
+      ["--dn-color-border-strong", "var(--dn-color-border)"],
       ["--dn-color-destructive", "var(--dn-color-red)"],
       ["--dn-color-warning", "var(--dn-color-yellow)"],
       ["--dn-color-success", "var(--dn-color-green)"],

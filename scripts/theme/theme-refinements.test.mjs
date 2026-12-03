@@ -1,0 +1,76 @@
+import { readFileSync } from "node:fs";
+import postcss from "postcss";
+import { expect, it } from "vitest";
+import {
+  densityThemeVariables,
+  densityThemes,
+} from "../../src/theme/index.mjs";
+import { validateTheme } from "../../src/theme/validate.mjs";
+
+const stylesheet = (id) =>
+  readFileSync(
+    new URL(`../../src/theme/themes/${id}.css`, import.meta.url),
+    "utf8",
+  );
+const tokens = (id) => {
+  const values = new Map();
+  postcss
+    .parse(stylesheet(id))
+    .walkDecls(({ prop, value }) =>
+      values.set(prop, value.replace(/\s+/g, " ")),
+    );
+  return values;
+};
+
+it("keeps strong borders optional and local while removing the translucent border contract", () => {
+  expect(
+    densityThemeVariables.find(
+      ({ name }) => name === "--dn-color-border-strong",
+    ),
+  ).toMatchObject({ fallbackTo: "--dn-color-border" });
+  expect(
+    densityThemeVariables.some(
+      ({ name }) => name === "--dn-color-border-translucent",
+    ),
+  ).toBe(false);
+  const css = stylesheet("density-modern-dark").replace(
+    /--dn-color-border-strong:[^;]+;/,
+    "",
+  );
+  expect(validateTheme(css).valid).toBe(true);
+});
+
+it.each(densityThemes)(
+  "keeps $id outline fields separate from general dividers",
+  ({ id }) => {
+    const values = tokens(id);
+    for (const state of ["normal", "disabled"])
+      expect(values.get(`--dn-color-typable-outline-${state}-border`)).toBe(
+        "var(--dn-color-border-strong)",
+      );
+    expect(stylesheet(id)).not.toContain("border-translucent");
+  },
+);
+
+it("gives Onyx darker neutral surfaces and rounder corners than Modern", () => {
+  const onyx = tokens("density-onyx-dark");
+  const modern = tokens("density-modern-dark");
+  for (const depth of [-2, -1, 0, 1, 2]) {
+    const value = onyx.get(`--dn-color-depth-${depth}`);
+    const channels = value
+      .slice(1)
+      .match(/../g)
+      .map((channel) => Number.parseInt(channel, 16));
+    expect(new Set(channels).size).toBe(1);
+    expect(channels[0]).toBeLessThan(
+      Number.parseInt(modern.get(`--dn-color-depth-${depth}`).slice(1, 3), 16),
+    );
+  }
+  for (const size of ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"])
+    expect(
+      Number.parseInt(onyx.get(`--dn-radius-${size}`), 10),
+    ).toBeGreaterThan(Number.parseInt(modern.get(`--dn-radius-${size}`), 10));
+  expect(
+    densityThemes.find(({ id }) => id === "density-onyx-dark"),
+  ).toMatchObject({ name: "Onyx", draft: true, colorMode: "dark" });
+});

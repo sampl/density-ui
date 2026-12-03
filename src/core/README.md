@@ -10,6 +10,7 @@
 - Shared internal padding lengths cover every step from one through eight sixteenths of the current control height, scaled by the theme padding factor; local padding values apply separately. Standard height-based insets and selected component gaps share these lengths across layouts and component anatomy. Gap-based insets, special message proportions, and fixed control targets retain their own geometry.
 - Combining clickable and typable attributes is currently unsupported: both primitives exclude that combination.
 - Keyboard focus uses a one-pixel outline with no offset across shared clickable controls, fields, and selectable cards.
+- Surface outlines, edges, and dividers share the regular theme border color. Outlined fields keep their own border variables, referencing the strong border color.
 - Fields preserve their resting border under focus and fade their focus outline in from transparent.
 - Density Modern dark mode uses its tertiary neutral for a subtler focus color; applications can override the theme focus color token.
 - Text-entry controls use primary emphasis when no emphasis scope is present; ancestor emphasis still applies unless the control overrides it.

@@ -26,7 +26,7 @@ test("preview browser exposes Density appearance and example controls above the 
     ["Example", "Theme"],
   );
   assert.equal(pickers[0].textContent, "Code editor (IDE)");
-  assert.equal(pickers[1].textContent, "Density Modern dark");
+  assert.equal(pickers[1].textContent, "Density Modern");
   const example = preview.querySelector('[aria-label="IDE command example"]');
   assert.ok(example);
   assert.equal(

@@ -41,7 +41,7 @@
       )
   );
   width: 1px;
-  background: var(--dn-color-border-translucent);
+  background: var(--dn-color-border);
   content: "";
 }
 

@@ -9,8 +9,8 @@
 - The shared example descriptions can include an ordered list of comparable products for the website's individual example pages.
 - Every example defaults to a built-in dark palette; Acid is available only as a picker choice.
 - Previews start with this appearance, and the page hosting a preview can override it.
-- Examples retain their palette families where a dark appearance is available; Settings and Mars rover use Density Modern dark.
-- Audio workstation (DAW) opens in [DRAFT] Sculpted dark.
+- Examples retain their palette families where a dark appearance is available; Settings and Mars rover use Density Modern.
+- Audio workstation (DAW) opens in [DRAFT] Sculpted.
 - The theme picker can override its appearance for the current preview.
 
 ## Local preview
