@@ -1,0 +1,11 @@
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+.example-capture {
+  width: 1200px;
+  height: 675px;
+  overflow: hidden;
+}

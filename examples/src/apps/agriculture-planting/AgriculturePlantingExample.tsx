@@ -728,7 +728,7 @@ export default function AgriculturePlantingExample() {
                       value="planting"
                       tabStyle="button"
                       size="lg"
-                      padding="none"
+                      padding="md"
                       items={[
                         { id: "planting", label: "Planting" },
                         { id: "texture", label: "Texture" },

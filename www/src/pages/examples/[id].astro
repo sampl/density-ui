@@ -1,13 +1,14 @@
 ---
 // cspell:ignore Trolove Geograph Jezero MSSS
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
+import DocsPagination from "@/components/docs/DocsPagination.astro";
 import Breadcrumb from "@/components/website/Breadcrumb.astro";
 import ExampleListItem from "@/components/website/ExampleListItem.astro";
 import ExampleCanvas from "@/components/website/ExampleCanvas.astro";
 import ExampleRenderer from "@/components/website/ExampleRenderer.astro";
 import Section from "@/components/website/Section.astro";
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import { examples, getExampleById } from "@/examples";
+import { examples, getExampleById, getExampleNeighbors } from "@/examples";
 
 export function getStaticPaths() {
   return examples.map((example) => ({
@@ -22,6 +23,7 @@ if (!example) {
   return Astro.redirect("/examples/");
 }
 
+const { previous, next } = getExampleNeighbors(example.id);
 const otherExamples = examples.filter(
   (otherExample) => otherExample.id !== example.id,
 );
@@ -56,7 +58,7 @@ const otherExamples = examples.filter(
       </InteractiveExampleWrapper>
 
       <section class="example-explanation">
-        <p class="www-eyebrow">{example.explanation}</p>
+        <p class="www-body">{example.explanation}</p>
         {
           example.comparators?.length ? (
             <p class="www-eyebrow">
@@ -95,6 +97,19 @@ const otherExamples = examples.filter(
           )
         }
       </section>
+      <DocsPagination
+        aria-label="Examples pagination"
+        previous={previous && {
+          href: `/examples/${previous.id}/`,
+          title: previous.title,
+          description: previous.summary,
+        }}
+        next={next && {
+          href: `/examples/${next.id}/`,
+          title: next.title,
+          description: next.summary,
+        }}
+      />
     </ExampleCanvas>
 
     <Section as="div" width="wide" class="example-followup" showRules={false}>

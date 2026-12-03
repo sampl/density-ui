@@ -48,6 +48,11 @@
   padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
 }
 
+/* stylelint-disable-next-line examples/no-custom-styles -- The article owns the reading inset; Content has no padding prop, so its nested title and prose must not add another inset beside the emoji and byline. */
+.company-wiki-article .dn-base-ui-content {
+  padding-inline: 0;
+}
+
 @container company-wiki (width < 40rem) {
   /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
   .company-wiki-workspace {

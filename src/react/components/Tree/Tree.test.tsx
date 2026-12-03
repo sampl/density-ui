@@ -221,6 +221,35 @@ describe("Tree", () => {
     );
   });
 
+  it("extends guides across row borders and centers them beneath chevrons", () => {
+    const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
+    render(
+      <>
+        <style>{styles}</style>
+        <Tree
+          aria-label="Connected guides"
+          showChildHairline
+          expandedIds={["src"]}
+          items={[
+            {
+              id: "src",
+              label: "src",
+              children: [{ id: "index", label: "index.ts" }],
+            },
+          ]}
+        />
+      </>,
+    );
+    const child = screen.getByRole("row", { name: "index.ts" });
+    const rails = child.querySelector(".dn-base-ui-tree-rails")!;
+    expect(getComputedStyle(rails).insetBlock).toBe("-1px");
+    const rail = child.querySelector(".dn-base-ui-tree-rail")!;
+    expect(getComputedStyle(rail).insetInlineStart).toContain(
+      "var(--dn-tree-chevron-offset)",
+    );
+    expect(getComputedStyle(rail).insetInlineStart).toContain("- 0.5px");
+  });
+
   it("keeps the translucent selected surface across emphasis tiers", () => {
     const styles = readFileSync("./src/react/components/Tree/Tree.css", "utf8");
     expect(styles).toMatch(

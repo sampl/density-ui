@@ -1285,7 +1285,7 @@ export default function EmployeeDirectoryExample() {
           <DataTable
             rows={rows}
             columns={columns}
-            padding="sm"
+            padding="md"
             getRowId={(employee) => employee.id}
             isRowActive={(employee) => employee.id === profile.id}
             selectedRowIds={selectedRowIds}

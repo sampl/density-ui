@@ -5,7 +5,7 @@
 - [Package guidance](../../../README.md).
 - A fictional U.S. presidential election dashboard fixed at 11:06 PM ET.
 - The masthead has two rows, with local news category previews under More, a Log in demo dialog, and an illustrative Subscribe button.
-- All race tabs are operable, and the preview keeps President selected and the presidential dashboard visible.
+- All race tabs are operable, and the preview keeps President selected and the presidential dashboard visible. Medium padding and gaps keep the top tabs comfortably spaced.
 - The electoral vote meter tracks calls toward 270, with each candidate’s electoral total below their name and party and their popular vote total and share beneath the meter.
 - The title row shows the No winner called badge and the snapshot time.
 - Standard Density padding and uniform gaps space the masthead, title, results, and optional news previews; the two masthead rows remain joined.

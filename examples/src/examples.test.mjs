@@ -665,15 +665,7 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
       (child) =>
         child.getAttribute("aria-orientation") ?? child.getAttribute("role"),
     ),
-    [
-      "region",
-      "vertical",
-      "region",
-      "vertical",
-      "region",
-      "vertical",
-      "region",
-    ],
+    ["region", "region", "region", "region"],
   );
 
   const expectedCounts = [24, 7, 8, 24];
@@ -1313,7 +1305,7 @@ test("examples retain named controls and semantic content", () => {
   assert.match(database, /aria-label="Database schema"/);
   assert.match(database, /<main[ >]/);
   assert.match(database, /<aside[ >]/);
-  assert.match(database, /10 of 1,248 rows/);
+  assert.match(database, /20 of 1,248 rows/);
   assert.match(database, /Mateo Rivera/);
   assert.match(database, /aria-label="AND conditions"/);
   assert.deepEqual(

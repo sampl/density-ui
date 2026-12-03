@@ -28,6 +28,7 @@
 }
 
 .dn-base-ui-tree-row {
+  --dn-tree-chevron-offset: calc(var(--dn-size-current-gap) * -0.25);
   --dn-tree-row-padding-block: calc(
     var(--dn-padding-2) * var(--dn-padding-scale)
   );
@@ -49,6 +50,8 @@
 .dn-base-ui-tree-rails {
   position: absolute;
   inset: 0;
+  /* Cover the clickable row's transparent borders so adjacent guides meet. */
+  inset-block: -1px;
   pointer-events: none;
 }
 
@@ -56,8 +59,10 @@
   position: absolute;
   inset-block: 0;
   inset-inline-start: calc(
-    (var(--dn-tree-rail-level) - 1) * 0.5rem + var(--dn-tree-row-padding-inline)
+    (var(--dn-tree-rail-level) - 1) * 0.5rem +
+      var(--dn-tree-row-padding-inline) + var(--dn-tree-chevron-offset) - 0.5px
   );
+  /* The half-pixel inset centers the one-pixel guide in either text direction. */
   width: 1px;
   background: var(--dn-color-border);
 }
@@ -98,7 +103,8 @@
 .dn-base-ui-tree-chevron,
 .dn-base-ui-tree-chevron-spacer {
   /* Intentionally overlaps nearby whitespace to keep the chevron visually aligned with its edge. */
-  margin-inline-start: calc(var(--dn-size-current-gap) * -0.25);
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private geometry also positions the child guides. */
+  margin-inline-start: var(--dn-tree-chevron-offset);
   display: grid;
   flex: 0 0 auto;
   place-items: center;

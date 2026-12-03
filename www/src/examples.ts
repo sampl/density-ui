@@ -10,3 +10,10 @@ export const examples = [...publicExamples].sort(
 export function getExampleById(id: string) {
   return getPublicExampleById(id);
 }
+
+export function getExampleNeighbors(id: string) {
+  const index = examples.findIndex((example) => example.id === id);
+  return index < 0
+    ? { previous: undefined, next: undefined }
+    : { previous: examples[index - 1], next: examples[index + 1] };
+}

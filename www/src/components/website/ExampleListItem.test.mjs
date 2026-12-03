@@ -12,9 +12,7 @@ test("example rows show the name, description, and available comparisons", () =>
 });
 
 test("rows place previews before copy and use a responsive 60/40 split", () => {
-  expect(item()).toMatch(
-    /<InteractiveExampleWrapper[\s\S]*<\/InteractiveExampleWrapper>[\s\S]*class="example-list-item-copy"/,
-  );
+  expect(item()).toMatch(/<img\b[\s\S]*class="example-list-item-copy"/);
   expect(item()).toContain(
     "grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);",
   );
@@ -37,25 +35,24 @@ test("comparisons use the shared monospace eyebrow treatment", () => {
   );
 });
 
-test("linked thumbnails preserve default palettes and chart hydration", () => {
-  expect(item()).toMatch(
-    /<InteractiveExampleWrapper\b[^>]*disableInteractions[^>]*previewHref=\{href\}[^>]*theme=\{example\.defaultTheme\}/,
+test("one native link covers the complete row without an image overlay", () => {
+  const source = item();
+  expect(source).toContain("src={`/example-previews/${example.id}.png`}");
+  expect(source).toContain("alt={`${example.title} interface`}");
+  expect(source).toContain('loading="lazy"');
+  expect(source).toContain("width={1200}");
+  expect(source).toContain("height={675}");
+  expect(source).not.toContain("ExampleRenderer");
+  expect(source).not.toContain("InteractiveExampleWrapper");
+  expect(source).not.toContain("client:");
+  expect(source.match(/<a\b/g)).toHaveLength(1);
+  expect(source).toMatch(
+    /<a\b[^>]*class="example-list-item"[^>]*href=\{href\}[^>]*aria-label=\{example\.title\}>[\s\S]*<img\b[\s\S]*<h2\b[\s\S]*\{example\.summary\}[\s\S]*<\/a>/,
   );
-  expect(item()).toContain('presentation="thumbnail"');
-  for (const id of [
-    "home-automation",
-    "metrics-dashboard",
-    "stock-trading-tool",
-  ]) {
-    expect(item()).toContain(`example.id === "${id}"`);
-  }
-  expect(item()).toMatch(
-    /\.example-list-item:hover :global\(\.component-example-preview-link\)/,
-  );
-  expect(item()).toMatch(
-    /\.example-list-item:focus-within :global\(\.component-example-preview-link\)/,
-  );
-  expect(item()).toMatch(
-    /\.example-list-item-copy a:focus-visible\s*\{[^}]*outline: 2px solid/,
+  expect(source).not.toContain("example-list-item-preview-overlay");
+  expect(source).not.toContain("example-list-item-preview-button");
+  expect(source).not.toContain("onclick");
+  expect(source).toMatch(
+    /\.example-list-item:focus-visible\s*\{[^}]*outline: 2px solid var\(--accent\);/,
   );
 });

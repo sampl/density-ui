@@ -5,6 +5,31 @@ import userEvent from "@testing-library/user-event";
 import { ChatMessage } from "../../index";
 
 describe("ChatMessage", () => {
+  it("fills only user bubbles with the item color inside a depth scope", () => {
+    const styles = readFileSync(
+      "./src/react/components/ChatMessage/ChatMessage.css",
+      "utf8",
+    );
+    render(
+      <div data-dn-depth="-1">
+        <style>{styles}</style>
+        <ChatMessage author="user">User reply</ChatMessage>
+        <ChatMessage author="agent">Agent reply</ChatMessage>
+      </div>,
+    );
+
+    const userBubble = screen
+      .getByText("User reply")
+      .closest(".dn-base-ui-chat-message-bubble")!;
+    const agentBubble = screen
+      .getByText("Agent reply")
+      .closest(".dn-base-ui-chat-message-bubble")!;
+    expect(getComputedStyle(userBubble).background).toBe(
+      "var(--dn-color-item)",
+    );
+    expect(getComputedStyle(agentBubble).background).toBe("rgba(0, 0, 0, 0)");
+  });
+
   it("keeps primary message foreground context and preserves a custom class", () => {
     render(
       <div data-dn-emphasis="secondary">

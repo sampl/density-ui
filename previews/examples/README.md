@@ -30,3 +30,13 @@
 - Switching examples keeps the current zoom and frame dimensions.
 - Reset appears beside the zoom dropdown after changing zoom or resizing and restores the starting fit and 66% zoom.
 - The preview scrolls when the frame exceeds the available space.
+
+## Screenshot generation
+
+- Run `pnpm build:package`, then `pnpm generate:example-previews` from the repository root to capture every example. Playwright Chromium must be installed.
+- Pass example IDs to regenerate selected screenshots, such as `pnpm generate:example-previews -- company-wiki transit-operations database-administration`.
+- The command starts its own temporary server on port 5184, without changing an existing preview session.
+- Captures use a clean default state, the example's default palette, a fixed clock, and a 1200×675 frame without preview chrome. Fonts, images, and chart layout settle before capture; failures stop generation.
+- Public screenshots go to `../../www/public/example-previews/`; secret screenshots stay in `screenshots/`, outside the public website.
+- Run `pnpm generate:example-previews -- --check` to verify every catalog entry has a correctly sized PNG. Selected IDs also work with `--check`.
+- Regenerate frequently after visual work and inspect the results; regeneration is not required after every edit.

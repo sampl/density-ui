@@ -14,7 +14,7 @@
 - The pass uses a circular heading arrow and shares the compass’s near-north heading.
 - The bottom left shows ground speed above a separate auto steer overlay with an icon-labeled toggle and right-of-line offset.
 - The toggle is green when on and yellow when off.
-- Four button-style tabs above the compass illustrate map layers with Planting selected.
+- Four button-style tabs with medium padding above the compass illustrate map layers with Planting selected.
 - The 16 planter row cards are spaced apart.
 - Forward field and Side planter use generated stills from the tractor cab and beside the planter row units.
 - The rear view uses Michael Trolove’s [Drilling Wheat](https://commons.wikimedia.org/wiki/File:Drilling_Wheat_-_geograph.org.uk_-_1010100.jpg) photograph from Geograph, via Wikimedia Commons, under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).

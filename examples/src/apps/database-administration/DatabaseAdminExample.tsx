@@ -22,6 +22,7 @@ import {
   Bug,
   Building2,
   Database,
+  Ellipsis,
   FolderTree,
   GripVertical,
   HardDrive,
@@ -123,7 +124,7 @@ const customerTotalLabel = customerTotal.toLocaleString("en-US");
 function QueryRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <View
-      depth={1}
+      depth={2}
       layout="grid"
       align="center"
       gap="md"
@@ -215,6 +216,76 @@ const customerRows = [
     email: "mateo@harbor.dev",
     plan: "Growth",
     status: "Paused",
+  },
+  {
+    id: "CUS-1032",
+    name: "Avery Taylor",
+    email: "avery@cedar.io",
+    plan: "Enterprise",
+    status: "Active",
+  },
+  {
+    id: "CUS-1031",
+    name: "Lucas Reed",
+    email: "lucas@starlight.co",
+    plan: "Growth",
+    status: "Active",
+  },
+  {
+    id: "CUS-1030",
+    name: "Nora Kim",
+    email: "nora@meadow.dev",
+    plan: "Starter",
+    status: "Trial",
+  },
+  {
+    id: "CUS-1029",
+    name: "Owen Patel",
+    email: "owen@summit.io",
+    plan: "Enterprise",
+    status: "Active",
+  },
+  {
+    id: "CUS-1028",
+    name: "Zoe Harris",
+    email: "zoe@cobalt.studio",
+    plan: "Growth",
+    status: "Active",
+  },
+  {
+    id: "CUS-1027",
+    name: "Leo Thompson",
+    email: "leo@spruce.co",
+    plan: "Starter",
+    status: "Paused",
+  },
+  {
+    id: "CUS-1026",
+    name: "Isabel Garcia",
+    email: "isabel@solstice.dev",
+    plan: "Enterprise",
+    status: "Active",
+  },
+  {
+    id: "CUS-1025",
+    name: "Felix Morgan",
+    email: "felix@maple.io",
+    plan: "Growth",
+    status: "Trial",
+  },
+  {
+    id: "CUS-1024",
+    name: "Ruby Wilson",
+    email: "ruby@horizon.co",
+    plan: "Starter",
+    status: "Active",
+  },
+  {
+    id: "CUS-1023",
+    name: "Adrian Lewis",
+    email: "adrian@willow.studio",
+    plan: "Growth",
+    status: "Active",
   },
 ];
 
@@ -570,7 +641,7 @@ export default function DatabaseAdminExample() {
               rows={["auto", "fill"]}
               height="full"
             >
-              <View padding="none">
+              <View padding="none" className="database-admin-query-mode">
                 <Tabs
                   aria-label="Query mode"
                   value="build-query"
@@ -747,6 +818,36 @@ export default function DatabaseAdminExample() {
                     { id: "sql", label: "SQL", content: null, disabled: true },
                   ]}
                 />
+                <View
+                  className="database-admin-query-actions"
+                  orientation="horizontal"
+                  align="center"
+                  gap="sm"
+                  padding="none"
+                  size="sm"
+                  width="auto"
+                  role="group"
+                  aria-label="Query actions"
+                >
+                  <Button
+                    appearance="ghost"
+                    emphasis="secondary"
+                    size="sm"
+                    type="button"
+                  >
+                    Export
+                  </Button>
+                  <Button
+                    appearance="ghost"
+                    emphasis="tertiary"
+                    size="sm"
+                    type="button"
+                    aria-label="More query actions"
+                    square
+                  >
+                    <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
+                  </Button>
+                </View>
               </View>
             </View>
           </View>
@@ -845,9 +946,6 @@ export default function DatabaseAdminExample() {
               appearance="ghost"
               emphasis="primary"
             />
-            <Text as="h2" title className="database-admin-inspector-header">
-              Row
-            </Text>
             <form
               noValidate
               onSubmit={(event) => {

@@ -157,6 +157,11 @@
 
 ## Examples and previews
 
+- Example list rows, including More examples on detail pages, use generated 1200×675 PNGs from `public/example-previews/`. They retain linked hover and keyboard-focus previews without mounting live example apps.
+- Detail and inspection pages remain interactive and use the example's default palette.
+- Generate screenshots with `pnpm generate:example-previews` from the repository root; selected IDs and `--check` are supported. See `../previews/examples/README.md` for the workflow.
+- Refresh screenshots frequently after visual changes; regeneration is not required after every edit. Secret screenshots stay outside website assets.
+
 - The Components index uses compact, inert previews sized for its cards.
 - Individual component pages use their own examples and Related previews.
 - The Key concepts color demo compares the default, five named hues, and three status aliases in one table.
@@ -241,11 +246,11 @@
 - The Trading terminal docs embed grows with its content.
 - On example detail pages, the toolbar, interactive app, and caption sit directly on the page background, with no surface or borders around them.
 - The title, example, and More examples sections have no borders.
+- Below each example caption, the same Previous and Next links as the docs follow the public alphabetical example order before More examples. The first and last examples omit the unavailable direction.
 - Spacing around the headings sits within their sections, and content aligns through all three sections.
-- Full-app example rows place square previews and copy directly on the page background.
-- Hovering or focusing anywhere in a row reveals the dark Preview overlay in both website modes.
-- Preview and title links open the example detail page; preview apps stay inert.
-- With reduced motion enabled, the overlay appears instantly.
+- Full-app example rows place static previews and copy directly on the page background.
+- Each complete row is one link to the example detail page, including its image, copy, and whitespace.
+- Hover underlines the title, and keyboard focus outlines the row. Screenshots remain unobscured.
 - Component docs use a full-width, generously padded neutral `data-dn-depth="0"` surface without an extra layout surface around each component.
 - The component catalog uses the same surface in a compact centered layout.
 - Non-doc previews opt out with `showSurface={false}`.
@@ -281,7 +286,7 @@
 - The native theme picker shows a palette icon and an inset chevron.
 - Individual example pages have a primary “Copy code” link with a copy icon in the toolbar.
 - It currently opens Contact.
-- Individual example pages show comparable product names as plain text below the caption, prefixed with “Compare to:”.
+- Individual example descriptions use standard muted body text. Comparable product names stay in the monospace eyebrow style below the description, prefixed with “Compare to:”.
 - The names come from the shared example descriptions and render in the initial HTML on detail pages and example list rows. Examples without comparison products omit this line.
 - The Planting console detail page identifies its generated stills and credits the rear camera photo with source and license links.
 - The Mars rover detail page credits its five archived images and links to their sources.

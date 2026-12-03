@@ -1169,8 +1169,8 @@ function ElectionMasthead() {
             value="president"
             tabStyle="underline"
             size="lg"
-            gap="xs"
-            padding="none"
+            gap="md"
+            padding="md"
             scrollable
           />
         </View>

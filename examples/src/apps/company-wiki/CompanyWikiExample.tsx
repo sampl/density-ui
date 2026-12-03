@@ -289,6 +289,7 @@ export default function CompanyWikiExample() {
                 </Text>
                 <Tree
                   aria-label="Wiki pages"
+                  size="sm"
                   items={wikiPages}
                   expandedIds={expandedPages}
                   selectedId={onboardingId}

@@ -36,7 +36,12 @@ const vehicles = [
     id: "A-071",
     route: "A",
     destination: "Far Rockaway",
-    location: "High St → Jay St–MetroTech",
+    location: "High St",
+    nextStation: "Jay St–MetroTech",
+    lastUpdate: "3m ago",
+    lastArrival: "14:26:40",
+    nextArrival: "14:36:10",
+    terminalEta: "15:18",
     delay: 4,
     headway: "7:20",
     load: 82,
@@ -49,7 +54,12 @@ const vehicles = [
     id: "A-068",
     route: "A",
     destination: "Inwood–207 St",
-    location: "Fulton St → Chambers St",
+    location: "Fulton St",
+    nextStation: "Chambers St",
+    lastUpdate: "1m ago",
+    lastArrival: "14:30:20",
+    nextArrival: "14:34:05",
+    terminalEta: "15:26",
     delay: 2,
     headway: "5:10",
     load: 64,
@@ -62,7 +72,12 @@ const vehicles = [
     id: "C-044",
     route: "C",
     destination: "Euclid Av",
-    location: "Canal St → Chambers St",
+    location: "Canal St",
+    nextStation: "Chambers St",
+    lastUpdate: "2m ago",
+    lastArrival: "14:28:50",
+    nextArrival: "14:35:40",
+    terminalEta: "15:14",
     delay: 3,
     headway: "9:05",
     load: 68,
@@ -75,7 +90,12 @@ const vehicles = [
     id: "F-112",
     route: "F",
     destination: "Coney Island",
-    location: "East Broadway → York St",
+    location: "East Broadway",
+    nextStation: "York St",
+    lastUpdate: "1m ago",
+    lastArrival: "14:31:10",
+    nextArrival: "14:33:50",
+    terminalEta: "15:42",
     delay: 0,
     headway: "4:40",
     load: 71,
@@ -88,7 +108,12 @@ const vehicles = [
     id: "F-109",
     route: "F",
     destination: "Jamaica–179 St",
-    location: "Bergen St → Jay St–MetroTech",
+    location: "Bergen St",
+    nextStation: "Jay St–MetroTech",
+    lastUpdate: "2m ago",
+    lastArrival: "14:29:35",
+    nextArrival: "14:34:20",
+    terminalEta: "15:35",
     delay: 1,
     headway: "5:30",
     load: 59,
@@ -101,7 +126,12 @@ const vehicles = [
     id: "2-038",
     route: "2",
     destination: "Flatbush Av",
-    location: "Wall St → Clark St",
+    location: "Wall St",
+    nextStation: "Clark St",
+    lastUpdate: "1m ago",
+    lastArrival: "14:30:45",
+    nextArrival: "14:34:30",
+    terminalEta: "15:07",
     delay: 0,
     headway: "4:10",
     load: 77,
@@ -114,7 +144,12 @@ const vehicles = [
     id: "4-083",
     route: "4",
     destination: "Woodlawn",
-    location: "Bowling Green → Wall St",
+    location: "Bowling Green",
+    nextStation: "Wall St",
+    lastUpdate: "1m ago",
+    lastArrival: "14:32:00",
+    nextArrival: "14:34:15",
+    terminalEta: "15:21",
     delay: 0,
     headway: "3:50",
     load: 62,
@@ -127,7 +162,12 @@ const vehicles = [
     id: "R-052",
     route: "R",
     destination: "Bay Ridge–95 St",
-    location: "Whitehall St → Court St",
+    location: "Whitehall St",
+    nextStation: "Court St",
+    lastUpdate: "2m ago",
+    lastArrival: "14:29:10",
+    nextArrival: "14:35:05",
+    terminalEta: "15:12",
     delay: 2,
     headway: "8:15",
     load: 53,
@@ -140,7 +180,12 @@ const vehicles = [
     id: "J-026",
     route: "J",
     destination: "Jamaica Center",
-    location: "Essex St → Marcy Av",
+    location: "Essex St",
+    nextStation: "Marcy Av",
+    lastUpdate: "1m ago",
+    lastArrival: "14:30:50",
+    nextArrival: "14:34:45",
+    terminalEta: "15:23",
     delay: 0,
     headway: "6:40",
     load: 56,
@@ -153,7 +198,12 @@ const vehicles = [
     id: "A-075",
     route: "A",
     destination: "Lefferts Blvd",
-    location: "Jay St–MetroTech → Hoyt–Schermerhorn Sts",
+    location: "Jay St–MetroTech",
+    nextStation: "Hoyt–Schermerhorn Sts",
+    lastUpdate: "1m ago",
+    lastArrival: "14:31:20",
+    nextArrival: "14:33:40",
+    terminalEta: "15:19",
     delay: 0,
     headway: "6:25",
     load: 74,
@@ -166,7 +216,12 @@ const vehicles = [
     id: "C-047",
     route: "C",
     destination: "Euclid Av",
-    location: "Spring St → Canal St",
+    location: "Spring St",
+    nextStation: "Canal St",
+    lastUpdate: "2m ago",
+    lastArrival: "14:29:40",
+    nextArrival: "14:34:50",
+    terminalEta: "15:17",
     delay: 2,
     headway: "8:40",
     load: 60,
@@ -179,7 +234,12 @@ const vehicles = [
     id: "F-115",
     route: "F",
     destination: "Coney Island",
-    location: "Delancey St–Essex St → East Broadway",
+    location: "Delancey St–Essex St",
+    nextStation: "East Broadway",
+    lastUpdate: "1m ago",
+    lastArrival: "14:31:05",
+    nextArrival: "14:33:25",
+    terminalEta: "15:41",
     delay: 0,
     headway: "5:20",
     load: 66,
@@ -192,7 +252,12 @@ const vehicles = [
     id: "2-041",
     route: "2",
     destination: "Flatbush Av",
-    location: "Chambers St → Park Place",
+    location: "Chambers St",
+    nextStation: "Park Place",
+    lastUpdate: "2m ago",
+    lastArrival: "14:30:15",
+    nextArrival: "14:34:10",
+    terminalEta: "15:09",
     delay: 1,
     headway: "4:35",
     load: 79,
@@ -205,7 +270,12 @@ const vehicles = [
     id: "R-055",
     route: "R",
     destination: "Bay Ridge–95 St",
-    location: "DeKalb Av → Atlantic Av–Barclays Ctr",
+    location: "DeKalb Av",
+    nextStation: "Atlantic Av–Barclays Ctr",
+    lastUpdate: "3m ago",
+    lastArrival: "14:28:30",
+    nextArrival: "14:36:20",
+    terminalEta: "15:16",
     delay: 3,
     headway: "8:55",
     load: 69,
@@ -218,7 +288,12 @@ const vehicles = [
     id: "J-029",
     route: "J",
     destination: "Broad St",
-    location: "Bowery → Canal St",
+    location: "Bowery",
+    nextStation: "Canal St",
+    lastUpdate: "1m ago",
+    lastArrival: "14:31:15",
+    nextArrival: "14:33:55",
+    terminalEta: "14:43",
     delay: 0,
     headway: "7:05",
     load: 47,
@@ -596,7 +671,7 @@ function TransitMap() {
           </text>
         </g>
         {/* Keeping the scale in the SVG makes its geographic distance resize with the map. */}
-        <foreignObject x="35" y="795" width="160" height="45">
+        <foreignObject x="115" y="723" width="160" height="45">
           <MapScale metersPerPixel={8.4} maxWidth={120} />
         </foreignObject>
       </svg>
@@ -787,11 +862,17 @@ export default function TransitOperationsExample() {
               { key: "vehicle", header: "Vehicle" },
               { key: "line", header: "Line" },
               { key: "destination", header: "Destination" },
-              { key: "location", header: "Location / next segment" },
+              { key: "location", header: "Location" },
+              { key: "nextStation", header: "Next station" },
               { key: "status", header: "Status" },
               { key: "delay", header: "Delay" },
               { key: "headway", header: "Headway" },
+              { key: "lastUpdate", header: "Last update" },
+              { key: "lastArrival", header: "Last arrival" },
+              { key: "nextArrival", header: "Next arrival" },
+              { key: "terminalEta", header: "Terminal ETA" },
               { key: "load", header: "Load" },
+              { key: "actions", header: "Actions" },
             ]}
             rows={vehicles.map((vehicle) => ({
               vehicle: (
@@ -811,6 +892,9 @@ export default function TransitOperationsExample() {
               line: <RouteBadge route={vehicle.route} />,
               destination: <Text>{vehicle.destination}</Text>,
               location: <Text emphasis="secondary">{vehicle.location}</Text>,
+              nextStation: (
+                <Text emphasis="secondary">{vehicle.nextStation}</Text>
+              ),
               status: (
                 <Badge
                   size="xs"
@@ -845,6 +929,18 @@ export default function TransitOperationsExample() {
                 ),
               },
               headway: <Stat value={vehicle.headway} size="xs" monospace />,
+              lastUpdate: (
+                <Text emphasis="secondary">{vehicle.lastUpdate}</Text>
+              ),
+              lastArrival: (
+                <Stat value={vehicle.lastArrival} size="xs" monospace />
+              ),
+              nextArrival: (
+                <Stat value={vehicle.nextArrival} size="xs" monospace />
+              ),
+              terminalEta: (
+                <Stat value={vehicle.terminalEta} size="xs" monospace />
+              ),
               load: (
                 <View
                   orientation="horizontal"
@@ -862,6 +958,12 @@ export default function TransitOperationsExample() {
                   <Stat value={`${vehicle.load}%`} size="xs" monospace />
                 </View>
               ),
+              actions:
+                vehicle.status === "Signal hold" ? (
+                  <Button size="xs" emphasis="secondary">
+                    Release
+                  </Button>
+                ) : null,
             }))}
           />
         </View>

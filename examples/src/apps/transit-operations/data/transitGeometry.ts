@@ -7,7 +7,8 @@ export const transitBounds = {
   north: 40.744,
 } as const;
 
-export const transitViewBox = "0 0 1000 900";
+// A centered crop enlarges the initial map without changing the shared projection.
+export const transitViewBox = "80 72 840 756";
 export const transitRoutes = geometry.routes;
 export const transitStations = geometry.stations;
 export const transitLandPaths = geometry.landPaths;

@@ -1,7 +1,7 @@
 // cspell:ignore MSSS
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
-import { examples, getExampleById } from "../../examples";
+import { examples, getExampleById, getExampleNeighbors } from "../../examples";
 
 test("the example canvas contains the interactive preview and its complete caption", () => {
   const page = readFileSync(new URL("./[id].astro", import.meta.url), "utf8");
@@ -12,7 +12,7 @@ test("the example canvas contains the interactive preview and its complete capti
   expect(canvas).toMatch(
     /<InteractiveExampleWrapper\b[^>]*\binspectHref=[^>]*>\s*<ExampleRenderer\b[^>]*\bhydrate\b[\s\S]*?<\/InteractiveExampleWrapper>/,
   );
-  expect(canvas).toContain("{example.explanation}");
+  expect(canvas).toContain('<p class="www-body">{example.explanation}</p>');
   expect(canvas).toContain("example.comparators");
   expect(canvas).toContain('example.id === "agriculture-planting"');
   expect(canvas).toContain('example.id === "mars-rover"');
@@ -152,3 +152,53 @@ test.each(["content-dashboard-cms", "home-automation"])(
     }
   },
 );
+
+test("example pagination follows the public alphabetical catalog without wrapping", () => {
+  const first = examples[0];
+  const middleIndex = Math.floor(examples.length / 2);
+  const middle = examples[middleIndex];
+  const last = examples.at(-1);
+  expect(getExampleNeighbors(first.id)).toEqual({
+    previous: undefined,
+    next: examples[1],
+  });
+  expect(getExampleNeighbors(middle.id)).toEqual({
+    previous: examples[middleIndex - 1],
+    next: examples[middleIndex + 1],
+  });
+  expect(getExampleNeighbors(last.id)).toEqual({
+    previous: examples.at(-2),
+    next: undefined,
+  });
+  for (const example of examples) {
+    for (const neighbor of Object.values(getExampleNeighbors(example.id))) {
+      if (neighbor) expect(neighbor.secret).not.toBe(true);
+    }
+  }
+  expect(getExampleNeighbors("content-dashboard-cms")).toEqual({
+    previous: undefined,
+    next: undefined,
+  });
+});
+
+test("shared docs pagination sits below all captions and above More examples", () => {
+  const page = readFileSync(new URL("./[id].astro", import.meta.url), "utf8");
+  expect(page).toContain(
+    'import DocsPagination from "@/components/docs/DocsPagination.astro"',
+  );
+  expect(page).toMatch(
+    /example\.id === "mars-rover"[\s\S]*?<\/section>[\s\S]*?<DocsPagination\s+aria-label="Examples pagination"[\s\S]*?<\/ExampleCanvas>[\s\S]*?More examples/,
+  );
+  expect(page).toMatch(
+    /previous=\{previous && \{[\s\S]*?href: `\/examples\/\$\{previous\.id\}\/`,[\s\S]*?title: previous\.title/,
+  );
+  expect(page).toMatch(
+    /next=\{next && \{[\s\S]*?href: `\/examples\/\$\{next\.id\}\/`,[\s\S]*?title: next\.title/,
+  );
+  const pagination = readFileSync(
+    new URL("../../components/docs/DocsPagination.astro", import.meta.url),
+    "utf8",
+  );
+  expect(pagination).toContain('"aria-label": label = "Docs pagination"');
+  expect(pagination).toContain("aria-label={label}");
+});

@@ -66,7 +66,7 @@ test("the database rail displays its view shortcuts in order", () => {
   );
 });
 
-test("query clauses use raised surfaces with stronger outlines", () => {
+test("query clauses use depth two surfaces with subtle outlines", () => {
   const stylesheet = document.createElement("style");
   stylesheet.textContent = readFileSync(
     "src/apps/database-administration/database-admin.css",
@@ -80,9 +80,9 @@ test("query clauses use raised surfaces with stronger outlines", () => {
     );
     for (const clause of builder.getAllByText(/^(SELECT|FROM|WHERE|AND)$/)) {
       const row = clause.parentElement!;
-      expect(row.getAttribute("data-dn-depth")).toBe("1");
+      expect(row.getAttribute("data-dn-depth")).toBe("2");
       expect(getComputedStyle(row).border).toBe(
-        "1px solid var(--dn-color-border-strong)",
+        "1px solid var(--dn-color-border)",
       );
     }
   } finally {
@@ -111,6 +111,9 @@ test("customer results keep pagination outside the table-owned viewport", () => 
   const rail = screen.getByRole("separator", { name: "Resize query results" });
   const results = document.getElementById(rail.getAttribute("aria-controls")!)!;
   const table = within(results).getByRole("table");
+  expect(table.querySelectorAll("tbody tr")).toHaveLength(20);
+  expect(within(results).getByText("20 of 1,248 rows")).toBeTruthy();
+  expect(within(results).getByRole("button", { name: "63" })).toBeTruthy();
   const viewport = table.closest(".dn-base-ui-scroll-area-viewport");
 
   expect(viewport?.closest(".dn-base-ui-scroll-area-both")).toBeTruthy();
@@ -224,6 +227,8 @@ test("the row editor saves changes to the customer table and cancels drafts", as
 test("row details use vertical labels in a two-column field grid", () => {
   render(<DatabaseAdminExample />);
   const inspector = screen.getByRole("complementary", { name: "Row details" });
+  expect(within(inspector).queryByRole("heading", { name: "Row" })).toBeNull();
+  expect(within(inspector).getByRole("button", { name: "Close" })).toBeTruthy();
   const fields = [
     "Customer ID",
     "Name",
@@ -243,4 +248,23 @@ test("row details use vertical labels in a two-column field grid", () => {
     "repeat(2, minmax(0, 1fr))",
   );
   expect(inspector.parentElement?.style.gridTemplateColumns).toContain("24rem");
+});
+
+test("Export and More share the query toolbar without nesting inside a tab", () => {
+  render(<DatabaseAdminExample />);
+  const action = screen.getByRole("button", { name: "Export" });
+  expect(action.closest('[role="tablist"]')).toBeNull();
+  const actions = screen.getByRole("group", { name: "Query actions" });
+  const more = within(actions).getByRole("button", {
+    name: "More query actions",
+  });
+  expect(more.previousElementSibling).toBe(action);
+  expect(more.getAttribute("data-dn-appearance")).toBe("ghost");
+  expect(more.getAttribute("data-dn-emphasis")).toBe("tertiary");
+  expect(
+    actions.parentElement?.contains(
+      screen.getByRole("tab", { name: "Query builder" }),
+    ),
+  ).toBe(true);
+  expect(screen.getByRole("tabpanel", { name: "Query builder" })).toBeTruthy();
 });

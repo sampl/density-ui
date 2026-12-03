@@ -1,9 +1,40 @@
 // @vitest-environment jsdom
 import "../../../../src/react/test/setup";
+import { readFileSync } from "node:fs";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import CompanyWikiExample from "./CompanyWikiExample";
+
+test("article prose shares the header inset without removing list indentation", () => {
+  const contentStyles = readFileSync(
+    "../src/react/components/Content/Content.css",
+    "utf8",
+  );
+  const wikiStyles = readFileSync(
+    "./src/apps/company-wiki/company-wiki.css",
+    "utf8",
+  );
+  render(
+    <>
+      <style>{contentStyles + wikiStyles}</style>
+      <CompanyWikiExample />
+    </>,
+  );
+  const article = screen.getByRole("article");
+  const title = within(article).getByRole("heading", {
+    name: "New hire onboarding",
+    level: 1,
+  });
+  const intro = within(article).getByText(/^Welcome to Aster!/);
+  for (const element of [title, intro]) {
+    const prose = element.closest(".dn-base-ui-content")!;
+    expect(getComputedStyle(prose).paddingInline).toBe("0");
+  }
+  for (const list of article.querySelectorAll("ol, ul")) {
+    expect(getComputedStyle(list).paddingInlineStart).toBe("4ch");
+  }
+});
 
 test("the wiki presents a selected article in its nested page tree", () => {
   render(<CompanyWikiExample />);
@@ -45,6 +76,9 @@ test("the wiki presents a selected article in its nested page tree", () => {
   expect(footer.contains(calendar)).toBe(true);
   expect(footer.closest(scrollViewport)).toBeNull();
   const tree = sidebar.getByRole("treegrid", { name: "Wiki pages" });
+  expect(
+    tree.querySelector(".dn-base-ui-tree-row")?.getAttribute("data-dn-size"),
+  ).toBe("sm");
   const body = tree.closest(scrollViewport);
   expect(body).toBeTruthy();
   expect(favoritesGroup.closest(scrollViewport)).toBe(body);

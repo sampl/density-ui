@@ -190,6 +190,7 @@ test("field map layer tabs keep the planting view selected", async () => {
   ).toBe("top-right");
   expect(tabs.getAttribute("data-dn-tabs-style")).toBe("button");
   expect(tabs.getAttribute("data-dn-size")).toBe("lg");
+  expect(tabs.getAttribute("data-dn-padding")).toBe("md");
   const planting = within(tabs).getByRole("tab", { name: "Planting" });
   expect(planting.getAttribute("aria-selected")).toBe("true");
   for (const name of ["Texture", "Elevation", "Yield"]) {

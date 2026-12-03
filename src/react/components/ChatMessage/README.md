@@ -7,6 +7,7 @@ Chat conversation turns.
 ## Implementation details
 
 - Message bodies retain primary text contrast; footer metadata uses secondary contrast and smaller typography within the same local foreground context.
+- User bubbles use the theme's item color, independent of the surrounding depth. Agent turns remain unfilled.
 
 - ChatMessage distinguishes user and agent turns, renders its body at the surrounding size scope, can animate agent string content by comma-separated parts with `animate`, can replay an enabled animation when `animationKey` changes, renders content updates immediately without replaying, and can render optional time and action content beneath it in lower typography.
 
@@ -18,5 +19,4 @@ Chat conversation turns.
 
 ### Later
 
-- Chat messages should use one level of depth lower for user messages than their depth prop, unless the depth prop is 0, in which case use 1. Use a utility for finding this and extract it to its own file.
-- Find places where we find a size relative to another size, such as List subtitle size, and extract that logic to the same utility file.
+- Find places where we find a size relative to another size, such as List subtitle size, and extract that logic to a shared utility.

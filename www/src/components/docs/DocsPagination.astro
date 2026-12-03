@@ -8,16 +8,17 @@ interface DocsPaginationLink {
 }
 
 interface Props {
+  "aria-label"?: string;
   next?: DocsPaginationLink;
   previous?: DocsPaginationLink;
 }
 
-const { next, previous } = Astro.props;
+const { next, previous, "aria-label": label = "Docs pagination" } = Astro.props;
 ---
 
 {
   (previous || next) && (
-    <nav class="docs-pagination" aria-label="Docs pagination">
+    <nav class="docs-pagination" aria-label={label}>
       {previous ? (
         <DocsPaginationLink
           direction="previous"

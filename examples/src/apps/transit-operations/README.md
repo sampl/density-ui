@@ -7,9 +7,12 @@
 - The table and map share the same train data.
 - A geographic map shows real subway alignments and station locations, and fictional train positions.
 - Station and train markers keep their descriptive labels when the server-rendered map hydrates.
-- The sidebar lists eight fictional service alerts, and the train table shows delays, headways, and loads.
+- The sidebar lists eight fictional service alerts.
+- The train table separates location and next station, with delays, headways, loads, relative last updates, and fixed last-arrival, next-arrival, and terminal estimates.
+- Only signal-held trains show an illustrative Release action; it does not change the snapshot.
 - The [MTA logo](https://commons.wikimedia.org/wiki/File:MTA_NYC_logo.svg) sits beside citywide subway statistics.
-- A subtle wave pattern distinguishes water from land.
+- Raised land at depth 1 contrasts with inset water at depth −1; a subtle wave pattern distinguishes the water.
+- The initial map is enlarged by about 20% around its center, retaining geographic labels and the distance scale.
 - The map starts directly below the shared header, takes 60% of the workspace height, and leaves 40% for the full-width train table.
 - The train table uses its built-in viewport for both axes, with sticky column headings.
 - The alert sidebar scrolls independently inside the fixed console.

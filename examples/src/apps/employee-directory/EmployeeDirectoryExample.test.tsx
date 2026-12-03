@@ -214,7 +214,7 @@ test("50 employees paginate, retain all-row selection, and sort raw start dates"
     employeeTable()
       .closest(".dn-base-ui-table-wrapper")
       ?.getAttribute("data-dn-padding"),
-  ).toBe("sm");
+  ).toBe("md");
   expect(screen.getByText("Page 1 of 2")).toBeTruthy();
   expect(
     within(employeeTable()).getByRole("columnheader", { name: "Manager" }),

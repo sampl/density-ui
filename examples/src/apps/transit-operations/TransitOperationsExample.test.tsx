@@ -224,7 +224,7 @@ test("water and waves cover wide and narrow canvas panes beyond the focused view
   expect(map.closest(".dn-base-ui-canvas-scene")).toBeTruthy();
   const pattern = map.querySelector("pattern");
   expect(pattern?.getAttribute("patternUnits")).toBe("userSpaceOnUse");
-  const [, , viewWidth, viewHeight] = map
+  const [viewX, viewY, viewWidth, viewHeight] = map
     .getAttribute("viewBox")!
     .split(" ")
     .map(Number);
@@ -247,10 +247,14 @@ test("water and waves cover wide and narrow canvas panes beyond the focused view
       const scale = Math.min(paneWidth / viewWidth, paneHeight / viewHeight);
       const offsetX = (paneWidth - viewWidth * scale) / 2;
       const offsetY = (paneHeight - viewHeight * scale) / 2;
-      expect(offsetX + x * scale).toBeLessThanOrEqual(0);
-      expect(offsetY + y * scale).toBeLessThanOrEqual(0);
-      expect(offsetX + (x + width) * scale).toBeGreaterThanOrEqual(paneWidth);
-      expect(offsetY + (y + height) * scale).toBeGreaterThanOrEqual(paneHeight);
+      expect(offsetX + (x - viewX) * scale).toBeLessThanOrEqual(0);
+      expect(offsetY + (y - viewY) * scale).toBeLessThanOrEqual(0);
+      expect(offsetX + (x + width - viewX) * scale).toBeGreaterThanOrEqual(
+        paneWidth,
+      );
+      expect(offsetY + (y + height - viewY) * scale).toBeGreaterThanOrEqual(
+        paneHeight,
+      );
     }
   }
 });
@@ -348,4 +352,69 @@ test("map overlays do not add padding around their controls", () => {
   expect(overlays).toHaveLength(2);
   for (const overlay of overlays)
     expect(overlay.getAttribute("data-dn-padding")).toBe("none");
+});
+
+test("train rows separate stations and show fixed arrival timings", () => {
+  render(<TransitOperationsExample />);
+  const table = within(screen.getByLabelText("Train status table"));
+  const headers = table
+    .getAllByRole("columnheader")
+    .map((cell) => cell.textContent);
+  expect(headers).toEqual([
+    "Vehicle",
+    "Line",
+    "Destination",
+    "Location",
+    "Next station",
+    "Status",
+    "Delay",
+    "Headway",
+    "Last update",
+    "Last arrival",
+    "Next arrival",
+    "Terminal ETA",
+    "Load",
+    "Actions",
+  ]);
+  const heldTrain = within(table.getByText("A-071").closest("tr")!);
+  expect(heldTrain.getByText("High St").closest("td")).not.toBe(
+    heldTrain.getByText("Jay St–MetroTech").closest("td"),
+  );
+  for (const value of ["3m ago", "14:26:40", "14:36:10", "15:18"]) {
+    expect(heldTrain.getByText(value)).toBeTruthy();
+  }
+});
+
+test("only signal-held trains offer an illustrative release action", async () => {
+  const user = userEvent.setup();
+  render(<TransitOperationsExample />);
+  const table = within(screen.getByLabelText("Train status table"));
+  const release = table.getByRole("button", { name: "Release" });
+  expect(table.getAllByRole("button")).toHaveLength(1);
+  const row = release.closest("tr")!;
+  expect(within(row).getByText("Signal hold")).toBeTruthy();
+  expect(within(row).getByText("A-071")).toBeTruthy();
+  expect(release.closest("td")).toBe(row.lastElementChild);
+  await user.click(release);
+  expect(within(row).getByText("Signal hold")).toBeTruthy();
+  expect(table.getAllByRole("row")).toHaveLength(16);
+});
+
+test("the initial map focuses the geography while keeping its scale visible", () => {
+  render(<TransitOperationsExample />);
+  const map = screen.getByRole("img", {
+    name: "Actual NYC subway alignments with fictional dispatch positions",
+  });
+  const [x, y, width, height] = map
+    .getAttribute("viewBox")!
+    .split(" ")
+    .map(Number);
+  expect(1000 / width).toBeCloseTo(1.2, 1);
+  expect(900 / height).toBeCloseTo(1.2, 1);
+  const scale = map.querySelector("foreignObject:has(.dn-base-ui-map-scale)")!;
+  expect(scale).toBeTruthy();
+  expect(Number(scale.getAttribute("x"))).toBeGreaterThanOrEqual(x);
+  expect(
+    Number(scale.getAttribute("y")) + Number(scale.getAttribute("height")),
+  ).toBeLessThanOrEqual(y + height);
 });

@@ -15,6 +15,7 @@
     "check:surface-style-utilities": "node scripts/react/check-surface-style-utilities.mjs",
     "check:tab-slot-prop-names": "node scripts/react/check-tab-slot-prop-names.mjs",
     "generate:component-api": "node scripts/react/generate-component-api.mjs",
+    "generate:example-previews": "node scripts/generate-example-previews.mjs",
     "check:variables": "pnpm check:theme-types && pnpm check:semantic-colors && node scripts/theme/check-variables.mjs && node scripts/core/check-variables.mjs",
     "check:core:browser": "node scripts/core/typable-colors-browser.mjs",
     "ts:library": "tsc --noEmit",

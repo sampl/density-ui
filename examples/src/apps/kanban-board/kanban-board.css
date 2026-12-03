@@ -18,10 +18,7 @@
 
 /* stylelint-disable-next-line examples/no-custom-styles -- Keep readable minimum card widths while the board scrolls horizontally; View cannot express minimum-width workflow tracks interleaved with one-pixel dividers. */
 .kanban-example .kanban-board {
-  grid-template-columns: repeat(3, minmax(12.5rem, 1fr) 1px) minmax(
-      12.5rem,
-      1fr
-    );
+  grid-template-columns: repeat(4, minmax(12.5rem, 1fr));
   min-width: min-content;
 }
 

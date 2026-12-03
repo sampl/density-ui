@@ -14,7 +14,7 @@ Controlled nested hierarchical navigation and selection.
 - Set `chevronPosition` to `none` on each branch or leaf that should omit the leading chevron space. Branches retain an accessible expansion control. Leaves keep the leading alignment spacer by default.
 - Visible chevrons use size-aware alignment at their selected control edge.
 - Set `emphasis` to change foreground strength across all rows. Rows default to primary emphasis, stay transparent unless an item supplies `depth`, use surface-hover on hover, and retain the translucent surface-selected overlay when selected.
-- Nested groups indent their children, and `showChildHairline` adds a hairline beside each group. Debug mode highlights the hairlines in red.
+- Nested groups indent their children, and `showChildHairline` adds continuous guides centered beneath the parent chevrons. Guides span the row borders so adjacent segments meet. Debug mode highlights the hairlines in red.
 - `padding` controls row insets with `none`, `sm`, `md`, or `lg`. It defaults to `md` and scales with each row’s size and the theme padding factor. Hierarchy indentation stays independent; child guides remain aligned with the inset.
 - `rowStyle` overrides the built-in row styles, and an item's `style` takes precedence over `rowStyle`.
 - Optional `childrenStart` and `childrenEnd` content keeps embedded controls from activating the row.

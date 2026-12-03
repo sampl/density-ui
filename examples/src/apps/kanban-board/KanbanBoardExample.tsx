@@ -8,7 +8,6 @@ import {
   Text,
   List,
   Select,
-  Separator,
   Stat,
   View,
   type IndicatorColor,
@@ -40,7 +39,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { Fragment, useId, type CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 import { ExampleResizeRail } from "../ExampleResizeRail";
 import { StudioMark } from "../StudioMark";
 import { useExamplePaneSizes } from "../useExamplePaneSizes";
@@ -956,7 +955,7 @@ function WorkspaceSidebar({ id }: { id: string }) {
   return (
     <View
       border="none"
-      depth={0}
+      depth={1}
       role="complementary"
       id={id}
       aria-label="Project workspace"
@@ -1237,16 +1236,12 @@ export default function KanbanBoardExample() {
               layout="grid"
               gap="xs"
             >
-              {workflow.map((column, index) => (
-                <Fragment key={column.name}>
-                  {index > 0 && <Separator orientation="vertical" />}
-                  <BoardColumn
-                    column={column}
-                    cards={issues.filter(
-                      (issue) => issue.status === column.name,
-                    )}
-                  />
-                </Fragment>
+              {workflow.map((column) => (
+                <BoardColumn
+                  key={column.name}
+                  column={column}
+                  cards={issues.filter((issue) => issue.status === column.name)}
+                />
               ))}
             </View>
           </View>

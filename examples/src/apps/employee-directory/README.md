@@ -4,7 +4,7 @@
 
 - [Package guidance](../../../README.md).
 - An info control beside the title explains the directory on hover or keyboard focus.
-- A SaaS access workspace with an icon navigation rail, compact sortable table of 50 synthetic employees, raw-date start-date sorting, named managers, automatic pagination, controlled checkbox selection, status badges, row menus, search, and Maya Chen’s fixed profile.
+- A SaaS access workspace with an icon navigation rail, sortable table with medium cell padding for 50 synthetic employees, raw-date start-date sorting, named managers, automatic pagination, controlled checkbox selection, status badges, row menus, search, and Maya Chen’s fixed profile.
 - The profile table has screen-reader-only column headings, clipboard buttons that briefly show a checkmark after a successful copy, and illustrative edit icons.
 - The table marks Maya’s profile row as current independently of checkbox selection.
 - Her profile fills the right-hand third of the desktop workspace beside the table and its toolbar.
