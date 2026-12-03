@@ -7,7 +7,7 @@
 - Reduced motion shows a stationary, horizontally scrollable strip.
 - The raised watch list has sticky column headings, scrolls in both directions, and shows 52 symbols with their companies, prices, sparklines, and signed percentage changes with success and destructive text colors.
 - The watch list marks Aster Labs as the current row.
-- The bordered toolbar sits above the workspace.
+- The toolbar sits above the workspace with top and bottom borders only.
 - The inset column holds Aster Labs price and volume charts, with illustrative Buy and Sell buttons grouped beside the company name.
 - Below the charts, eight fictional market headlines scroll under sticky column headings beside a fixed featured article preview.
 - The news table and article preview have visible borders on all four edges.

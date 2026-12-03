@@ -59,7 +59,7 @@
     (var(--dn-tree-rail-level) - 1) * 0.5rem + var(--dn-tree-row-padding-inline)
   );
   width: 1px;
-  background: var(--dn-color-border-translucent);
+  background: var(--dn-color-border);
 }
 /* stylelint-enable density/no-rogue-tokens */
 
@@ -73,7 +73,7 @@
 
 .dn-base-ui-tree-row[data-dn-depth] {
   background: var(--dn-color-depth-current);
-  outline: 1px solid var(--dn-color-border-translucent);
+  outline: 1px solid var(--dn-color-border);
 }
 
 .dn-base-ui-tree-item[aria-current="true"] .dn-base-ui-tree-row,

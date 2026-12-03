@@ -9,7 +9,7 @@ export function CorePreview({
   hostname = window.location.hostname,
 }: { hostname?: string } = {}) {
   const pickerThemes = getDensityThemePickerThemes(hostname);
-  const themeItems = (["light", "dark"] as const).map((colorMode) => ({
+  const themeItems = (["dark", "light"] as const).map((colorMode) => ({
     label: colorMode === "light" ? "Light" : "Dark",
     items: pickerThemes
       .filter((theme) => theme.colorMode === colorMode)

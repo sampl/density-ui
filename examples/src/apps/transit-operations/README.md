@@ -18,6 +18,7 @@
 - Density Canvas, overlays, scale, and location dot frame the map; round route badges, map markers, route strokes, table, and alerts share fixed official MTA route colors.
 - Table rows reuse shared warning backgrounds for delays of at least three minutes, and on-time delay cells use success backgrounds and text.
 - Table loads show estimated occupancy as compact meters alongside percentages.
+- Map overlays add no padding around their controls.
 - The map layer picker in the upper-right corner hints at other modes with Subway selected.
 - The footer identifies the operator and map source and shows the fixed snapshot time on the right in Eastern time.
 - Everything works offline, with no live data, simulation, or operational connection.

@@ -24,7 +24,7 @@
   --button-primary-text: #ffffff;
   --button-primary-hover: #333333;
   /* Background patterns. */
-  --pattern-line: #ececec;
+  --pattern-line: #e8e8e8;
   --pattern-dot: #d9d9d9;
   /* Light mode glows white from the top center into a slightly darker edge. */
   --pattern-glow: #ffffff;
@@ -88,7 +88,7 @@ html[data-site-color-mode="dark"] {
   --button-primary-background: #ffffff;
   --button-primary-text: #000000;
   --button-primary-hover: #dcdcdc;
-  --pattern-line: #161616;
+  --pattern-line: #191919;
   --pattern-dot: #262626;
   --pattern-glow: #262626;
   --pattern-glow-edge: var(--background);

@@ -142,7 +142,7 @@ describe("typable styles", () => {
     const darkTheme = themeCss;
 
     expect(darkTheme).toContain(
-      "--dn-color-typable-primary-normal-background: var(--dn-color-surface-hover)",
+      "--dn-color-typable-primary-normal-background: #343a41;",
     );
     expect(darkTheme).toContain(
       "--dn-color-typable-primary-normal-border: transparent;",

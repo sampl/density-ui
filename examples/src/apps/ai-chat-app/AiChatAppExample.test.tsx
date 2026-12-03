@@ -179,3 +179,14 @@ test("the chat header shares the conversation and the preview shows a document t
   expect(preview.queryByRole("button", { name: "Edit" })).toBeNull();
   expect(preview.getByRole("article")).toBeTruthy();
 });
+
+test("the notebook tab strip meets the document without a border or gap", () => {
+  render(<AiChatAppExample />);
+  const strip = screen
+    .getByRole("tablist", { name: "Document tabs" })
+    .closest(".document-tab-strip");
+  expect(strip?.getAttribute("data-dn-border")).toBe("none");
+  expect(strip?.getAttribute("data-dn-depth")).toBe("0");
+  expect(strip?.parentElement?.getAttribute("data-dn-gap")).toBe("none");
+  expect(strip?.nextElementSibling?.getAttribute("data-dn-depth")).toBe("0");
+});

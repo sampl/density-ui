@@ -22,8 +22,8 @@ test("Examples and Themes list their first entries, then link to the full catalo
   expect(footer).toContain(
     "const footerExamples = examples.slice(0, FOOTER_CATALOG_LINK_COUNT);",
   );
-  expect(footer).toContain(
-    "const footerThemes = pickerThemes.slice(0, FOOTER_CATALOG_LINK_COUNT);",
+  expect(footer).toMatch(
+    /const footerThemes = \[\.\.\.pickerThemes\]\s*\.sort\(\(a, b\) => Number\(a\.colorMode === "light"\) - Number\(b\.colorMode === "light"\)\)\s*\.slice\(0, FOOTER_CATALOG_LINK_COUNT\);/,
   );
   expect(examplesNav).toMatch(
     /footerExamples\.map\(\(example\) => \(\s*<a href=\{`\/examples\/\$\{example\.id\}\/`\}>\{example\.title\}<\/a>/,
@@ -58,7 +58,7 @@ test("footer stacks fill the padded width and wrap into balanced rows", () => {
   );
 });
 
-test("Components lists its first entries and Connect opens social profiles in new tabs", () => {
+test("Components lists its first entries and Product opens social profiles in new tabs", () => {
   expect(footer).toContain(
     "const footerComponents = componentLinks.slice(0, FOOTER_CATALOG_LINK_COUNT);",
   );
@@ -96,6 +96,9 @@ test("footer navigation uses the text tiers for labels, links and interaction", 
 });
 
 test("the footer starts with a marquee linking to every built component", () => {
+  expect(footer).toMatch(
+    /\.site-footer\s*\{[^}]*margin-top: auto;[^}]*padding-block-start: clamp\(72px, 9vw, 120px\);/,
+  );
   expect(footer).toContain(
     'import { getBuiltComponentLinks } from "@/data/componentIndex";',
   );

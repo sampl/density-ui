@@ -1,4 +1,5 @@
 ---
+import Alert from "@/components/website/Alert.astro";
 import chatGptLogoUrl from "@/components/website/logos/ChatGpt.svg?url";
 import claudeLogoUrl from "@/components/website/logos/Claude.svg?url";
 import claudeCodeLogoUrl from "@/components/website/logos/ClaudeCode.svg?url";
@@ -42,7 +43,7 @@ const worksWithLogos = [
     <div class="hero-text">
       {
         eyebrow && (
-          <p class="hero-eyebrow www-eyebrow">
+          <Alert compact class="www-eyebrow">
             <span>{eyebrow[0]}</span>
             {eyebrow[1] && (
               <>
@@ -50,7 +51,7 @@ const worksWithLogos = [
                 <span>{eyebrow[1]}</span>
               </>
             )}
-          </p>
+          </Alert>
         )
       }
       <Heading class="www-heading-1 www-heading-gradient hero-title">
@@ -116,17 +117,6 @@ const worksWithLogos = [
     align-items: flex-start;
     gap: 28px;
     max-width: 760px;
-  }
-
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    padding: 7px 14px;
-    background: color-mix(in srgb, var(--text) 4%, transparent);
   }
 
   .hero-eyebrow-divider {

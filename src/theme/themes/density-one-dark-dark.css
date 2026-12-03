@@ -57,9 +57,8 @@
   --dn-color-accent: #61afef;
   --dn-color-accent-hover: #71b6ef;
   --dn-color-accent-active: #5ba1da;
-  --dn-color-border: #5e636e;
+  --dn-color-border: #5d616c;
   --dn-color-border-strong: #7b879a;
-  --dn-color-border-translucent: rgb(227 231 239 / 14%);
   --dn-color-skeleton-translucent: rgb(227 231 239 / 8%);
   --dn-color-surface-hover-translucent: rgb(97 175 239 / 8%);
   --dn-color-surface-selected-translucent: rgb(97 175 239 / 17%);
@@ -147,11 +146,11 @@
   --dn-color-focus-shadow: rgb(97 175 239 / 24%);
 
   /* Depth tokens */
-  --dn-color-depth--2: #23262c;
-  --dn-color-depth--1: #282c34;
-  --dn-color-depth-0: #2d323c;
-  --dn-color-depth-1: #323842;
-  --dn-color-depth-2: #383e49;
+  --dn-color-depth--2: #282c34;
+  --dn-color-depth--1: #2d323c;
+  --dn-color-depth-0: #323842;
+  --dn-color-depth-1: #383e49;
+  --dn-color-depth-2: #3d4551;
   --dn-color-depth-stripe--2: initial;
   --dn-color-depth-stripe--1: initial;
   --dn-color-depth-stripe-0: initial;
@@ -170,8 +169,8 @@
   --dn-color-map-location: #61afef;
 
   /* Surface and foreground tokens */
-  --dn-color-item: #323842;
-  --dn-color-surface: #2d323c;
+  --dn-color-item: #3d4551;
+  --dn-color-surface: #323842;
   --dn-color-surface-hover: #323842;
   --dn-color-surface-active: #3d4551;
   --dn-color-text: #e3e7ef;
@@ -186,28 +185,24 @@
 
   /* Typable tokens must resolve inside this scope instead of inheriting the
      light-mode values that :root has already computed. */
-  --dn-color-typable-primary-normal-background: var(--dn-color-surface-hover);
+  --dn-color-typable-primary-normal-background: #383e49;
   --dn-color-typable-primary-normal-border: transparent;
-  --dn-color-typable-primary-focus-background: var(--dn-color-surface-hover);
+  --dn-color-typable-primary-focus-background: #383e49;
   --dn-color-typable-primary-focus-border: var(--dn-color-focus);
-  --dn-color-typable-primary-disabled-background: var(--dn-color-surface-hover);
+  --dn-color-typable-primary-disabled-background: #383e49;
   --dn-color-typable-primary-disabled-border: transparent;
-  --dn-color-typable-secondary-normal-background: var(--dn-color-surface-hover);
+  --dn-color-typable-secondary-normal-background: #383e49;
   --dn-color-typable-secondary-normal-border: transparent;
-  --dn-color-typable-secondary-focus-background: var(--dn-color-surface-hover);
+  --dn-color-typable-secondary-focus-background: #383e49;
   --dn-color-typable-secondary-focus-border: var(--dn-color-focus);
-  --dn-color-typable-secondary-disabled-background: var(
-    --dn-color-surface-hover
-  );
+  --dn-color-typable-secondary-disabled-background: #383e49;
   --dn-color-typable-secondary-disabled-border: transparent;
   --dn-color-typable-outline-normal-background: transparent;
-  --dn-color-typable-outline-normal-border: var(--dn-color-border-translucent);
+  --dn-color-typable-outline-normal-border: var(--dn-color-border-strong);
   --dn-color-typable-outline-focus-background: transparent;
   --dn-color-typable-outline-focus-border: var(--dn-color-focus);
   --dn-color-typable-outline-disabled-background: var(--dn-color-surface-hover);
-  --dn-color-typable-outline-disabled-border: var(
-    --dn-color-border-translucent
-  );
+  --dn-color-typable-outline-disabled-border: var(--dn-color-border-strong);
   --dn-color-typable-ghost-normal-background: transparent;
   --dn-color-typable-ghost-normal-border: transparent;
   --dn-color-typable-ghost-focus-background: transparent;

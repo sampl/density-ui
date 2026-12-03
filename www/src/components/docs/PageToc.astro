@@ -13,7 +13,6 @@ const pageHeadings = Astro.props.headings.filter(
 {
   pageHeadings.length > 0 && (
     <nav class="page-toc" aria-label="Contents">
-      <p class="page-toc-title">Contents</p>
       <ol class="page-toc-list">
         {pageHeadings.map((heading) => (
           <li class:list={["page-toc-item", `page-toc-depth-${heading.depth}`]}>
@@ -29,16 +28,6 @@ const pageHeadings = Astro.props.headings.filter(
   .page-toc {
     display: grid;
     gap: 8px;
-  }
-
-  .page-toc-title {
-    margin: 0;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-size-xs);
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.2;
   }
 
   .page-toc-list {

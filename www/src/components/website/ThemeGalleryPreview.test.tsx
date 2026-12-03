@@ -130,14 +130,15 @@ test("theme selection updates the same preview and retains the example URL", () 
   const example = screen.getByText("Chat preview");
   expect(preview.dataset.dnTheme).toBe("density-acid-dark");
 
-  fireEvent.click(screen.getByRole("button", { name: "Redmond 95" }));
+  expect(screen.queryByRole("button", { name: "Redmond 95" })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Nord" }));
   expect(window.location.pathname).toBe("/themes/");
   expect(window.location.search).toBe(
-    "?theme=density-redmond-95&example=ai-chat-app",
+    "?theme=density-nord-dark&example=ai-chat-app",
   );
-  expect(preview.dataset.dnTheme).toBe("density-redmond-95");
+  expect(preview.dataset.dnTheme).toBe("density-nord-dark");
 
-  fireEvent.click(screen.getByRole("button", { name: "Acid dark" }));
+  fireEvent.click(screen.getByRole("button", { name: "Acid" }));
   expect(preview.dataset.dnTheme).toBe("density-acid-dark");
   expect(screen.getByRole("group", { name: "Light" })).toBeTruthy();
   expect(screen.getByRole("group", { name: "Dark" })).toBeTruthy();
@@ -154,12 +155,14 @@ test("the theme source caption stays hidden until launch", () => {
 
   expect(screen.queryByRole("link", { name: /CSS on GitHub/ })).toBeNull();
 
-  const nord = screen.getByRole("button", { name: "Nord light" });
+  expect(screen.queryByRole("button", { name: "Nord light" })).toBeNull();
+  const nord = screen.getByRole("button", { name: "Nord" });
   fireEvent(nord, new MouseEvent("pointerover", { bubbles: true }));
   expect(screen.queryByRole("link", { name: /CSS on GitHub/ })).toBeNull();
   fireEvent(nord, new MouseEvent("pointerout", { bubbles: true }));
 
-  fireEvent.click(screen.getByRole("button", { name: "Redmond 95" }));
+  expect(screen.queryByRole("button", { name: "Redmond 95" })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Nord" }));
   expect(screen.queryByRole("link", { name: /CSS on GitHub/ })).toBeNull();
-  expect(window.location.search).toBe("?theme=density-redmond-95");
+  expect(window.location.search).toBe("?theme=density-nord-dark");
 });

@@ -431,3 +431,35 @@ test.each(["hover", "focus"] as const)(
     expect(info.getAttribute("aria-describedby")).toBe(tooltip.id);
   },
 );
+
+test("the employee table and profile own separate scroll viewports inside a fixed workspace", () => {
+  render(<EmployeeDirectoryExample />);
+  const shell = screen.getByRole("region", {
+    name: "Employee directory example",
+  });
+  const tableViewport = employeeTable().closest(
+    ".dn-base-ui-scroll-area-viewport",
+  )!;
+  const profile = screen.getByRole("complementary", {
+    name: "Employee profile",
+  });
+  const profileViewport = profile.querySelector(
+    ".dn-base-ui-scroll-area-viewport",
+  )!;
+  const listControls = screen.getByLabelText("Employee list controls");
+  const listPane = listControls.parentElement!;
+  const workspace = listPane.parentElement!;
+  expect(tableViewport).not.toBe(profileViewport);
+  expect(tableViewport.contains(profile)).toBe(false);
+  expect(profileViewport.contains(employeeTable())).toBe(false);
+  expect(tableViewport.contains(listControls)).toBe(false);
+  expect(profileViewport.contains(listControls)).toBe(false);
+  for (const parent of [shell, workspace, listPane, profile]) {
+    expect(parent.getAttribute("data-dn-view-overflow")).toBe("hidden");
+  }
+  expect(
+    employeeTable()
+      .closest(".dn-base-ui-table-wrapper")
+      ?.getAttribute("data-dn-table-scroll"),
+  ).not.toBe("false");
+});

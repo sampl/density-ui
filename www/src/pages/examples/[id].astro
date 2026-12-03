@@ -2,7 +2,7 @@
 // cspell:ignore Trolove Geograph Jezero MSSS
 import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.astro";
 import Breadcrumb from "@/components/website/Breadcrumb.astro";
-import CardLink from "@/components/website/CardLink.astro";
+import ExampleListItem from "@/components/website/ExampleListItem.astro";
 import ExampleCanvas from "@/components/website/ExampleCanvas.astro";
 import ExampleRenderer from "@/components/website/ExampleRenderer.astro";
 import Section from "@/components/website/Section.astro";
@@ -103,7 +103,7 @@ const otherExamples = examples.filter(
         <div class="examples-grid">
           {
             otherExamples.map((otherExample) => (
-              <CardLink example={otherExample} />
+              <ExampleListItem example={otherExample} />
             ))
           }
         </div>
@@ -139,7 +139,7 @@ const otherExamples = examples.filter(
 
   .examples-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--examples-grid-gap);
     margin-top: 36px;
   }

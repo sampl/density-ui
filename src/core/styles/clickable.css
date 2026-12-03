@@ -16,6 +16,15 @@
   user-select: none;
 }
 
+/* Filled controls retain their one-pixel geometry without a painted border,
+   including semantic colors and themes with contrasting border tokens. */
+[data-dn-clickable]:not([data-dn-typable]):where(
+    :not([data-dn-appearance]),
+    [data-dn-appearance="filled"]
+  ) {
+  border-color: transparent;
+}
+
 :where([data-dn-clickable]:not([data-dn-typable])) {
   cursor: pointer;
 }

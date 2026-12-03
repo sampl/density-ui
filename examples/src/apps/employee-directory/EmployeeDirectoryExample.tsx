@@ -1047,7 +1047,7 @@ export default function EmployeeDirectoryExample() {
       aria-label="Employee directory example"
       columns={["auto", "fill"]}
       rows={["auto", "fill"]}
-      overflow="auto"
+      overflow="hidden"
       className="example-app-root employee-directory"
       layout="grid"
       depth={0}
@@ -1208,11 +1208,18 @@ export default function EmployeeDirectoryExample() {
           } as CSSProperties
         }
         className="employee-directory-workspace"
+        overflow="hidden"
         layout="grid"
         depth={0}
         gap="none"
       >
-        <View rows={["auto", "fill"]} layout="grid" padding="none" gap="lg">
+        <View
+          rows={["auto", "fill"]}
+          layout="grid"
+          padding="none"
+          gap="lg"
+          overflow="hidden"
+        >
           <View
             columns={["fill", "fill"]}
             flex="fixed"

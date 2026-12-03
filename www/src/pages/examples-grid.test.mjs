@@ -1,15 +1,15 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 
-test("the examples grid uses the page's editable column limit", () => {
-  const page = readFileSync(
-    new URL("./examples.astro", import.meta.url),
-    "utf8",
-  );
-
-  expect(page).toMatch(/const EXAMPLES_PER_ROW: 2 \| 3 = [23];/);
-  expect(page).toContain('style={{ "--examples-per-row": EXAMPLES_PER_ROW }}');
-  expect(page).toContain("/ var(--examples-per-row)");
+test("the examples index and More examples use one shared row per example", () => {
+  for (const path of ["./examples.astro", "./examples/[id].astro"]) {
+    const page = readFileSync(new URL(path, import.meta.url), "utf8");
+    expect(page).toContain("<ExampleListItem example={");
+    expect(page).toMatch(
+      /\.examples-grid\s*\{[^}]*grid-template-columns: minmax\(0, 1fr\);/,
+    );
+    expect(page).not.toContain("EXAMPLES_PER_ROW");
+  }
 });
 
 test("the homepage lists every public example as a linked cell", () => {

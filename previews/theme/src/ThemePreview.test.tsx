@@ -97,6 +97,9 @@ describe("Theme preview", () => {
     await user.click(theme);
     const light = await screen.findByRole("group", { name: "Light" });
     const dark = screen.getByRole("group", { name: "Dark" });
+    expect(
+      dark.compareDocumentPosition(light) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(within(light).getAllByRole("option")).toHaveLength(
       densityThemes.filter(({ colorMode }) => colorMode === "light").length,
     );
@@ -104,7 +107,7 @@ describe("Theme preview", () => {
       densityThemes.filter(({ colorMode }) => colorMode === "dark").length,
     );
     await user.click(
-      within(dark).getByRole("option", { name: "Density Modern dark" }),
+      within(dark).getByRole("option", { name: "Density Modern" }),
     );
     expect(specimen().dataset.dnTheme).toBe("density-modern-dark");
   });
@@ -130,8 +133,9 @@ describe("Theme preview", () => {
 
   it.each([
     ["[DRAFT] Studio light", "density-studio-light"],
-    ["[DRAFT] Studio dark", "density-studio-dark"],
-    ["[DRAFT] Sculpted dark", "density-sculpted-dark"],
+    ["[DRAFT] Studio", "density-studio-dark"],
+    ["[DRAFT] Sculpted", "density-sculpted-dark"],
+    ["Onyx", "density-onyx-dark"],
   ])("selects %s for the surface specimen", async (name, id) => {
     const user = userEvent.setup();
     render(<ThemePreview />);
@@ -164,7 +168,7 @@ describe("Theme preview", () => {
       await chooseOption(
         user,
         screen.getByRole("combobox", { name: "Theme" }),
-        "Nord dark",
+        "Nord",
       );
       act(() => {
         mediaQuery.matches = true;
@@ -194,7 +198,7 @@ describe("Theme preview", () => {
       "density-modern-light",
     );
     expect(document.body.dataset.dnTheme).toBe("density-modern-light");
-    await chooseOption(user, theme, "Nord dark");
+    await chooseOption(user, theme, "Nord");
     expect(specimen().dataset.dnTheme).toBe("density-nord-dark");
   });
 
@@ -463,7 +467,7 @@ describe("Theme preview", () => {
       await chooseOption(
         user,
         screen.getByRole("combobox", { name: "Theme" }),
-        "Density Modern dark",
+        "Density Modern",
       );
       expect(specimen().dataset.dnTheme).toBe("density-modern-dark");
       expect(first?.textContent).toContain("#fafafa");
@@ -634,9 +638,11 @@ describe("draft theme picker visibility", () => {
     await user.click(theme);
     await screen.findByRole("option", { name: "Density Modern light" });
     for (const name of [
+      "Nord light",
+      "Onyx",
       "[DRAFT] Studio light",
-      "[DRAFT] Studio dark",
-      "[DRAFT] Sculpted dark",
+      "[DRAFT] Studio",
+      "[DRAFT] Sculpted",
     ])
       expect(screen.queryByRole("option", { name }) !== null).toBe(local);
   });
@@ -647,19 +653,21 @@ describe("draft theme picker visibility", () => {
     const picker = screen.getByRole("combobox", { name: "Theme" });
     await user.click(picker);
     await user.click(
-      await screen.findByRole("option", { name: "[DRAFT] Sculpted dark" }),
+      await screen.findByRole("option", { name: "[DRAFT] Sculpted" }),
     );
     rerender(<ThemePreview hostname="densityui.com" />);
     expect(screen.getByRole("combobox", { name: "Theme" }).textContent).toBe(
-      "[DRAFT] Sculpted dark",
+      "[DRAFT] Sculpted",
     );
     expect(specimen().dataset.dnTheme).toBe("density-sculpted-dark");
     await user.click(screen.getByRole("combobox", { name: "Theme" }));
     await screen.findByRole("option", { name: "Density Modern light" });
     expect(
-      screen.queryByRole("option", { name: "[DRAFT] Sculpted dark" }),
+      screen.queryByRole("option", { name: "[DRAFT] Sculpted" }),
     ).toBeNull();
-    await user.keyboard("{Home}{Enter}");
+    await user.click(
+      screen.getByRole("option", { name: "Density Modern light" }),
+    );
     expect(screen.getByRole("combobox", { name: "Theme" }).textContent).toBe(
       "Density Modern light",
     );

@@ -300,6 +300,12 @@ test("illustrative filters retain their selections while file browsing keeps wor
     ["Sharing", "Workspace"],
     ["Date", "Past 7 days"],
   ]) {
+    expect(
+      screen.getByRole("combobox", { name }).getAttribute("data-dn-emphasis"),
+    ).toBe("tertiary");
+    expect(
+      screen.getByRole("combobox", { name }).getAttribute("data-dn-appearance"),
+    ).toBe("ghost");
     await user.click(screen.getByRole("combobox", { name }));
     await user.click(await screen.findByRole("option", { name: option }));
     expect(screen.getByRole("combobox", { name }).textContent).toContain(

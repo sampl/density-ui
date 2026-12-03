@@ -17,12 +17,14 @@ afterEach(() =>
   localStorage.removeItem("density-ui:example-pane-sizes:v1:code-editor-ide"),
 );
 
-test("sidebar actions stay outside disclosure buttons", () => {
+test("sidebar actions sit beside disclosure buttons outside their panels", () => {
   render(<IdeExample />);
   for (const name of ["New file", "Refresh changes"]) {
     const action = screen.getByRole("button", { name });
     expect(action.parentElement?.closest("button")).toBeNull();
-    expect(action.closest(".dn-base-ui-accordion-panel")).toBeTruthy();
+    expect(action.closest(".dn-base-ui-accordion-panel")).toBeNull();
+    expect(action.closest(".dn-base-ui-accordion-header-row")).toBeTruthy();
+    expect(action.getAttribute("data-dn-emphasis")).toBe("tertiary");
   }
 });
 
@@ -334,4 +336,21 @@ test("the IDE reuses file-type icons across the workspace", () => {
       .closest(".dn-base-ui-list-item")
       ?.querySelector("img")?.src,
   ).toBe(reactIcon?.src);
+});
+
+test("editor actions stay quiet and the window toolbar has no bottom border", () => {
+  render(<IdeExample />);
+  expect(
+    screen.getByLabelText("IDE toolbar").getAttribute("data-dn-border"),
+  ).toBe("none");
+  for (const name of [
+    "New editor tab",
+    "More editor actions",
+    "Split editor",
+    "Maximize editor",
+  ]) {
+    expect(
+      screen.getByRole("button", { name }).getAttribute("data-dn-emphasis"),
+    ).toBe("tertiary");
+  }
 });

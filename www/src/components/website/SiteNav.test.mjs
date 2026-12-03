@@ -8,6 +8,16 @@ const header = readFileSync(
 
 const visibleHeader = header.replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
 
+test("the header fade extends below the bar without intercepting page interactions", () => {
+  expect(header).toMatch(
+    /\.site-header::before,\s*\.site-header::after\s*\{[^}]*inset: 0 0 -30%;[^}]*pointer-events: none;/,
+  );
+  expect(header).toMatch(
+    /\.site-header::after\s*\{[^}]*background: linear-gradient\(/,
+  );
+  expect(header).toMatch(/\.site-header\s*\{[^}]*position: sticky;/);
+});
+
 test("search and the primary action share the header actions with the mobile toggle", () => {
   expect(header.match(/<DocsSearchPalette\b/g)).toHaveLength(1);
   expect(visibleHeader).toMatch(

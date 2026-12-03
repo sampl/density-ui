@@ -40,7 +40,7 @@ describe("Redmond 95", () => {
   });
 
   it("keeps classic gray controls, square corners, and navy focus", () => {
-    expect(css).toContain("--dn-color-depth-0: #c0c0c0;");
+    expect(css).toContain("--dn-color-depth-0: #d4d4d4;");
     expect(css).toContain(
       "--dn-color-clickable-primary-normal-background: #c0c0c0;",
     );
@@ -110,7 +110,12 @@ describe("Redmond 95", () => {
 
   it("advertises light-only support with immutable metadata", () => {
     const theme = densityThemes.find((entry) => entry.id === id);
-    expect(theme).toEqual({ id, name: "Redmond 95", colorMode: "light" });
+    expect(theme).toEqual({
+      id,
+      name: "Redmond 95",
+      colorMode: "light",
+      draft: true,
+    });
     for (const entry of densityThemes.filter((entry) => entry.id !== id)) {
       expect(["light", "dark"]).toContain(entry.colorMode);
     }

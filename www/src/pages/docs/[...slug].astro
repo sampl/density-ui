@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import DocsPageHeading from "@/components/docs/DocsPageHeading.astro";
 import DocsLayout from "@/layouts/DocsLayout.astro";
 
 export async function getStaticPaths() {
@@ -21,5 +22,5 @@ const { Content, headings } = await render(entry);
 ---
 
 <DocsLayout entry={entry} docs={docs} headings={headings}>
-  <Content />
+  <Content components={{ h1: DocsPageHeading }} />
 </DocsLayout>

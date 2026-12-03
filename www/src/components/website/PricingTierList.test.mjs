@@ -13,16 +13,16 @@ test("Open source is the first tier and each tier presents its summary before it
   );
 });
 
-test("three tier cards adapt from one to two to three columns", () => {
+test("three tier cards share a row from tablet widths and stack on small screens", () => {
   expect(pricing).toMatch(
     /\.pricing-tiers \{[^}]*grid-template-columns: minmax\(0, 1fr\);/,
   );
   expect(pricing).toMatch(
-    /@media \(min-width: 760px\) \{\s*\.pricing-tiers \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/,
+    /@media \(min-width: 760px\) \{\s*\.pricing-tiers \{[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/,
   );
-  expect(pricing).toMatch(
-    /@media \(min-width: 1100px\) \{\s*\.pricing-tiers \{[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/,
-  );
+  expect(pricing).not.toContain("repeat(2,");
+  expect(pricing).toMatch(/\.pricing-tier \{[^}]*min-width: 0;/);
+  expect(pricing).toMatch(/\.tier-price \{[^}]*flex-wrap: wrap;/);
   expect(pricing).toMatch(
     /\.pricing-tier \{[^}]*display: flex;[^}]*flex-direction: column;/,
   );

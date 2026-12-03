@@ -1,8 +1,9 @@
-# Home automation
+# Home automation (secret)
 
 <!-- cspell:ignore NAIP USGS Orthoimagery Petar Milošević singulation downforce Trolove Geograph ProtoLang -->
 
 - [Package guidance](../../../README.md).
+- A private example available in the internal browser and excluded from the public website.
 - A 16:9 smart home overview with sidebar categories, hourly indoor and outdoor climate and energy trends, and 16 favorite lights with fixed switch states.
 - The dashboard scrolls inside View while the sidebar and status bar stay in place.
 - On narrow previews, the navigation wraps above the dashboard.

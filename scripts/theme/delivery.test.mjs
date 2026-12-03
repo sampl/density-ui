@@ -12,5 +12,5 @@ test("Core CSS includes the reset and keeps theme definitions separate", async (
   ]);
   assert.doesNotMatch(core, /@import[^;]*themes\//);
   assert.match(core, /modern-normalize/);
-  assert.equal((themes.match(/@import/g) ?? []).length, 19);
+  assert.equal((themes.match(/@import/g) ?? []).length, 20);
 });

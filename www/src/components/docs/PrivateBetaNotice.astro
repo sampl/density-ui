@@ -1,40 +1,23 @@
 ---
-import { Alert } from "density-ui/react";
+import { TriangleAlert } from "lucide-react";
+import Alert from "@/components/website/Alert.astro";
 ---
 
-<div class="notice">
-  <Alert>
-    <span slot="title" class="message">
-      Density is in private beta. <a href="/contact/">Contact me</a> for access to
-      the GitHub repository.
-    </span>
+<div class="notice" data-prose-exclude>
+  <Alert href="/contact/">
+    <span class="notice-icon" aria-hidden="true"><TriangleAlert size={18} style={{ color: "var(--subtle)" }} /></span>
+    <span>Density is in private alpha</span>
   </Alert>
 </div>
 
 <style>
-  /* Square corners like the site's buttons and cards. */
   .notice {
     margin-block-end: 1rem;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 0;
   }
 
-  /* White in light mode; dark mode keeps the Alert's own surface. */
-  :global(html:not([data-site-color-mode="dark"])) .notice :global(.dn-base-ui-alert) {
-    background: #ffffff;
-  }
-
-  .message {
-    display: block;
-    padding: 4px 8px;
-    font-size: var(--text-size-md);
-    line-height: 1.5;
-  }
-
-  .message a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
+  .notice-icon {
+    color: var(--subtle);
+    display: flex;
+    flex: 0 0 auto;
   }
 </style>

@@ -8,7 +8,7 @@ import {
 } from "../../src/theme/index.mjs";
 import { validateTheme } from "../../src/theme/validate.mjs";
 
-// Effective token fingerprints retain the original palettes while allowing aliases
+// Effective token fingerprints record palette baselines while allowing aliases
 // and omitted defaults to share the same values.
 // The later item token is validated separately without changing that baseline.
 const effectiveTokens = (css) => {
@@ -37,37 +37,37 @@ const effectiveTokens = (css) => {
 
 const originalPalettes = {
   "density-modern-light":
-    "adb60818f354db7490f107d84722f4b51769c79bcc72e41f84e5911441e259dd",
+    "2bb84ba6c95bfcac278657e7d8bf6839b4cd8773913ebac93e2c7b06103b98e1",
   "density-modern-dark":
-    "b5e90ecc26268bc97be2ef6b60f6c53bf5071be9818d8a9c6bab659c72815e09",
+    "b2e273d2fcac768365b55046a2a54cd02467582453340ba8ff94f0027402608e",
   "density-acid-dark":
-    "426df1ae66f892e3d20307326b29eac2f8926f085987cb526a8cddf3a909d6bc",
+    "23ad397de18052b0f6ac6a0d51896cd5877a65fdf9a33bf703899d727f3de3c1",
   "density-one-dark-light":
-    "aef4ec74ee191c93dea6b5564f137f3502c79cf1a5f90acc5f9422a931d47f4d",
+    "1941e8557ac2fcac2f4627af1c88d6ebea6c9c05418f3cd0da088fb7c9bd691a",
   "density-one-dark-dark":
-    "a4e8a61aa0e9bde715261af8ee2c5d328e328bb3e330fad5a1865434817006b3",
+    "2eadd9dd3f9470e003a4e40004e6b2b05e98fe96ef25b5762024936f184f4356",
   "density-solarized-light":
-    "a43c97b3f6e75882df6aadb09d3e56eb72337d397d33977aa35857dafb21bbf3",
+    "737cdf86686f4dbf122ea5908292bcf390834c7db201b58242773e58d288a3cd",
   "density-solarized-dark":
-    "75b6cb07a45d176a4aeffdd9060febf11a9c2182f71fb4f825d3cace86a8c3ab",
+    "c85319a5bc3eafded0a75045ddc11bf8db03d358013d516a48752ecc5b9b403d",
   "density-gruvbox-light":
-    "a0a6a998ed07b24e39cab803988e07613b8ae3150edc946428319e046155f36d",
+    "5567c4964a64a1aa397cbe27de4c694b10772bd268352d4feee8b77a654cbbf4",
   "density-gruvbox-dark":
-    "d9a565daec63f66a21a5b9a2ac9ee87a3a87371b27b00d0b6a2e6694100d4f64",
+    "46cecfd75d60ab9d49ebb1679b5dd4e905811a94341b224c0a3e4fefbc3d4ee5",
   "density-dracula-light":
-    "d04eb51efec03e3fef05e75fdbde3a57f188b9dcc35699240c435703b40cdd23",
+    "d0b707e4efb0f0c3242fe78aca01588a30bf603380fa3c1425719fe0f008b01a",
   "density-dracula-dark":
-    "3de211c7cb2d396f4458e9c1e1033aec247ea768f4d24a90bcbccc3df5cba588",
+    "a27ebed83c3e7cdfc613c6f033c6e3e2278bb02cfef2ad7214ce1a0f62619a65",
   "density-catppuccin-light":
-    "3111897c24fccf350568ecfb9c152bc74156fb9930ffe96a38fed7f6f04d61f6",
+    "57c818d66aa7bcb2d1bb892e69bfdb20c0b33b385c3efdc45a24b92fedcca780",
   "density-catppuccin-dark":
-    "f367691c15db97229409c8acb4216a61cc8ab9b1aecf6fcd37255f2bba2cb739",
+    "283460e233c98470fdda8f9b9c6b96f5030730421bb1602ecb3b1261c5512759",
   "density-nord-light":
-    "037ff82a9e0bc1694d290ab52f0f802f1f76f966a78a752dbf37066709aace8b",
+    "4fc4debf78959549e3ba7edef4aa637fc62539bdf82e829bb3bf7316c410f9e9",
   "density-nord-dark":
-    "2f4fd3fd29f0451bfcf4c4bcc0cb5303c1b0bf4bea72d78b802d45431ba74d6b",
+    "31ff28ab8f51ac1b35fa9fd76a41ef1d102515e75268bf86ed9acf8976339b5c",
   "density-redmond-95":
-    "dbc46721b697f7878bc2d694a6cbe3046604916ef12e615a4caab9782a3fd74c",
+    "738e8dd1e3b634956bf0cd7188b6acce971424ea7217d13313e327370436ae62",
 };
 
 it("exposes retained and dimensional palettes with one descriptive color mode", () => {
@@ -77,6 +77,7 @@ it("exposes retained and dimensional palettes with one descriptive color mode", 
       "density-studio-light",
       "density-studio-dark",
       "density-sculpted-dark",
+      "density-onyx-dark",
     ].sort(),
   );
   for (const theme of densityThemes) {
@@ -118,7 +119,7 @@ it.each(Object.entries(originalPalettes))(
 it("removes Acid light while retaining the original Acid dark identity and export", async () => {
   expect(densityThemes.find(({ id }) => id === "density-acid-dark")).toEqual({
     id: "density-acid-dark",
-    name: "Acid dark",
+    name: "Acid",
     colorMode: "dark",
   });
   expect(densityThemes.some(({ id }) => id === "density-acid-light")).toBe(
@@ -148,5 +149,5 @@ it("removes Acid light while retaining the original Acid dark identity and expor
   ).toHaveLength(9);
   expect(
     densityThemes.filter(({ colorMode }) => colorMode === "dark"),
-  ).toHaveLength(10);
+  ).toHaveLength(11);
 });

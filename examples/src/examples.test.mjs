@@ -22,24 +22,25 @@ test.each(examplesModule.allExamples)(
   },
 );
 
-test("public examples showcase a variety of palettes and both appearances", () => {
-  const defaults = examplesModule.publicExamples.map(({ defaultTheme }) =>
+test("examples default to varied dark palettes without Acid", () => {
+  const defaults = examplesModule.allExamples.map(({ defaultTheme }) =>
     densityThemes.find(({ id }) => id === defaultTheme),
   );
   assert.ok(new Set(defaults.map(({ id }) => id)).size > 2);
+  assert.ok(defaults.every(({ id }) => id !== "density-acid-dark"));
   assert.deepEqual(
     new Set(defaults.map(({ colorMode }) => colorMode)),
-    new Set(["light", "dark"]),
+    new Set(["dark"]),
   );
 });
 
 test.each([
-  ["election-night", "light"],
+  ["election-night", "dark"],
   ["code-editor-ide", "dark"],
-  ["employee-directory", "light"],
-  ["company-wiki", "light"],
-  ["ai-chat-app", "light"],
-  ["content-dashboard-cms", "light"],
+  ["employee-directory", "dark"],
+  ["company-wiki", "dark"],
+  ["ai-chat-app", "dark"],
+  ["content-dashboard-cms", "dark"],
   ["database-administration", "dark"],
   ["kanban-board", "dark"],
   ["design-editor", "dark"],
@@ -97,18 +98,10 @@ test("public examples expose their comparable products in editorial order", () =
         "Zed",
       ],
       "employee-directory": ["Rippling", "BambooHR", "Okta"],
-      "company-wiki": ["Notion", "Confluence"],
+      "company-wiki": ["Notion", "Confluence", "Obsidian"],
       "stock-trading-tool": ["TradingView", "Bloomberg Terminal"],
       "ai-chat-app": ["ChatGPT", "Claude", "Grok", "T3 Code", "OpenCode"],
       "metrics-dashboard": ["Grafana", "Datadog"],
-      "home-automation": ["Home Assistant", "openHAB"],
-      "content-dashboard-cms": [
-        "Contentful",
-        "Sanity",
-        "Webflow",
-        "Squarespace",
-        "Wix",
-      ],
       "database-administration": [
         "Supabase",
         "pgAdmin",
@@ -116,9 +109,9 @@ test("public examples expose their comparable products in editorial order", () =
         "TablePlus",
         "DataGrip",
       ],
-      "kanban-board": undefined,
-      "agriculture-planting": undefined,
-      "mars-rover": undefined,
+      "kanban-board": ["Jira", "Trello", "Linear"],
+      "agriculture-planting": ["John Deere Operations Center"],
+      "mars-rover": ["NASA", "Tesla ERP"],
       "transit-operations": undefined,
       "design-editor": [
         "Figma",
@@ -133,10 +126,21 @@ test("public examples expose their comparable products in editorial order", () =
         "Firefox",
         "Opera",
         "Microsoft Edge",
+        "Dia",
+        "Arc",
       ],
-      "election-night": undefined,
-      "document-editor": ["Google Docs", "Microsoft Word"],
-      "file-browser": ["Finder", "Google Drive"],
+      "election-night": [
+        "The New York Times",
+        "CNN Magic Wall",
+        "The Wall Street Journal",
+      ],
+      "document-editor": ["Google Docs", "Microsoft Word", "Mac Pages"],
+      "file-browser": [
+        "Mac Finder",
+        "Google Drive",
+        "Dropbox",
+        "Windows File Explorer",
+      ],
     },
   );
 });
@@ -156,8 +160,8 @@ test("catalog includes the intended public and secret examples", () => {
       { id: "stock-trading-tool", secret: false },
       { id: "ai-chat-app", secret: false },
       { id: "metrics-dashboard", secret: false },
-      { id: "home-automation", secret: false },
-      { id: "content-dashboard-cms", secret: false },
+      { id: "home-automation", secret: true },
+      { id: "content-dashboard-cms", secret: true },
       { id: "database-administration", secret: false },
       { id: "settings-page", secret: true },
       { id: "onboarding-wizard", secret: true },
@@ -184,8 +188,6 @@ test("catalog includes the intended public and secret examples", () => {
       "stock-trading-tool",
       "ai-chat-app",
       "metrics-dashboard",
-      "home-automation",
-      "content-dashboard-cms",
       "database-administration",
       "kanban-board",
       "agriculture-planting",
@@ -1776,6 +1778,8 @@ test("the document editor is discoverable and registered for public previews", a
 });
 
 test.each([
+  "home-automation",
+  "content-dashboard-cms",
   "digital-audio-workstation",
   "video-editor",
   "settings-page",

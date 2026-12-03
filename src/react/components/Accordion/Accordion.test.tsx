@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Accordion } from "../../index";
+import { Accordion, Button } from "../../index";
 
 const accordionStyles = readFileSync(
   "./src/react/components/Accordion/Accordion.css",
@@ -76,6 +76,107 @@ describe("Accordion", () => {
     }
   });
 
+  it("keeps header actions trailing and independent from disclosure", async () => {
+    const user = userEvent.setup();
+    const onAction = vi.fn();
+    render(
+      <Accordion
+        items={[
+          {
+            id: "files",
+            label: "Files",
+            content: "File list",
+            chevronPosition: "start",
+            headerActions: <Button onClick={onAction}>New file</Button>,
+          },
+        ]}
+      />,
+    );
+
+    const trigger = screen.getByRole("button", { name: "Files" });
+    const action = screen.getByRole("button", { name: "New file" });
+    expect(trigger.contains(action)).toBe(false);
+    expect(action.closest("h3")).toBeNull();
+    expect(action.closest(".dn-base-ui-accordion-header-row")).toBe(
+      trigger.closest(".dn-base-ui-accordion-header-row"),
+    );
+    expect(
+      trigger.querySelector(".dn-base-ui-accordion-chevron-icon--start"),
+    ).toBeTruthy();
+
+    await user.click(action);
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    trigger.focus();
+    await user.keyboard("{Tab}{Enter}");
+    expect(document.activeElement).toBe(action);
+    expect(onAction).toHaveBeenCalledTimes(2);
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    await user.click(trigger);
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it.each([true, false])(
+    "borders the whole header row with border=%s and preserves control focus",
+    async (border) => {
+      const user = userEvent.setup();
+      const stylesheet = document.createElement("style");
+      stylesheet.textContent = [
+        readFileSync("src/core/styles/internal.css", "utf8"),
+        // The DOM test environment does not track :focus-visible; an attribute
+        // with equal specificity exercises its real cascade against the row border.
+        readFileSync("src/core/styles/clickable.css", "utf8").replaceAll(
+          ":focus-visible",
+          "[data-test-focus-visible]",
+        ),
+        accordionStyles,
+      ].join("\n");
+      document.head.append(stylesheet);
+      try {
+        render(
+          <Accordion
+            border={border}
+            items={[
+              {
+                id: "files",
+                label: "Files",
+                content: "File list",
+                headerActions: <Button>New file</Button>,
+              },
+            ]}
+          />,
+        );
+        const trigger = screen.getByRole("button", { name: "Files" });
+        const action = screen.getByRole("button", { name: "New file" });
+        const row = trigger.closest<HTMLElement>(
+          ".dn-base-ui-accordion-header-row",
+        )!;
+        expect(row.contains(action)).toBe(true);
+        expect(row.getAttribute("data-dn-border")).toBe(
+          border ? "border" : "none",
+        );
+        expect(getComputedStyle(row).outline).toBe(
+          border ? "1px solid var(--dn-color-border)" : "0",
+        );
+        expect(getComputedStyle(trigger).outline).toBe("0");
+        await user.tab();
+        expect(document.activeElement).toBe(trigger);
+        trigger.setAttribute("data-test-focus-visible", "");
+        expect(getComputedStyle(trigger).outline).toBe(
+          "1px solid var(--dn-color-focus)",
+        );
+        await user.tab();
+        expect(document.activeElement).toBe(action);
+        action.setAttribute("data-test-focus-visible", "");
+        expect(getComputedStyle(action).outline).toBe(
+          "1px solid var(--dn-color-focus)",
+        );
+      } finally {
+        stylesheet.remove();
+      }
+    },
+  );
+
   it("keeps default header and panel depth stable while expanding", async () => {
     const user = userEvent.setup();
 
@@ -101,7 +202,12 @@ describe("Accordion", () => {
     );
     expect(trigger.hasAttribute("data-dn-clickable")).toBe(true);
     expect(trigger.getAttribute("data-dn-emphasis")).toBe("primary");
-    expect(trigger.getAttribute("data-dn-border")).toBe("border");
+    expect(trigger.getAttribute("data-dn-border")).toBe("none");
+    expect(
+      trigger
+        .closest(".dn-base-ui-accordion-header-row")
+        ?.getAttribute("data-dn-border"),
+    ).toBe("border");
     expect(trigger.getAttribute("data-dn-depth")).toBe("0");
     expect(trigger.getAttribute("data-dn-padding")).toBe("md");
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
@@ -255,7 +361,12 @@ describe("Accordion", () => {
     const trigger = screen.getByRole("button", {
       name: "Usage with borders",
     });
-    expect(trigger.getAttribute("data-dn-border")).toBe("border");
+    expect(trigger.getAttribute("data-dn-border")).toBe("none");
+    expect(
+      trigger
+        .closest(".dn-base-ui-accordion-header-row")
+        ?.getAttribute("data-dn-border"),
+    ).toBe("border");
 
     await user.click(trigger);
 

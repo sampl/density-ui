@@ -1,0 +1,147 @@
+---
+import type { CollectionEntry } from "astro:content";
+import InteractiveExampleWrapper from "../components/InteractiveExampleWrapper.astro";
+import Prose from "../components/docs/Prose.astro";
+import Breadcrumb from "../components/website/Breadcrumb.astro";
+import CTA from "../components/website/CTA.astro";
+import ComparisonImages from "../components/website/ComparisonImages.astro";
+import ComparisonTable from "../components/website/ComparisonTable.astro";
+import ExampleRenderer from "../components/website/ExampleRenderer.astro";
+import FeatureBlock from "../components/website/FeatureBlock.astro";
+import Section from "../components/website/Section.astro";
+import { getExampleById } from "../examples";
+import SiteLayout from "./SiteLayout.astro";
+
+interface Props {
+  entry: CollectionEntry<"comparisons">;
+}
+
+const { entry } = Astro.props;
+const {
+  title,
+  description,
+  competitor,
+  densityImage,
+  densityImageAlt,
+  competitorImage,
+  competitorImageAlt,
+  rows,
+} = entry.data;
+const showcaseId = "stock-trading-tool";
+const showcaseTheme = getExampleById(showcaseId)?.defaultTheme;
+const tradingPreviewMinimumWidth = 720;
+---
+
+<SiteLayout title={title} description={description}>
+  <main>
+    <Section as="div" width="wide">
+      <article class="comparison-page">
+        <Breadcrumb items={[{ label: "Compare" }, { label: competitor.name }]} />
+        <header class="comparison-header">
+          <h1 class="www-heading-1">{title}</h1>
+          <p class="www-intro">{description}</p>
+        </header>
+        <ComparisonImages
+          density={{
+            name: "Density UI",
+            image: densityImage,
+            alt: densityImageAlt,
+            href: "/examples/",
+          }}
+          competitor={{
+            name: competitor.name,
+            image: competitorImage,
+            alt: competitorImageAlt,
+            href: competitor.url,
+          }}
+        />
+        <section class="comparison-features" aria-labelledby="comparison-features-heading">
+          <h2 id="comparison-features-heading" class="www-heading-2">At a glance</h2>
+          <ComparisonTable
+            caption={`${title} feature comparison`}
+            columns={[
+              { id: "density", label: "Density UI" },
+              { id: "competitor", label: competitor.name },
+            ]}
+            rows={rows.map((row) => ({
+              label: row.label,
+              values: { density: row.density, competitor: row.competitor },
+            }))}
+            highlightedColumn="density"
+          />
+        </section>
+        {entry.body?.trim() && <div class="comparison-body"><Prose><slot /></Prose></div>}
+      </article>
+    </Section>
+    <FeatureBlock layout="centered" heading="See Density in action">
+      <div
+        class="comparison-example"
+        style={{ "--comparison-preview-minimum-width": `${tradingPreviewMinimumWidth}px` }}
+      >
+        <InteractiveExampleWrapper
+          minimumContentWidth={1200}
+          minimumRenderedWidth={tradingPreviewMinimumWidth}
+          showSurface={false}
+          theme={showcaseTheme}
+          frame="fixed"
+          inspectHref={`/examples/${showcaseId}/inspect/`}
+          hideInspectToggle
+        >
+          <ExampleRenderer id={showcaseId} hydrate />
+        </InteractiveExampleWrapper>
+      </div>
+    </FeatureBlock>
+    <CTA
+      heading="Start building professional-grade UI today"
+      subtext="Give your users a dense, data-heavy UI—no designer required"
+      actionLabel="Get started"
+      actionHref="/docs/introduction/installation/"
+      secondaryAction={{ label: "View pricing", href: "/pricing/" }}
+    />
+  </main>
+</SiteLayout>
+
+<style>
+  .comparison-page {
+    padding-top: clamp(20px, 4vw, 48px);
+  }
+
+  .comparison-header {
+    margin-bottom: 36px;
+  }
+
+  .comparison-header p {
+    margin-block: 0;
+  }
+
+  .comparison-features {
+    margin-top: 56px;
+  }
+
+  .comparison-features h2 {
+    margin-bottom: 24px;
+  }
+
+  .comparison-body {
+    max-width: 760px;
+    margin-top: 40px;
+  }
+
+  .comparison-example {
+    --www-example-aspect-ratio: 16 / 9;
+    aspect-ratio: var(--www-example-aspect-ratio);
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: calc(var(--comparison-preview-minimum-width) * 9 / 16 + 2px);
+    overflow: clip;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-muted);
+  }
+
+  .comparison-example :global(.component-example-shell),
+  .comparison-example :global(.component-example-preview) {
+    height: 100%;
+    margin: 0;
+  }
+</style>

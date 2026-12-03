@@ -8,9 +8,10 @@
 - The profile table has screen-reader-only column headings, clipboard buttons that briefly show a checkmark after a successful copy, and illustrative edit icons.
 - The table marks Maya’s profile row as current independently of checkbox selection.
 - Her profile fills the right-hand third of the desktop workspace beside the table and its toolbar.
-- The profile divider meets the top bar, and the profile stacks below the table in narrow previews.
+- The profile divider meets the top bar, and the profile stacks below the table in narrow previews, with each pane retaining its own scrolling.
 - Compact avatars appear in the table and top bar.
-- The padded, independently scrolling profile shows a larger portrait, identity details, attributes, and eight history events.
+- The table and padded profile scroll independently inside a fixed workspace; the shared parent and toolbar do not scroll.
+- The profile shows a larger portrait, identity details, attributes, and eight history events.
 - The workspace top bar spans the navigation rail and content, with a separate background surface behind the workspace.
 - A single status column separates neutral Active employees, Invited employees waiting for acceptance, Setup required employees needing HR action, and Suspended employees.
 - A fixed-height list toolbar pairs the employee count or selected-row actions with search and leaves an inset between the search field and the profile, so selection keeps the table and automatic pagination in place.

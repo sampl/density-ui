@@ -1,0 +1,48 @@
+---
+interface Props {
+  href?: string;
+  compact?: boolean;
+  class?: string;
+}
+
+const { href, compact = false, class: className } = Astro.props;
+const Element = href ? "a" : "div";
+---
+
+<Element href={href} class:list={["website-alert", { "website-alert--compact": compact }, className]}>
+  <slot />
+</Element>
+
+<style>
+  .website-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 12px 16px;
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    color: var(--text);
+    font-size: var(--text-size-md);
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  a.website-alert:hover {
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+  }
+
+  a.website-alert:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+  }
+
+  .website-alert--compact {
+    display: inline-flex;
+    padding: 7px 14px;
+    color: var(--subtle);
+    font-size: var(--text-size-caption);
+    line-height: 1.5;
+  }
+</style>

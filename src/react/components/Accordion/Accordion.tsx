@@ -22,6 +22,7 @@ export type AccordionItem = {
   content: React.ReactNode;
   childrenStart?: React.ReactNode;
   childrenEnd?: React.ReactNode;
+  headerActions?: React.ReactNode;
   chevronPosition?: AccordionChevronPosition;
   depth?: AccordionHeaderDepth;
   padding?: AccordionPadding;
@@ -93,36 +94,47 @@ export const Accordion = React.forwardRef<
               .filter(Boolean)
               .join(" ")}
           >
-            <BaseAccordion.Header>
-              <BaseAccordion.Trigger
-                className="dn-base-ui-accordion-header"
-                data-dn-padding={item.padding ?? padding}
-                data-dn-depth={item.depth ?? headerDepth}
-                data-dn-border={border ? "border" : "none"}
-                data-dn-clickable=""
-                data-dn-appearance="ghost"
-                data-dn-emphasis="primary"
-                data-dn-radius="none"
-              >
-                {chevronPosition === "start" || item.childrenStart != null ? (
-                  <span className="dn-base-ui-accordion-header-start">
-                    {chevronPosition === "start" ? chevron : null}
-                    {item.childrenStart}
+            <div
+              className="dn-base-ui-accordion-header-row"
+              data-dn-border={border ? "border" : "none"}
+              data-dn-depth={item.depth ?? headerDepth}
+            >
+              <BaseAccordion.Header>
+                <BaseAccordion.Trigger
+                  className="dn-base-ui-accordion-header"
+                  data-dn-padding={item.padding ?? padding}
+                  data-dn-depth={item.depth ?? headerDepth}
+                  data-dn-border="none"
+                  data-dn-clickable=""
+                  data-dn-appearance="ghost"
+                  data-dn-emphasis="primary"
+                  data-dn-radius="none"
+                >
+                  {chevronPosition === "start" || item.childrenStart != null ? (
+                    <span className="dn-base-ui-accordion-header-start">
+                      {chevronPosition === "start" ? chevron : null}
+                      {item.childrenStart}
+                    </span>
+                  ) : null}
+                  <span className="dn-base-ui-accordion-header-content">
+                    <span className="dn-base-ui-accordion-header-title">
+                      {item.label}
+                    </span>
                   </span>
-                ) : null}
-                <span className="dn-base-ui-accordion-header-content">
-                  <span className="dn-base-ui-accordion-header-title">
-                    {item.label}
-                  </span>
-                </span>
-                {chevronPosition === "end" || item.childrenEnd != null ? (
-                  <span className="dn-base-ui-accordion-header-end">
-                    {item.childrenEnd}
-                    {chevronPosition === "end" ? chevron : null}
-                  </span>
-                ) : null}
-              </BaseAccordion.Trigger>
-            </BaseAccordion.Header>
+                  {chevronPosition === "end" || item.childrenEnd != null ? (
+                    <span className="dn-base-ui-accordion-header-end">
+                      {item.childrenEnd}
+                      {chevronPosition === "end" ? chevron : null}
+                    </span>
+                  ) : null}
+                </BaseAccordion.Trigger>
+              </BaseAccordion.Header>
+              {item.headerActions != null ? (
+                <div className="dn-base-ui-accordion-header-actions">
+                  {item.headerActions}
+                </div>
+              ) : null}
+            </div>
             <BaseAccordion.Panel
               className="dn-base-ui-accordion-panel"
               data-dn-border={border ? "border" : "none"}

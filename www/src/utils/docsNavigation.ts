@@ -17,7 +17,7 @@ export type DocsNavigationItem = {
 export type DocsNavigationGroup = {
   id: "introduction" | "tools" | "components" | "advanced";
   children: CollectionEntry<"docs">[];
-  topLevel?: CollectionEntry<"docs">;
+  label: string;
 };
 
 export function docsSlug(doc: CollectionEntry<"docs">) {
@@ -31,7 +31,7 @@ export function docsHref(doc: CollectionEntry<"docs">) {
 
 export function getDocsSection(doc: CollectionEntry<"docs">) {
   if (doc.id === "index" || doc.id.startsWith("introduction/")) {
-    return "Introduction";
+    return "Welcome";
   }
 
   if (doc.id.startsWith("advanced")) {
@@ -78,9 +78,6 @@ export function getDocsNavigationGroups(docs: CollectionEntry<"docs">[]) {
       getBuiltComponentDocsUrls(),
     ),
   );
-  const toolsDoc = orderedDocs.find(
-    (doc) => doc.id === "tools" || doc.id === "tools/index",
-  );
   const toolDocs = orderedDocs
     .filter((doc) => doc.id.startsWith("tools/") && doc.id !== "tools/index")
     .sort((firstDoc, secondDoc) =>
@@ -90,32 +87,32 @@ export function getDocsNavigationGroups(docs: CollectionEntry<"docs">[]) {
   return [
     {
       id: "introduction",
-      topLevel: introductionDoc,
-      children: introductionDocs,
+      label: "Welcome",
+      children: [
+        ...(introductionDoc ? [introductionDoc] : []),
+        ...introductionDocs,
+      ],
     },
     {
       id: "tools",
-      topLevel: toolsDoc,
+      label: "Tools",
       children: toolDocs,
     },
     {
       id: "components",
-      topLevel: componentsDoc,
-      children: componentDocs,
+      label: "Components",
+      children: [...(componentsDoc ? [componentsDoc] : []), ...componentDocs],
     },
     {
       id: "advanced",
-      topLevel: advancedDoc,
-      children: [],
+      label: "Advanced",
+      children: advancedDoc ? [advancedDoc] : [],
     },
   ] satisfies DocsNavigationGroup[];
 }
 
 export function getDocsNavigation(docs: CollectionEntry<"docs">[]) {
-  return getDocsNavigationGroups(docs).flatMap((group) => [
-    ...(group.topLevel ? [group.topLevel] : []),
-    ...group.children,
-  ]);
+  return getDocsNavigationGroups(docs).flatMap((group) => group.children);
 }
 
 export function getMobileDocsNavigation(
@@ -175,26 +172,6 @@ export function getDocsPaginationLinks(
 }
 
 export function getDocsBreadcrumbItems(doc: CollectionEntry<"docs">) {
-  if (doc.id.startsWith("introduction/")) {
-    return [
-      { href: "/docs/", label: "Introduction" },
-      { label: doc.data.title },
-    ];
-  }
-
-  if (doc.id.startsWith("tools/") && doc.id !== "tools/index") {
-    return [
-      { href: "/docs/tools/", label: "Tools" },
-      { label: doc.data.title },
-    ];
-  }
-
-  if (doc.id.startsWith("components/") && doc.id !== "components/index") {
-    return [
-      { href: "/docs/components/", label: "Components" },
-      { label: doc.data.title },
-    ];
-  }
-
-  return [];
+  const section = getDocsSection(doc);
+  return section ? [{ label: section }, { label: doc.data.title }] : [];
 }

@@ -39,7 +39,6 @@ const colorTokenGroups = {
   "accent-hover": "accent",
   border: "border",
   "border-strong": "border",
-  "border-translucent": "border",
   "card-border": "card",
   "card-shadow": "card",
   "card-shadow-subtle": "card",
@@ -74,6 +73,7 @@ const colorTokenGroups = {
 };
 
 const generalColorFallbacks = {
+  "border-strong": "--dn-color-border",
   "chart-axis": "--dn-color-border-strong",
   "chart-grid": "--dn-color-border",
   "chart-label": "--dn-color-text-secondary",
@@ -410,78 +410,85 @@ export const densityThemes = Object.freeze(
     },
     {
       id: "density-modern-dark",
-      name: "Density Modern dark",
+      name: "Density Modern",
       colorMode: "dark",
     },
     {
       id: "density-acid-dark",
-      name: "Acid dark",
+      name: "Acid",
       colorMode: "dark",
     },
     {
       id: "density-one-dark-light",
       name: "One Dark light",
       colorMode: "light",
+      draft: true,
     },
     {
       id: "density-one-dark-dark",
-      name: "One Dark dark",
+      name: "One Dark",
       colorMode: "dark",
     },
     {
       id: "density-solarized-light",
       name: "Solarized light",
       colorMode: "light",
+      draft: true,
     },
     {
       id: "density-solarized-dark",
-      name: "Solarized dark",
+      name: "Solarized",
       colorMode: "dark",
     },
     {
       id: "density-gruvbox-light",
       name: "Gruvbox light",
       colorMode: "light",
+      draft: true,
     },
     {
       id: "density-gruvbox-dark",
-      name: "Gruvbox dark",
+      name: "Gruvbox",
       colorMode: "dark",
     },
     {
       id: "density-dracula-light",
       name: "Dracula light",
       colorMode: "light",
+      draft: true,
     },
     {
       id: "density-dracula-dark",
-      name: "Dracula dark",
+      name: "Dracula",
       colorMode: "dark",
     },
     {
       id: "density-catppuccin-light",
       name: "Catppuccin light",
       colorMode: "light",
+      draft: true,
     },
     {
       id: "density-catppuccin-dark",
-      name: "Catppuccin dark",
+      name: "Catppuccin",
       colorMode: "dark",
     },
     {
       id: "density-nord-light",
       name: "Nord light",
       colorMode: "light",
+      draft: true,
     },
     {
       id: "density-nord-dark",
-      name: "Nord dark",
+      name: "Nord",
       colorMode: "dark",
     },
     {
       id: "density-redmond-95",
       name: "Redmond 95",
       colorMode: "light",
+      draft: true,
     },
     {
       id: "density-studio-light",
@@ -491,13 +498,19 @@ export const densityThemes = Object.freeze(
     },
     {
       id: "density-studio-dark",
-      name: "[DRAFT] Studio dark",
+      name: "[DRAFT] Studio",
       colorMode: "dark",
       draft: true,
     },
     {
       id: "density-sculpted-dark",
-      name: "[DRAFT] Sculpted dark",
+      name: "[DRAFT] Sculpted",
+      colorMode: "dark",
+      draft: true,
+    },
+    {
+      id: "density-onyx-dark",
+      name: "Onyx",
       colorMode: "dark",
       draft: true,
     },

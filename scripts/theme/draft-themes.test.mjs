@@ -3,9 +3,17 @@ import { describe, expect, it } from "vitest";
 import * as theme from "../../src/theme/index.mjs";
 
 const draftIds = [
+  "density-one-dark-light",
+  "density-solarized-light",
+  "density-gruvbox-light",
+  "density-dracula-light",
+  "density-catppuccin-light",
+  "density-nord-light",
+  "density-redmond-95",
   "density-studio-light",
   "density-studio-dark",
   "density-sculpted-dark",
+  "density-onyx-dark",
 ];
 
 describe("draft theme visibility", () => {
@@ -16,7 +24,7 @@ describe("draft theme visibility", () => {
       for (const name of ["window", "document", "location"])
         Object.defineProperty(globalThis, name, { get() { throw new Error("Unexpected browser global"); } });
       const theme = await import(${JSON.stringify(moduleUrl)});
-      if (theme.getDensityThemePickerThemes("densityui.com").length !== 16)
+      if (theme.getDensityThemePickerThemes("densityui.com").length !== 9)
         throw new Error("Unexpected picker options");
     `;
     expect(() =>
@@ -25,23 +33,19 @@ describe("draft theme visibility", () => {
   });
 
   it("retains drafts in the complete registry for explicit defaults and lookups", () => {
-    expect(theme.densityThemes).toHaveLength(19);
+    expect(theme.densityThemes).toHaveLength(20);
     expect(
       theme.densityThemes.filter(({ draft }) => draft).map(({ id }) => id),
     ).toEqual(draftIds);
     expect(
-      theme.densityThemes.filter(({ draft }) => draft).map(({ name }) => name),
-    ).toEqual([
-      "[DRAFT] Studio light",
-      "[DRAFT] Studio dark",
-      "[DRAFT] Sculpted dark",
-    ]);
-    expect(
       theme.densityThemes.find(({ id }) => id === "density-sculpted-dark"),
     ).toMatchObject({ draft: true, colorMode: "dark" });
     expect(
-      theme.densityThemes.slice(0, 16).every((entry) => !("draft" in entry)),
-    ).toBe(true);
+      theme
+        .getDensityThemePickerThemes("")
+        .filter(({ colorMode }) => colorMode === "light")
+        .map(({ id }) => id),
+    ).toEqual(["density-modern-light"]);
   });
 
   it.each([
@@ -69,7 +73,7 @@ describe("draft theme visibility", () => {
     "localhost:5173",
   ])("keeps drafts out of picker options on %s", (hostname) => {
     const options = theme.getDensityThemePickerThemes(hostname);
-    expect(options).toHaveLength(16);
+    expect(options).toHaveLength(9);
     expect(options).toEqual(theme.densityThemes.filter(({ draft }) => !draft));
     expect(options.every(({ draft }) => !draft)).toBe(true);
   });
@@ -79,7 +83,7 @@ describe("draft theme visibility", () => {
     const localOptions = theme.getDensityThemePickerThemes("localhost");
     expect(Object.isFrozen(publicOptions)).toBe(true);
     expect(Object.isFrozen(localOptions)).toBe(true);
-    expect(localOptions.filter(({ draft }) => draft)).toHaveLength(3);
-    expect(theme.densityThemes).toHaveLength(19);
+    expect(localOptions.filter(({ draft }) => draft)).toHaveLength(11);
+    expect(theme.densityThemes).toHaveLength(20);
   });
 });

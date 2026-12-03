@@ -940,6 +940,64 @@ describe("foreground context", () => {
     }
   });
 
+  it.each([undefined, "filled"] as const)(
+    "keeps %s filled borders transparent without changing geometry or focus",
+    (appearance) => {
+      render(
+        <>
+          {(["primary", "secondary", "tertiary"] as const).map((emphasis) => (
+            <Button
+              key={emphasis}
+              appearance={appearance}
+              emphasis={emphasis}
+              color="destructive"
+            >
+              {emphasis}
+            </Button>
+          ))}
+          <button type="button" data-dn-clickable="">
+            Native default fill
+          </button>
+          <Button appearance={appearance} disabled>
+            Disabled fill
+          </Button>
+          <Button appearance={appearance} selected>
+            Selected fill
+          </Button>
+          <Button appearance={appearance} data-pressed="">
+            Pressed fill
+          </Button>
+          <Button appearance="outline">Outline control</Button>
+        </>,
+      );
+      for (const control of screen.getAllByRole("button")) {
+        if (control.textContent === "Outline control") continue;
+        for (const state of [
+          undefined,
+          "hover",
+          "active",
+          "focus-visible",
+        ] as const) {
+          expect(
+            winningDeclarations(control, ["border", "border-color"], state),
+          ).toEqual({
+            border: "1px solid var(--dn-clickable-border)",
+            "border-color": "transparent",
+          });
+        }
+        expect(
+          winningDeclarations(control, ["outline"], "focus-visible")["outline"],
+        ).toBe("1px solid var(--dn-color-focus)");
+      }
+      expect(
+        winningDeclarations(
+          screen.getByRole("button", { name: "Outline control" }),
+          ["border-color"],
+        )["border-color"],
+      ).toBeUndefined();
+    },
+  );
+
   it("keeps clickable anchor colors ahead of a later generic anchor reset", () => {
     const reset = document.createElement("style");
     reset.textContent =

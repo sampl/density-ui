@@ -10,15 +10,17 @@
 - Shared internal padding lengths cover every step from one through eight sixteenths of the current control height, scaled by the theme padding factor; local padding values apply separately. Standard height-based insets and selected component gaps share these lengths across layouts and component anatomy. Gap-based insets, special message proportions, and fixed control targets retain their own geometry.
 - Combining clickable and typable attributes is currently unsupported: both primitives exclude that combination.
 - Keyboard focus uses a one-pixel outline with no offset across shared clickable controls, fields, and selectable cards.
+- Surface outlines, edges, and dividers share the regular theme border color. Outlined fields keep their own border variables, referencing the strong border color.
 - Fields preserve their resting border under focus and fade their focus outline in from transparent.
 - Density Modern dark mode uses its tertiary neutral for a subtler focus color; applications can override the theme focus color token.
 - Text-entry controls use primary emphasis when no emphasis scope is present; ancestor emphasis still applies unless the control overrides it.
 - Emphasis scopes set primary, secondary, or tertiary prominence.
 - Clickable and text-entry controls choose their appearance locally.
 - Both default to filled, with secondary emphasis for clickables and primary emphasis for text entry when no scope supplies a tier.
-- In dark mode, primary and secondary text-entry controls share a filled surface without a visible border.
-- In light mode, primary has a light surface and border; secondary has a subtle fill without a visible border.
-- Keyboard focus retains a visible indicator.
+- Filled text-entry backgrounds have independent primary and secondary theme colors for resting, focused, and disabled states. Tertiary uses the secondary filled recipe.
+- Field fills are independent of button fills, depth surfaces, and general surface hover colors. Secondary buttons have their own colors for every interaction state.
+- Themes choose the field treatment; Density Modern dark uses a lighter gray field on its darker base, while light primary fields keep a light surface and border.
+- Filled clickable controls keep a transparent one-pixel border in every state and theme; keyboard focus retains a visible outline.
 - Core owns the shared attribute contract and internal aliases and stays framework-independent and icon-free.
 - Theme owns the configurable appearance contract.
 - Component anatomy CSS stays local until multiple consumers justify a durable shared attribute.

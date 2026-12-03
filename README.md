@@ -45,7 +45,7 @@ export function Search() {
 - `density-ui/react`: components, props, chart types, and browser-safe helpers.
 - `density-ui/react/component-api`: version-matching metadata, annotations, and adapters.
 - `density-ui/theme`: concrete theme IDs, palette metadata, exact variable types, and declared contrast relationships.
-- `density-ui/themes/density-{theme}.css`: standalone palettes for `modern`, `one-dark`, `solarized`, `gruvbox`, `dracula`, `catppuccin`, `nord`, and `studio`, each with `-light` and `-dark` suffixes; `density-acid-dark.css` supplies Acid dark, `density-redmond-95.css` supplies Redmond 95 light, and `density-sculpted-dark.css` supplies Sculpted dark.
+- `density-ui/themes/density-{theme}.css`: standalone palettes for `modern`, `one-dark`, `solarized`, `gruvbox`, `dracula`, `catppuccin`, `nord`, and `studio`, each with `-light` and `-dark` suffixes; `density-acid-dark.css` supplies Acid, `density-redmond-95.css` supplies Redmond 95 light, and `density-sculpted-dark.css` supplies Sculpted; `density-onyx-dark.css` supplies Onyx.
 - `density-ui/theme/validate`: non-rendering CSS theme validation; `density-theme-check` exposes the same checks as a CLI.
 - `density-ui/core.css` and `density-ui/themes.css`: Core mechanics and all theme definitions.
 - Import both in that order.
@@ -82,6 +82,11 @@ export function Search() {
 - Consult the installed peer ranges and versioned release report before claiming support for another environment.
 
 ## Migrating older checkouts
+
+- Replace `--dn-color-border-translucent` with `--dn-color-border` in custom styles and themes, or use a field-specific border variable for input styling.
+- Views and separators share the regular border; block quotes use the strong border.
+- Outlined fields retain their own border variables, which reference the strong border for normal and disabled states.
+- The strong border defaults to the regular border; existing explicit strong colors remain supported.
 
 - Replace `density-ui/all.css` with `density-ui/core.css` followed by `density-ui/themes.css`.
 
@@ -179,7 +184,7 @@ export function Search() {
 - Each keeps its own development server, commands, and tests; the grouping folder is not a package.
 - The component, Core, examples, and theme previews put the preview name and app-specific controls on the left of a View header.
 - One concrete Theme picker and Debug where available sit on the right.
-- The picker groups Light then Dark and keeps family order within each group.
+- The picker groups Dark then Light and keeps family order within each group.
 - The preview shells follow the OS through an application-owned Modern palette mapping; specimen choices remain concrete IDs.
 - The preview shells use Density Modern and follow the OS color preference.
 - The toolbar selectors change the component specimens, Core catalog, selected example, or theme specimen window in their respective apps.

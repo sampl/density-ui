@@ -341,3 +341,11 @@ test("train delays use shared warning rows and success cells for on-time trains"
       ?.getAttribute("data-dn-color"),
   ).toBe("success");
 });
+
+test("map overlays do not add padding around their controls", () => {
+  const { container } = render(<TransitOperationsExample />);
+  const overlays = container.querySelectorAll(".dn-base-ui-canvas-overlay");
+  expect(overlays).toHaveLength(2);
+  for (const overlay of overlays)
+    expect(overlay.getAttribute("data-dn-padding")).toBe("none");
+});

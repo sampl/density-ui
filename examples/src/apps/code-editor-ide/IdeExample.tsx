@@ -529,7 +529,7 @@ export default function IdeExample() {
           className="example-centered-bar"
           depth={0}
           size="sm"
-          border="block-end"
+          border="none"
           layout="grid"
           orientation="horizontal"
           align="center"
@@ -746,7 +746,31 @@ export default function IdeExample() {
                   {
                     id: "files",
                     label: "Files",
-                    chevronPosition: "end",
+                    chevronPosition: "start",
+                    headerActions: (
+                      <View
+                        role="group"
+                        aria-label="Files actions"
+                        orientation="horizontal"
+                        justify="end"
+                        padding="none"
+                      >
+                        <Button
+                          type="button"
+                          aria-label="New file"
+                          appearance="ghost"
+                          emphasis="tertiary"
+                          size="xs"
+                          square
+                        >
+                          <Plus
+                            aria-hidden="true"
+                            size={12}
+                            strokeWidth={1.75}
+                          />
+                        </Button>
+                      </View>
+                    ),
                     scroll: true,
                     content: (
                       <View
@@ -755,28 +779,6 @@ export default function IdeExample() {
                         padding="none"
                         gap="none"
                       >
-                        <View
-                          role="group"
-                          aria-label="Files actions"
-                          orientation="horizontal"
-                          justify="end"
-                          padding="none"
-                        >
-                          <Button
-                            type="button"
-                            aria-label="New file"
-                            appearance="ghost"
-                            emphasis="primary"
-                            size="xs"
-                            square
-                          >
-                            <Plus
-                              aria-hidden="true"
-                              size={12}
-                              strokeWidth={1.75}
-                            />
-                          </Button>
-                        </View>
                         <Tree
                           size="sm"
                           aria-label="Files"
@@ -795,7 +797,31 @@ export default function IdeExample() {
                   {
                     id: "staged",
                     label: "Changes",
-                    chevronPosition: "end",
+                    chevronPosition: "start",
+                    headerActions: (
+                      <View
+                        role="group"
+                        aria-label="Changes actions"
+                        orientation="horizontal"
+                        justify="end"
+                        padding="none"
+                      >
+                        <Button
+                          type="button"
+                          aria-label="Refresh changes"
+                          appearance="ghost"
+                          emphasis="tertiary"
+                          size="xs"
+                          square
+                        >
+                          <RefreshCw
+                            aria-hidden="true"
+                            size={12}
+                            strokeWidth={1.75}
+                          />
+                        </Button>
+                      </View>
+                    ),
                     scroll: true,
                     content: (
                       <View
@@ -804,28 +830,6 @@ export default function IdeExample() {
                         padding="none"
                         gap="none"
                       >
-                        <View
-                          role="group"
-                          aria-label="Changes actions"
-                          orientation="horizontal"
-                          justify="end"
-                          padding="none"
-                        >
-                          <Button
-                            type="button"
-                            aria-label="Refresh changes"
-                            appearance="ghost"
-                            emphasis="primary"
-                            size="xs"
-                            square
-                          >
-                            <RefreshCw
-                              aria-hidden="true"
-                              size={12}
-                              strokeWidth={1.75}
-                            />
-                          </Button>
-                        </View>
                         <View layout="grid" gap="xs" padding="none">
                           {[
                             {
@@ -965,7 +969,7 @@ export default function IdeExample() {
                     aria-label="New editor tab"
                     size="sm"
                     appearance="ghost"
-                    emphasis="primary"
+                    emphasis="tertiary"
                     square
                   >
                     <Plus aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -975,7 +979,7 @@ export default function IdeExample() {
                     aria-label="More editor actions"
                     size="sm"
                     appearance="ghost"
-                    emphasis="primary"
+                    emphasis="tertiary"
                     square
                   >
                     <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -985,7 +989,7 @@ export default function IdeExample() {
                     aria-label="Split editor"
                     size="sm"
                     appearance="ghost"
-                    emphasis="primary"
+                    emphasis="tertiary"
                     square
                   >
                     <SplitSquareHorizontal
@@ -999,7 +1003,7 @@ export default function IdeExample() {
                     aria-label="Maximize editor"
                     size="sm"
                     appearance="ghost"
-                    emphasis="primary"
+                    emphasis="tertiary"
                     square
                   >
                     <Maximize2

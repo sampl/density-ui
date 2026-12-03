@@ -70,6 +70,6 @@
   }
 
   .company-wiki-sidebar {
-    border-block-end: 1px solid var(--dn-color-border-translucent);
+    border-block-end: 1px solid var(--dn-color-border);
   }
 }

@@ -1,0 +1,14 @@
+---
+import { getCollection, render } from "astro:content";
+import ComparisonLayout from "../../layouts/ComparisonLayout.astro";
+import { comparisonPaths } from "../../utils/comparisons";
+
+export async function getStaticPaths() {
+  return comparisonPaths(await getCollection("comparisons"));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<ComparisonLayout entry={entry}><Content /></ComparisonLayout>

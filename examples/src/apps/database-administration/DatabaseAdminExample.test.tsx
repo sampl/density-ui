@@ -220,3 +220,27 @@ test("the row editor saves changes to the customer table and cancels drafts", as
   expect(name.value).toBe("Maya Lin");
   expect(screen.getByRole("cell", { name: "Maya Lin" })).toBeTruthy();
 });
+
+test("row details use vertical labels in a two-column field grid", () => {
+  render(<DatabaseAdminExample />);
+  const inspector = screen.getByRole("complementary", { name: "Row details" });
+  const fields = [
+    "Customer ID",
+    "Name",
+    "Email",
+    "Plan",
+    "Status",
+    "Created",
+    "Last active",
+  ].map((name) =>
+    within(inspector).getByLabelText(name).closest(".dn-base-ui-field")!,
+  );
+  for (const field of fields) {
+    expect(field.getAttribute("data-dn-field-orientation")).toBe("vertical");
+    expect(field.parentElement).toBe(fields[0].parentElement);
+  }
+  expect(fields[0].parentElement?.style.gridTemplateColumns).toBe(
+    "repeat(2, minmax(0, 1fr))",
+  );
+  expect(inspector.parentElement?.style.gridTemplateColumns).toContain("24rem");
+});

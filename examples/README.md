@@ -7,10 +7,10 @@
 - Full app examples for Density.
 - These examples are React components that show how `density-ui/react` works in realistic product surfaces such as IDEs, trading terminals, chat apps, dashboards, and editors.
 - The shared example descriptions can include an ordered list of comparable products for the website's individual example pages.
-- Each example defines one built-in palette.
+- Every example defaults to a built-in dark palette; Acid is available only as a picker choice.
 - Previews start with this appearance, and the page hosting a preview can override it.
-- Density Modern defaults to Dark for the IDE, database administration, Kanban board, Design editor, and Trading terminal; Light for the employee directory, company wiki, AI chat, and content dashboard.
-- Audio workstation (DAW) opens in [DRAFT] Sculpted dark.
+- Examples retain their palette families where a dark appearance is available; Settings and Mars rover use Density Modern.
+- Audio workstation (DAW) opens in [DRAFT] Sculpted.
 - The theme picker can override its appearance for the current preview.
 
 ## Local preview
@@ -110,13 +110,13 @@
 - [Map explorer](src/apps/map-explorer/README.md) (secret).
 - [Design editor](src/apps/design-editor/README.md).
 - [AI chat](src/apps/ai-chat-app/README.md).
-- [Content dashboard](src/apps/content-dashboard-cms/README.md).
+- [Content dashboard](src/apps/content-dashboard-cms/README.md) (secret).
 - [DAW](src/apps/digital-audio-workstation/README.md).
 - [Company wiki](src/apps/company-wiki/README.md).
 - [Database administration](src/apps/database-administration/README.md).
 - [IDE](src/apps/code-editor-ide/README.md).
 - [Kanban board](src/apps/kanban-board/README.md).
-- [Home automation](src/apps/home-automation/README.md).
+- [Home automation](src/apps/home-automation/README.md) (secret).
 - [Metrics dashboard](src/apps/metrics-dashboard/README.md).
 - [Onboarding wizard](src/apps/onboarding-wizard/README.md) (secret).
 - [SaaS login](src/apps/saas-login/README.md) (secret).

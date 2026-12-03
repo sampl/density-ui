@@ -7,6 +7,7 @@ import { examples } from "@/examples";
 import { themeHref } from "@/utils/themeGallery";
 import { getDensityThemePickerThemes } from "density-ui/theme";
 import { getBuiltComponentLinks } from "@/data/componentIndex";
+import { getCollection } from "astro:content";
 
 const currentYear = new Date().getFullYear();
 const pickerThemes = getDensityThemePickerThemes("");
@@ -14,8 +15,11 @@ const componentLinks = getBuiltComponentLinks();
 // Examples and Themes show their first few entries, then a link to the full catalog.
 const FOOTER_CATALOG_LINK_COUNT = 5;
 const footerExamples = examples.slice(0, FOOTER_CATALOG_LINK_COUNT);
-const footerThemes = pickerThemes.slice(0, FOOTER_CATALOG_LINK_COUNT);
+const footerThemes = [...pickerThemes]
+  .sort((a, b) => Number(a.colorMode === "light") - Number(b.colorMode === "light"))
+  .slice(0, FOOTER_CATALOG_LINK_COUNT);
 const footerComponents = componentLinks.slice(0, FOOTER_CATALOG_LINK_COUNT);
+const comparisons = await getCollection("comparisons", ({ data }) => !data.draft);
 const socialLinks = [
   // Hidden until launch.
   // { label: "GitHub", href: "https://github.com/sampl/density-ui" },
@@ -39,18 +43,23 @@ const socialLinks = [
       </div>
     </div>
     <div class="footer-link-columns">
-      <nav class="footer-nav-column" aria-label="Docs">
-        <h2 class="www-heading-2 www-eyebrow">Docs</h2>
-        <a href="/docs/">Introduction</a>
-        <a href="/docs/tools/">Tools</a>
-        <a href="/docs/components/">Components</a>
-        <a href="/docs/advanced/">Advanced</a>
-      </nav>
-      <nav class="footer-nav-column" aria-label="Help">
+      <nav class="footer-nav-column" aria-label="Product">
         <h2 class="www-heading-2 www-eyebrow">Product</h2>
         <a href="/pricing/">Pricing</a>
         <a href="/contact/">Contact</a>
         <a href="/blog/">Blog</a>
+        {socialLinks.map(({ label, href }) => (
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {label}
+          </a>
+        ))}
+      </nav>
+      <nav class="footer-nav-column" aria-label="Docs">
+        <h2 class="www-heading-2 www-eyebrow">Docs</h2>
+        <a href="/docs/">Introduction</a>
+        <a href="/docs/tools/agent-skills/">Skills</a>
+        <a href="/docs/components/">Components</a>
+        <a href="/docs/advanced/">Core CSS</a>
       </nav>
       <nav class="footer-nav-column" aria-label="Components">
         <h2 class="www-heading-2 www-eyebrow">Components</h2>
@@ -75,12 +84,10 @@ const socialLinks = [
         ))}
         <a class="footer-all-link" href="/themes/">See all themes…</a>
       </nav>
-      <nav class="footer-nav-column" aria-label="Connect">
-        <h2 class="www-heading-2 www-eyebrow">Connect</h2>
-        {socialLinks.map(({ label, href }) => (
-          <a href={href} target="_blank" rel="noopener noreferrer">
-            {label}
-          </a>
+      <nav class="footer-nav-column" aria-label="Compare to">
+        <h2 class="www-heading-2 www-eyebrow">Compare to</h2>
+        {comparisons.map((comparison) => (
+          <a href={`/compare/${comparison.id}/`}>{comparison.data.competitor.name}</a>
         ))}
       </nav>
     </div>
@@ -98,6 +105,7 @@ const socialLinks = [
   .site-footer {
     margin-top: auto;
     padding: 0;
+    padding-block-start: clamp(72px, 9vw, 120px);
     background: var(--background);
     color: var(--muted);
     font-size: var(--text-size-sm);
