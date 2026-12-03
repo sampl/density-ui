@@ -42,22 +42,10 @@
   text-overflow: ellipsis;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The reading surface uses fluid asymmetric article insets unavailable in Content props. */
+/* stylelint-disable-next-line examples/no-custom-styles -- The reading surface retains Content’s reading measure and fluid asymmetric insets unavailable in View props. */
 .company-wiki-article {
-  width: 100%;
+  max-width: 70ch;
   padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The article emoji uses an editorial size above the standard Text scale. */
-.company-wiki-article-icon {
-  display: block;
-  font-size: calc(var(--dn-size-current-height) * 1.25);
-  line-height: 1;
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The article icon and title need less spacing than Content assigns to ordinary headings. */
-.company-wiki-article-icon + h1 {
-  margin-block-start: var(--dn-size-current-gap);
 }
 
 @container company-wiki (width < 40rem) {

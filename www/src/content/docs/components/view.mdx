@@ -17,6 +17,8 @@ import ViewBorderExample from "@/components/examples/components/view/ViewBorderE
 import ViewGapExample from "@/components/examples/components/view/ViewGapExample";
 import ViewJustifyExample from "@/components/examples/components/view/ViewJustifyExample";
 import ViewAlignExample from "@/components/examples/components/view/ViewAlignExample";
+import ViewGridAlignmentExample from "@/components/examples/components/view/ViewGridAlignmentExample";
+import viewGridAlignmentExampleCode from "@/components/examples/components/view/ViewGridAlignmentExample.tsx?raw";
 import ViewWrapExample from "@/components/examples/components/view/ViewWrapExample";
 import ViewDepthExample from "@/components/examples/components/view/ViewDepthExample";
 import ViewEmphasisExample from "@/components/examples/components/view/ViewEmphasisExample";
@@ -190,6 +192,18 @@ Use `align` to position children along the cross axis.
 
 <CodeBlock code={viewAlignExampleCode} />
 
+## Grid content and items
+
+Use `alignContent` to distribute grid tracks within extra block-axis space. It also distributes wrapped flex lines along the cross axis. Values follow `justify`, with `stretch` available too.
+
+Use `justifyItems` to position each grid item within its inline-axis track. It accepts the same values as `align`; it does not affect flex layouts. A child View defaults to full width, so set `width="auto"` when its surface should size to its content.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <ViewGridAlignmentExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={viewGridAlignmentExampleCode} />
+
 ## Wrap
 
 Set `wrap` for horizontal flex layouts whose children may continue onto another line. It has no effect when `layout="grid"`.
@@ -252,7 +266,7 @@ Inside a reveal host such as a List row, set `hoverVisibility="hover"` to show a
 
 ## Scrolling
 
-Set `scroll` to wrap content in a [ScrollArea](/docs/components/scroll-area/) along the View's orientation. Give the View a bounded height for vertical scrolling or a bounded width for horizontal scrolling. Use an inner View to arrange and space the scrolled items.
+Set `scroll="vertical"`, `"horizontal"`, or `"both"` to wrap content in a [ScrollArea](/docs/components/scroll-area/) independently of layout orientation. Boolean `true` follows the View's orientation; `false` leaves children directly in the View. Give the View a bounded height for vertical scrolling or a bounded width for horizontal scrolling. Use an inner View to arrange and space the scrolled items.
 
 Scrollbars appear during hover, scrolling, and keyboard focus. Set `scrollbarVisibility="always"` to keep them visible. For a transcript, set `scrollAnchor="bottom"` to start at the latest message and follow new messages while at the bottom. Add `showReturnToBottom` to show a return action after the reader scrolls away.
 

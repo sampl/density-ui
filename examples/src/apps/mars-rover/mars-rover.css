@@ -183,10 +183,6 @@
   block-size: 7rem;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The sol and link group stays at the trailing edge even when the header wraps. */
-.mars-topbar-status {
-  margin-inline-start: auto;
-}
 /* stylelint-disable-next-line examples/no-custom-styles -- Mission header and footer labels remain unbroken within their horizontal scrolling regions. */
 .mars-topbar,
 .mars-footer {

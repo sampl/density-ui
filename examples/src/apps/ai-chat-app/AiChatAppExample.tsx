@@ -461,53 +461,55 @@ export default function AiChatAppExample() {
             height="full"
             flex="fill"
           >
-            <View
-              layout="grid"
-              padding="lg"
-              gap="3xl"
-              className="ai-chat-messages-content"
-            >
-              {messages.map((message) => (
-                <ChatMessage
-                  key={`${message.author}-${message.text}`}
-                  author={message.author}
-                  size="sm"
-                  time={message.time}
-                  actions={
-                    message.author === "agent" ? (
-                      <>
-                        <Button
-                          aria-label="Copy response"
-                          appearance="ghost"
-                          emphasis="primary"
-                          size="xs"
-                        >
-                          <Copy
-                            aria-hidden="true"
-                            size={14}
-                            strokeWidth={1.75}
-                          />
-                        </Button>
-                        <Button
-                          aria-label="Refresh response"
-                          appearance="ghost"
-                          emphasis="primary"
-                          size="xs"
-                        >
-                          <RefreshCw
-                            aria-hidden="true"
-                            size={14}
-                            strokeWidth={1.75}
-                          />
-                        </Button>
-                      </>
-                    ) : undefined
-                  }
-                  padding={message.author === "user" ? "md" : undefined}
-                >
-                  {message.text}
-                </ChatMessage>
-              ))}
+            <View align="center">
+              <View
+                layout="grid"
+                padding="lg"
+                gap="3xl"
+                className="ai-chat-messages-content"
+              >
+                {messages.map((message) => (
+                  <ChatMessage
+                    key={`${message.author}-${message.text}`}
+                    author={message.author}
+                    size="sm"
+                    time={message.time}
+                    actions={
+                      message.author === "agent" ? (
+                        <>
+                          <Button
+                            aria-label="Copy response"
+                            appearance="ghost"
+                            emphasis="primary"
+                            size="xs"
+                          >
+                            <Copy
+                              aria-hidden="true"
+                              size={14}
+                              strokeWidth={1.75}
+                            />
+                          </Button>
+                          <Button
+                            aria-label="Refresh response"
+                            appearance="ghost"
+                            emphasis="primary"
+                            size="xs"
+                          >
+                            <RefreshCw
+                              aria-hidden="true"
+                              size={14}
+                              strokeWidth={1.75}
+                            />
+                          </Button>
+                        </>
+                      ) : undefined
+                    }
+                    padding={message.author === "user" ? "md" : undefined}
+                  >
+                    {message.text}
+                  </ChatMessage>
+                ))}
+              </View>
             </View>
           </View>
           <Fade
@@ -516,172 +518,174 @@ export default function AiChatAppExample() {
             className="ai-chat-composer-fade"
             size="9rem"
           >
-            <form
-              className="ai-chat-composer"
-              onSubmit={(event) => {
-                event.preventDefault();
-              }}
-            >
-              <ChatInput
-                aria-label="Message"
-                value={messageDraft}
-                onChange={(event) => setMessageDraft(event.target.value)}
-                emphasis="secondary"
-                submitEmphasis="primary"
-                size="sm"
-                childrenStart={
-                  <View
-                    align="center"
-                    gap="xs"
-                    orientation="horizontal"
-                    wrap
-                    padding="none"
-                  >
-                    <Button
-                      type="button"
-                      aria-label="Add attachment"
-                      appearance="ghost"
-                      emphasis="primary"
-                      size="sm"
-                      square
+            <View height="full" align="center" justify="end">
+              <form
+                className="ai-chat-composer"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                }}
+              >
+                <ChatInput
+                  aria-label="Message"
+                  value={messageDraft}
+                  onChange={(event) => setMessageDraft(event.target.value)}
+                  emphasis="secondary"
+                  submitEmphasis="primary"
+                  size="sm"
+                  childrenStart={
+                    <View
+                      align="center"
+                      gap="xs"
+                      orientation="horizontal"
+                      wrap
+                      padding="none"
                     >
-                      <Plus aria-hidden="true" size={16} strokeWidth={1.75} />
-                    </Button>
-                    <Text id={`${controlsId}-environment`} hidden>
-                      Environment
-                    </Text>
-                    <Select
-                      aria-labelledby={`${controlsId}-environment`}
-                      value={environment}
-                      onValueChange={(value) => {
-                        if (typeof value === "string") setEnvironment(value);
-                      }}
-                      appearance="ghost"
-                      emphasis="tertiary"
-                      size="sm"
-                      items={[
-                        {
-                          value: "local",
-                          title: "Local",
-                          childrenStart: (
-                            <Laptop
-                              aria-hidden="true"
-                              size={14}
-                              strokeWidth={1.75}
-                            />
-                          ),
-                        },
-                        {
-                          value: "cloud",
-                          title: "Cloud",
-                          childrenStart: (
-                            <Cloud
-                              aria-hidden="true"
-                              size={14}
-                              strokeWidth={1.75}
-                            />
-                          ),
-                        },
-                      ]}
-                    />
-                    <Text id={`${controlsId}-branch`} hidden>
-                      Branch
-                    </Text>
-                    <Select
-                      aria-labelledby={`${controlsId}-branch`}
-                      value={branch}
-                      onValueChange={(value) => {
-                        if (typeof value === "string") setBranch(value);
-                      }}
-                      appearance="ghost"
-                      emphasis="tertiary"
-                      size="sm"
-                      items={[
-                        {
-                          value: "main",
-                          title: "main",
-                          childrenStart: (
-                            <GitBranch
-                              aria-hidden="true"
-                              size={14}
-                              strokeWidth={1.75}
-                            />
-                          ),
-                        },
-                        {
-                          value: "alpha",
-                          title: "alpha-launch",
-                          childrenStart: (
-                            <GitBranch
-                              aria-hidden="true"
-                              size={14}
-                              strokeWidth={1.75}
-                            />
-                          ),
-                        },
-                        {
-                          value: "docs",
-                          title: "docs-refresh",
-                          childrenStart: (
-                            <GitBranch
-                              aria-hidden="true"
-                              size={14}
-                              strokeWidth={1.75}
-                            />
-                          ),
-                        },
-                      ]}
-                    />
-                    <Text id={`${controlsId}-model`} hidden>
-                      Model
-                    </Text>
-                    <Select
-                      aria-labelledby={`${controlsId}-model`}
-                      value={model}
-                      onValueChange={(value) => {
-                        if (typeof value === "string") setModel(value);
-                      }}
-                      appearance="ghost"
-                      emphasis="tertiary"
-                      size="sm"
-                      items={[
-                        {
-                          value: "claude-sonnet-5-5",
-                          title: "Claude Sonnet 5.5",
-                        },
-                        {
-                          value: "claude-opus-5-5",
-                          title: "Claude Opus 5.5",
-                        },
-                        { value: "gpt-6-astra", title: "GPT-6 Astra" },
-                        { value: "gpt-6-1-sol", title: "GPT-6.1 Sol" },
-                        { value: "gemini-4-argon", title: "Gemini 4 Argon" },
-                      ]}
-                    />
-                  </View>
-                }
-                childrenEnd={
-                  <View
-                    align="center"
-                    gap="xs"
-                    orientation="horizontal"
-                    padding="none"
-                  >
-                    <Button
-                      type="button"
-                      aria-label="Start voice input"
-                      appearance="ghost"
-                      emphasis="primary"
-                      size="sm"
-                      square
+                      <Button
+                        type="button"
+                        aria-label="Add attachment"
+                        appearance="ghost"
+                        emphasis="primary"
+                        size="sm"
+                        square
+                      >
+                        <Plus aria-hidden="true" size={16} strokeWidth={1.75} />
+                      </Button>
+                      <Text id={`${controlsId}-environment`} hidden>
+                        Environment
+                      </Text>
+                      <Select
+                        aria-labelledby={`${controlsId}-environment`}
+                        value={environment}
+                        onValueChange={(value) => {
+                          if (typeof value === "string") setEnvironment(value);
+                        }}
+                        appearance="ghost"
+                        emphasis="tertiary"
+                        size="sm"
+                        items={[
+                          {
+                            value: "local",
+                            title: "Local",
+                            childrenStart: (
+                              <Laptop
+                                aria-hidden="true"
+                                size={14}
+                                strokeWidth={1.75}
+                              />
+                            ),
+                          },
+                          {
+                            value: "cloud",
+                            title: "Cloud",
+                            childrenStart: (
+                              <Cloud
+                                aria-hidden="true"
+                                size={14}
+                                strokeWidth={1.75}
+                              />
+                            ),
+                          },
+                        ]}
+                      />
+                      <Text id={`${controlsId}-branch`} hidden>
+                        Branch
+                      </Text>
+                      <Select
+                        aria-labelledby={`${controlsId}-branch`}
+                        value={branch}
+                        onValueChange={(value) => {
+                          if (typeof value === "string") setBranch(value);
+                        }}
+                        appearance="ghost"
+                        emphasis="tertiary"
+                        size="sm"
+                        items={[
+                          {
+                            value: "main",
+                            title: "main",
+                            childrenStart: (
+                              <GitBranch
+                                aria-hidden="true"
+                                size={14}
+                                strokeWidth={1.75}
+                              />
+                            ),
+                          },
+                          {
+                            value: "alpha",
+                            title: "alpha-launch",
+                            childrenStart: (
+                              <GitBranch
+                                aria-hidden="true"
+                                size={14}
+                                strokeWidth={1.75}
+                              />
+                            ),
+                          },
+                          {
+                            value: "docs",
+                            title: "docs-refresh",
+                            childrenStart: (
+                              <GitBranch
+                                aria-hidden="true"
+                                size={14}
+                                strokeWidth={1.75}
+                              />
+                            ),
+                          },
+                        ]}
+                      />
+                      <Text id={`${controlsId}-model`} hidden>
+                        Model
+                      </Text>
+                      <Select
+                        aria-labelledby={`${controlsId}-model`}
+                        value={model}
+                        onValueChange={(value) => {
+                          if (typeof value === "string") setModel(value);
+                        }}
+                        appearance="ghost"
+                        emphasis="tertiary"
+                        size="sm"
+                        items={[
+                          {
+                            value: "claude-sonnet-5-5",
+                            title: "Claude Sonnet 5.5",
+                          },
+                          {
+                            value: "claude-opus-5-5",
+                            title: "Claude Opus 5.5",
+                          },
+                          { value: "gpt-6-astra", title: "GPT-6 Astra" },
+                          { value: "gpt-6-1-sol", title: "GPT-6.1 Sol" },
+                          { value: "gemini-4-argon", title: "Gemini 4 Argon" },
+                        ]}
+                      />
+                    </View>
+                  }
+                  childrenEnd={
+                    <View
+                      align="center"
+                      gap="xs"
+                      orientation="horizontal"
+                      padding="none"
                     >
-                      <Mic aria-hidden="true" size={16} strokeWidth={1.75} />
-                    </Button>
-                    <ExampleContextMeter percent={68} />
-                  </View>
-                }
-              />
-            </form>
+                      <Button
+                        type="button"
+                        aria-label="Start voice input"
+                        appearance="ghost"
+                        emphasis="primary"
+                        size="sm"
+                        square
+                      >
+                        <Mic aria-hidden="true" size={16} strokeWidth={1.75} />
+                      </Button>
+                      <ExampleContextMeter percent={68} />
+                    </View>
+                  }
+                />
+              </form>
+            </View>
           </Fade>
         </View>
       </View>

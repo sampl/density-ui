@@ -11,6 +11,7 @@ Generic flex or grid layout.
 - It defaults to unpadded vertical flex, with gaps based on the current Density size. An explicit size sets the scope for size-aware descendants.
 - Padding is local and defaults to `"none"`. `"none"`, `"sm"`, `"md"`, and `"lg"` multiply size- and theme-derived insets by 0, 0.75, 1, and 1.5. A View's padding does not change padding on its children. Caller CSS can override the local inset.
 - Set orientation, alignment, and justification to arrange children. Gap accepts `none` or a Density size. Wrapping applies to flex layouts.
+- Use `alignContent` to distribute grid tracks or wrapped flex lines within extra cross-axis space. It accepts start, center, end, stretch, between, around, or evenly. Use `justifyItems` to position grid items within their inline-axis tracks; it accepts the same values as align. Neither setting changes individual child alignment.
 - Set `flex="fill"` on a child View to grow and shrink from a zero basis. Use `flex="grow"` to start from its automatic flex basis. A direct Density flex parent lets either child shrink below its content size along the parent's main axis.
 - Set `flex="fixed"` on a child View to keep its automatic flex basis without growing or shrinking. Use `width="auto"` as well when a child in a horizontal row should size to its content.
 - With `layout="grid"`, set `columns` to a positive integer for equal-width columns that can shrink below their content width. Caller inline styles can override these column tracks.
@@ -24,7 +25,7 @@ Generic flex or grid layout.
 - Set `radius` to a Density size or `"full"` to round the surface. Use `"none"` to clear its rounding or omit the prop to leave the existing radius alone.
 - Set `overflow` to control what happens when content exceeds the View. Use `"visible"` to let it extend past the edges, `"hidden"` to conceal it, `"clip"` to conceal it and disable scrolling, `"auto"` for native scrolling as needed, or `"scroll"` for a persistent native scroll area. Omit the prop to leave overflow to the surrounding styles. Caller CSS can override the setting.
 - Use `overflowX` and `overflowY` to choose overflow separately for the horizontal and vertical axes. Each overrides `overflow` on its own axis, subject to the browser's standard overflow rules.
-- Set `scroll` to wrap content in a ScrollArea along the View's orientation. Constrain the View's height for vertical scrolling or its width for horizontal scrolling. Use an inner View to apply layout and spacing to the scrolled items.
+- Set `scroll="vertical"`, `"horizontal"`, or `"both"` to wrap content in a ScrollArea with axes independent of layout orientation. Boolean `true` follows the View's orientation; `false` leaves children directly in the View. Constrain the View's height for vertical scrolling or its width for horizontal scrolling. Use an inner View to apply layout and spacing to the scrolled items.
 - Scrollbars appear on interaction by default. Set `scrollbarVisibility="always"` to keep them visible or `"none"` to hide them while preserving scrolling. Set `scrollAnchor="bottom"` to start at the latest content and follow updates while at the bottom. Set `showReturnToBottom` to show a return action when the reader scrolls away.
 - Set `loading` to replace children with a centered Spinner and accessible loading announcement. Customize its label with `loadingLabel`.
 - Set `empty` explicitly to replace children with the shared EmptyState; `emptyState` supplies its title, subtitle, icon, and optional action. View does not infer emptiness from its children.
@@ -37,7 +38,6 @@ Generic flex or grid layout.
 
 - Revisit how a single-column grid should let its track shrink below the content width. Today an explicit column count of one opts into that behavior.
 - Decide how View should expose ScrollArea's optional edge fades and their surface depth when scrolling is enabled.
-- Support explicit alignment of grid content.
 - Add keyboard navigation and responsive behavior to toolbar layouts when a real caller establishes the required interaction contract.
 
 ### Maybe

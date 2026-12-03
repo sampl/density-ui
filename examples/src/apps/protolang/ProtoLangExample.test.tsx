@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// cspell:ignore accorgersi svolta prenotare biglietto grazie Treccani raccontami giornata Italiano comunque riuscire
+// cspell:ignore Protolang accorgersi svolta prenotare biglietto grazie Treccani raccontami giornata Italiano comunque riuscire
 import "../../../../src/react/test/setup";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -10,9 +10,9 @@ test("keeps the toolbar and sidebar outside the scrollable study pane", () => {
   render(<ProtoLangExample />);
 
   const header = within(
-    screen.getByRole("banner", { name: "ProtoLang header" }),
+    screen.getByRole("banner", { name: "Protolang header" }),
   );
-  expect(header.getByText("ProtoLang")).toBeTruthy();
+  expect(header.getByText("Protolang")).toBeTruthy();
   expect(header.queryByText("EN → IT")).toBeNull();
   expect(header.getByText("B1")).toBeTruthy();
   expect(header.getByRole("button", { name: "Italian" })).toBeTruthy();
@@ -31,7 +31,7 @@ test("keeps the toolbar and sidebar outside the scrollable study pane", () => {
   ).toBe(true);
   expect(
     studyContent.contains(
-      screen.getByRole("banner", { name: "ProtoLang header" }),
+      screen.getByRole("banner", { name: "Protolang header" }),
     ),
   ).toBe(false);
   expect(
@@ -46,6 +46,28 @@ test("keeps the toolbar and sidebar outside the scrollable study pane", () => {
   expect(screen.getAllByRole("button", { name: "Flashcards" })).toHaveLength(1);
   expect(screen.queryByText("English speaker")).toBeNull();
   expect(screen.queryByText("Italian workspace")).toBeNull();
+});
+
+test("uses navigation items with the review count in the trailing slot", () => {
+  render(<ProtoLangExample />);
+
+  const navigation = screen.getByRole("navigation", { name: "Study tools" });
+  expect(navigation.tagName).toBe("NAV");
+  expect(within(navigation).getByRole("list")).toBeTruthy();
+  const overview = within(navigation).getByRole("button", { name: "Overview" });
+  const flashcards = within(navigation).getByRole("button", {
+    name: "Flashcards",
+  });
+  expect(overview.getAttribute("aria-current")).toBe("page");
+  expect(
+    flashcards.querySelector(".dn-base-ui-navigation-end")?.textContent,
+  ).toBe("3");
+  expect(
+    flashcards.querySelector(".dn-base-ui-navigation-start svg"),
+  ).toBeTruthy();
+  fireEvent.click(flashcards);
+  expect(overview.getAttribute("aria-current")).toBe("page");
+  expect(flashcards.hasAttribute("aria-current")).toBe(false);
 });
 
 test("reveals translations and finishes a quick review", () => {

@@ -139,6 +139,54 @@ export function ViewPreviewFixture({
   props: ViewProps;
 }) {
   switch (label) {
+    case "alignContent":
+    case "justifyItems":
+      return (
+        <View
+          {...props}
+          aria-label={
+            label === "alignContent"
+              ? "Grid content alignment sample"
+              : "Grid item alignment sample"
+          }
+          border="border"
+          columns={2}
+          gap="sm"
+          layout="grid"
+          padding="md"
+          role="group"
+          style={{ maxWidth: "22rem", height: "12rem" }}
+        >
+          {tiles(["A", "B", "C", "D"])}
+        </View>
+      );
+    case "scroll": {
+      const scroll = props.scroll;
+      const horizontal = scroll === "horizontal" || scroll === "both";
+      const vertical =
+        scroll === true || scroll === "vertical" || scroll === "both";
+      return (
+        <View
+          {...props}
+          border="border"
+          overflow="hidden"
+          padding="none"
+          style={{ maxWidth: "18rem", height: "6rem" }}
+        >
+          <View
+            columns={2}
+            layout="grid"
+            padding="sm"
+            style={{
+              width: horizontal ? "30rem" : "100%",
+              height: vertical ? "12rem" : "100%",
+            }}
+          >
+            {tiles(["Plan", "Design", "Build", "Ship"])}
+          </View>
+        </View>
+      );
+    }
     case "align":
       return (
         <View

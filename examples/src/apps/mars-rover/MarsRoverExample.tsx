@@ -661,7 +661,7 @@ export default function MarsRoverExample() {
         orientation="horizontal"
         wrap
         align="center"
-        justify="between"
+        justify="end"
         border="block-end"
         flex="fixed"
         className="mars-topbar"
@@ -672,7 +672,7 @@ export default function MarsRoverExample() {
           align="center"
           padding="none"
           gap="sm"
-          flex="fixed"
+          flex="grow"
           width="auto"
         >
           <img src={nasaLogo} alt="NASA" className="mars-nasa-logo" />
@@ -687,7 +687,6 @@ export default function MarsRoverExample() {
           orientation="horizontal"
           align="center"
           padding="none"
-          className="mars-topbar-status"
           flex="fixed"
           width="auto"
         >

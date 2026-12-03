@@ -10,7 +10,8 @@
 - They omit chevron space so their emoji align by depth.
 - The account footer shows Mira Chen’s avatar alongside Calendar, Help, and Settings.
 - The borderless page toolbar shows breadcrumbs, recent edit status, and illustrative Edit, Share, Favorite, and More actions.
-- The onboarding guide scrolls below the toolbar inside a 16:9 desktop frame, and its introduction follows the byline directly.
+- The onboarding guide scrolls below the toolbar inside a 16:9 desktop frame.
+- A separate header uses standard typography and layout gaps for the emoji, page title, and byline. Content keeps the page title larger than the prose section headings and supplies the prose typography below the header.
 - On narrow previews, the sidebar stacks above the article.
 
 ## TODO
@@ -19,4 +20,4 @@
 
 Retained one-off styles (replace when Density supports the same presentation without changing the examples):
 
-- **Company wiki**. Responsive workspace tracks, dividers, notification dot positioning, and article insets, icon sizing, and spacing.
+- **Company wiki**. Responsive workspace tracks, dividers, notification dot positioning, and the article reading measure and fluid insets.

@@ -137,30 +137,31 @@ export default function WebBrowserExample() {
           gap="xs"
           padding="none"
         >
-          <Tabs
-            className="web-browser-tabs"
-            listProps={{ "aria-label": "Browser tabs" }}
-            value="new"
-            items={tabs}
-            tabStyle="button"
-            radius="full"
-            equalWidth={{ maxWidth: "11rem" }}
-            gap="xs"
-            size="md"
-            padding="none"
-          />
-          <Button
-            aria-label="New tab"
-            appearance="ghost"
-            emphasis="secondary"
-            size="md"
-            square
-          >
-            <Plus aria-hidden="true" size={16} />
-          </Button>
+          <View orientation="horizontal" align="center" gap="xs" flex="fill">
+            <Tabs
+              className="web-browser-tabs"
+              listProps={{ "aria-label": "Browser tabs" }}
+              value="new"
+              items={tabs}
+              tabStyle="button"
+              radius="full"
+              equalWidth={{ maxWidth: "11rem" }}
+              gap="xs"
+              size="md"
+              padding="none"
+            />
+            <Button
+              aria-label="New tab"
+              appearance="ghost"
+              emphasis="secondary"
+              size="md"
+              square
+            >
+              <Plus aria-hidden="true" size={16} />
+            </Button>
+          </View>
           <Button
             aria-label="Browser profile"
-            className="web-browser-profile"
             appearance="ghost"
             emphasis="secondary"
             padding="none"

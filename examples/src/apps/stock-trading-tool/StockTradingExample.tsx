@@ -142,15 +142,12 @@ function MarketNews() {
             {featuredArticle.body}
           </Text>
         </View>
-        <Fade
-          depth={1}
-          direction="fade-out-bottom"
-          size="7rem"
-          className="stock-trading-article-fade"
-        >
-          <Button type="button" emphasis="secondary" size="sm">
-            Read more
-          </Button>
+        <Fade depth={1} direction="fade-out-bottom" size="7rem">
+          <View height="full" justify="end" align="center" padding="lg">
+            <Button type="button" emphasis="secondary" size="sm">
+              Read more
+            </Button>
+          </View>
         </Fade>
       </View>
     </View>

@@ -1,32 +1,41 @@
-import { Skeleton, Switch, View } from "density-ui/react";
-import { useState } from "react";
+import { Skeleton, Text, View } from "density-ui/react";
 
 export default function ViewScrollExample() {
-  const [scroll, setScroll] = useState(false);
-
   return (
-    <View padding="md">
-      <Switch checked={scroll} onCheckedChange={setScroll}>
-        Scroll
-      </Switch>
-      <View
-        padding="md"
-        depth={0}
-        border="border"
-        scroll={scroll}
-        style={{ height: "10rem", overflow: "hidden" }}
-      >
-        <View padding="md">
-          <Skeleton style={{ width: "100%" }} />
-          <Skeleton style={{ width: "80%" }} />
-          <Skeleton style={{ width: "90%" }} />
-          <Skeleton style={{ width: "70%" }} />
-          <Skeleton style={{ width: "95%" }} />
-          <Skeleton style={{ width: "75%" }} />
-          <Skeleton style={{ width: "85%" }} />
-          <Skeleton style={{ width: "65%" }} />
+    <View gap="lg" padding="md">
+      {(["vertical", "horizontal", "both"] as const).map((scroll) => (
+        <View key={scroll}>
+          <Text>
+            {scroll === "both"
+              ? "Both axes"
+              : scroll === "vertical"
+                ? "Vertical scrolling"
+                : "Horizontal scrolling"}
+          </Text>
+          <View
+            border="border"
+            depth={0}
+            orientation="horizontal"
+            overflow="hidden"
+            scroll={scroll}
+            style={{ height: "8rem", maxWidth: "24rem" }}
+          >
+            <View
+              columns={2}
+              layout="grid"
+              padding="md"
+              style={{
+                width: scroll === "vertical" ? "100%" : "36rem",
+                height: scroll === "horizontal" ? "100%" : "16rem",
+              }}
+            >
+              {Array.from({ length: 8 }, (_, index) => (
+                <Skeleton key={index} />
+              ))}
+            </View>
+          </View>
         </View>
-      </View>
+      ))}
     </View>
   );
 }

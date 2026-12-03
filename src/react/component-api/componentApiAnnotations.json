@@ -1836,6 +1836,20 @@
       "align": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-align" }
       },
+      "alignContent": {
+        "description": "Distributes grid tracks or wrapped flex lines along the block or cross axis.",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-view-align-content"
+        }
+      },
+      "justifyItems": {
+        "description": "Positions each grid item within its inline-axis track.",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-view-justify-items"
+        }
+      },
       "border": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-border" }
       },
@@ -1912,7 +1926,7 @@
         "description": "Replaces all children and other states with the shared ErrorState and optional destructive action."
       },
       "scroll": {
-        "description": "Wraps children in a ScrollArea that follows the View's orientation."
+        "description": "Wraps children in a ScrollArea. True follows layout orientation; vertical, horizontal, or both chooses scroll axes independently."
       },
       "scrollAnchor": {
         "description": "Starts at the top by default. Bottom anchoring follows new content while the reader remains at the bottom."

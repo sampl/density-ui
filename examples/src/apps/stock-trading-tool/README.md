@@ -12,7 +12,7 @@
 - Below the charts, eight fictional market headlines scroll under sticky column headings beside a fixed featured article preview.
 - The news table and article preview have visible borders on all four edges.
 - The news table has square corners to sit flush inside its panel.
-- A bottom fade covers the clipped article copy and frames its illustrative Read more button.
+- A bottom fade covers the clipped article copy and frames its illustrative Read more button, centered at the bottom with standard layout padding.
 - The table lists headlines newest first, with hover styling across each row and green ages for stories under an hour old.
 - The charts grow to fill the available space above the news.
 - At the narrowest widths, the watch list sits above the main workspace.

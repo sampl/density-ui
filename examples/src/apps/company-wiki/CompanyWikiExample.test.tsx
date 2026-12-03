@@ -76,7 +76,10 @@ test("the wiki presents a selected article in its nested page tree", () => {
     within(article).getByText("Jordan Lee · People Operations"),
   ).toBeTruthy();
   const intro = within(article).getByText(/^Welcome to Aster!/);
-  expect(intro.previousElementSibling?.textContent).toContain("Jordan Lee");
+  expect(intro.parentElement?.previousElementSibling?.textContent).toContain(
+    "Jordan Lee",
+  );
+  expect(intro.parentElement?.firstElementChild).toBe(intro);
   expect(
     within(article).getByRole("heading", {
       name: "New hire onboarding",

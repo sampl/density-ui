@@ -427,109 +427,131 @@ export default function CompanyWikiExample() {
             </View>
           </View>
           <View flex="grow" scroll gap="none">
-            <Content
-              aria-label={onboardingTitle}
-              className="company-wiki-article"
-              size="lg"
-            >
-              <span className="company-wiki-article-icon" aria-hidden="true">
-                🙌
-              </span>
-              <h1>{onboardingTitle}</h1>
-              <View orientation="horizontal" align="center" padding="none" wrap>
-                <Avatar
-                  aria-hidden="true"
-                  alt=""
-                  fallback="JL"
-                  size="xs"
-                  src={examplePortraits[3].src}
-                />
-                <Text size="sm" emphasis="secondary">
-                  Jordan Lee · People Operations
-                </Text>
-                <Text size="sm" emphasis="tertiary">
-                  Updated <time dateTime="2026-10-28">Oct 28, 2026</time>
-                </Text>
+            <View align="center" padding="none" gap="none">
+              <View
+                role="article"
+                aria-label={onboardingTitle}
+                className="company-wiki-article"
+                size="lg"
+                padding="none"
+                gap="xl"
+              >
+                <View padding="none" gap="lg">
+                  <Text size="3xl" aria-hidden="true">
+                    🙌
+                  </Text>
+                  <Content as={View}>
+                    <h1>{onboardingTitle}</h1>
+                  </Content>
+                  <View
+                    orientation="horizontal"
+                    align="center"
+                    padding="none"
+                    wrap
+                  >
+                    <Avatar
+                      aria-hidden="true"
+                      alt=""
+                      fallback="JL"
+                      size="xs"
+                      src={examplePortraits[3].src}
+                    />
+                    <Text size="sm" emphasis="secondary">
+                      Jordan Lee · People Operations
+                    </Text>
+                    <Text size="sm" emphasis="tertiary">
+                      Updated <time dateTime="2026-10-28">Oct 28, 2026</time>
+                    </Text>
+                  </View>
+                </View>
+                <Content as="div">
+                  <p>
+                    Welcome to Aster! Use this guide to get set up, meet your
+                    team, and find the people who can help during your first
+                    week.
+                  </p>
+                  <h2>Your first day</h2>
+                  <ol>
+                    <li>
+                      <strong>Set up your account.</strong> Sign in to your work
+                      email and turn on two-factor authentication.
+                    </li>
+                    <li>
+                      <strong>Meet your onboarding buddy.</strong> Bring any
+                      questions about tools, team routines, or who to ask for
+                      help.
+                    </li>
+                    <li>
+                      <strong>Check your calendar.</strong> Confirm your welcome
+                      session and first meeting with your manager.
+                    </li>
+                  </ol>
+                  <h2>Your first week</h2>
+                  <p>
+                    Review your team’s working agreements and agree on a small
+                    first project with your manager. At the end of the week, set
+                    aside time with your buddy to talk through anything that
+                    still feels unclear.
+                  </p>
+                  <h2>Your first month</h2>
+                  <p>
+                    By the end of your first month, aim to finish a small piece
+                    of work and share what you learned with your team. Your
+                    manager can help you choose a project with a clear finish
+                    line and people you can ask for feedback along the way.
+                  </p>
+                  <ul>
+                    <li>
+                      <strong>Follow a project from start to finish.</strong>{" "}
+                      Ask a teammate to walk you through a recent decision, the
+                      work it led to, and how the team checked the result.
+                    </li>
+                    <li>
+                      <strong>Meet the people you’ll work with.</strong> Ask
+                      your manager for two or three introductions outside your
+                      immediate team. Find out when each person likes to be
+                      looped in.
+                    </li>
+                    <li>
+                      <strong>
+                        Review your first month with your manager.
+                      </strong>{" "}
+                      Bring one thing that went well, one open question, and an
+                      idea for what you’d like to take on next.
+                    </li>
+                  </ul>
+                  <h2>Where to get help</h2>
+                  <p>
+                    Start with your onboarding buddy when you’re unsure who owns
+                    a question. These teams can help with common requests.
+                  </p>
+                  <ul>
+                    <li>
+                      <strong>People Operations.</strong> Payroll, time off,
+                      benefits, and updates to your employee details.
+                    </li>
+                    <li>
+                      <strong>IT support.</strong> Device setup, account access,
+                      and software requests. Include the tool name and the error
+                      message if you have one.
+                    </li>
+                    <li>
+                      <strong>Your manager.</strong> Priorities, feedback, and
+                      any deadlines that need to move while you’re getting
+                      settled.
+                    </li>
+                  </ul>
+                  <h2>Before you wrap up onboarding</h2>
+                  <p>
+                    Check in with your buddy about anything you still need to
+                    get started. If a step in this guide was confusing or out of
+                    date, send People Operations the heading and a short note
+                    about what would have helped. They review feedback before
+                    the next group starts.
+                  </p>
+                </Content>
               </View>
-              <p>
-                Welcome to Aster! Use this guide to get set up, meet your team,
-                and find the people who can help during your first week.
-              </p>
-              <h2>Your first day</h2>
-              <ol>
-                <li>
-                  <strong>Set up your account.</strong> Sign in to your work
-                  email and turn on two-factor authentication.
-                </li>
-                <li>
-                  <strong>Meet your onboarding buddy.</strong> Bring any
-                  questions about tools, team routines, or who to ask for help.
-                </li>
-                <li>
-                  <strong>Check your calendar.</strong> Confirm your welcome
-                  session and first meeting with your manager.
-                </li>
-              </ol>
-              <h2>Your first week</h2>
-              <p>
-                Review your team’s working agreements and agree on a small first
-                project with your manager. At the end of the week, set aside
-                time with your buddy to talk through anything that still feels
-                unclear.
-              </p>
-              <h2>Your first month</h2>
-              <p>
-                By the end of your first month, aim to finish a small piece of
-                work and share what you learned with your team. Your manager can
-                help you choose a project with a clear finish line and people
-                you can ask for feedback along the way.
-              </p>
-              <ul>
-                <li>
-                  <strong>Follow a project from start to finish.</strong> Ask a
-                  teammate to walk you through a recent decision, the work it
-                  led to, and how the team checked the result.
-                </li>
-                <li>
-                  <strong>Meet the people you’ll work with.</strong> Ask your
-                  manager for two or three introductions outside your immediate
-                  team. Find out when each person likes to be looped in.
-                </li>
-                <li>
-                  <strong>Review your first month with your manager.</strong>{" "}
-                  Bring one thing that went well, one open question, and an idea
-                  for what you’d like to take on next.
-                </li>
-              </ul>
-              <h2>Where to get help</h2>
-              <p>
-                Start with your onboarding buddy when you’re unsure who owns a
-                question. These teams can help with common requests.
-              </p>
-              <ul>
-                <li>
-                  <strong>People Operations.</strong> Payroll, time off,
-                  benefits, and updates to your employee details.
-                </li>
-                <li>
-                  <strong>IT support.</strong> Device setup, account access, and
-                  software requests. Include the tool name and the error message
-                  if you have one.
-                </li>
-                <li>
-                  <strong>Your manager.</strong> Priorities, feedback, and any
-                  deadlines that need to move while you’re getting settled.
-                </li>
-              </ul>
-              <h2>Before you wrap up onboarding</h2>
-              <p>
-                Check in with your buddy about anything you still need to get
-                started. If a step in this guide was confusing or out of date,
-                send People Operations the heading and a short note about what
-                would have helped. They review feedback before the next group
-                starts.
-              </p>
-            </Content>
+            </View>
           </View>
         </View>
       </View>

@@ -22,6 +22,7 @@ import { ErrorState } from "../ErrorState/ErrorState";
 import type { ErrorStateProps } from "../ErrorState/ErrorState";
 import {
   ScrollArea,
+  type ScrollAreaOrientation,
   type ScrollAreaScrollAnchor,
   type ScrollAreaScrollbarVisibility,
 } from "../ScrollArea/ScrollArea";
@@ -29,6 +30,9 @@ import { Spinner } from "../Spinner/Spinner";
 import "./View.css";
 
 export type ViewAlign = DensityAlignment;
+export type ViewAlignContent = DensityJustification | "stretch";
+export type ViewJustifyItems = DensityAlignment;
+export type ViewScroll = boolean | ScrollAreaOrientation;
 export type ViewBorder =
   DensityBorder | boolean | DensityBorderEdge | readonly DensityBorderEdge[];
 export type ViewDepth = DensityDepth;
@@ -52,6 +56,7 @@ export type ViewProps = React.HTMLAttributes<HTMLDivElement> & {
   emptyState?: EmptyStateProps;
   error?: ErrorStateProps;
   align?: ViewAlign;
+  alignContent?: ViewAlignContent;
   border?: ViewBorder;
   columns?: number | readonly ViewGridTrack[];
   depth?: ViewDepth;
@@ -60,6 +65,7 @@ export type ViewProps = React.HTMLAttributes<HTMLDivElement> & {
   gap?: ViewGap;
   height?: "full";
   justify?: ViewJustify;
+  justifyItems?: ViewJustifyItems;
   layout?: ViewLayout;
   orientation?: ViewOrientation;
   overflow?: ViewOverflow;
@@ -68,7 +74,7 @@ export type ViewProps = React.HTMLAttributes<HTMLDivElement> & {
   padding?: ViewPadding;
   radius?: ViewRadius;
   rows?: readonly ViewGridTrack[];
-  scroll?: boolean;
+  scroll?: ViewScroll;
   scrollAnchor?: ScrollAreaScrollAnchor;
   scrollbarVisibility?: ScrollAreaScrollbarVisibility;
   showReturnToBottom?: boolean;
@@ -107,6 +113,7 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
     children,
     "aria-busy": ariaBusy,
     align,
+    alignContent,
     border,
     columns,
     depth,
@@ -115,6 +122,7 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
     gap,
     height,
     justify,
+    justifyItems,
     layout = "flex",
     orientation = "vertical",
     overflow,
@@ -174,12 +182,14 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
     <div
       ref={ref}
       data-dn-align={align}
+      data-dn-view-align-content={alignContent}
       data-dn-border={borderAttribute}
       data-dn-depth={depth}
       data-dn-emphasis={emphasis}
       data-dn-flex={flex}
       data-dn-gap={gap}
       data-dn-justify={justify}
+      data-dn-view-justify-items={justifyItems}
       data-dn-layout={layout}
       data-dn-orientation={orientation}
       data-dn-padding={padding}
@@ -212,7 +222,7 @@ export const View = React.forwardRef<HTMLDivElement, ViewProps>(function View(
       ) : scroll ? (
         <ScrollArea
           className="dn-base-ui-view-scroll-area"
-          orientation={orientation}
+          orientation={typeof scroll === "string" ? scroll : orientation}
           scrollAnchor={scrollAnchor}
           scrollbarVisibility={scrollbarVisibility}
           showReturnToBottom={showReturnToBottom}

@@ -357,6 +357,56 @@ describe("View", () => {
     expect(container.firstElementChild?.getAttribute("data-dn-gap")).toBe(gap);
   });
 
+  it.each([
+    ["start", "start"],
+    ["center", "center"],
+    ["end", "end"],
+    ["stretch", "stretch"],
+    ["between", "space-between"],
+    ["around", "space-around"],
+    ["evenly", "space-evenly"],
+  ] as const)("aligns content with %s", (alignContent, expected) => {
+    const sheet = attachViewStyles();
+    try {
+      const { getByTestId } = render(
+        <View data-testid="view" layout="grid" alignContent={alignContent} />,
+      );
+      const view = getByTestId("view");
+      expect(getComputedStyle(view).alignContent).toBe(expected);
+      expect(view.hasAttribute("alignContent")).toBe(false);
+    } finally {
+      sheet.remove();
+    }
+  });
+
+  it.each(["start", "center", "end", "stretch", "baseline"] as const)(
+    "justifies grid items with %s and permits caller overrides",
+    (justifyItems) => {
+      const sheet = attachViewStyles();
+      try {
+        const { getByTestId, rerender } = render(
+          <View data-testid="view" layout="grid" justifyItems={justifyItems} />,
+        );
+        const view = getByTestId("view");
+        expect(getComputedStyle(view).justifyItems).toBe(justifyItems);
+        expect(view.hasAttribute("justifyItems")).toBe(false);
+        rerender(
+          <View
+            data-testid="view"
+            layout="grid"
+            justifyItems={justifyItems}
+            style={{ justifyItems: "end", alignContent: "end" }}
+            alignContent="start"
+          />,
+        );
+        expect(getComputedStyle(view).justifyItems).toBe("end");
+        expect(getComputedStyle(view).alignContent).toBe("end");
+      } finally {
+        sheet.remove();
+      }
+    },
+  );
+
   it("renders flex layout attributes", () => {
     const { container } = render(
       <View
@@ -515,6 +565,29 @@ describe("View scrolling", () => {
       expect(view.getAttribute("data-dn-view-overflow")).toBe("hidden");
       expect(view.hasAttribute("scroll")).toBe(false);
       expect(view.hasAttribute("scrollbarVisibility")).toBe(false);
+    },
+  );
+
+  it.each(["vertical", "horizontal", "both"] as const)(
+    "scrolls %s independently of horizontal layout orientation",
+    (scroll) => {
+      const { getByTestId, getByText, rerender } = render(
+        <View data-testid="view" orientation="horizontal" scroll={scroll}>
+          <span>Content</span>
+        </View>,
+      );
+      const view = getByTestId("view");
+      expect(view.getAttribute("data-dn-orientation")).toBe("horizontal");
+      expect(
+        getByText("Content").closest(`.dn-base-ui-scroll-area-${scroll}`)
+          ?.parentElement,
+      ).toBe(view);
+      rerender(
+        <View data-testid="view" scroll={false}>
+          <span>Content</span>
+        </View>,
+      );
+      expect(getByText("Content").parentElement).toBe(view);
     },
   );
 

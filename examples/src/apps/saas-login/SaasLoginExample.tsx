@@ -129,6 +129,7 @@ export default function SaasLoginExample() {
             role="form"
             aria-labelledby={loginHeadingId}
             className="saas-login-form"
+            gap="3xl"
             padding="none"
           >
             <Heading
@@ -141,7 +142,7 @@ export default function SaasLoginExample() {
               padding="none"
             />
 
-            <View className="saas-login-credentials" gap="md" padding="none">
+            <View gap="3xl" padding="none">
               <View gap="xl" padding="none">
                 <Input
                   label="Email"
@@ -162,18 +163,12 @@ export default function SaasLoginExample() {
                   readOnly
                 />
               </View>
-              <Button
-                className="saas-login-submit"
-                type="button"
-                size="xl"
-                emphasis="primary"
-              >
+              <Button type="button" size="xl" emphasis="primary">
                 Log in
               </Button>
             </View>
 
             <View
-              className="saas-login-divider"
               orientation="horizontal"
               align="center"
               gap="sm"
@@ -267,7 +262,7 @@ export default function SaasLoginExample() {
           justify="center"
           padding="none"
         >
-          <View className="saas-login-overview" padding="none">
+          <View className="saas-login-overview" gap="3xl" padding="none">
             <Heading
               title={
                 <Text as="h2" id={overviewHeadingId} title>

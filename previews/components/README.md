@@ -23,6 +23,7 @@
 - Separator gallery examples place each divider between two loading placeholders, arranged along the axis the divider separates.
 - ScrollArea gallery examples have a bounded viewport and content that overflows along the demonstrated axes, including horizontal and both-axis scrolling.
 - The View gallery uses visible container boundaries and multiple children to show layout differences.
+- Grid alignment examples show track distribution and item positioning separately; custom scrolling compares orientation-based scrolling with explicit vertical, horizontal, and both-axis choices.
 - Overflow examples extend past the boundary on the demonstrated axes, and sizing comparisons use matching parent dimensions.
 - CheckboxCards and RadioCards provide separate selectable-card collections with built-in titles and subtitles or custom content, optional indicators, shared size and depth, and a row count.
 - Cards fill across before continuing down.

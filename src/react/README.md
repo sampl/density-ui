@@ -64,6 +64,8 @@
 - View fills the available width by default and can opt into automatic width or full height.
 - Child Views can fill available flex space, grow from their content size, or keep their size.
 - Grids support equal-width columns and mixed rows or columns that size to content or fill available space.
+- View can distribute grid tracks or wrapped flex lines and align grid items within their tracks.
+- Custom scrolling can follow layout orientation or select vertical, horizontal, or both axes independently.
 - View accepts a border prop for a full outline or one or more logical edges.
 - See [View](../../src/react/components/View/README.md).
 - View can clip its layout box or use native scrolling on either axis.

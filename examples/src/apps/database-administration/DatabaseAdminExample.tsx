@@ -618,126 +618,128 @@ export default function DatabaseAdminExample() {
                               size="sm"
                             />
                           </QueryRow>
-                          <QueryRow label="WHERE">
-                            <View
-                              align="center"
-                              gap="xs"
-                              orientation="horizontal"
-                              padding="none"
-                            >
-                              <Select
-                                aria-label="Filter column"
-                                value={filterColumn}
-                                onValueChange={(value) => {
-                                  if (typeof value === "string")
-                                    setFilterColumn(value);
-                                }}
-                                appearance="filled"
-                                emphasis="secondary"
-                                items={[
-                                  { value: "status", title: "status" },
-                                  { value: "plan", title: "plan" },
-                                  { value: "created", title: "created" },
-                                ]}
-                                size="sm"
-                              />
-                              <Button
-                                appearance="ghost"
-                                emphasis="primary"
-                                size="sm"
-                                type="button"
-                              >
-                                is
-                              </Button>
-                              <Select
-                                aria-label="Filter value"
-                                value={filterValue}
-                                onValueChange={(value) => {
-                                  if (typeof value === "string")
-                                    setFilterValue(value);
-                                }}
-                                appearance="filled"
-                                emphasis="secondary"
-                                items={[
-                                  { value: "active", title: "active" },
-                                  { value: "paused", title: "paused" },
-                                  { value: "trial", title: "trial" },
-                                ]}
-                                size="sm"
-                              />
-                            </View>
-                          </QueryRow>
-                          <View
-                            aria-label="AND conditions"
-                            gap="none"
-                            padding="none"
-                            role="group"
-                            className="database-admin-condition-group"
-                          >
-                            {[
-                              {
-                                field: "plan",
-                                operator: "is",
-                                value: "Enterprise",
-                              },
-                              { field: "email", operator: "is set" },
-                            ].map(({ field, operator, value }) => (
+                          <View gap="none">
+                            <QueryRow label="WHERE">
                               <View
-                                key={field}
+                                align="center"
+                                gap="xs"
+                                orientation="horizontal"
                                 padding="none"
-                                className="database-admin-condition-item"
                               >
-                                <span
-                                  aria-hidden="true"
-                                  className="database-admin-condition-guide"
+                                <Select
+                                  aria-label="Filter column"
+                                  value={filterColumn}
+                                  onValueChange={(value) => {
+                                    if (typeof value === "string")
+                                      setFilterColumn(value);
+                                  }}
+                                  appearance="filled"
+                                  emphasis="secondary"
+                                  items={[
+                                    { value: "status", title: "status" },
+                                    { value: "plan", title: "plan" },
+                                    { value: "created", title: "created" },
+                                  ]}
+                                  size="sm"
                                 />
-                                <span
-                                  aria-hidden="true"
-                                  className="database-admin-condition-branch"
+                                <Button
+                                  appearance="ghost"
+                                  emphasis="primary"
+                                  size="sm"
+                                  type="button"
+                                >
+                                  is
+                                </Button>
+                                <Select
+                                  aria-label="Filter value"
+                                  value={filterValue}
+                                  onValueChange={(value) => {
+                                    if (typeof value === "string")
+                                      setFilterValue(value);
+                                  }}
+                                  appearance="filled"
+                                  emphasis="secondary"
+                                  items={[
+                                    { value: "active", title: "active" },
+                                    { value: "paused", title: "paused" },
+                                    { value: "trial", title: "trial" },
+                                  ]}
+                                  size="sm"
                                 />
-                                <QueryRow label="AND">
-                                  <View
-                                    align="center"
-                                    gap="xs"
-                                    orientation="horizontal"
-                                    padding="none"
-                                  >
-                                    <Button
-                                      emphasis="secondary"
-                                      size="sm"
-                                      type="button"
+                              </View>
+                            </QueryRow>
+                            <View
+                              aria-label="AND conditions"
+                              gap="none"
+                              padding="none"
+                              role="group"
+                              className="database-admin-condition-group"
+                            >
+                              {[
+                                {
+                                  field: "plan",
+                                  operator: "is",
+                                  value: "Enterprise",
+                                },
+                                { field: "email", operator: "is set" },
+                              ].map(({ field, operator, value }) => (
+                                <View
+                                  key={field}
+                                  padding="none"
+                                  className="database-admin-condition-item"
+                                >
+                                  <span
+                                    aria-hidden="true"
+                                    className="database-admin-condition-guide"
+                                  />
+                                  <span
+                                    aria-hidden="true"
+                                    className="database-admin-condition-branch"
+                                  />
+                                  <QueryRow label="AND">
+                                    <View
+                                      align="center"
+                                      gap="xs"
+                                      orientation="horizontal"
+                                      padding="none"
                                     >
-                                      {field}
-                                    </Button>
-                                    <Button
-                                      appearance={
-                                        operator === "is set"
-                                          ? "filled"
-                                          : "ghost"
-                                      }
-                                      emphasis={
-                                        operator === "is set"
-                                          ? "secondary"
-                                          : "primary"
-                                      }
-                                      size="sm"
-                                      type="button"
-                                    >
-                                      {operator}
-                                    </Button>
-                                    {value && (
                                       <Button
                                         emphasis="secondary"
                                         size="sm"
                                         type="button"
                                       >
-                                        {value}
+                                        {field}
                                       </Button>
-                                    )}
-                                  </View>
-                                </QueryRow>
-                              </View>
-                            ))}
+                                      <Button
+                                        appearance={
+                                          operator === "is set"
+                                            ? "filled"
+                                            : "ghost"
+                                        }
+                                        emphasis={
+                                          operator === "is set"
+                                            ? "secondary"
+                                            : "primary"
+                                        }
+                                        size="sm"
+                                        type="button"
+                                      >
+                                        {operator}
+                                      </Button>
+                                      {value && (
+                                        <Button
+                                          emphasis="secondary"
+                                          size="sm"
+                                          type="button"
+                                        >
+                                          {value}
+                                        </Button>
+                                      )}
+                                    </View>
+                                  </QueryRow>
+                                </View>
+                              ))}
+                            </View>
                           </View>
                         </View>
                       ),

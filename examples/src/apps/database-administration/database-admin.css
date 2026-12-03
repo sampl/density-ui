@@ -73,10 +73,9 @@
   padding: 0.125rem 0.5rem;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- Nested AND conditions overlap the parent row spacing and reserve a one-rem connector gutter. */
+/* stylelint-disable-next-line examples/no-custom-styles -- Nested AND conditions reserve a one-rem connector gutter. */
 .database-admin-condition-group {
   padding-inline-start: 1rem;
-  margin-block-start: -0.25rem;
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- Each nested condition anchors its connector geometry and reserves space above and beside the row. */

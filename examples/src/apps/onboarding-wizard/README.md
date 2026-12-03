@@ -8,7 +8,7 @@
 - Seven medium CheckboxCards options use custom content with large icons above explicitly styled workspace goals and hidden indicators.
 - Goals toggle independently using local preview state, starting with Manage projects and Share knowledge selected.
 - Previous and Next remain illustrative.
-- Choices fill two columns.
+- Choices fill two columns and follow the introduction with a standard layout gap.
 - Goal icons use a Density emphasis scope, and descriptions use block Text content.
 - The brand group uses Density fixed flex sizing. Scoped custom-style exceptions retain fluid form insets, static step rings, and the authored progress-row dimensions.
 - On narrow previews, the steps stack above the form and the choices switch to one column.

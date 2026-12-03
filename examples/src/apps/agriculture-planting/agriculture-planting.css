@@ -25,10 +25,6 @@
 .planting-field-progress .dn-base-ui-progress-indicator {
   background: var(--dn-color-green);
 }
-/* stylelint-disable-next-line examples/no-custom-styles -- The cab readout explicitly permits charts to shrink below their intrinsic width; View has no standalone minimum-width prop. */
-.planting-readings {
-  min-width: 0;
-}
 /* stylelint-disable-next-line examples/no-custom-styles -- The sidebar Tabs must fill the bounded column with a fixed tab row above a shrinking readout panel; Tabs has no flex or panel-track props. */
 .planting-readings-tabs {
   flex: 1;
@@ -120,10 +116,9 @@
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
 }
-/* stylelint-disable-next-line examples/no-custom-styles -- The planter strip must match the wide cab minimum and leave a one-pixel seam. */
+/* stylelint-disable-next-line examples/no-custom-styles -- The planter strip must match the wide cab minimum. */
 .planting-row-strip {
   min-width: 68rem;
-  margin-block-start: 1px;
 }
 /* stylelint-disable-next-line examples/no-custom-styles -- Planter row cells use explicit success foregrounds, fills, outlines, and vertical-only insets; View has no semantic surface recipe prop. */
 .planting-row {

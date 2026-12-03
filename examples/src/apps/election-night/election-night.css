@@ -14,7 +14,6 @@
 /* stylelint-disable-next-line examples/no-custom-styles -- The newspaper page retains its centered 1360px editorial measure and fixed gutters. */
 .election-layout {
   max-inline-size: 1360px;
-  margin-inline: auto;
   padding-inline: 20px;
 }
 
@@ -45,11 +44,6 @@
 /* stylelint-disable-next-line examples/no-custom-styles -- The responsive masthead must keep its wordmark and utility actions on one line. */
 .election-masthead :is(.election-wordmark, .election-kicker, button) {
   white-space: nowrap;
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The newspaper masthead needs a one-rem top margin independent of its inner toolbar padding. */
-.election-news-toolbar {
-  margin-block-start: 1rem;
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- The newspaper wordmark requires its licensed face and oversized display typography. */
@@ -86,21 +80,10 @@
   justify-self: stretch;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The editorial title has unequal outer margins and a sixteen-pixel column gap beyond the named View gaps. */
-.election-title-row {
-  margin-block: 24px 14px;
-  column-gap: 16px;
-}
-
 /* stylelint-disable-next-line examples/no-custom-styles -- The editorial result headline exceeds the standard text scale and adapts at the narrow breakpoint. */
 .election-app .election-title {
   font-size: calc(var(--dn-size-3xl-font) * 1.8);
   line-height: calc(var(--dn-size-3xl-line) * 1.45);
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The snapshot time keeps a flex auto margin so it reaches the trailing edge after the wrapping title and badge. */
-.election-clock {
-  margin-inline-start: auto;
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- The editorial vote meter needs asymmetric block insets tied to its inherited Density gap. */
@@ -134,7 +117,6 @@
   --dn-size-current-line: calc(var(--dn-size-3xl-line) * 1.45);
 
   font-weight: 700;
-  margin-block-start: 8px;
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- The uncalled total occupies the center track between both candidates. */
@@ -371,11 +353,6 @@
   inline-size: clamp(2.5rem, 5.5cqi, 4rem);
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The forecast meter keeps a two-pixel block margin independent of its thickness and surrounding panel spacing. */
-.election-odds {
-  margin-block: 2px;
-}
-
 /* stylelint-disable-next-line examples/no-custom-styles -- The newspaper returns table uses tighter editorial cell padding than the component scale. */
 .election-all-states-table :is(th, td) {
   padding: 3px 6px;
@@ -414,11 +391,6 @@
   font-weight: bold;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- Electoral totals keep a five-pixel inline offset after the state button; Text has no margin prop. */
-.election-elector-label {
-  margin-inline-start: 5px;
-}
-
 /* stylelint-disable-next-line examples/no-custom-styles -- The compact newspaper footnote aligns with the same six-by-ten-pixel panel insets. */
 .election-panel-foot {
   padding: 6px 10px;
@@ -427,11 +399,6 @@
 /* stylelint-disable-next-line examples/no-custom-styles -- Static news category navigation reveals only the fragment-targeted preview. */
 .election-section-preview:not(:target) {
   display: none;
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- Fragment-targeted news previews retain one-rem outer block margins without changing their internal insets. */
-.election-section-preview {
-  margin-block: 16px;
 }
 
 @container (max-width: 610px) {

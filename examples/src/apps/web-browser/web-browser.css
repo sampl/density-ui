@@ -18,11 +18,6 @@
   flex: 0 1 33rem;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The profile stays at the far edge of the tab strip using a flex auto margin. */
-.web-browser .web-browser-profile {
-  margin-inline-start: auto;
-}
-
 /* stylelint-disable-next-line examples/no-custom-styles -- The centered address track has a maximum width and matching minimum side tracks with asymmetric chrome insets. */
 .web-browser .web-browser-navigation {
   grid-template-columns: minmax(8rem, 1fr) minmax(0, 44rem) minmax(8rem, 1fr);

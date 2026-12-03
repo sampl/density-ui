@@ -42,15 +42,9 @@
   text-transform: uppercase;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- Sidebar and practice actions align their content to the start; Button has no content-justification prop. */
-.protolang .protolang-nav-button,
+/* stylelint-disable-next-line examples/no-custom-styles -- Practice actions align their content to the start; Button has no content-justification prop. */
 .protolang .protolang-practice-button {
   justify-content: flex-start;
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- Sidebar icons must not shrink when their labels are clipped in narrow previews; Lucide has no flex sizing prop. */
-.protolang-nav-button > svg:first-child {
-  flex: none;
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- Improvement annotations match the skill chart category rather than neutral Text emphasis; Text has no chart-color prop. */
@@ -58,25 +52,9 @@
   color: var(--dn-color-chart-series-3);
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The sidebar count occupies the trailing edge using an automatic flex margin; Text has no margin prop. */
-.protolang-nav-meta {
-  margin-inline-start: auto;
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The weekly-goal footer stays at the sidebar bottom with a separate top-only inset; View has no auto-margin or directional padding props. */
-.protolang-sidebar-footer {
-  margin-block-start: auto;
-  padding-block-start: 0.75rem;
-}
-
 /* stylelint-disable-next-line examples/no-custom-styles -- The study pane contains overscroll so reaching its edge does not scroll the hosting page; ScrollArea has no overscroll prop. */
 .protolang-main .dn-base-ui-scroll-area-viewport {
   overscroll-behavior-y: contain;
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The greeting leaves a small outer inset independent of its internal View gap; View has no block-margin prop. */
-.protolang-intro {
-  margin-block-end: 0.15rem;
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- The resume action aligns itself to the end of its grid track; Button has no grid self-alignment prop. */
@@ -99,7 +77,6 @@
 .protolang-study-months {
   /* Align with the small, 120px-tall study heatmap's thirteen columns. */
   inline-size: min(73.1%, 163px);
-  margin-inline: auto;
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- The streak glyph keeps its own chart-category stroke and fixed flex size; Lucide has no flex sizing prop. */
@@ -111,23 +88,11 @@
 /* stylelint-disable-next-line examples/no-custom-styles -- The rating sparkline needs a fixed-height slot anchored at the bottom of its panel. */
 .protolang-rating-trend {
   block-size: 1.5rem;
-  margin-block-start: auto;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The vocabulary table uses asymmetric compact cell insets between Density padding steps. */
+/* stylelint-disable-next-line examples/no-custom-styles -- Vocabulary text follows the inline start edge in either writing direction. */
 .protolang-vocab-table :is(th, td) {
-  padding: 0.28rem 0.35rem;
   text-align: start;
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The first vocabulary cell must align flush with the panel title while interior cells retain their insets. */
-.protolang-vocab-table :is(th, td):first-child {
-  padding-inline-start: 0;
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The final practice-action cell must align flush with the panel edge while interior cells retain their insets. */
-.protolang-vocab-table :is(th, td):last-child {
-  padding-inline-end: 0;
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- Vocabulary trend charts need bounded widths and a shorter height than standard chart presets. */
@@ -152,15 +117,9 @@
   );
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The external-link glyph stays at the trailing edge using an automatic flex margin; Lucide has no margin prop. */
-.protolang-link-external {
-  margin-inline-start: auto;
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- Native external links retain their full-row target, compact asymmetric insets, and inherited foreground; View cannot render an anchor. */
+/* stylelint-disable-next-line examples/no-custom-styles -- Native external links retain their full-row target and inherited foreground; View cannot render an anchor. */
 .protolang-link {
   display: block;
-  padding: 0.25rem 0.1rem;
   color: inherit;
   text-decoration: none;
 }
@@ -178,18 +137,6 @@
 .protolang-link:hover,
 .protolang-link:focus-visible {
   color: var(--dn-color-chart-series-3);
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The specimen footer uses thin vertical insets independent of the inherited control size. */
-.protolang-status {
-  padding: 0.2rem var(--dn-size-current-gap);
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The native inline status label aligns its glyph and text with inherited spacing; Text has no inline-flex layout props. */
-.protolang-status > span:first-child {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--dn-size-current-gap);
 }
 
 @container protolang (width < 54rem) {
@@ -261,25 +208,21 @@
   }
 
   /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
-  .protolang .protolang-nav-button {
+  .protolang-tools-navigation .dn-base-ui-navigation-control {
+    grid-template-columns: 1fr;
     justify-content: center;
     padding-inline: 0;
   }
 
   /* stylelint-disable-next-line examples/no-custom-styles -- This preview-width breakpoint changes app-specific tracks or control placement; Density presentation props have no responsive variants. */
-  .protolang-nav-button > span {
+  .protolang-tools-navigation .dn-base-ui-navigation-label,
+  .protolang-tools-navigation .dn-base-ui-navigation-end {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
     overflow: hidden;
     clip-path: inset(50%);
   }
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The native submit form needs grid spacing between feedback and composer controls; View cannot render a form. */
-.protolang-chat-form {
-  display: grid;
-  gap: var(--dn-size-current-gap);
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- The native text field must fill the reply row and shrink beside Send; Input has no independent flex sizing prop. */

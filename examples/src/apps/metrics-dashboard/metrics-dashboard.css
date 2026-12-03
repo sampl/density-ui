@@ -7,7 +7,6 @@
 /* stylelint-disable-next-line examples/no-custom-styles -- The scrolled dashboard keeps a forty-eight-rem minimum for its dense chart and metric layout. */
 .metrics-dashboard-main {
   min-width: 48rem;
-  min-height: 0;
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- Six summary metrics keep eight-rem minimum tracks before the dashboard scrolls sideways. */

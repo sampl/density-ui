@@ -897,7 +897,8 @@ function BoardFilters() {
         ))}
       </View>
       <View
-        className="kanban-board-summary"
+        flex="grow"
+        width="auto"
         role="group"
         aria-label="Board summary"
         orientation="horizontal"
@@ -1195,7 +1196,9 @@ export default function KanbanBoardExample() {
           <View
             role="group"
             aria-label="Board actions"
-            className="kanban-board-actions"
+            flex="grow"
+            width="auto"
+            justify="end"
             orientation="horizontal"
             align="center"
             gap="xs"

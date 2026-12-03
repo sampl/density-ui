@@ -406,6 +406,7 @@ function Weather() {
         radius="xl"
         role="group"
         aria-label="Today’s weather"
+        justify="between"
         border="border"
         padding="lg"
         gap="md"
@@ -421,12 +422,7 @@ function Weather() {
             Partly cloudy
           </Text>
         </View>
-        <View
-          className="home-automation-forecasts"
-          orientation="vertical"
-          gap="lg"
-          padding="none"
-        >
+        <View orientation="vertical" gap="lg" padding="none">
           {weatherForecast.map(
             ({ chart, label, chartLabel, unit, color, samples }) => (
               <View key={label} orientation="vertical" gap="xs" padding="none">

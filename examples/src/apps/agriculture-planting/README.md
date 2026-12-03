@@ -39,6 +39,7 @@
 - The chart uses per-sample success, warning, and destructive colors for authored categories.
 - These authored sample readings are illustrative and prescribe no machine behavior or real product recommendation.
 - The SVG planter has 16 bright success/destructive row indicators, including blocked row 7.
+- A one-pixel gap separates the workspace from the row health strip.
 - The compact row health strip omits a visible heading and summary while retaining accessible labels.
 - It uses success surfaces for healthy rows and a destructive surface with a warning triangle for blocked row 7.
 - Equipment readings use a fixed sample without live data, simulation, or a machine connection.

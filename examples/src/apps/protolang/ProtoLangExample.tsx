@@ -9,6 +9,7 @@ import {
   Legend,
   LineChart,
   MeterLinear,
+  Navigation,
   Pagination,
   Select,
   type MeterItem,
@@ -303,6 +304,7 @@ function StudyHistory() {
       padding="md"
       role="region"
       aria-label="Study history"
+      align="center"
       radius="sm"
       border={["block-start", "block-end", "inline-start", "inline-end"]}
       depth={0}
@@ -374,6 +376,7 @@ function VocabularyPanel({
         className="protolang-vocab-table"
         columns={vocabularyColumns}
         dividers
+        padding="sm"
         size="xs"
         rows={visibleEntries.map((entry) => {
           const { word, meaning, type, score, trend } = entry;
@@ -653,7 +656,6 @@ function QuickChat() {
     >
       <PanelTitle title="Practice chat" />
       <form
-        className="protolang-chat-form"
         onSubmit={(event) => {
           event.preventDefault();
           const submitted = message.trim();
@@ -670,98 +672,100 @@ function QuickChat() {
           setMessage("");
         }}
       >
-        {turn && (
-          <View
-            padding="md"
-            depth={-1}
-            gap="xs"
-            aria-live="polite"
-            className="protolang-chat-exchange"
-          >
-            <Text lang={turn.language} size="xs" emphasis="secondary">
-              {turn.message}
-            </Text>
-            <Text lang={turn.language} size="sm" title>
-              {practiceLanguages[turn.language].replies[turn.replyIndex]}
-            </Text>
-          </View>
-        )}
-        {voicePreview && (
-          <View padding="md" role="status" depth={-1} gap="xs">
-            <Text size="xs" emphasis="secondary">
-              Voice chat preview
-            </Text>
-            <Text lang={language} size="sm" title>
-              {practice.replies[0]}
-            </Text>
-          </View>
-        )}
-        <ChatInput
-          ref={composer}
-          aria-label={practice.messageLabel}
-          lang={language}
-          size="sm"
-          emphasis="secondary"
-          submitEmphasis="primary"
-          placeholder={practice.greeting}
-          value={message}
-          maxLength={240}
-          onChange={(event) => setMessage(event.target.value)}
-          childrenStart={
-            <>
-              <Text id={languageLabelId} hidden>
-                Practice language
+        <View layout="grid">
+          {turn && (
+            <View
+              padding="md"
+              depth={-1}
+              gap="xs"
+              aria-live="polite"
+              className="protolang-chat-exchange"
+            >
+              <Text lang={turn.language} size="xs" emphasis="secondary">
+                {turn.message}
               </Text>
-              <Select
-                aria-labelledby={languageLabelId}
-                appearance="ghost"
-                emphasis="tertiary"
-                size="sm"
-                value={language}
-                items={[
-                  { value: "it", title: <Text lang="it">Italiano</Text> },
-                  { value: "en", title: "English" },
-                ]}
-                onValueChange={(value) => {
-                  if (value === "it" || value === "en") setLanguage(value);
-                }}
-              />
-            </>
-          }
-          childrenEnd={
-            <View orientation="horizontal" gap="xs" padding="none">
-              <Button
-                type="button"
-                aria-label="Preview voice chat"
-                aria-pressed={voicePreview}
-                selected={voicePreview}
-                appearance="ghost"
-                emphasis="primary"
-                radius="full"
-                size="sm"
-                square
-                onClick={() => setVoicePreview((visible) => !visible)}
-              >
-                <AudioLines aria-hidden="true" size={16} strokeWidth={1.75} />
-              </Button>
-              <Button
-                type="button"
-                aria-label="Try voice input"
-                appearance="ghost"
-                emphasis="primary"
-                radius="full"
-                size="sm"
-                square
-                onClick={() => {
-                  setMessage((draft) => draft || practice.greeting);
-                  composer.current?.focus();
-                }}
-              >
-                <Mic aria-hidden="true" size={16} strokeWidth={1.75} />
-              </Button>
+              <Text lang={turn.language} size="sm" title>
+                {practiceLanguages[turn.language].replies[turn.replyIndex]}
+              </Text>
             </View>
-          }
-        />
+          )}
+          {voicePreview && (
+            <View padding="md" role="status" depth={-1} gap="xs">
+              <Text size="xs" emphasis="secondary">
+                Voice chat preview
+              </Text>
+              <Text lang={language} size="sm" title>
+                {practice.replies[0]}
+              </Text>
+            </View>
+          )}
+          <ChatInput
+            ref={composer}
+            aria-label={practice.messageLabel}
+            lang={language}
+            size="sm"
+            emphasis="secondary"
+            submitEmphasis="primary"
+            placeholder={practice.greeting}
+            value={message}
+            maxLength={240}
+            onChange={(event) => setMessage(event.target.value)}
+            childrenStart={
+              <>
+                <Text id={languageLabelId} hidden>
+                  Practice language
+                </Text>
+                <Select
+                  aria-labelledby={languageLabelId}
+                  appearance="ghost"
+                  emphasis="tertiary"
+                  size="sm"
+                  value={language}
+                  items={[
+                    { value: "it", title: <Text lang="it">Italiano</Text> },
+                    { value: "en", title: "English" },
+                  ]}
+                  onValueChange={(value) => {
+                    if (value === "it" || value === "en") setLanguage(value);
+                  }}
+                />
+              </>
+            }
+            childrenEnd={
+              <View orientation="horizontal" gap="xs" padding="none">
+                <Button
+                  type="button"
+                  aria-label="Preview voice chat"
+                  aria-pressed={voicePreview}
+                  selected={voicePreview}
+                  appearance="ghost"
+                  emphasis="primary"
+                  radius="full"
+                  size="sm"
+                  square
+                  onClick={() => setVoicePreview((visible) => !visible)}
+                >
+                  <AudioLines aria-hidden="true" size={16} strokeWidth={1.75} />
+                </Button>
+                <Button
+                  type="button"
+                  aria-label="Try voice input"
+                  appearance="ghost"
+                  emphasis="primary"
+                  radius="full"
+                  size="sm"
+                  square
+                  onClick={() => {
+                    setMessage((draft) => draft || practice.greeting);
+                    composer.current?.focus();
+                  }}
+                >
+                  <Mic aria-hidden="true" size={16} strokeWidth={1.75} />
+                </Button>
+              </View>
+            }
+          />
+        </View>
       </form>
     </View>
   );
@@ -779,11 +783,11 @@ function ResourceLink({
       rel="noreferrer"
       className="protolang-link"
     >
-      <View orientation="horizontal" gap="sm" align="center" padding="none">
+      <View orientation="horizontal" gap="sm" align="center" padding="sm">
         {"logo" in resource && (
           <img className="protolang-resource-logo" src={resource.logo} alt="" />
         )}
-        <View gap="none" padding="none">
+        <View gap="none" padding="none" flex="grow" width="auto">
           <Text size="xs" title>
             {resource.label}
           </Text>
@@ -791,7 +795,7 @@ function ResourceLink({
             {resource.detail}
           </Text>
         </View>
-        <ArrowUpRight className="protolang-link-external" aria-hidden="true" />
+        <ArrowUpRight aria-hidden="true" />
       </View>
     </a>
   );
@@ -803,7 +807,6 @@ function TextChatPractice() {
 
   return (
     <form
-      className="protolang-chat-form"
       onSubmit={(event) => {
         event.preventDefault();
         const submitted = message.trim();
@@ -812,42 +815,44 @@ function TextChatPractice() {
         setMessage("");
       }}
     >
-      {reply && (
-        <View padding="md" depth={-1} gap="xs" aria-live="polite">
-          <Text lang="it" size="xs" emphasis="secondary">
-            {reply}
-          </Text>
-          <Text lang="it" size="sm" title>
-            Solo andata o andata e ritorno?
-          </Text>
-          <Text size="xs" emphasis="secondary">
-            One way or round trip?
-          </Text>
-        </View>
-      )}
-      <View
-        className="protolang-chat-input"
-        orientation="horizontal"
-        gap="xs"
-        padding="none"
-      >
-        <Input
-          size="sm"
-          aria-label="Reply in Italian"
-          placeholder="Reply in Italian"
-          lang="it"
-          value={message}
-          onChange={(event) => setMessage(event.target.value)}
-        />
-        <Button
-          size="sm"
-          type="submit"
-          emphasis="primary"
-          disabled={!message.trim()}
-          aria-label="Send reply"
+      <View layout="grid">
+        {reply && (
+          <View padding="md" depth={-1} gap="xs" aria-live="polite">
+            <Text lang="it" size="xs" emphasis="secondary">
+              {reply}
+            </Text>
+            <Text lang="it" size="sm" title>
+              Solo andata o andata e ritorno?
+            </Text>
+            <Text size="xs" emphasis="secondary">
+              One way or round trip?
+            </Text>
+          </View>
+        )}
+        <View
+          className="protolang-chat-input"
+          orientation="horizontal"
+          gap="xs"
+          padding="none"
         >
-          <ArrowRight aria-hidden="true" />
-        </Button>
+          <Input
+            size="sm"
+            aria-label="Reply in Italian"
+            placeholder="Reply in Italian"
+            lang="it"
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+          />
+          <Button
+            size="sm"
+            type="submit"
+            emphasis="primary"
+            disabled={!message.trim()}
+            aria-label="Send reply"
+          >
+            <ArrowRight aria-hidden="true" />
+          </Button>
+        </View>
       </View>
     </form>
   );
@@ -954,14 +959,14 @@ export default function ProtoLangExample() {
   return (
     <Window
       className="example-app-root protolang"
-      aria-label="ProtoLang workspace"
+      aria-label="Protolang workspace"
       depth={0}
       padding="none"
       header={
         <View
           padding="md"
           role="banner"
-          aria-label="ProtoLang header"
+          aria-label="Protolang header"
           className="protolang-titlebar"
           orientation="horizontal"
           align="center"
@@ -969,7 +974,7 @@ export default function ProtoLangExample() {
           border="block-end"
           gap="xl"
         >
-          <Text title>ProtoLang</Text>
+          <Text title>Protolang</Text>
           <View
             className="protolang-toolbar-status"
             orientation="horizontal"
@@ -1050,42 +1055,40 @@ export default function ProtoLangExample() {
       >
         <View
           padding="md"
-          role="navigation"
-          aria-label="Study tools"
+          justify="between"
           border="inline-end"
           className="protolang-sidebar"
           depth={0}
           gap="sm"
           overflow="auto"
         >
-          {studyTools.map(({ id, label, icon: Icon }) => (
-            <Button
-              key={id}
+          <View padding="none" gap="sm" flex="fixed">
+            <Navigation
+              aria-label="Study tools"
+              className="protolang-tools-navigation"
+              activeId="overview"
+              orientation="vertical"
               size="sm"
-              appearance={id === "overview" ? "filled" : "ghost"}
-              emphasis="secondary"
-              selected={id === "overview"}
-              aria-current={id === "overview" ? "page" : undefined}
-              className="protolang-nav-button"
-            >
-              <Icon aria-hidden="true" size={14} strokeWidth={1.75} />
-              <Text>{label}</Text>
-              {id === "flashcards" && (
-                <Text
-                  size="2xs"
-                  emphasis="tertiary"
-                  className="protolang-nav-meta"
-                  aria-hidden="true"
-                >
-                  {queue.length}
-                </Text>
-              )}
-            </Button>
-          ))}
+              gap="sm"
+              items={studyTools.map(({ id, label, icon: Icon }) => ({
+                id,
+                label,
+                childrenStart: (
+                  <Icon aria-hidden="true" size={14} strokeWidth={1.75} />
+                ),
+                childrenEnd:
+                  id === "flashcards" ? (
+                    <Text size="2xs" emphasis="tertiary" aria-hidden="true">
+                      {queue.length}
+                    </Text>
+                  ) : undefined,
+              }))}
+            />
+          </View>
           <View
             border="block-start"
             className="protolang-sidebar-footer"
-            padding="none"
+            padding="sm"
             gap="xs"
           >
             <Text
@@ -1119,7 +1122,7 @@ export default function ProtoLangExample() {
           gap="none"
           scroll
         >
-          <View padding="md" className="protolang-content" gap="md">
+          <View padding="md" className="protolang-content" gap="xl">
             <View
               className="protolang-intro"
               columns={["fill", "auto"]}
@@ -1177,46 +1180,53 @@ export default function ProtoLangExample() {
                     ]}
                     depth={0}
                     gap="sm"
+                    justify="between"
                   >
-                    <PanelTitle
-                      title="Language progress"
-                      detail={
-                        <Badge
-                          size="2xs"
-                          appearance="outline"
-                          emphasis="primary"
-                        >
-                          {courseLevel}
-                        </Badge>
-                      }
-                    />
-                    <View layout="grid" columns={2} padding="none" gap="sm">
-                      <View padding="none" gap="xs">
-                        <Stat
-                          label="Language rating"
-                          value={languageRating}
-                          size="lg"
-                          orientation="vertical"
-                          monospace
-                        />
-                        <Text size="2xs" className="protolang-accent">
-                          ↗ 36 this month
-                        </Text>
-                      </View>
-                      <View padding="none" gap="xs">
-                        <Stat
-                          label="Words learned"
-                          value="842"
-                          size="lg"
-                          orientation="vertical"
-                          monospace
-                        />
-                        <Text size="2xs" className="protolang-accent">
-                          +24 this week
-                        </Text>
+                    <View padding="none" gap="sm" flex="fixed">
+                      <PanelTitle
+                        title="Language progress"
+                        detail={
+                          <Badge
+                            size="2xs"
+                            appearance="outline"
+                            emphasis="primary"
+                          >
+                            {courseLevel}
+                          </Badge>
+                        }
+                      />
+                      <View layout="grid" columns={2} padding="none" gap="sm">
+                        <View padding="none" gap="xs">
+                          <Stat
+                            label="Language rating"
+                            value={languageRating}
+                            size="lg"
+                            orientation="vertical"
+                            monospace
+                          />
+                          <Text size="2xs" className="protolang-accent">
+                            ↗ 36 this month
+                          </Text>
+                        </View>
+                        <View padding="none" gap="xs">
+                          <Stat
+                            label="Words learned"
+                            value="842"
+                            size="lg"
+                            orientation="vertical"
+                            monospace
+                          />
+                          <Text size="2xs" className="protolang-accent">
+                            +24 this week
+                          </Text>
+                        </View>
                       </View>
                     </View>
-                    <View className="protolang-rating-trend" padding="none">
+                    <View
+                      className="protolang-rating-trend"
+                      padding="none"
+                      flex="fixed"
+                    >
                       <LineChart
                         aria-label="Language rating over the last month"
                         color="chart-3"
@@ -1358,12 +1368,19 @@ export default function ProtoLangExample() {
         orientation="horizontal"
         align="center"
         justify="between"
-        padding="none"
+        padding="sm"
         gap="md"
       >
-        <Text size="2xs" emphasis="tertiary">
-          <Radio aria-hidden="true" /> Local study workspace
-        </Text>
+        <View
+          orientation="horizontal"
+          align="center"
+          size="2xs"
+          emphasis="tertiary"
+          width="auto"
+        >
+          <Radio aria-hidden="true" />
+          <Text>Local study workspace</Text>
+        </View>
         <Text size="2xs" emphasis="tertiary">
           Italian (Italy) · {courseLevel}
         </Text>

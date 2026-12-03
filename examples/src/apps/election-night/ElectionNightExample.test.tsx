@@ -57,9 +57,11 @@ test("all race tabs are interactive while the presidential results stay selected
   ).toBeTruthy();
   const title = screen.getByRole("heading", { level: 1 });
   expect(title.nextElementSibling?.textContent).toBe("No winner called");
-  expect(title.parentElement?.lastElementChild).toBe(
-    screen.getByText("11:06 PM ET"),
-  );
+  expect(
+    title.parentElement?.lastElementChild?.contains(
+      screen.getByText("11:06 PM ET"),
+    ),
+  ).toBe(true);
   expect(title.parentElement?.getAttribute("data-dn-gap")).toBe("3xl");
   expect(screen.queryByText("7 battlegrounds to watch")).toBeNull();
   expect(screen.queryByText("U.S. presidential election")).toBeNull();
@@ -192,9 +194,11 @@ test("party indicators and totals use dedicated blue and red colors", () => {
     expect(heading.getAttribute("data-dn-font-family")).toBe("default");
     const affiliation = heading.nextElementSibling;
     expect(affiliation?.textContent).toBe(party);
-    expect(affiliation?.nextElementSibling?.classList).toContain(
-      "election-called-stat",
-    );
+    expect(
+      heading
+        .closest(".election-candidate-name")
+        ?.querySelector(".election-called-stat"),
+    ).toBeTruthy();
   }
 });
 
@@ -306,7 +310,7 @@ test("the fixed snapshot shows called votes separately from forecast odds", () =
   const portraitRow = portraits[0].parentElement;
   expect(portraits[1].parentElement).toBe(portraitRow);
   expect(portraitRow?.getAttribute("data-dn-justify")).toBe("between");
-  expect(portraitRow?.nextElementSibling?.textContent).toBe(
+  expect(portraitRow?.nextElementSibling?.firstElementChild?.textContent).toBe(
     "Ward 63%Mercer 37%",
   );
   const forecastMeter = within(forecast).getByRole("meter", {

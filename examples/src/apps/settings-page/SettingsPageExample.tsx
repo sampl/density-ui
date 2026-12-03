@@ -184,134 +184,136 @@ function SettingsContent() {
         gap="xl"
         scroll
       >
-        <View className="settings-example-groups" padding="none">
-          <View
-            padding="md"
-            depth={1}
-            gap="xs"
-            radius="sm"
-            className="settings-example-section"
-            role="group"
-            aria-label="Profile"
-          >
-            <Field
-              orientation="horizontal"
-              hintPlacement="label"
-              controlAlign="end"
-              label="Full name"
+        <View align="center">
+          <View className="settings-example-groups" padding="none">
+            <View
+              padding="md"
+              depth={1}
+              gap="xs"
+              radius="sm"
+              className="settings-example-section"
+              role="group"
+              aria-label="Profile"
             >
-              <Input emphasis="secondary" value="Mira Chen" readOnly />
-            </Field>
-            <Separator gap="sm" />
-            <Field
-              orientation="horizontal"
-              hintPlacement="label"
-              controlAlign="end"
-              label="Email address"
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Full name"
+              >
+                <Input emphasis="secondary" value="Mira Chen" readOnly />
+              </Field>
+              <Separator gap="sm" />
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Email address"
+              >
+                <Input
+                  emphasis="secondary"
+                  type="email"
+                  value="mira@aster.design"
+                  readOnly
+                />
+              </Field>
+            </View>
+            <View
+              padding="md"
+              depth={1}
+              gap="xs"
+              radius="sm"
+              className="settings-example-section"
+              role="group"
+              aria-label="Workspace"
             >
-              <Input
-                emphasis="secondary"
-                type="email"
-                value="mira@aster.design"
-                readOnly
-              />
-            </Field>
-          </View>
-          <View
-            padding="md"
-            depth={1}
-            gap="xs"
-            radius="sm"
-            className="settings-example-section"
-            role="group"
-            aria-label="Workspace"
-          >
-            <Field
-              orientation="horizontal"
-              hintPlacement="label"
-              controlAlign="end"
-              label="Workspace name"
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Workspace name"
+              >
+                <Input emphasis="secondary" value="Aster Studio" readOnly />
+              </Field>
+              <Separator gap="sm" />
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Website"
+              >
+                <Input
+                  emphasis="secondary"
+                  type="url"
+                  value="https://aster.design"
+                  readOnly
+                />
+              </Field>
+            </View>
+            <View
+              padding="md"
+              depth={1}
+              gap="xs"
+              radius="sm"
+              className="settings-example-section"
+              role="group"
+              aria-label="Preferences"
             >
-              <Input emphasis="secondary" value="Aster Studio" readOnly />
-            </Field>
-            <Separator gap="sm" />
-            <Field
-              orientation="horizontal"
-              hintPlacement="label"
-              controlAlign="end"
-              label="Website"
-            >
-              <Input
-                emphasis="secondary"
-                type="url"
-                value="https://aster.design"
-                readOnly
-              />
-            </Field>
-          </View>
-          <View
-            padding="md"
-            depth={1}
-            gap="xs"
-            radius="sm"
-            className="settings-example-section"
-            role="group"
-            aria-label="Preferences"
-          >
-            <Field
-              orientation="horizontal"
-              hintPlacement="label"
-              controlAlign="end"
-              label="Language"
-            >
-              <Select
-                appearance="filled"
-                emphasis="secondary"
-                value="en"
-                readOnly
-                items={[{ value: "en", title: "English (United States)" }]}
-              />
-            </Field>
-            <Separator gap="sm" />
-            <Field
-              orientation="horizontal"
-              hintPlacement="label"
-              controlAlign="end"
-              label="Time zone"
-            >
-              <Select
-                appearance="filled"
-                emphasis="secondary"
-                value="america-new-york"
-                readOnly
-                items={[
-                  {
-                    value: "america-new-york",
-                    title: "New York (Eastern Time)",
-                  },
-                ]}
-              />
-            </Field>
-            <Separator gap="sm" />
-            <Field
-              orientation="horizontal"
-              hintPlacement="label"
-              controlAlign="end"
-              label="Email notifications"
-              hint="Get account activity and important workspace notifications"
-            >
-              <Switch checked readOnly />
-            </Field>
-            <Separator gap="sm" />
-            <Field
-              orientation="horizontal"
-              hintPlacement="label"
-              controlAlign="end"
-              label="Product updates"
-              hint="Hear about new features and improvements"
-            >
-              <Switch checked={false} readOnly />
-            </Field>
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Language"
+              >
+                <Select
+                  appearance="filled"
+                  emphasis="secondary"
+                  value="en"
+                  readOnly
+                  items={[{ value: "en", title: "English (United States)" }]}
+                />
+              </Field>
+              <Separator gap="sm" />
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Time zone"
+              >
+                <Select
+                  appearance="filled"
+                  emphasis="secondary"
+                  value="america-new-york"
+                  readOnly
+                  items={[
+                    {
+                      value: "america-new-york",
+                      title: "New York (Eastern Time)",
+                    },
+                  ]}
+                />
+              </Field>
+              <Separator gap="sm" />
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Email notifications"
+                hint="Get account activity and important workspace notifications"
+              >
+                <Switch checked readOnly />
+              </Field>
+              <Separator gap="sm" />
+              <Field
+                orientation="horizontal"
+                hintPlacement="label"
+                controlAlign="end"
+                label="Product updates"
+                hint="Hear about new features and improvements"
+              >
+                <Switch checked={false} readOnly />
+              </Field>
+            </View>
           </View>
         </View>
       </View>

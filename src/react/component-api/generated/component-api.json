@@ -5733,6 +5733,25 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-align" }
         },
         {
+          "name": "alignContent",
+          "required": false,
+          "type": "ViewAlignContent",
+          "values": [
+            "center",
+            "start",
+            "end",
+            "stretch",
+            "between",
+            "around",
+            "evenly"
+          ],
+          "description": "Distributes grid tracks or wrapped flex lines along the block or cross axis.",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-view-align-content"
+          }
+        },
+        {
           "name": "border",
           "required": false,
           "type": "ViewBorder",
@@ -5814,6 +5833,17 @@
           "type": "\"center\" | \"start\" | \"end\" | \"between\" | \"around\" | \"evenly\"",
           "values": ["center", "start", "end", "between", "around", "evenly"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-justify" }
+        },
+        {
+          "name": "justifyItems",
+          "required": false,
+          "type": "\"center\" | \"start\" | \"end\" | \"stretch\" | \"baseline\"",
+          "values": ["center", "start", "end", "stretch", "baseline"],
+          "description": "Positions each grid item within its inline-axis track.",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-view-justify-items"
+          }
         },
         {
           "name": "layout",
@@ -5913,10 +5943,10 @@
         {
           "name": "scroll",
           "required": false,
-          "type": "boolean",
-          "values": ["false", "true"],
+          "type": "ViewScroll",
+          "values": ["false", "true", "horizontal", "vertical", "both"],
           "defaultValue": "false",
-          "description": "Wraps children in a ScrollArea that follows the View's orientation."
+          "description": "Wraps children in a ScrollArea. True follows layout orientation; vertical, horizontal, or both chooses scroll axes independently."
         },
         {
           "name": "scrollAnchor",

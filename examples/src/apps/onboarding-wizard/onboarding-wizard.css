@@ -66,11 +66,6 @@
   padding: clamp(0.875rem, 2.8cqi, 1.575rem);
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- Goal cards keep a separate twelve-pixel lead-in below the introduction. */
-.onboarding-wizard .onboarding-wizard-choices {
-  margin-top: 0.75rem;
-}
-
 /* stylelint-disable-next-line examples/no-custom-styles -- The form action row has its own fourteen-pixel vertical inset independent of the fluid side gutters. */
 .onboarding-wizard .onboarding-wizard-actions {
   padding-block: 0.875rem;

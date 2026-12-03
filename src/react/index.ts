@@ -266,6 +266,7 @@ export type {
 export { View } from "./components/View/View";
 export type {
   ViewAlign,
+  ViewAlignContent,
   ViewBorder,
   ViewDepth,
   ViewEmphasis,
@@ -274,12 +275,14 @@ export type {
   ViewGridTrack,
   ViewHoverVisibility,
   ViewJustify,
+  ViewJustifyItems,
   ViewLayout,
   ViewOrientation,
   ViewOverflow,
   ViewPadding,
   ViewProps,
   ViewRadius,
+  ViewScroll,
 } from "./components/View/View";
 export { Popover } from "./components/Popover/Popover";
 export type {

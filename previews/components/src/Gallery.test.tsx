@@ -1448,6 +1448,27 @@ describe("Gallery", () => {
     }
   });
 
+  it("shows bounded grid track and item alignment examples", () => {
+    window.location.hash = "#view";
+    render(<Gallery />);
+
+    for (const [prop, label] of [
+      ["alignContent", "Grid content alignment sample"],
+      ["justifyItems", "Grid item alignment sample"],
+    ]) {
+      const samples = within(screen.getByLabelText(prop)).getAllByRole(
+        "group",
+        { name: label },
+      );
+      expect(samples.length).toBeGreaterThan(1);
+      for (const sample of samples) {
+        expect(sample.getAttribute("data-dn-layout")).toBe("grid");
+        expect(sample.style.height).toBe("12rem");
+        expect(within(sample).getByText("D")).toBeTruthy();
+      }
+    }
+  });
+
   it("compares View native overflow with content past the relevant axes", () => {
     window.location.hash = "#view";
     render(<Gallery />);

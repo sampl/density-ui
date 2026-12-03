@@ -346,6 +346,7 @@
 - Heatmap documentation uses a seven-row study grid for the default, color, and size examples and one row for the spark example.
 - Both use fourteen columns.
 
+- View examples distinguish grid track distribution from item alignment and show explicit scroll axes independently of layout direction.
 - Style and View docs describe Density size and emphasis scopes: ancestor `data-dn-size` and `data-dn-emphasis` values apply to size-aware components and clickable or typable descendants in the same light DOM, while explicit child attributes override the scope.
 - Ghost controls use a local appearance and inherit emphasis unless they set their own tier.
 - Docs must call out that React portals and Shadow DOM form scope boundaries and show explicit override examples.

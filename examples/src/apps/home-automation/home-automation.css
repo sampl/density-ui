@@ -42,11 +42,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(22rem, 1.35fr) minmax(0, 1fr);
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- Forecast charts anchor at the bottom of the weather card below variable-height conditions. */
-.home-automation-forecasts {
-  margin-block-start: auto;
-}
-
 /* stylelint-disable-next-line examples/no-custom-styles -- Volume controls wrap from a six-rem basis beside the fixed playback controls. */
 .home-automation-volume {
   flex: 1 1 6rem;

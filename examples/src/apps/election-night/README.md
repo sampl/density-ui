@@ -8,6 +8,7 @@
 - All race tabs are operable, and the preview keeps President selected and the presidential dashboard visible.
 - The electoral vote meter tracks calls toward 270, with each candidate’s electoral total below their name and party and their popular vote total and share beneath the meter.
 - The title row shows the No winner called badge and the snapshot time.
+- Standard Density padding and uniform gaps space the masthead, title, results, and optional news previews; the two masthead rows remain joined.
 - The forecast, reported vote leads, polls, and recent news provide separate context.
 - The election desk shows 15 timestamped stories.
 - A Density legend distinguishes called states, states with a reported lead, and states that have yet to report.

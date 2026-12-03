@@ -548,7 +548,6 @@ function PlantingSidebar() {
       size="lg"
       padding="none"
       gap="none"
-      className="planting-readings"
     >
       <Tabs
         aria-label="Planting sidebar"
@@ -676,228 +675,236 @@ export default function AgriculturePlantingExample() {
           </Button>
         </View>
       </View>
-      <View
-        layout="grid"
-        border="none"
-        depth={0}
-        padding="none"
-        gap="2xs"
-        rows={["fill"]}
-        className="planting-workspace"
-      >
+      <View padding="none" gap="2xs" flex="grow">
         <View
           layout="grid"
           border="none"
           depth={0}
           padding="none"
           gap="2xs"
-          className="planting-map-column"
+          rows={["fill"]}
+          className="planting-workspace"
         >
-          <Canvas
-            background={null}
-            aria-label="North field planting map"
-            className="planting-canvas"
-            overlays={
-              <>
-                <CanvasOverlay position="top-left" padding="md">
-                  <View
-                    padding="none"
-                    orientation="horizontal"
-                    align="center"
-                    gap="lg"
-                  >
-                    <CircleArrowUp
-                      size={28}
-                      aria-hidden="true"
-                      transform={`rotate(${passHeading})`}
-                    />
-                    <View padding="none" gap="xs">
-                      <Text title size="lg">
-                        Pass 09 / 16
-                      </Text>
-                      <Text size="sm" emphasis="secondary">
-                        A–B straight · Heading{" "}
-                        {String(passHeading).padStart(3, "0")}°
-                      </Text>
-                    </View>
-                  </View>
-                </CanvasOverlay>
-                <CanvasOverlay position="top-right" padding="md">
-                  <Tabs
-                    aria-label="Field map layers"
-                    value="planting"
-                    tabStyle="button"
-                    size="lg"
-                    padding="none"
-                    items={[
-                      { id: "planting", label: "Planting" },
-                      { id: "texture", label: "Texture" },
-                      { id: "elevation", label: "Elevation" },
-                      { id: "yield", label: "Yield" },
-                    ]}
-                  />
-                </CanvasOverlay>
-                <CanvasOverlay position="top-right" surface="transparent">
-                  <MapCompass angle={passHeading} size="xl" />
-                </CanvasOverlay>
-                <CanvasOverlay position="bottom-left" padding="md">
-                  <Stat
-                    label="Ground speed"
-                    value="5.2"
-                    unit="mph"
-                    size="3xl"
-                    orientation="vertical"
-                    monospace
-                  />
-                </CanvasOverlay>
-                <CanvasOverlay position="bottom-left" padding="md">
-                  <Button
-                    aria-pressed={autoSteerEngaged}
-                    selected={autoSteerEngaged}
-                    color={autoSteerEngaged ? "green" : "yellow"}
-                    appearance="filled"
-                    onClick={() => setAutoSteerEngaged((engaged) => !engaged)}
-                    size="lg"
-                  >
-                    <Navigation size={18} aria-hidden="true" />
-                    Auto steer
-                  </Button>
-                  <Stat
-                    value="0.8"
-                    unit="in"
-                    label="Right of line"
-                    size="lg"
-                    monospace
-                  />
-                </CanvasOverlay>
-                <CanvasOverlay position="bottom" surface="transparent">
-                  <MapScale metersPerPixel={0.65} units="imperial" size="lg" />
-                </CanvasOverlay>
-                <CanvasOverlay position="bottom-right" padding="md">
-                  <View padding="none" gap="sm">
-                    <Zoom size="xl" emphasis="secondary" />
-                    <Button
-                      square
-                      size="xl"
-                      emphasis="secondary"
-                      aria-label="Center on tractor"
-                    >
-                      <Crosshair size={24} />
-                    </Button>
-                    <Button
-                      square
-                      size="xl"
-                      emphasis="secondary"
-                      aria-label="Map layers"
-                    >
-                      <Layers size={24} />
-                    </Button>
-                  </View>
-                </CanvasOverlay>
-              </>
-            }
-          >
-            <PlantingMap />
-          </Canvas>
           <View
+            layout="grid"
             border="none"
             depth={0}
             padding="none"
-            gap="xl"
-            layout="grid"
-            columns={3}
-            aria-label="Camera previews"
+            gap="2xs"
+            className="planting-map-column"
           >
-            <CameraPreview
-              image={
-                <img
-                  src={forwardFieldCamera}
-                  alt="View from a tractor cab looking across a furrowed field"
-                />
+            <Canvas
+              background={null}
+              aria-label="North field planting map"
+              className="planting-canvas"
+              overlays={
+                <>
+                  <CanvasOverlay position="top-left" padding="md">
+                    <View
+                      padding="none"
+                      orientation="horizontal"
+                      align="center"
+                      gap="lg"
+                    >
+                      <CircleArrowUp
+                        size={28}
+                        aria-hidden="true"
+                        transform={`rotate(${passHeading})`}
+                      />
+                      <View padding="none" gap="xs">
+                        <Text title size="lg">
+                          Pass 09 / 16
+                        </Text>
+                        <Text size="sm" emphasis="secondary">
+                          A–B straight · Heading{" "}
+                          {String(passHeading).padStart(3, "0")}°
+                        </Text>
+                      </View>
+                    </View>
+                  </CanvasOverlay>
+                  <CanvasOverlay position="top-right" padding="md">
+                    <Tabs
+                      aria-label="Field map layers"
+                      value="planting"
+                      tabStyle="button"
+                      size="lg"
+                      padding="none"
+                      items={[
+                        { id: "planting", label: "Planting" },
+                        { id: "texture", label: "Texture" },
+                        { id: "elevation", label: "Elevation" },
+                        { id: "yield", label: "Yield" },
+                      ]}
+                    />
+                  </CanvasOverlay>
+                  <CanvasOverlay position="top-right" surface="transparent">
+                    <MapCompass angle={passHeading} size="xl" />
+                  </CanvasOverlay>
+                  <CanvasOverlay position="bottom-left" padding="md">
+                    <Stat
+                      label="Ground speed"
+                      value="5.2"
+                      unit="mph"
+                      size="3xl"
+                      orientation="vertical"
+                      monospace
+                    />
+                  </CanvasOverlay>
+                  <CanvasOverlay position="bottom-left" padding="md">
+                    <Button
+                      aria-pressed={autoSteerEngaged}
+                      selected={autoSteerEngaged}
+                      color={autoSteerEngaged ? "green" : "yellow"}
+                      appearance="filled"
+                      onClick={() => setAutoSteerEngaged((engaged) => !engaged)}
+                      size="lg"
+                    >
+                      <Navigation size={18} aria-hidden="true" />
+                      Auto steer
+                    </Button>
+                    <Stat
+                      value="0.8"
+                      unit="in"
+                      label="Right of line"
+                      size="lg"
+                      monospace
+                    />
+                  </CanvasOverlay>
+                  <CanvasOverlay position="bottom" surface="transparent">
+                    <MapScale
+                      metersPerPixel={0.65}
+                      units="imperial"
+                      size="lg"
+                    />
+                  </CanvasOverlay>
+                  <CanvasOverlay position="bottom-right" padding="md">
+                    <View padding="none" gap="sm">
+                      <Zoom size="xl" emphasis="secondary" />
+                      <Button
+                        square
+                        size="xl"
+                        emphasis="secondary"
+                        aria-label="Center on tractor"
+                      >
+                        <Crosshair size={24} />
+                      </Button>
+                      <Button
+                        square
+                        size="xl"
+                        emphasis="secondary"
+                        aria-label="Map layers"
+                      >
+                        <Layers size={24} />
+                      </Button>
+                    </View>
+                  </CanvasOverlay>
+                </>
               }
-              title="Forward field"
-              zoomOnHover
-              childrenEnd={<CameraExpandButton label="Expand forward field" />}
-            />
-            <CameraPreview
-              image={
-                <img
-                  src={rearPlanterCamera}
-                  alt="Rear view from a tractor seat looking back at a red seed drill"
-                />
-              }
-              title="Rear planter"
-              zoomOnHover
-              childrenEnd={<CameraExpandButton label="Expand rear planter" />}
-            />
-            <CameraPreview
-              image={
-                <img
-                  src={sidePlanterCamera}
-                  alt="Side view of red planter row units beside a furrowed field"
-                />
-              }
-              title="Side planter"
-              zoomOnHover
-              childrenEnd={<CameraExpandButton label="Expand side planter" />}
-            />
-          </View>
-        </View>
-        <PlantingSidebar />
-      </View>
-      <View
-        padding="md"
-        border="none"
-        depth={0}
-        aria-label="Planter row health"
-        gap="lg"
-        size="lg"
-        flex="fixed"
-        className="planting-row-strip"
-      >
-        <View
-          role="list"
-          aria-label="16 planter rows"
-          layout="grid"
-          columns={16}
-          padding="none"
-          gap="xl"
-        >
-          {rowUnits.map((row) => (
+            >
+              <PlantingMap />
+            </Canvas>
             <View
               border="none"
-              key={row}
-              role="listitem"
-              aria-label={`Row ${row}, ${row === 7 ? "blocked" : "planting normally"}`}
-              depth={1}
-              align="center"
-              gap="sm"
+              depth={0}
               padding="none"
-              radius="sm"
-              className={`planting-row ${row === 7 ? "planting-row-blocked" : ""}`}
+              gap="xl"
+              layout="grid"
+              columns={3}
+              aria-label="Camera previews"
             >
-              <Text size="md">{String(row).padStart(2, "0")}</Text>
-              {row === 7 ? (
-                <TriangleAlert
-                  width={24}
-                  height={36}
-                  aria-hidden="true"
-                  className="planting-row-indicator"
-                />
-              ) : (
-                <svg
-                  width="24"
-                  height="36"
-                  viewBox="0 0 24 36"
-                  aria-hidden="true"
-                  className="planting-row-indicator"
-                >
-                  <path d="m8 18 3 3 6-7" />
-                </svg>
-              )}
-              <Text size="xs">{row === 7 ? "Blocked" : "OK"}</Text>
+              <CameraPreview
+                image={
+                  <img
+                    src={forwardFieldCamera}
+                    alt="View from a tractor cab looking across a furrowed field"
+                  />
+                }
+                title="Forward field"
+                zoomOnHover
+                childrenEnd={
+                  <CameraExpandButton label="Expand forward field" />
+                }
+              />
+              <CameraPreview
+                image={
+                  <img
+                    src={rearPlanterCamera}
+                    alt="Rear view from a tractor seat looking back at a red seed drill"
+                  />
+                }
+                title="Rear planter"
+                zoomOnHover
+                childrenEnd={<CameraExpandButton label="Expand rear planter" />}
+              />
+              <CameraPreview
+                image={
+                  <img
+                    src={sidePlanterCamera}
+                    alt="Side view of red planter row units beside a furrowed field"
+                  />
+                }
+                title="Side planter"
+                zoomOnHover
+                childrenEnd={<CameraExpandButton label="Expand side planter" />}
+              />
             </View>
-          ))}
+          </View>
+          <PlantingSidebar />
+        </View>
+        <View
+          padding="md"
+          border="none"
+          depth={0}
+          aria-label="Planter row health"
+          gap="lg"
+          size="lg"
+          flex="fixed"
+          className="planting-row-strip"
+        >
+          <View
+            role="list"
+            aria-label="16 planter rows"
+            layout="grid"
+            columns={16}
+            padding="none"
+            gap="xl"
+          >
+            {rowUnits.map((row) => (
+              <View
+                border="none"
+                key={row}
+                role="listitem"
+                aria-label={`Row ${row}, ${row === 7 ? "blocked" : "planting normally"}`}
+                depth={1}
+                align="center"
+                gap="sm"
+                padding="none"
+                radius="sm"
+                className={`planting-row ${row === 7 ? "planting-row-blocked" : ""}`}
+              >
+                <Text size="md">{String(row).padStart(2, "0")}</Text>
+                {row === 7 ? (
+                  <TriangleAlert
+                    width={24}
+                    height={36}
+                    aria-hidden="true"
+                    className="planting-row-indicator"
+                  />
+                ) : (
+                  <svg
+                    width="24"
+                    height="36"
+                    viewBox="0 0 24 36"
+                    aria-hidden="true"
+                    className="planting-row-indicator"
+                  >
+                    <path d="m8 18 3 3 6-7" />
+                  </svg>
+                )}
+                <Text size="xs">{row === 7 ? "Blocked" : "OK"}</Text>
+              </View>
+            ))}
+          </View>
         </View>
       </View>
     </View>

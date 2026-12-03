@@ -46,7 +46,6 @@
 /* These large directional insets exceed View's padding presets. */
 /* stylelint-disable-next-line examples/no-custom-styles -- The main settings pane uses large vertical-only insets beyond View padding presets while remaining shrinkable. */
 .settings-example-main {
-  min-height: 0;
   padding-block: calc(
     var(--dn-size-current-height) * 1.5 * var(--dn-padding-factor)
   );
@@ -57,7 +56,6 @@
   /* Double the 3xl gap, the largest named option. */
   gap: 1.25rem;
   max-width: 48rem;
-  margin-inline: auto;
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- Settings sections use half a control-height inset, beyond View largest padding preset, without changing descendant sizes. */

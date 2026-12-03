@@ -172,7 +172,7 @@ export default function OnboardingWizardExample() {
           <View gap="none" padding="none">
             <View
               className="onboarding-wizard-content"
-              gap="2xl"
+              gap="3xl"
               padding="none"
             >
               <View gap="sm" padding="none">

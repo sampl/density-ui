@@ -103,13 +103,19 @@ function ElectoralCount({
             key={party}
             className={`election-candidate-name ${party}`}
             padding="none"
-            gap="none"
+            gap="xl"
             align={party === "democratic" ? "start" : "end"}
           >
-            <Text as="h2" fontFamily="default" size="3xl">
-              {candidates[party].fullName}
-            </Text>
-            <Text size="xs">{candidates[party].party}</Text>
+            <View
+              gap="none"
+              width="auto"
+              align={party === "democratic" ? "start" : "end"}
+            >
+              <Text as="h2" fontFamily="default" size="3xl">
+                {candidates[party].fullName}
+              </Text>
+              <Text size="xs">{candidates[party].party}</Text>
+            </View>
             <Stat
               className="election-called-stat"
               color={partyColors[party]}
@@ -750,7 +756,12 @@ function AllStatesPanel({ states }: { states: StateResult[] }) {
           return {
             code: state.code,
             state: (
-              <>
+              <View
+                orientation="horizontal"
+                align="baseline"
+                gap="sm"
+                width="auto"
+              >
                 <Button
                   appearance="ghost"
                   emphasis="primary"
@@ -776,15 +787,11 @@ function AllStatesPanel({ states }: { states: StateResult[] }) {
                   {state.name}
                 </Button>
                 {!showPolls && (
-                  <Text
-                    className="election-elector-label"
-                    size="2xs"
-                    emphasis="tertiary"
-                  >
+                  <Text size="2xs" emphasis="tertiary">
                     <Stat value={`${state.electoral} EV`} />
                   </Text>
                 )}
-              </>
+              </View>
             ),
             margin: (
               <Stat
@@ -875,31 +882,32 @@ function Forecast() {
             <CandidateAvatar key={party} party={party} />
           ))}
         </View>
-        <View
-          orientation="horizontal"
-          justify="between"
-          align="center"
-          padding="none"
-        >
-          <Text size="xs" className="democratic">
-            Ward <strong>{chance}%</strong>
-          </Text>
-          <Text size="xs" className="republican">
-            Mercer <strong>{100 - chance}%</strong>
+        <View gap="md">
+          <View
+            orientation="horizontal"
+            justify="between"
+            align="center"
+            padding="none"
+          >
+            <Text size="xs" className="democratic">
+              Ward <strong>{chance}%</strong>
+            </Text>
+            <Text size="xs" className="republican">
+              Mercer <strong>{100 - chance}%</strong>
+            </Text>
+          </View>
+          <MeterLinear
+            aria-label="Candidate forecast odds"
+            items={odds}
+            size="lg"
+            valueText={odds
+              .map(({ label, value }) => `${label} ${value}%`)
+              .join(", ")}
+          />
+          <Text size="2xs" emphasis="tertiary">
+            Model estimate based on returns and pre-election polls.
           </Text>
         </View>
-        <MeterLinear
-          aria-label="Candidate forecast odds"
-          className="election-odds"
-          items={odds}
-          size="lg"
-          valueText={odds
-            .map(({ label, value }) => `${label} ${value}%`)
-            .join(", ")}
-        />
-        <Text size="2xs" emphasis="tertiary">
-          Model estimate based on returns and pre-election polls.
-        </Text>
       </View>
     </View>
   );
@@ -1185,56 +1193,65 @@ export default function ElectionNightExample() {
       role="region"
       aria-label="Election Night"
     >
-      <View className="election-layout" padding="none" gap="none">
-        <ElectionMasthead />
-        <View
-          className="election-title-row"
-          orientation="horizontal"
-          align="center"
-          wrap
-          padding="none"
-          gap="3xl"
-        >
-          <Text
-            className="election-editorial election-title"
-            id="election-results"
-            as="h1"
-            size="3xl"
-            tabIndex={-1}
-          >
-            US presidential election results
-          </Text>
-          <Badge size="sm" emphasis="secondary">
-            No winner called
-          </Badge>
-          <Text
-            className="election-clock"
-            fontFamily="mono"
-            size="sm"
-            emphasis="tertiary"
-            wrap={false}
-          >
-            {electionSnapshot.time} ET
-          </Text>
-        </View>
-        <Separator />
-        <ElectoralCount totals={totals} />
-        <View
-          className="election-workspace"
-          padding="none"
-          layout="grid"
-          align="start"
-        >
-          <View className="election-main-column" padding="none">
-            <ResultsMap states={states} />
-            <News />
+      <View align="center" gap="none">
+        <View className="election-layout" padding="md" gap="3xl">
+          <View gap="none">
+            <ElectionMasthead />
           </View>
-          <View className="election-side-column" padding="none">
-            <Forecast />
-            <AllStatesPanel states={states} />
+          <View
+            orientation="horizontal"
+            align="center"
+            wrap
+            padding="none"
+            gap="3xl"
+          >
+            <Text
+              className="election-editorial election-title"
+              id="election-results"
+              as="h1"
+              size="3xl"
+              tabIndex={-1}
+            >
+              US presidential election results
+            </Text>
+            <Badge size="sm" emphasis="secondary">
+              No winner called
+            </Badge>
+            <View
+              orientation="horizontal"
+              flex="grow"
+              width="auto"
+              justify="end"
+            >
+              <Text
+                fontFamily="mono"
+                size="sm"
+                emphasis="tertiary"
+                wrap={false}
+              >
+                {electionSnapshot.time} ET
+              </Text>
+            </View>
           </View>
+          <Separator />
+          <ElectoralCount totals={totals} />
+          <View
+            className="election-workspace"
+            padding="none"
+            layout="grid"
+            align="start"
+          >
+            <View className="election-main-column" padding="none">
+              <ResultsMap states={states} />
+              <News />
+            </View>
+            <View className="election-side-column" padding="none">
+              <Forecast />
+              <AllStatesPanel states={states} />
+            </View>
+          </View>
+          <NewsSectionPreviews />
         </View>
-        <NewsSectionPreviews />
       </View>
     </View>
   );

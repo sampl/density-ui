@@ -13,38 +13,20 @@
   padding: clamp(0.625rem, 2cqi, 1.75rem);
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The centered login form needs a bounded reading width and row spacing above the largest named View gap. */
+/* stylelint-disable-next-line examples/no-custom-styles -- The centered login form needs a bounded reading width. */
 .saas-login .saas-login-form {
   align-self: center;
   max-width: 22rem;
-  row-gap: 1rem;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- Credentials begin after an extra inherited-gap inset beneath the welcome heading; View has no block-margin prop. */
-.saas-login .saas-login-credentials {
-  margin-block-start: calc(2 * var(--dn-size-current-gap));
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The chart introduction needs a separate reading measure and spacing above the largest named View gap. */
+/* stylelint-disable-next-line examples/no-custom-styles -- The chart introduction needs a separate reading measure. */
 .saas-login .saas-login-overview {
   max-width: 25rem;
-  /* Twice the largest Density gap. */
-  row-gap: 1.25rem;
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- The illustration pane uses larger fluid preview-width insets unavailable in View padding presets. */
 .saas-login .saas-login-preview {
   padding: clamp(1.75rem, 5.5cqi, 4.5rem);
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The login action has an extra inherited-gap top margin within the credential group; Button has no margin prop. */
-.saas-login .saas-login-submit {
-  margin-block-start: var(--dn-size-current-gap);
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The entire two-sided login divider row needs inherited-gap outer margins; View has no margin prop. */
-.saas-login .saas-login-divider {
-  margin-block: var(--dn-size-current-gap);
 }
 
 @container (max-width: 22rem) {
