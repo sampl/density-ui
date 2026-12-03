@@ -11,6 +11,9 @@ import PrivateBetaNotice from "@/components/docs/PrivateBetaNotice.astro";
 import Breadcrumb from "@/components/website/Breadcrumb.astro";
 import CardLink from "@/components/website/CardLink.astro";
 import CTA from "@/components/website/CTA.astro";
+import ComparisonImages from "@/components/website/ComparisonImages.astro";
+import ComparisonTable from "@/components/website/ComparisonTable.astro";
+import mantineScreenshot from "@/assets/comparisons/mantine.webp";
 import ExampleCanvas from "@/components/website/ExampleCanvas.astro";
 import ExampleRenderer from "@/components/website/ExampleRenderer.astro";
 import FeatureBlock from "@/components/website/FeatureBlock.astro";
@@ -350,6 +353,26 @@ const sampleInstallSteps = [
       <div class="catalog-demo">
         <h3 class="www-eyebrow">Stats</h3>
         <Stats items={sampleStats} />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Comparison images</h3>
+        <ComparisonImages
+          density={{ name: "Density", image: metricsDashboard, alt: "Density operations dashboard with charts and service metrics" }}
+          competitor={{ name: "Mantine", image: mantineScreenshot, alt: "Mantine form components in dark and light color schemes", href: "https://mantine.dev/" }}
+        />
+      </div>
+      <div class="catalog-demo">
+        <h3 class="www-eyebrow">Comparison table</h3>
+        <ComparisonTable
+          caption="Density and Mantine comparison"
+          columns={[{ id: "density", label: "Density" }, { id: "mantine", label: "Mantine" }]}
+          rows={[
+            { label: "Focus", values: { density: "Data-dense professional interfaces", mantine: "General-purpose React components and hooks" } },
+            { label: "Styling", values: { density: "CSS foundations and built-in themes", mantine: "Native CSS and a component Styles API" } },
+            { label: "Examples", values: { density: { text: "Density examples", href: "/examples/" }, mantine: { text: "Mantine documentation", href: "https://mantine.dev/" } } },
+          ]}
+          highlightedColumn="density"
+        />
       </div>
       <div class="catalog-demo">
         <h3 class="www-eyebrow">Install block</h3>

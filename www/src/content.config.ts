@@ -1,5 +1,6 @@
 import { glob } from "astro/loaders";
 import { defineCollection, z } from "astro:content";
+import { comparisonSchema } from "./utils/comparisons";
 
 const docs = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/docs" }),
@@ -31,4 +32,9 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { blog, docs };
+const comparisons = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/comparisons" }),
+  schema: ({ image }) => comparisonSchema(image()),
+});
+
+export const collections = { blog, comparisons, docs };

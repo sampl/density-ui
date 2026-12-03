@@ -45,6 +45,8 @@
 - Both flatten into the content width below 900px.
 - Other marketing blocks: `LinkGrid` (hairline grid of linked cells, each with a title, optional caption tag, and optional description), `FeaturedComponentGrid` (a LinkGrid of built components with category tags and doc descriptions from the component index), `InstallBlock` (copyable code pane beside numbered steps and an optional command; not used on any page yet), `Stats` (large monospaced values with their labels underneath, such as "85 Components"; whole-number values count up from about half the first time the stats scroll into view, unless reduced motion is on, while assistive technology reads only the final value), `Testimonials` (quote cards), and `Marquee` (a scrolling mono strip with a transparent background, so it takes on whatever it sits on, that pauses on hover and becomes a hand-scrolled strip with reduced motion).
 - Testimonials and FeaturedComponentGrid are not used on any page yet.
+- Marketing comparisons use `ComparisonImages` for square-cornered screenshot pairs with product names and a centered versus badge, and `ComparisonTable` for descriptive rows with a highlighted product column and optional text links.
+- Both components have working previews on `/components/` and adapt to narrow screens without widening the page.
 
 - The navigation and footer use the same DINish Black wordmark, outlined as SVG paths in `logo-wordmark.svg`, with a plain mono Alpha label.
 - The header wordmark is slightly smaller.
@@ -67,9 +69,11 @@
 
 - The footer puts the wordmark and tagline at the start of its top row and the appearance controls at the end.
 - Generous responsive space above the whole footer separates its marquee from page content; short pages still keep the footer at the bottom of the viewport.
-- The footer fills the screen width with side padding. Docs, Product, Components, Examples, Themes, and Connect follow as six equal columns, becoming two rows of three at 900px and three rows of two at 420px.
+- The footer fills the screen width with side padding. Product, Docs, Components, Examples, Themes, and Compare to follow as six equal columns, becoming two rows of three at 900px and three rows of two at 420px.
 - Components, Examples, and Themes each list their first five entries, then a "See all components…", "See all examples…", or "See all themes…" link.
-- Connect links to GitHub, LinkedIn, and Twitter in new tabs.
+- Product includes the social profile links, which open in new tabs.
+- Compare to lists published marketing comparison pages by competitor name.
+- Footer themes put dark palettes before light palettes, preserving catalog order within each group before selecting the first five.
 - Footer navigation headings and links to full catalogs use tertiary text (`--subtle`).
 - Item links use secondary text (`--muted`).
 - All navigation links use primary text on hover or keyboard focus.
@@ -94,6 +98,14 @@
 - **Website components** (`/components/`) shows working previews of Astro components used by the website, including every section background, button variant, and size, the wordmark, marketing sections with each FeatureBlock layout and Showcase tilt, bleed, and fade option, the newer marketing blocks, shared typography, and docs controls.
 - Open it by direct URL.
 - The site omits it from navigation and the sitemap and asks search engines to skip indexing it.
+- **Comparisons** (`/compare/mantine/`, `/compare/mui-x/`) put a title and introduction above paired product screenshots and a table highlighting Density.
+- Comparison pages show the homepage's interactive Trading terminal under "See Density in action", followed by the same full-size call to action as the homepage.
+- License and pricing links and example links appear in their own comparison table rows.
+- Marketing comparisons are independent Markdown or MDX entries with competitor details, accessible screenshots, descriptive table rows, and optional authored copy below the table.
+- They do not use the Design System Index or Component Index; marketing copy can address the specific comparison without changing those registries.
+- Set `draft: true` to exclude an entry from generated pages and the Compare to footer links.
+- Competitor screenshots come from the official [Mantine homepage](https://mantine.dev/) and MUI's [Data Grid and sparkline example](https://mui.com/blog/mui-x-end-v6-features/); the MUI image is an example from that article, not a claim about the current release's appearance.
+- Original image sources: [Mantine](https://mantine.dev/_next/static/media/new.087_kask-27-k.webp) and [MUI X](https://mui.com/static/blog/mui-x-end-v6-features/sparkline-datagrid.png).
 - **Contact** (`/contact/`) centers its heading, body, and email action in a narrow column with generous responsive padding above and below.
 - **Pricing** (`/pricing/`) uses the standard wide content sections for its centered heading, Open source, Pro, and Enterprise tiers, shared features, featured call to action for hands-on design support from Density's creator, FAQ, and closing call to action (Join the waitlist, See examples). The FAQ and call-to-action copy keep narrower reading widths.
 - Open source comes first, then Pro and Enterprise. All three tier cards share one row from tablet widths and stack individually on small screens. Each card presents its name and description above its price and action; buttons align across each desktop row.
