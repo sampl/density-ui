@@ -51,6 +51,14 @@ it("allows optional color overrides in a complete theme value map", () => {
   expect(explicit[override]).toBe("red");
 });
 
+it("allows placeholder text to override the tertiary fallback", () => {
+  const placeholder: DensityOptionalThemeVariableName =
+    "--dn-color-text-placeholder";
+  const required = {} as Record<DensityRequiredThemeVariableName, string>;
+  const values: DensityThemeValues = { ...required, [placeholder]: "green" };
+  expect(values[placeholder]).toBe("green");
+});
+
 it("keeps surface finishes optional for existing complete palettes", () => {
   const image: DensityOptionalThemeVariableName =
     "--dn-background-image-depth--1";

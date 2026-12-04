@@ -1,6 +1,11 @@
 /* Typables own field state; components own geometry. */
 /* Primary fallbacks preserve emphasis inherited from an ancestor. */
 
+:where([data-dn-typable]:not([data-dn-clickable]))::placeholder {
+  color: var(--dn-color-text-placeholder);
+  opacity: 1;
+}
+
 :where([data-dn-typable]:not([data-dn-clickable])) {
   --dn-typable-background: var(
     --dn-typable-normal-background,

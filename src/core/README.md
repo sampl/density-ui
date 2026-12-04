@@ -14,6 +14,7 @@
 - Fields preserve their resting border under focus and fade their focus outline in from transparent.
 - Density Modern dark mode uses its tertiary neutral for a subtler focus color; applications can override the theme focus color token.
 - Text-entry controls use primary emphasis when no emphasis scope is present; ancestor emphasis still applies unless the control overrides it.
+- Text-entry placeholders use the theme placeholder color at full opacity, independently of the entered text emphasis.
 - Emphasis scopes set primary, secondary, or tertiary prominence.
 - Clickable and text-entry controls choose their appearance locally.
 - Both default to filled, with secondary emphasis for clickables and primary emphasis for text entry when no scope supplies a tier.

@@ -156,7 +156,7 @@ test("optional theme colors fall back to required colors without cycles", () => 
       )
       .map(({ name }) => name),
   );
-  assert.equal(optional.length, 66);
+  assert.equal(optional.length, 67);
   for (const { name, fallbackTo } of optional) {
     const seen = new Set([name]);
     let source = fallbackTo;

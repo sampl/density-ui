@@ -22,6 +22,20 @@ const tokens = (id) => {
   return values;
 };
 
+it("defaults placeholder text to local tertiary text and dims Nord and Acid explicitly", () => {
+  expect(
+    densityThemeVariables.find(
+      ({ name }) => name === "--dn-color-text-placeholder",
+    ),
+  ).toMatchObject({ fallbackTo: "--dn-color-text-tertiary" });
+  expect(tokens("density-nord-dark").get("--dn-color-text-placeholder")).toBe(
+    "#adbad1",
+  );
+  expect(tokens("density-acid-dark").get("--dn-color-text-placeholder")).toBe(
+    "#21960c",
+  );
+});
+
 it("keeps strong borders optional and local while removing the translucent border contract", () => {
   expect(
     densityThemeVariables.find(

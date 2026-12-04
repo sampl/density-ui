@@ -11,16 +11,19 @@ import { validateTheme } from "../../src/theme/validate.mjs";
 // Effective token fingerprints record palette baselines while allowing aliases
 // and omitted defaults to share the same values.
 // The later item token is validated separately without changing that baseline.
+// Placeholder colors also have separate fixtures and were added after this baseline.
+const laterTokens = new Set(["--dn-color-item", "--dn-color-text-placeholder"]);
 const effectiveTokens = (css) => {
   const tokens = new Map();
   postcss.parse(css).walkDecls(({ prop, value }) => {
-    if (prop.startsWith("--") && prop !== "--dn-color-item")
+    if (prop.startsWith("--") && !laterTokens.has(prop))
       tokens.set(prop, value.replace(/\s+/g, " ").trim());
   });
   for (const { name, fallbackTo, valueType } of densityThemeVariables) {
     if (
       valueType === "color" &&
       fallbackTo &&
+      !laterTokens.has(name) &&
       !name.includes("depth-stripe") &&
       !tokens.has(name)
     )

@@ -66,6 +66,7 @@
 - An unpainted wrapper leaves the surrounding surface visible, and an explicit depth stays the same wherever it is nested.
 - Depth changes appearance without changing layout dimensions.
 - Text emphasis is separate.
+- Placeholder text has its own optional color, defaulting to the local tertiary text color. Nord dark and Acid use dimmer shades that preserve their supporting text hue and saturation.
 - Effect variables are optional and reset at each theme boundary, so existing palettes stay flat and nested palettes do not inherit another theme’s finish.
 - Background images default to `none`; composable shadow lists use `0 0 0 0 transparent` as their neutral value.
 - Use the same transparent-zero value for an unused size shadow when combining it with surface edges; existing size shadows may retain `none` in flat themes.

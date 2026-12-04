@@ -73,6 +73,8 @@ try {
             properties.map((name) => [name, style.getPropertyValue(name)]),
           ),
           "placeholder-color": getComputedStyle(field, "::placeholder").color,
+          "placeholder-opacity": getComputedStyle(field, "::placeholder")
+            .opacity,
         };
       }
       for (const theme of themes) {
@@ -121,6 +123,24 @@ try {
                     return { checks, failures };
                   }
                   const baseline = snapshot(field);
+                  const placeholderProbe = document.createElement("span");
+                  placeholderProbe.style.color =
+                    "var(--dn-color-text-placeholder)";
+                  scope.append(placeholderProbe);
+                  if (
+                    baseline["placeholder-color"] !==
+                      getComputedStyle(placeholderProbe).color ||
+                    baseline["placeholder-opacity"] !== "1"
+                  ) {
+                    failures.push({
+                      ...context,
+                      error:
+                        "Placeholder must use the local theme token at full opacity",
+                      baseline,
+                    });
+                    return { checks, failures };
+                  }
+                  placeholderProbe.remove();
                   if (
                     baseline.appearance !== "none" ||
                     (state === "focus-visible" &&
@@ -177,6 +197,33 @@ try {
             }
           }
         }
+      }
+      const outer = document.createElement("div");
+      outer.setAttribute("data-dn-theme", "density-acid-dark");
+      outer.style.setProperty("--dn-color-text-placeholder", "#ff00ff");
+      const inner = document.createElement("div");
+      inner.setAttribute("data-dn-theme", "density-modern-light");
+      const field = document.createElement("input");
+      field.setAttribute("data-dn-typable", "");
+      field.placeholder = "Nested placeholder";
+      const probe = document.createElement("span");
+      probe.style.color = "var(--dn-color-text-tertiary)";
+      inner.append(field, probe);
+      outer.append(inner);
+      document.body.replaceChildren(outer);
+      assertPlaceholder(
+        getComputedStyle(probe).color,
+        "Nested themes must resolve their own tertiary fallback",
+      );
+      inner.style.setProperty("--dn-color-text-placeholder", "#0000ff");
+      assertPlaceholder(
+        "rgb(0, 0, 255)",
+        "Local placeholder overrides must take precedence",
+      );
+      function assertPlaceholder(expected, error) {
+        checks++;
+        const actual = getComputedStyle(field, "::placeholder").color;
+        if (actual !== expected) failures.push({ error, expected, actual });
       }
       return { checks, failures };
     },

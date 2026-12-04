@@ -182,6 +182,7 @@
   --dn-color-text: #39ff14;
   --dn-color-text-secondary: #2bbf0f;
   --dn-color-text-tertiary: #22990c;
+  --dn-color-text-placeholder: #21960c;
   --dn-color-text-inverted: #000000;
   --dn-color-modal-backdrop: color-mix(
     in srgb,

@@ -104,6 +104,7 @@
 - A popover opens on hover or activation.
 - Give an indicator-only marker an accessible name when it opens an overlay.
 - Debug mode highlights stepped foregrounds, Tree child guides, text entry placeholders, compass markings, the location marker, and the scale legend in red.
+- Native field, framed input, composer, and empty Select placeholders use the theme placeholder color; Debug mode highlights them in red.
 - The same Debug toggle also shows CSS-only attribute labels on the deepest hovered eligible element; see [Core](../core/README.md) for browser support and limits.
 - Components inherit core debug foregrounds.
 - When component-owned text, icons, lines, or other anatomy set their own colors, add local debug styles where needed using `--dn-color-debug`.

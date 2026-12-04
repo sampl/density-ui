@@ -13,6 +13,7 @@
     --dn-color-chart-positive: var(--dn-color-success);
     --dn-color-map-compass-north: var(--dn-color-red);
     --dn-color-map-location: var(--dn-color-blue);
+    --dn-color-text-placeholder: var(--dn-color-text-tertiary);
     --dn-color-clickable-primary-normal-border: var(
       --dn-color-clickable-primary-normal-background
     );

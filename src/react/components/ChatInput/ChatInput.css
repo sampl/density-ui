@@ -1,3 +1,8 @@
+.dn-base-ui-chat-input::placeholder {
+  color: var(--dn-color-text-placeholder);
+  opacity: 1;
+}
+
 .dn-base-ui-chat-input-frame:has(> textarea:focus-visible) {
   --dn-typable-background: var(
     --dn-typable-focus-background,

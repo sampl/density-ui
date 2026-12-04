@@ -32,6 +32,7 @@ it("declares color defaults at theme boundaries below authored styles", async ()
       ["--dn-color-chart-positive", "var(--dn-color-success)"],
       ["--dn-color-map-compass-north", "var(--dn-color-red)"],
       ["--dn-color-map-location", "var(--dn-color-blue)"],
+      ["--dn-color-text-placeholder", "var(--dn-color-text-tertiary)"],
       ...["primary", "secondary", "outline", "ghost"].flatMap((emphasis) =>
         [
           "normal",

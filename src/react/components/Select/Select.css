@@ -47,6 +47,14 @@
   max-width: min(24rem, 100%);
 }
 
+.dn-base-ui-select-trigger [data-placeholder] {
+  color: var(--dn-color-text-placeholder);
+}
+
+:where([data-dn-debug-mode]) .dn-base-ui-select-trigger [data-placeholder] {
+  color: var(--dn-color-debug) !important;
+}
+
 .dn-base-ui-select-caret {
   transform: rotate(90deg);
 }

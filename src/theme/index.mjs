@@ -68,11 +68,13 @@ const colorTokenGroups = {
   "skeleton-translucent": "surface",
   text: "text",
   "text-inverted": "text",
+  "text-placeholder": "text",
   "text-secondary": "text",
   "text-tertiary": "text",
 };
 
 const generalColorFallbacks = {
+  "text-placeholder": "--dn-color-text-tertiary",
   "border-strong": "--dn-color-border",
   "chart-axis": "--dn-color-border-strong",
   "chart-grid": "--dn-color-border",
