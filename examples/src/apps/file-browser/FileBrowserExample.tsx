@@ -21,6 +21,7 @@ import {
   Clock,
   Cloud,
   HardDrive,
+  Filter,
   Monitor,
   LayoutList,
   LayoutGrid,
@@ -357,6 +358,308 @@ const fileFixtures: WorkspaceFile[] = [
     modified: "2026-11-18",
     bytes: 72000,
     kind: "Document",
+  },
+  {
+    id: "workspace-research",
+    name: "Research",
+    owner: "Leo Martin",
+    created: "2026-11-01",
+    modified: "2026-11-20",
+    bytes: 0,
+    kind: "Folder",
+    children: [
+      {
+        id: "workspace-survey-summary-pdf",
+        name: "Survey summary.pdf",
+        owner: "Leo Martin",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 240000,
+        kind: "PDF",
+      },
+      {
+        id: "workspace-usability-sessions-docx",
+        name: "Usability sessions.docx",
+        owner: "Leo Martin",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 96000,
+        kind: "Document",
+      },
+      {
+        id: "workspace-study-schedule-xlsx",
+        name: "Study schedule.xlsx",
+        owner: "Leo Martin",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 144000,
+        kind: "Spreadsheet",
+      },
+    ],
+  },
+  {
+    id: "workspace-engineering",
+    name: "Engineering",
+    owner: "Alex Rivera",
+    created: "2026-11-01",
+    modified: "2026-11-20",
+    bytes: 0,
+    kind: "Folder",
+    children: [
+      {
+        id: "workspace-api-migration-guide-docx",
+        name: "API migration guide.docx",
+        owner: "Alex Rivera",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 48000,
+        kind: "Document",
+      },
+      {
+        id: "workspace-system-inventory-xlsx",
+        name: "System inventory.xlsx",
+        owner: "Alex Rivera",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 96000,
+        kind: "Spreadsheet",
+      },
+      {
+        id: "workspace-service-topology-png",
+        name: "Service topology.png",
+        owner: "Alex Rivera",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 720000,
+        kind: "Image",
+      },
+    ],
+  },
+  {
+    id: "workspace-marketing",
+    name: "Marketing",
+    owner: "Emma Thomas",
+    created: "2026-11-01",
+    modified: "2026-11-20",
+    bytes: 0,
+    kind: "Folder",
+    children: [
+      {
+        id: "workspace-campaign-brief-docx",
+        name: "Campaign brief.docx",
+        owner: "Emma Thomas",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 48000,
+        kind: "Document",
+      },
+      {
+        id: "workspace-channel-plan-xlsx",
+        name: "Channel plan.xlsx",
+        owner: "Emma Thomas",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 96000,
+        kind: "Spreadsheet",
+      },
+      {
+        id: "workspace-creative-direction-pdf",
+        name: "Creative direction.pdf",
+        owner: "Emma Thomas",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 720000,
+        kind: "PDF",
+      },
+    ],
+  },
+  {
+    id: "workspace-sales",
+    name: "Sales",
+    owner: "Maya Chen",
+    created: "2026-11-01",
+    modified: "2026-11-20",
+    bytes: 0,
+    kind: "Folder",
+    children: [
+      {
+        id: "workspace-account-plan-docx",
+        name: "Account plan.docx",
+        owner: "Maya Chen",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 48000,
+        kind: "Document",
+      },
+      {
+        id: "workspace-pipeline-forecast-xlsx",
+        name: "Pipeline forecast.xlsx",
+        owner: "Maya Chen",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 96000,
+        kind: "Spreadsheet",
+      },
+      {
+        id: "workspace-sales-playbook-pdf",
+        name: "Sales playbook.pdf",
+        owner: "Maya Chen",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 720000,
+        kind: "PDF",
+      },
+    ],
+  },
+  {
+    id: "workspace-people",
+    name: "People",
+    owner: "Maya Chen",
+    created: "2026-11-01",
+    modified: "2026-11-20",
+    bytes: 0,
+    kind: "Folder",
+    children: [
+      {
+        id: "workspace-hiring-plan-xlsx",
+        name: "Hiring plan.xlsx",
+        owner: "Maya Chen",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 48000,
+        kind: "Spreadsheet",
+      },
+      {
+        id: "workspace-employee-handbook-pdf",
+        name: "Employee handbook.pdf",
+        owner: "Maya Chen",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 480000,
+        kind: "PDF",
+      },
+    ],
+  },
+  {
+    id: "workspace-legal",
+    name: "Legal",
+    owner: "Alex Rivera",
+    created: "2026-11-01",
+    modified: "2026-11-20",
+    bytes: 0,
+    kind: "Folder",
+    children: [
+      {
+        id: "workspace-vendor-agreements-pdf",
+        name: "Vendor agreements.pdf",
+        owner: "Alex Rivera",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 240000,
+        kind: "PDF",
+      },
+      {
+        id: "workspace-privacy-review-docx",
+        name: "Privacy review.docx",
+        owner: "Alex Rivera",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 96000,
+        kind: "Document",
+      },
+    ],
+  },
+  {
+    id: "workspace-customer-success",
+    name: "Customer success",
+    owner: "Leo Martin",
+    created: "2026-11-01",
+    modified: "2026-11-20",
+    bytes: 0,
+    kind: "Folder",
+    children: [
+      {
+        id: "workspace-customer-health-xlsx",
+        name: "Customer health.xlsx",
+        owner: "Leo Martin",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 48000,
+        kind: "Spreadsheet",
+      },
+      {
+        id: "workspace-support-playbook-docx",
+        name: "Support playbook.docx",
+        owner: "Leo Martin",
+        created: "2026-11-02",
+        modified: "2026-11-20",
+        bytes: 96000,
+        kind: "Document",
+      },
+    ],
+  },
+  {
+    id: "workspace-release-notes-docx",
+    name: "Release notes.docx",
+    owner: "Leo Martin",
+    created: "2026-11-02",
+    modified: "2026-11-20",
+    bytes: 48000,
+    kind: "Document",
+  },
+  {
+    id: "workspace-launch-timeline-xlsx",
+    name: "Launch timeline.xlsx",
+    owner: "Alex Rivera",
+    created: "2026-11-02",
+    modified: "2026-11-20",
+    bytes: 96000,
+    kind: "Spreadsheet",
+  },
+  {
+    id: "workspace-architecture-overview-pdf",
+    name: "Architecture overview.pdf",
+    owner: "Emma Thomas",
+    created: "2026-11-02",
+    modified: "2026-11-20",
+    bytes: 720000,
+    kind: "PDF",
+  },
+  {
+    id: "workspace-campaign-cover-png",
+    name: "Campaign cover.png",
+    owner: "Maya Chen",
+    created: "2026-11-02",
+    modified: "2026-11-20",
+    bytes: 960000,
+    kind: "Image",
+  },
+  {
+    id: "workspace-directory-update-docx",
+    name: "Directory update.docx",
+    owner: "Maya Chen",
+    created: "2026-11-02",
+    modified: "2026-11-20",
+    bytes: 240000,
+    kind: "Document",
+  },
+  {
+    id: "workspace-procurement-plan-xlsx",
+    name: "Procurement plan.xlsx",
+    owner: "Alex Rivera",
+    created: "2026-11-02",
+    modified: "2026-11-20",
+    bytes: 288000,
+    kind: "Spreadsheet",
+  },
+  {
+    id: "workspace-workspace-diagram-png",
+    name: "Workspace diagram.png",
+    owner: "Leo Martin",
+    created: "2026-11-02",
+    modified: "2026-11-20",
+    bytes: 1680000,
+    kind: "Image",
   },
 ];
 
@@ -736,6 +1039,7 @@ export default function FileBrowserExample() {
                   orientation="vertical"
                   activeId="all"
                   size="sm"
+                  padding="lg"
                   gap="xs"
                   items={[
                     {
@@ -760,6 +1064,7 @@ export default function FileBrowserExample() {
                   orientation="vertical"
                   activeId="all"
                   size="sm"
+                  padding="lg"
                   gap="xs"
                   items={[
                     {
@@ -779,6 +1084,7 @@ export default function FileBrowserExample() {
                   orientation="vertical"
                   activeId="all"
                   size="sm"
+                  padding="lg"
                   gap="xs"
                   items={[
                     {
@@ -788,7 +1094,7 @@ export default function FileBrowserExample() {
                     },
                   ]}
                 />
-                <Text title size="sm" emphasis="secondary">
+                <Text title size="sm" emphasis="tertiary">
                   Team drives
                 </Text>
                 <Navigation
@@ -796,6 +1102,7 @@ export default function FileBrowserExample() {
                   orientation="vertical"
                   activeId="all"
                   size="sm"
+                  padding="lg"
                   gap="xs"
                   items={[
                     {
@@ -815,7 +1122,7 @@ export default function FileBrowserExample() {
                     },
                   ]}
                 />
-                <Text title size="sm" emphasis="secondary">
+                <Text title size="sm" emphasis="tertiary">
                   Favorites
                 </Text>
                 <Navigation
@@ -823,6 +1130,7 @@ export default function FileBrowserExample() {
                   orientation="vertical"
                   activeId="all"
                   size="sm"
+                  padding="lg"
                   gap="xs"
                   items={[
                     {
@@ -857,7 +1165,12 @@ export default function FileBrowserExample() {
               <Text size="sm" emphasis="secondary">
                 Storage
               </Text>
-              <Progress value={32} aria-label="Storage used" size="sm" />
+              <Progress
+                value={32}
+                aria-label="Storage used"
+                size="sm"
+                emphasis="tertiary"
+              />
               <Text size="xs" emphasis="tertiary">
                 3.2 GB of 10 GB used
               </Text>
@@ -948,8 +1261,8 @@ export default function FileBrowserExample() {
                 <ToggleGroup
                   aria-label="File view"
                   value={["list"]}
-                  appearance="outline"
-                  emphasis="primary"
+                  appearance="filled"
+                  emphasis="secondary"
                   size="sm"
                   items={[
                     {
@@ -966,7 +1279,7 @@ export default function FileBrowserExample() {
                 />
                 <Button
                   appearance="ghost"
-                  emphasis="primary"
+                  emphasis="tertiary"
                   square
                   size="sm"
                   aria-label={
@@ -1000,7 +1313,7 @@ export default function FileBrowserExample() {
                   if (typeof value === "string") setTypeFilter(value);
                 }}
                 items={[
-                  { value: "all", title: "Any type" },
+                  { value: "all", title: "Type" },
                   { value: "folders", title: "Folders" },
                   { value: "documents", title: "Documents" },
                   { value: "spreadsheets", title: "Spreadsheets" },
@@ -1018,14 +1331,14 @@ export default function FileBrowserExample() {
                   if (typeof value === "string") setSharingFilter(value);
                 }}
                 items={[
-                  { value: "all", title: "Any sharing" },
+                  { value: "all", title: "Sharing" },
                   { value: "private", title: "Private" },
                   { value: "workspace", title: "Workspace" },
                   { value: "external", title: "Shared externally" },
                 ]}
               />
               <Select
-                aria-label="Date"
+                aria-label="Time"
                 appearance="ghost"
                 emphasis="tertiary"
                 size="sm"
@@ -1034,12 +1347,21 @@ export default function FileBrowserExample() {
                   if (typeof value === "string") setDateFilter(value);
                 }}
                 items={[
-                  { value: "all", title: "Any time" },
+                  { value: "all", title: "Time" },
                   { value: "week", title: "Past 7 days" },
                   { value: "month", title: "Past 30 days" },
                   { value: "year", title: "Past year" },
                 ]}
               />
+              <Button
+                aria-label="Filters"
+                appearance="ghost"
+                emphasis="tertiary"
+                size="sm"
+                square
+              >
+                <Filter aria-hidden="true" size={16} />
+              </Button>
             </View>
             <DataTable
               aria-label="Files"

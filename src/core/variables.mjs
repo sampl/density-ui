@@ -314,6 +314,7 @@ const debugAttributeVariables = [
   "size",
   "stat-value-group",
   "table-scroll",
+  "table-vertical-align",
   "tabs-equal-width",
   "tabs-label-title",
   "tabs-style",

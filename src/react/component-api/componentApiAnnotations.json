@@ -1219,7 +1219,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
       "size": {
-        "description": "Sets arc thickness; inherits the surrounding size when omitted.",
+        "description": "Sets arc thickness for standard 120px charts; inherits the surrounding size when omitted. Compact radial-only presets 3xs, 4xs, and 5xs set the diameter to 16px, 12px, and 8px with proportional strokes.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
       },
       "label": {
@@ -1525,6 +1525,13 @@
   },
   "Table": {
     "props": {
+      "verticalAlign": {
+        "description": "Aligns headers and cells to top, middle, or bottom. Defaults to top. DataTable also aligns fixed-height cell content, sort labels, and selection controls without changing row sizing. Nested tables keep their own alignment.",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-table-vertical-align"
+        }
+      },
       "radius": {
         "description": "Applies none or a shared corner size from 2xs through 3xl. Defaults to small with a border and none without a border. Fully rounded corners are not supported.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-radius" }
@@ -1568,6 +1575,7 @@
     },
     "requirements": {
       "props": {
+        "verticalAlign": ["renderedAs"],
         "emphasis": ["renderedAs"],
         "border": ["renderedAs"],
         "dividers": ["renderedAs"],
@@ -2496,6 +2504,13 @@
   },
   "DataTable": {
     "props": {
+      "verticalAlign": {
+        "description": "Aligns headers, fixed-height cell content, sort labels, and selection controls to top, middle, or bottom without changing row sizing. Omit to retain centered body content and selection controls, top-aligned native headers, and centered sortable labels. Explicit middle centers all of them. Nested tables keep their own alignment.",
+        "renderedAs": {
+          "kind": "attribute",
+          "name": "data-dn-table-vertical-align"
+        }
+      },
       "columns": {
         "description": "Defines stable column IDs, headers, raw sorting accessors, optional rich cells, semantic cell colors, and sorting availability."
       },

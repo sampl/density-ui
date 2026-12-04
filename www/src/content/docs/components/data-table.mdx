@@ -15,6 +15,8 @@ import DataTableLoadingExample from "@/components/examples/components/data-table
 import dataTableLoadingExampleCode from "@/components/examples/components/data-table/DataTableLoadingExample.tsx?raw";
 import DataTableEmptyExample from "@/components/examples/components/data-table/DataTableEmptyExample";
 import dataTableEmptyExampleCode from "@/components/examples/components/data-table/DataTableEmptyExample.tsx?raw";
+import DataTableVerticalAlignExample from "@/components/examples/components/data-table/DataTableVerticalAlignExample";
+import dataTableVerticalAlignExampleCode from "@/components/examples/components/data-table/DataTableVerticalAlignExample.tsx?raw";
 import DataTableErrorExample from "@/components/examples/components/data-table/DataTableErrorExample";
 import dataTableErrorExampleCode from "@/components/examples/components/data-table/DataTableErrorExample.tsx?raw";
 
@@ -92,9 +94,19 @@ Set `onRowClick` to make native table rows focusable and activate them by clicki
 
 Set `onRowHover` to receive the original record when the pointer enters its row and `undefined` when it leaves. Keyboard focus is independent.
 
+## Vertical alignment
+
+`verticalAlign` accepts `"top"`, `"middle"`, and `"bottom"`. When omitted, body content remains centered and existing header alignment is preserved. Set `"middle"` to center headers, body content, and selection controls uniformly. The option does not change row height or the available content space. Simple Table defaults to `"top"`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <DataTableVerticalAlignExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={dataTableVerticalAlignExampleCode} />
+
 ## Shared presentation
 
-DataTable shares Table’s size, emphasis, padding, divider, zebra, hover, border, and scrolling options. One local padding scale controls cells, the pagination footer, and the outer inset when bordered; a borderless table has no outer inset. By default, column headers stay visible during internal scrolling and pagination stays below the viewport. Set `scroll={false}` to scroll the headers, rows, and pagination together in a surrounding container.
+DataTable shares Table’s size, emphasis, padding, vertical alignment, divider, zebra, hover, border, and scrolling options. One local padding scale controls cells, the pagination footer, and the outer inset when bordered; a borderless table has no outer inset. By default, column headers stay visible during internal scrolling and pagination stays below the viewport. Set `scroll={false}` to scroll the headers, rows, and pagination together in a surrounding container.
 
 </Fragment>
 <Fragment slot="api">

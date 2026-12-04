@@ -244,6 +244,9 @@ test("profile attributes use the simple table with working copies and illustrati
     name: "Employee profile",
   });
   const attributes = within(profile).getByRole("table");
+  expect(attributes.getAttribute("data-dn-table-vertical-align")).toBe(
+    "middle",
+  );
   expect(profile.querySelector(".dn-base-ui-data-table")).toBeNull();
   for (const name of ["Attribute", "Value", "Actions"]) {
     const header = within(attributes).getByRole("columnheader", { name });

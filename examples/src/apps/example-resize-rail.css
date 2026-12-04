@@ -10,8 +10,27 @@
   min-height: 1px;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The example makes the decorative rail keyboard-operable and supplies its focus indicator. */
-.example-resize-rail:focus-visible {
-  outline: 2px solid var(--dn-color-accent);
+/* stylelint-disable-next-line examples/no-custom-styles -- The interactive example uses its existing resize target as the focus and drag indicator instead of an accent outline. */
+.example-resize-rail:focus,
+.example-resize-rail:active {
+  outline: none;
+  background: var(--dn-color-border-strong);
   z-index: 2;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The stronger resize target remains visible for pointer dragging and keyboard focus without expanding the rail's layout track. */
+.example-resize-rail:focus .dn-base-ui-resize-rail__target,
+.example-resize-rail:active .dn-base-ui-resize-rail__target {
+  background: var(--dn-color-border-strong);
+}
+
+@media (forced-colors: active) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- A system highlight line preserves the focus and drag indicator when authored colors are replaced. */
+  .example-resize-rail:focus,
+  .example-resize-rail:active,
+  .example-resize-rail:focus .dn-base-ui-resize-rail__target,
+  .example-resize-rail:active .dn-base-ui-resize-rail__target {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
 }

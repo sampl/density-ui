@@ -3,14 +3,17 @@
 <!-- cspell:ignore NAIP USGS Orthoimagery Petar Milošević singulation downforce Trolove Geograph ProtoLang -->
 
 - [Package guidance](../../../README.md).
-- A static Figma-inspired workspace with full-width sidebar panels separated by dividers.
-- The file name and draft status share a left edge beside the Studio logo.
-- Pages, Layers, and Assets each have a scroll area.
-- Every page has a dot, with a quieter color for inactive pages.
+  A static Figma-inspired workspace with full-width sidebar panels separated by dividers.
+
+## User experience
+
+- The file identity uses the shared Core title and subtitle pair beside the Studio logo, with Design team and a tertiary filled Draft badge below Website illustrations.
+- Pages and Layers each have a scroll area and tertiary section headings.
+- Page rows use plain labels without indicator dots; Website stays selected.
 - Pages has search and add controls, Layers has collapse and add controls, and its tree branches use frame, image, and folder icons.
 - Sample layers have trailing lock buttons, transparent default rows, and generous row padding.
-- Assets lists illustration parts without subtitles.
-- The inspector places Share, Publish, and a small photo avatar in that order above position, layout and resizing, appearance, fill, stroke, effects, and export.
+- The inspector places Share and Publish above position, layout and resizing, appearance, fill, stroke, effects, and export.
+- Design and Prototype use underline tabs, with Design fixed as selected.
 - Fill and stroke show a visibility control, color swatch and value, and a remove action.
 - The stroke width uses a number field set to 1 with a px suffix.
 - Position, dimensions, and opacity place their labels beside the controls.

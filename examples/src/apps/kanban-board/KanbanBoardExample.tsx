@@ -6,12 +6,12 @@ import {
   Button,
   Indicator,
   Text,
-  List,
+  Navigation,
+  ScrollArea,
   Select,
   Stat,
   View,
   type IndicatorColor,
-  type ListEntry,
 } from "density-ui/react";
 import {
   Activity,
@@ -907,7 +907,7 @@ function BoardFilters() {
         gap="xs"
         padding="none"
       >
-        <Badge emphasis="secondary">
+        <Badge emphasis="tertiary" appearance="outline">
           <CalendarDays aria-hidden="true" />
           Cycle 18 · Nov 2–13
         </Badge>
@@ -925,21 +925,22 @@ function BoardFilters() {
 
 function SidebarItems({
   items,
-  emphasis = "secondary",
+  label,
 }: {
   items: SidebarItem[];
-  emphasis?: ListEntry["emphasis"];
+  label: string;
 }) {
   return (
-    <List
+    <Navigation
+      aria-label={label}
+      className="kanban-sidebar-item"
+      orientation="vertical"
       size="sm"
-      items={items.map(({ name, icon: ItemIcon, active, count }) => ({
+      padding="lg"
+      activeId={items.find((item) => item.active)?.name ?? ""}
+      items={items.map(({ name, icon: ItemIcon, count }) => ({
         id: name,
-        title: name,
-        "aria-current": active ? "page" : undefined,
-        "data-selected": active ? "" : undefined,
-        className: "kanban-sidebar-item",
-        emphasis,
+        label: name,
         childrenStart: <ItemIcon aria-hidden="true" />,
         childrenEnd: count !== undefined && (
           <Badge size="xs" emphasis="secondary">
@@ -979,13 +980,13 @@ function WorkspaceSidebar({ id }: { id: string }) {
               <Text size="xs" title emphasis="tertiary">
                 {name}
               </Text>
-              <SidebarItems items={items} />
+              <SidebarItems items={items} label={name} />
             </View>
           ))}
         </View>
       </View>
       <View padding="md" role="group" aria-label="Sidebar footer" gap="none">
-        <SidebarItems items={sidebarFooterItems} emphasis="tertiary" />
+        <SidebarItems items={sidebarFooterItems} label="Workspace help" />
       </View>
     </View>
   );
@@ -1106,12 +1107,14 @@ function BoardColumn({ column, cards }: { column: Column; cards: Issue[] }) {
           {cards.length}
         </Badge>
       </View>
-      <View flex="fill" scroll gap="none">
-        <View padding="md" gap="sm">
-          {cards.map((card) => (
-            <IssueCard key={`${card.project}-${card.number}`} issue={card} />
-          ))}
-        </View>
+      <View flex="fill" gap="none">
+        <ScrollArea className="kanban-scroll-area" showFades fadeDepth={-1}>
+          <View padding="md" gap="sm">
+            {cards.map((card) => (
+              <IssueCard key={`${card.project}-${card.number}`} issue={card} />
+            ))}
+          </View>
+        </ScrollArea>
       </View>
       <View
         padding="md"
@@ -1185,6 +1188,7 @@ export default function KanbanBoardExample() {
           padding="lg"
         >
           <Breadcrumb
+            emphasis="secondary"
             size="lg"
             items={[
               { label: "Engineering" },
@@ -1221,29 +1225,37 @@ export default function KanbanBoardExample() {
           <BoardFilters />
           <View
             flex="fill"
-            scroll
             orientation="horizontal"
             gap="none"
             className="kanban-board-scroll"
           >
-            <View
-              role="group"
-              aria-label="Issue board"
-              className="kanban-board"
-              rows={["fill"]}
-              height="full"
-              padding="lg"
-              layout="grid"
-              gap="xs"
+            <ScrollArea
+              className="kanban-scroll-area"
+              orientation="horizontal"
+              showFades
+              fadeDepth={-1}
             >
-              {workflow.map((column) => (
-                <BoardColumn
-                  key={column.name}
-                  column={column}
-                  cards={issues.filter((issue) => issue.status === column.name)}
-                />
-              ))}
-            </View>
+              <View
+                role="group"
+                aria-label="Issue board"
+                className="kanban-board"
+                rows={["fill"]}
+                height="full"
+                padding="lg"
+                layout="grid"
+                gap="xs"
+              >
+                {workflow.map((column) => (
+                  <BoardColumn
+                    key={column.name}
+                    column={column}
+                    cards={issues.filter(
+                      (issue) => issue.status === column.name,
+                    )}
+                  />
+                ))}
+              </View>
+            </ScrollArea>
           </View>
         </View>
       </View>

@@ -3,6 +3,7 @@ import { Meter as BaseMeter } from "@base-ui/react/meter";
 import type { DensityEmphasis, DensitySize } from "../../../core/index";
 import { getCategoricalChartColor } from "../../charts/shared/chartColors";
 import type { ChartColor } from "../../charts/shared/chartTypes";
+import type { MeterRadialSize } from "../MeterRadial/MeterRadial";
 import "./MeterLinear.css";
 
 export type MeterItem = {
@@ -125,7 +126,8 @@ function getReadingText(
   );
 }
 
-type MeterFrameProps = MeterCommonProps & {
+type MeterFrameProps = Omit<MeterCommonProps, "size"> & {
+  size?: MeterRadialSize;
   reading: MeterReading;
   orientation?: "horizontal" | "vertical";
   radial?: boolean;

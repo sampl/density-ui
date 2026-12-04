@@ -126,6 +126,7 @@
       [data-dn-size],
       [data-dn-stat-value-group],
       [data-dn-table-scroll],
+      [data-dn-table-vertical-align],
       [data-dn-tabs-equal-width],
       [data-dn-tabs-label-title],
       [data-dn-tabs-style],
@@ -249,6 +250,7 @@
     --dn-debug-attribute-size: "";
     --dn-debug-attribute-stat-value-group: "";
     --dn-debug-attribute-table-scroll: "";
+    --dn-debug-attribute-table-vertical-align: "";
     --dn-debug-attribute-tabs-equal-width: "";
     --dn-debug-attribute-tabs-label-title: "";
     --dn-debug-attribute-tabs-style: "";
@@ -377,6 +379,7 @@
           var(--dn-debug-attribute-size)
           var(--dn-debug-attribute-stat-value-group)
           var(--dn-debug-attribute-table-scroll)
+          var(--dn-debug-attribute-table-vertical-align)
           var(--dn-debug-attribute-tabs-equal-width)
           var(--dn-debug-attribute-tabs-label-title)
           var(--dn-debug-attribute-tabs-style)
@@ -711,6 +714,11 @@
     &:where([data-dn-table-scroll]) {
       --dn-debug-attribute-table-scroll: "table-scroll="
         attr(data-dn-table-scroll) " ";
+    }
+
+    &:where([data-dn-table-vertical-align]) {
+      --dn-debug-attribute-table-vertical-align: "table-vertical-align="
+        attr(data-dn-table-vertical-align) " ";
     }
 
     &:where([data-dn-tabs-equal-width]) {

@@ -1,6 +1,12 @@
-import { MeterRadial, Tooltip } from "density-ui/react";
+import { MeterRadial, Tooltip, type MeterRadialSize } from "density-ui/react";
 
-export function ExampleContextMeter({ percent }: { percent: number }) {
+export function ExampleContextMeter({
+  percent,
+  size = "2xs",
+}: {
+  percent: number;
+  size?: MeterRadialSize;
+}) {
   const value = `${percent}%`;
 
   return (
@@ -11,7 +17,7 @@ export function ExampleContextMeter({ percent }: { percent: number }) {
           aria-label="Context window usage"
           className="example-context-meter"
           emphasis="tertiary"
-          size="2xs"
+          size={size}
           tabIndex={0}
           value={percent}
           valueText={value}

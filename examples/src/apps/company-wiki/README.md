@@ -3,15 +3,16 @@
 <!-- cspell:ignore NAIP USGS Orthoimagery Petar Milošević singulation downforce Trolove Geograph ProtoLang -->
 
 - [Package guidance](../../../README.md).
-- A static company handbook with a sidebar picker showing the shared Studio logo and Acme selected.
-- Search, a sidebar toggle, and unread notifications sit alongside the picker.
+- A static company handbook with a plain Acme button in the sidebar footer, showing a compact avatar image of the shared Studio logo.
+- Search fills the header row beside the sidebar toggle and unread notifications, with a search icon inside the field.
+- Favorites and Pages section labels use tertiary text.
 - Four favorites and the expanded tree of 28 page rows share a Density scroll area, with matching emoji icons in both sections.
 - Tree rows use a small size with smaller emoji, a ghost appearance, secondary emphasis, and generous padding.
 - They omit chevron space so their emoji align by depth.
-- The account footer shows Mira Chen’s avatar alongside Calendar, Help, and Settings.
+- The workspace footer places Acme alongside Calendar, Help, and Settings.
 - The borderless page toolbar shows breadcrumbs, recent edit status, and illustrative Edit, Share, Favorite, and More actions.
 - The onboarding guide scrolls below the toolbar inside a 16:9 desktop frame.
-- A separate header uses standard typography and layout gaps for the emoji, page title, and byline. Content keeps the page title larger than the prose section headings and supplies the prose typography below the header.
+- A separate header groups the emoji, page title, and byline; the emoji is 150% of the largest text size. A larger gap separates the byline from the introduction. Content keeps the page title larger than the prose section headings and supplies the prose typography below the header.
 - The article owns one shared reading inset for its emoji, title, byline, paragraphs, and section headings. Lists retain their marker indentation.
 - On narrow previews, the sidebar stacks above the article.
 
@@ -21,4 +22,4 @@
 
 Retained one-off styles (replace when Density supports the same presentation without changing the examples):
 
-- **Company wiki**. Responsive workspace tracks, dividers, notification dot positioning, the article reading measure and fluid insets, and removal of nested prose insets.
+- **Company wiki**. Responsive workspace tracks, dividers, notification dot positioning, the article reading measure and fluid insets, removal of nested prose insets, the larger byline-to-introduction gap, and page emoji scaling.

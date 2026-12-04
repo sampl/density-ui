@@ -8,6 +8,7 @@ import {
   Canvas,
   CanvasOverlay,
   Heading,
+  Indicator,
   MapCompass,
   MapLocationDot,
   MapScale,
@@ -25,10 +26,8 @@ import {
   CircleArrowUp,
   Crosshair,
   ExternalLink,
-  Layers,
   Maximize2,
   Navigation,
-  Satellite,
   Settings2,
   TriangleAlert,
 } from "lucide-react";
@@ -657,8 +656,10 @@ export default function AgriculturePlantingExample() {
           <Badge
             size="lg"
             emphasis="secondary"
-            color="success"
-            childrenStart={<Satellite />}
+            color="green"
+            appearance="filled"
+            className="planting-rtk-status"
+            childrenStart={<Indicator color="green" size="sm" />}
           >
             RTK fixed
           </Badge>
@@ -706,11 +707,19 @@ export default function AgriculturePlantingExample() {
                       align="center"
                       gap="lg"
                     >
-                      <CircleArrowUp
-                        size={28}
-                        aria-hidden="true"
-                        transform={`rotate(${passHeading})`}
-                      />
+                      <View
+                        padding="none"
+                        gap="none"
+                        width="auto"
+                        flex="fixed"
+                        emphasis="tertiary"
+                      >
+                        <CircleArrowUp
+                          size={28}
+                          aria-hidden="true"
+                          transform={`rotate(${passHeading})`}
+                        />
+                      </View>
                       <View padding="none" gap="xs">
                         <Text title size="lg">
                           Pass 09 / 16
@@ -722,7 +731,7 @@ export default function AgriculturePlantingExample() {
                       </View>
                     </View>
                   </CanvasOverlay>
-                  <CanvasOverlay position="top-right" padding="md">
+                  <CanvasOverlay position="top-right" padding="none">
                     <Tabs
                       aria-label="Field map layers"
                       value="planting"
@@ -754,13 +763,14 @@ export default function AgriculturePlantingExample() {
                     <Button
                       aria-pressed={autoSteerEngaged}
                       selected={autoSteerEngaged}
-                      color={autoSteerEngaged ? "green" : "yellow"}
-                      appearance="filled"
+                      color={autoSteerEngaged ? "green" : undefined}
+                      appearance={autoSteerEngaged ? "filled" : "outline"}
+                      emphasis="secondary"
                       onClick={() => setAutoSteerEngaged((engaged) => !engaged)}
                       size="lg"
                     >
                       <Navigation size={18} aria-hidden="true" />
-                      Auto steer
+                      Auto steer {autoSteerEngaged ? "ON" : "OFF"}
                     </Button>
                     <Stat
                       value="0.8"
@@ -787,14 +797,6 @@ export default function AgriculturePlantingExample() {
                         aria-label="Center on tractor"
                       >
                         <Crosshair size={24} />
-                      </Button>
-                      <Button
-                        square
-                        size="xl"
-                        emphasis="secondary"
-                        aria-label="Map layers"
-                      >
-                        <Layers size={24} />
                       </Button>
                     </View>
                   </CanvasOverlay>

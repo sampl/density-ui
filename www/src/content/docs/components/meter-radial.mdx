@@ -112,7 +112,9 @@ Emphasis follows Density scopes unless set explicitly and defaults to primary wi
 
 ## Size
 
-Size controls track thickness. Larger sizes make the fill more prominent. The default diameter is 120px; override `style.width` to change the diameter.
+Standard sizes from `"2xs"` through `"3xl"` control track thickness while retaining the default 120px diameter. Larger sizes make the fill more prominent; override `style.width` to change a standard meter's diameter.
+
+For compact status readings, `"3xs"`, `"4xs"`, and `"5xs"` provide 16px, 12px, and 8px rings. These sizes belong to MeterRadial only. Keep labels and value text outside these small rings, and supply an accessible name with `aria-label` or `aria-labelledby`.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterRadialSizeExample client:load />

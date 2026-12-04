@@ -36,6 +36,15 @@ import AvatarLogoExample from "../../../www/src/components/examples/components/a
 
 import ButtonPaddingExample from "../../../www/src/components/examples/components/button/ButtonPaddingExample";
 import InfoHoverOverlayPaddingExample from "../../../www/src/components/examples/components/info-hover/InfoHoverOverlayPaddingExample";
+import {
+  verticalAlignColumns as tableVerticalAlignColumns,
+  verticalAlignRows as tableVerticalAlignRows,
+} from "../../../www/src/components/examples/components/table/TableVerticalAlignExample";
+import {
+  verticalAlignColumns as dataTableVerticalAlignColumns,
+  verticalAlignRows as dataTableVerticalAlignRows,
+  getVerticalAlignRowId,
+} from "../../../www/src/components/examples/components/data-table/DataTableVerticalAlignExample";
 
 type DocumentedProp = {
   name: string;
@@ -736,6 +745,36 @@ export function getComponentPreviewVariantRows(
         ],
       },
     );
+  if (id === "table" || id === "data-table") {
+    const alignmentContent =
+      id === "table"
+        ? { columns: tableVerticalAlignColumns, rows: tableVerticalAlignRows }
+        : {
+            columns: dataTableVerticalAlignColumns,
+            rows: dataTableVerticalAlignRows,
+            getRowId: getVerticalAlignRowId,
+            size: "lg",
+            pagination: "never",
+            scroll: false,
+          };
+    rows.push({
+      label: "verticalAlign",
+      values: [
+        {
+          label: "top",
+          props: { ...alignmentContent, verticalAlign: "top" },
+        },
+        {
+          label: "middle",
+          props: { ...alignmentContent, verticalAlign: "middle" },
+        },
+        {
+          label: "bottom",
+          props: { ...alignmentContent, verticalAlign: "bottom" },
+        },
+      ],
+    });
+  }
   if (id === "data-table") {
     const defaults = getComponentDefaultProps(id);
     const columns = defaults.columns as Array<Record<string, unknown>>;

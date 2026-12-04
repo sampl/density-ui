@@ -3,12 +3,16 @@
 <!-- cspell:ignore NAIP USGS Orthoimagery Petar Milošević singulation downforce Trolove Geograph ProtoLang -->
 
 - [Package guidance](../../../README.md).
-- A fictional U.S. presidential election dashboard fixed at 11:06 PM ET.
-- The masthead has two rows, with local news category previews under More, a Log in demo dialog, and an illustrative Subscribe button.
+  A fictional U.S. presidential election dashboard fixed at 11:06 PM ET.
+
+## User experience
+
+- The masthead has two rows, illustrative category links including More, a Log in demo dialog, and an illustrative Subscribe button.
+- Category links do not open menus, change the URL, or scroll to additional pages; the dashboard contains only election coverage.
 - All race tabs are operable, and the preview keeps President selected and the presidential dashboard visible. Medium padding and gaps keep the top tabs comfortably spaced.
 - The electoral vote meter tracks calls toward 270, with each candidate’s electoral total below their name and party and their popular vote total and share beneath the meter.
 - The title row shows the No winner called badge and the snapshot time.
-- Standard Density padding and uniform gaps space the masthead, title, results, and optional news previews; the two masthead rows remain joined.
+- Standard Density padding and uniform gaps space the masthead, title, and results; the two masthead rows remain joined.
 - The forecast, reported vote leads, polls, and recent news provide separate context.
 - The election desk shows 15 timestamped stories.
 - A Density legend distinguishes called states, states with a reported lead, and states that have yet to report.

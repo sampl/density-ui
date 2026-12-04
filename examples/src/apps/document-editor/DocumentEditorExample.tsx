@@ -23,7 +23,10 @@ import {
   Copy,
   Eye,
   Scissors,
+  Share2,
+  Star,
   Highlighter,
+  History,
   Italic,
   Image,
   Link,
@@ -138,6 +141,7 @@ function DocumentToolbar({
               gap="2xs"
             >
               <Toggle
+                emphasis="primary"
                 aria-label="Bold"
                 pressed={formatting.bold}
                 onPressedChange={(pressed) =>
@@ -150,6 +154,7 @@ function DocumentToolbar({
                 <Bold size={16} aria-hidden="true" />
               </Toggle>
               <Toggle
+                emphasis="primary"
                 aria-label="Italic"
                 pressed={formatting.italic}
                 onPressedChange={(pressed) =>
@@ -162,6 +167,7 @@ function DocumentToolbar({
                 <Italic size={16} aria-hidden="true" />
               </Toggle>
               <Toggle
+                emphasis="primary"
                 aria-label="Underline"
                 pressed={formatting.underline}
                 onPressedChange={(pressed) =>
@@ -178,13 +184,31 @@ function DocumentToolbar({
               </Toggle>
             </View>
             <Separator orientation="vertical" gap="none" />
-            <Button aria-label="Cut" appearance="ghost" size="sm" square>
+            <Button
+              emphasis="primary"
+              aria-label="Cut"
+              appearance="ghost"
+              size="sm"
+              square
+            >
               <Scissors size={16} aria-hidden="true" />
             </Button>
-            <Button aria-label="Copy" appearance="ghost" size="sm" square>
+            <Button
+              emphasis="primary"
+              aria-label="Copy"
+              appearance="ghost"
+              size="sm"
+              square
+            >
               <Copy size={16} aria-hidden="true" />
             </Button>
-            <Button aria-label="Paste" appearance="ghost" size="sm" square>
+            <Button
+              emphasis="primary"
+              aria-label="Paste"
+              appearance="ghost"
+              size="sm"
+              square
+            >
               <Clipboard size={16} aria-hidden="true" />
             </Button>
             <Separator orientation="vertical" gap="none" />
@@ -198,6 +222,7 @@ function DocumentToolbar({
               gap="2xs"
             >
               <Toggle
+                emphasis="primary"
                 aria-label="Align left"
                 pressed={alignment === "left"}
                 onPressedChange={(pressed) => pressed && setAlignment("left")}
@@ -208,6 +233,7 @@ function DocumentToolbar({
                 <AlignLeft size={16} aria-hidden="true" />
               </Toggle>
               <Toggle
+                emphasis="primary"
                 aria-label="Align center"
                 pressed={alignment === "center"}
                 onPressedChange={(pressed) => pressed && setAlignment("center")}
@@ -218,6 +244,7 @@ function DocumentToolbar({
                 <AlignCenter size={16} aria-hidden="true" />
               </Toggle>
               <Toggle
+                emphasis="primary"
                 aria-label="Align right"
                 pressed={alignment === "right"}
                 onPressedChange={(pressed) => pressed && setAlignment("right")}
@@ -230,6 +257,7 @@ function DocumentToolbar({
             </View>
             <Separator orientation="vertical" gap="none" />
             <Button
+              emphasis="primary"
               aria-label="Bulleted list"
               appearance="ghost"
               size="sm"
@@ -238,6 +266,7 @@ function DocumentToolbar({
               <List size={16} aria-hidden="true" />
             </Button>
             <Button
+              emphasis="primary"
               aria-label="Numbered list"
               appearance="ghost"
               size="sm"
@@ -246,14 +275,27 @@ function DocumentToolbar({
               <ListOrdered size={16} aria-hidden="true" />
             </Button>
             <Separator orientation="vertical" gap="none" />
-            <Button aria-label="Undo" appearance="ghost" size="sm" square>
+            <Button
+              emphasis="primary"
+              aria-label="Undo"
+              appearance="ghost"
+              size="sm"
+              square
+            >
               <Undo2 size={16} aria-hidden="true" />
             </Button>
-            <Button aria-label="Redo" appearance="ghost" size="sm" square>
+            <Button
+              emphasis="primary"
+              aria-label="Redo"
+              appearance="ghost"
+              size="sm"
+              square
+            >
               <Redo2 size={16} aria-hidden="true" />
             </Button>
             <Separator orientation="vertical" gap="none" />
             <Button
+              emphasis="primary"
               aria-label="Insert image"
               appearance="ghost"
               size="sm"
@@ -262,6 +304,7 @@ function DocumentToolbar({
               <Image size={16} aria-hidden="true" />
             </Button>
             <Button
+              emphasis="primary"
               aria-label="Insert table"
               appearance="ghost"
               size="sm"
@@ -271,6 +314,7 @@ function DocumentToolbar({
             </Button>
             <Separator orientation="vertical" gap="none" />
             <Button
+              emphasis="primary"
               aria-label="Highlight color"
               appearance="ghost"
               size="sm"
@@ -280,6 +324,7 @@ function DocumentToolbar({
             </Button>
             <Separator orientation="vertical" gap="none" />
             <Button
+              emphasis="primary"
               aria-label="Insert link"
               appearance="ghost"
               size="sm"
@@ -288,6 +333,7 @@ function DocumentToolbar({
               <Link size={16} aria-hidden="true" />
             </Button>
             <Button
+              emphasis="primary"
               aria-label="Show paragraph marks"
               appearance="ghost"
               size="sm"
@@ -295,11 +341,18 @@ function DocumentToolbar({
             >
               <Pilcrow size={16} aria-hidden="true" />
             </Button>
-            <Button aria-label="Print" appearance="ghost" size="sm" square>
+            <Button
+              emphasis="primary"
+              aria-label="Print"
+              appearance="ghost"
+              size="sm"
+              square
+            >
               <Printer size={16} aria-hidden="true" />
             </Button>
             <Separator orientation="vertical" gap="none" />
             <Button
+              emphasis="primary"
               aria-label="Clear formatting"
               appearance="ghost"
               size="sm"
@@ -317,7 +370,35 @@ function DocumentToolbar({
         padding="none"
         gap="sm"
       >
+        <Button
+          aria-label="Version history"
+          appearance="ghost"
+          emphasis="tertiary"
+          size="sm"
+          square
+        >
+          <History size={16} aria-hidden="true" />
+        </Button>
+        <Button
+          aria-label="Comments"
+          appearance="ghost"
+          emphasis="tertiary"
+          size="sm"
+          square
+        >
+          <MessageSquare size={16} aria-hidden="true" />
+        </Button>
+        <Button
+          aria-label="Share"
+          appearance="ghost"
+          emphasis="tertiary"
+          size="sm"
+          square
+        >
+          <Share2 size={16} aria-hidden="true" />
+        </Button>
         <Select
+          showChevron={false}
           aria-label="Document mode"
           size="sm"
           appearance="outline"
@@ -330,17 +411,29 @@ function DocumentToolbar({
             {
               value: "editing",
               title: "Editing",
-              childrenStart: <Pencil size={14} aria-hidden="true" />,
+              childrenStart: (
+                <Text emphasis="secondary">
+                  <Pencil size={14} aria-hidden="true" />
+                </Text>
+              ),
             },
             {
               value: "suggesting",
               title: "Suggesting",
-              childrenStart: <MessageSquare size={14} aria-hidden="true" />,
+              childrenStart: (
+                <Text emphasis="secondary">
+                  <MessageSquare size={14} aria-hidden="true" />
+                </Text>
+              ),
             },
             {
               value: "viewing",
               title: "Viewing",
-              childrenStart: <Eye size={14} aria-hidden="true" />,
+              childrenStart: (
+                <Text emphasis="secondary">
+                  <Eye size={14} aria-hidden="true" />
+                </Text>
+              ),
             },
           ]}
         />
@@ -384,7 +477,7 @@ function DocumentComments() {
             gap="sm"
             wrap
           >
-            <Text title size="sm" wrap={false}>
+            <Text title size="sm" emphasis="secondary" wrap={false}>
               Jordan Lee
             </Text>
             <Text size="xs" emphasis="tertiary" wrap={false}>
@@ -402,7 +495,7 @@ function DocumentComments() {
           </blockquote>
         </Content>
         <View padding="none" gap="none">
-          <Text size="sm">
+          <Text size="sm" emphasis="primary">
             Could we include the support team in the first round of interviews?
           </Text>
           <View aria-hidden="true" padding="sm" flex="fixed" />
@@ -435,7 +528,7 @@ function DocumentComments() {
                   gap="sm"
                   wrap
                 >
-                  <Text title size="sm" wrap={false}>
+                  <Text title size="sm" emphasis="secondary" wrap={false}>
                     Mira Chen
                   </Text>
                   <Text size="xs" emphasis="tertiary" wrap={false}>
@@ -444,7 +537,7 @@ function DocumentComments() {
                 </View>
               </View>
               <View aria-hidden="true" padding="none" flex="fixed" />
-              <Text size="sm">
+              <Text size="sm" emphasis="primary">
                 Yes. I have added two support sessions to the research plan.
               </Text>
             </View>
@@ -478,7 +571,7 @@ function DocumentComments() {
             gap="sm"
             wrap
           >
-            <Text title size="sm" wrap={false}>
+            <Text title size="sm" emphasis="secondary" wrap={false}>
               Alex Park
             </Text>
             <Text size="xs" emphasis="tertiary" wrap={false}>
@@ -494,7 +587,7 @@ function DocumentComments() {
             </Text>
           </blockquote>
         </Content>
-        <Text size="sm">
+        <Text size="sm" emphasis="primary">
           Let’s capture how long each task takes so we can compare the next
           prototype.
         </Text>
@@ -540,7 +633,7 @@ export default function DocumentEditorExample() {
       depth={0}
       border="border"
       padding="none"
-      osControls="windows"
+      osControls="mac"
       header={
         <View orientation="horizontal" align="center" padding="none" gap="none">
           <View
@@ -557,7 +650,8 @@ export default function DocumentEditorExample() {
               size="sm"
               showChevron
             >
-              Project brief
+              <Star size={14} aria-hidden="true" />
+              Client proposal - Feb 2027 FINAL
             </Button>
           </View>
         </View>
@@ -640,7 +734,10 @@ export default function DocumentEditorExample() {
                     paddingBlockEnd: "calc(var(--dn-size-current-gap) * 6)",
                   }}
                 >
-                  <Content aria-label="Project brief document" size="lg">
+                  <Content
+                    aria-label="Client proposal - Feb 2027 FINAL"
+                    size="lg"
+                  >
                     <br aria-hidden="true" />
                     <h1>A calmer workspace</h1>
                     <p>
@@ -741,7 +838,7 @@ export default function DocumentEditorExample() {
         wrap
       >
         <Text size="xs" emphasis="tertiary">
-          Page 1 of 1 · English (US)
+          Page 1 of 1 · English (US) · US letter
         </Text>
         <View
           role="group"
@@ -752,6 +849,9 @@ export default function DocumentEditorExample() {
           padding="none"
           gap="sm"
         >
+          <Text size="xs" emphasis="tertiary">
+            Saved 2 minutes ago ·
+          </Text>
           <Text size="xs" emphasis="tertiary">
             {zoom}%
           </Text>

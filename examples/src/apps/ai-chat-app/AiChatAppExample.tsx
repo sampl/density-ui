@@ -2,8 +2,7 @@ import {
   Button,
   ChatInput,
   ChatMessage,
-  Content,
-  Fade,
+  ScrollArea,
   List,
   Separator,
   Select,
@@ -14,7 +13,11 @@ import {
 } from "density-ui/react";
 import { useId, useState } from "react";
 import {
+  Box,
   Cloud,
+  Presentation,
+  Globe,
+  Terminal,
   Copy,
   FileText,
   Folder,
@@ -48,6 +51,26 @@ const documentTabs = [
     childrenStart: <FileText aria-hidden="true" size={16} />,
     dismissable: true,
   },
+  {
+    id: "notes",
+    label: "Notes",
+    childrenStart: <FileText aria-hidden="true" size={16} />,
+  },
+  {
+    id: "files",
+    label: "Files",
+    childrenStart: <Folder aria-hidden="true" size={16} />,
+  },
+];
+
+const addViewOptions = [
+  { label: "Browser tab", icon: Globe },
+  { label: "Terminal", icon: Terminal },
+  { label: "Side chat", icon: MessageSquarePlus },
+  { label: "Page", icon: FileText },
+  { label: "Artifact", icon: Box },
+  { label: "Files", icon: Folder },
+  { label: "Slides", icon: Presentation },
 ];
 
 const actionRows: Array<{ label: string; icon: LucideIcon }> = [
@@ -212,6 +235,25 @@ const messages: Array<{
   },
 ];
 
+function chatWorkspaceColumns(
+  sidebar: number | undefined,
+  notebook: number | undefined,
+) {
+  if (notebook !== undefined) {
+    return exampleWorkspaceColumns(
+      { minRem: 12, defaultRem: 15, width: sidebar },
+      20,
+      { minRem: 16, defaultRem: 20, width: notebook },
+    );
+  }
+  // Unsized content panes share the available space; a saved notebook width takes priority.
+  const navigation =
+    sidebar === undefined
+      ? "15rem"
+      : `clamp(12rem, ${sidebar}px, max(15rem, calc(100% - 40rem - 2px)))`;
+  return `${navigation} 1px minmax(20rem, 1fr) 1px minmax(20rem, 1fr)`;
+}
+
 export default function AiChatAppExample() {
   const sidebarId = useId();
   const notebookId = useId();
@@ -237,11 +279,7 @@ export default function AiChatAppExample() {
       padding="none"
       // eslint-disable-next-line examples/no-raw-styles -- Apply saved chat and notebook widths while both panes keep their minimum sizes.
       style={{
-        gridTemplateColumns: exampleWorkspaceColumns(
-          { minRem: 12, defaultRem: 15, width: sidebar },
-          20,
-          { minRem: 16, defaultRem: 20, width: notebook },
-        ),
+        gridTemplateColumns: chatWorkspaceColumns(sidebar, notebook),
       }}
       aria-label="AI chat example"
     >
@@ -280,7 +318,6 @@ export default function AiChatAppExample() {
                 ),
               }))}
             />
-            <Separator />
           </View>
           <View
             border="none"
@@ -366,7 +403,7 @@ export default function AiChatAppExample() {
         rows={["auto", "fill"]}
         className="ai-chat-panel"
       >
-        <View border="none" depth={0} padding="none">
+        <View border="none" depth={0} padding="none" gap="none">
           <View
             padding="md"
             aria-label="Chat header"
@@ -445,23 +482,22 @@ export default function AiChatAppExample() {
           </View>
         </View>
         <View
-          className="ai-chat-body"
+          layout="grid"
+          rows={["fill", "auto"]}
           width="auto"
           height="full"
           padding="none"
           gap="none"
         >
-          <View
-            border="none"
-            depth={0}
-            scroll
-            padding="none"
+          <ScrollArea
+            role="region"
+            aria-label="Conversation history"
             scrollAnchor="bottom"
             showReturnToBottom
-            height="full"
-            flex="fill"
+            showFades
+            fadeDepth={0}
           >
-            <View align="center">
+            <View align="center" gap="none">
               <View
                 layout="grid"
                 padding="lg"
@@ -511,182 +547,175 @@ export default function AiChatAppExample() {
                 ))}
               </View>
             </View>
+          </ScrollArea>
+          <View depth={0} padding="none" align="center" gap="none">
+            <form
+              className="ai-chat-composer"
+              onSubmit={(event) => {
+                event.preventDefault();
+              }}
+            >
+              <ChatInput
+                aria-label="Message"
+                value={messageDraft}
+                onChange={(event) => setMessageDraft(event.target.value)}
+                emphasis="secondary"
+                submitEmphasis="primary"
+                size="sm"
+                childrenStart={
+                  <View
+                    align="center"
+                    gap="xs"
+                    orientation="horizontal"
+                    wrap
+                    padding="none"
+                  >
+                    <Button
+                      type="button"
+                      aria-label="Add attachment"
+                      appearance="ghost"
+                      emphasis="primary"
+                      size="sm"
+                      square
+                    >
+                      <Plus aria-hidden="true" size={16} strokeWidth={1.75} />
+                    </Button>
+                    <Text id={`${controlsId}-environment`} hidden>
+                      Environment
+                    </Text>
+                    <Select
+                      aria-labelledby={`${controlsId}-environment`}
+                      value={environment}
+                      onValueChange={(value) => {
+                        if (typeof value === "string") setEnvironment(value);
+                      }}
+                      appearance="ghost"
+                      emphasis="tertiary"
+                      size="sm"
+                      items={[
+                        {
+                          value: "local",
+                          title: "Local",
+                          childrenStart: (
+                            <Laptop
+                              aria-hidden="true"
+                              size={14}
+                              strokeWidth={1.75}
+                            />
+                          ),
+                        },
+                        {
+                          value: "cloud",
+                          title: "Cloud",
+                          childrenStart: (
+                            <Cloud
+                              aria-hidden="true"
+                              size={14}
+                              strokeWidth={1.75}
+                            />
+                          ),
+                        },
+                      ]}
+                    />
+                    <Text id={`${controlsId}-branch`} hidden>
+                      Branch
+                    </Text>
+                    <Select
+                      aria-labelledby={`${controlsId}-branch`}
+                      value={branch}
+                      onValueChange={(value) => {
+                        if (typeof value === "string") setBranch(value);
+                      }}
+                      appearance="ghost"
+                      emphasis="tertiary"
+                      size="sm"
+                      items={[
+                        {
+                          value: "main",
+                          title: "main",
+                          childrenStart: (
+                            <GitBranch
+                              aria-hidden="true"
+                              size={14}
+                              strokeWidth={1.75}
+                            />
+                          ),
+                        },
+                        {
+                          value: "alpha",
+                          title: "alpha-launch",
+                          childrenStart: (
+                            <GitBranch
+                              aria-hidden="true"
+                              size={14}
+                              strokeWidth={1.75}
+                            />
+                          ),
+                        },
+                        {
+                          value: "docs",
+                          title: "docs-refresh",
+                          childrenStart: (
+                            <GitBranch
+                              aria-hidden="true"
+                              size={14}
+                              strokeWidth={1.75}
+                            />
+                          ),
+                        },
+                      ]}
+                    />
+                    <Text id={`${controlsId}-model`} hidden>
+                      Model
+                    </Text>
+                    <Select
+                      aria-labelledby={`${controlsId}-model`}
+                      value={model}
+                      onValueChange={(value) => {
+                        if (typeof value === "string") setModel(value);
+                      }}
+                      appearance="ghost"
+                      emphasis="tertiary"
+                      size="sm"
+                      items={[
+                        {
+                          value: "claude-sonnet-5-5",
+                          title: "Claude Sonnet 5.5",
+                        },
+                        {
+                          value: "claude-opus-5-5",
+                          title: "Claude Opus 5.5",
+                        },
+                        { value: "gpt-6-astra", title: "GPT-6 Astra" },
+                        { value: "gpt-6-1-sol", title: "GPT-6.1 Sol" },
+                        { value: "gemini-4-argon", title: "Gemini 4 Argon" },
+                      ]}
+                    />
+                  </View>
+                }
+                childrenEnd={
+                  <View
+                    align="center"
+                    gap="xs"
+                    orientation="horizontal"
+                    padding="none"
+                  >
+                    <ExampleContextMeter percent={68} />
+                    <Button
+                      type="button"
+                      aria-label="Start voice input"
+                      appearance="ghost"
+                      emphasis="primary"
+                      size="sm"
+                      square
+                    >
+                      <Mic aria-hidden="true" size={16} strokeWidth={1.75} />
+                    </Button>
+                  </View>
+                }
+              />
+            </form>
           </View>
-          <Fade
-            depth={0}
-            direction="fade-out-bottom"
-            className="ai-chat-composer-fade"
-            size="9rem"
-          >
-            <View height="full" align="center" justify="end">
-              <form
-                className="ai-chat-composer"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                }}
-              >
-                <ChatInput
-                  aria-label="Message"
-                  value={messageDraft}
-                  onChange={(event) => setMessageDraft(event.target.value)}
-                  emphasis="secondary"
-                  submitEmphasis="primary"
-                  size="sm"
-                  childrenStart={
-                    <View
-                      align="center"
-                      gap="xs"
-                      orientation="horizontal"
-                      wrap
-                      padding="none"
-                    >
-                      <Button
-                        type="button"
-                        aria-label="Add attachment"
-                        appearance="ghost"
-                        emphasis="primary"
-                        size="sm"
-                        square
-                      >
-                        <Plus aria-hidden="true" size={16} strokeWidth={1.75} />
-                      </Button>
-                      <Text id={`${controlsId}-environment`} hidden>
-                        Environment
-                      </Text>
-                      <Select
-                        aria-labelledby={`${controlsId}-environment`}
-                        value={environment}
-                        onValueChange={(value) => {
-                          if (typeof value === "string") setEnvironment(value);
-                        }}
-                        appearance="ghost"
-                        emphasis="tertiary"
-                        size="sm"
-                        items={[
-                          {
-                            value: "local",
-                            title: "Local",
-                            childrenStart: (
-                              <Laptop
-                                aria-hidden="true"
-                                size={14}
-                                strokeWidth={1.75}
-                              />
-                            ),
-                          },
-                          {
-                            value: "cloud",
-                            title: "Cloud",
-                            childrenStart: (
-                              <Cloud
-                                aria-hidden="true"
-                                size={14}
-                                strokeWidth={1.75}
-                              />
-                            ),
-                          },
-                        ]}
-                      />
-                      <Text id={`${controlsId}-branch`} hidden>
-                        Branch
-                      </Text>
-                      <Select
-                        aria-labelledby={`${controlsId}-branch`}
-                        value={branch}
-                        onValueChange={(value) => {
-                          if (typeof value === "string") setBranch(value);
-                        }}
-                        appearance="ghost"
-                        emphasis="tertiary"
-                        size="sm"
-                        items={[
-                          {
-                            value: "main",
-                            title: "main",
-                            childrenStart: (
-                              <GitBranch
-                                aria-hidden="true"
-                                size={14}
-                                strokeWidth={1.75}
-                              />
-                            ),
-                          },
-                          {
-                            value: "alpha",
-                            title: "alpha-launch",
-                            childrenStart: (
-                              <GitBranch
-                                aria-hidden="true"
-                                size={14}
-                                strokeWidth={1.75}
-                              />
-                            ),
-                          },
-                          {
-                            value: "docs",
-                            title: "docs-refresh",
-                            childrenStart: (
-                              <GitBranch
-                                aria-hidden="true"
-                                size={14}
-                                strokeWidth={1.75}
-                              />
-                            ),
-                          },
-                        ]}
-                      />
-                      <Text id={`${controlsId}-model`} hidden>
-                        Model
-                      </Text>
-                      <Select
-                        aria-labelledby={`${controlsId}-model`}
-                        value={model}
-                        onValueChange={(value) => {
-                          if (typeof value === "string") setModel(value);
-                        }}
-                        appearance="ghost"
-                        emphasis="tertiary"
-                        size="sm"
-                        items={[
-                          {
-                            value: "claude-sonnet-5-5",
-                            title: "Claude Sonnet 5.5",
-                          },
-                          {
-                            value: "claude-opus-5-5",
-                            title: "Claude Opus 5.5",
-                          },
-                          { value: "gpt-6-astra", title: "GPT-6 Astra" },
-                          { value: "gpt-6-1-sol", title: "GPT-6.1 Sol" },
-                          { value: "gemini-4-argon", title: "Gemini 4 Argon" },
-                        ]}
-                      />
-                    </View>
-                  }
-                  childrenEnd={
-                    <View
-                      align="center"
-                      gap="xs"
-                      orientation="horizontal"
-                      padding="none"
-                    >
-                      <Button
-                        type="button"
-                        aria-label="Start voice input"
-                        appearance="ghost"
-                        emphasis="primary"
-                        size="sm"
-                        square
-                      >
-                        <Mic aria-hidden="true" size={16} strokeWidth={1.75} />
-                      </Button>
-                      <ExampleContextMeter percent={68} />
-                    </View>
-                  }
-                />
-              </form>
-            </View>
-          </Fade>
         </View>
       </View>
       <ExampleResizeRail
@@ -729,7 +758,6 @@ export default function AiChatAppExample() {
               items={documentTabs}
               tabStyle="button"
               radius="full"
-              equalWidth={{ maxWidth: "11rem" }}
               gap="xs"
               size="md"
               padding="none"
@@ -744,84 +772,47 @@ export default function AiChatAppExample() {
               <Plus aria-hidden="true" size={16} />
             </Button>
           </View>
-          <View border="none" depth={0} scroll padding="none" flex="grow">
-            <Content
-              as="article"
-              size="sm"
-              className="ai-chat-notebook-article"
+          <View
+            role="article"
+            border="none"
+            depth={0}
+            overflowY="auto"
+            padding="lg"
+            flex="fill"
+            align="center"
+            gap="none"
+          >
+            <View
+              role="list"
+              aria-label="Add view"
+              className="ai-chat-add-view-options"
+              padding="none"
+              gap="sm"
+              flex="fixed"
             >
-              <View
-                layout="grid"
-                padding="lg"
-                gap="3xl"
-                className="ai-chat-notebook-content"
-              >
-                <h2>Private alpha handoff</h2>
-                <p>
-                  The team can finish the website and documentation work this
-                  afternoon, then share the preview with the remaining
-                  reviewers.
-                </p>
-                <h3>Completion</h3>
-                <p>
-                  The docs pass and homepage proofread are ready for review. The
-                  production build is queued, and the examples need one final
-                  visual pass.
-                </p>
-                <ul>
-                  <li>Verify every docs route and example link.</li>
-                  <li>Run the production build and check the preview.</li>
-                  <li>Proofread the announcement and customer email draft.</li>
-                </ul>
-                <h3>Open items by owner</h3>
-                <p>
-                  Sam owns the site preview, Mira is reviewing the examples, and
-                  Jules is collecting final docs feedback. Each owner should add
-                  a status update before the team handoff.
-                </p>
-                <p>
-                  Next: verify routes, run the production build, and post the
-                  checklist with the preview link in the team channel.
-                </p>
-                <h3>Risk review</h3>
-                <p>
-                  Primary risks are scoped to rendering jitter during extremely
-                  long notebook messages, and a potential stale-search edge case
-                  in chat folders when filters are active.
-                </p>
-                <ul>
-                  <li>
-                    Risk owner: fix stale-search with a debounce in the next
-                    patch.
-                  </li>
-                  <li>
-                    Mitigation: disable long-scroll anchors for the notebook
-                    panel on resize.
-                  </li>
-                  <li>
-                    Rollback path: revert the notebook pane feature flag if
-                    regressions rise above threshold.
-                  </li>
-                </ul>
-                <h3>Timeline</h3>
-                <p>
-                  Today: finish docs proofing, examples smoke checks, and
-                  handoff drafting. Tomorrow: final review window, optional
-                  polish pass, and deployment to staging.
-                </p>
-                <ol>
-                  <li>Complete final docs route audit.</li>
-                  <li>Validate message thread consistency at 1200 px width.</li>
-                  <li>Post final status in team channel by 4:00 PM.</li>
-                </ol>
-                <h3>Notes</h3>
-                <p className="ai-chat-notebook-last-paragraph">
-                  Keep this notebook in sync with the source control summary. If
-                  the agent proposes a UI behavior change, add a one-line
-                  rationale and a rollback note before continuing.
-                </p>
-              </View>
-            </Content>
+              {addViewOptions.map(({ label, icon: Icon }) => (
+                <View
+                  key={label}
+                  role="listitem"
+                  depth={1}
+                  radius="md"
+                  padding="md"
+                  gap="none"
+                >
+                  <Button
+                    type="button"
+                    appearance="ghost"
+                    emphasis="primary"
+                    size="lg"
+                  >
+                    <Text emphasis="secondary">
+                      <Icon aria-hidden="true" size={18} />
+                    </Text>
+                    <Text>{label}</Text>
+                  </Button>
+                </View>
+              ))}
+            </View>
           </View>
         </View>
       </aside>

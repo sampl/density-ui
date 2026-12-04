@@ -13,7 +13,6 @@ import {
   MeterRadial,
   Navigation,
   ScrollArea,
-  Separator,
   Stat,
   Table,
   Timeline,
@@ -30,6 +29,7 @@ import {
   CircleCheck,
   Database,
   RefreshCw,
+  Search,
   TriangleAlert,
   UsersRound,
   Settings,
@@ -359,15 +359,21 @@ export default function MetricsDashboardExample() {
             width="auto"
             className="metrics-dashboard-controls"
           >
-            <Input aria-label="Query" placeholder="Search" size="sm" />
+            <Input
+              aria-label="Query"
+              placeholder="Search"
+              size="sm"
+              childrenStart={<Search aria-hidden="true" size={14} />}
+            />
             <Button
               type="button"
+              aria-label="Refresh"
               size="sm"
               appearance="ghost"
               emphasis="primary"
+              square
             >
               <RefreshCw aria-hidden="true" size={14} strokeWidth={1.75} />
-              Refresh
             </Button>
             <Button
               aria-label="Dashboard settings"
@@ -391,6 +397,7 @@ export default function MetricsDashboardExample() {
             </Button>
             <Button
               aria-label="Errors"
+              color="yellow"
               type="button"
               size="sm"
               appearance="ghost"
@@ -534,6 +541,7 @@ export default function MetricsDashboardExample() {
               <View align="center" gap="xs" padding="none">
                 <MeterRadial
                   aria-label="Network utilization"
+                  color="yellow"
                   value={620}
                   max={1000}
                   sweepAngle={240}
@@ -545,7 +553,6 @@ export default function MetricsDashboardExample() {
                   <Stat value={620} unit="Mbps" size="lg" />
                 </MeterRadial>
               </View>
-              <Separator />
               <View gap="xs" padding="none">
                 <MeterLinear
                   label="Disk storage"

@@ -314,7 +314,10 @@ export type {
   MeterSize,
 } from "./components/MeterLinear/MeterLinear";
 export { MeterRadial } from "./components/MeterRadial/MeterRadial";
-export type { MeterRadialProps } from "./components/MeterRadial/MeterRadial";
+export type {
+  MeterRadialProps,
+  MeterRadialSize,
+} from "./components/MeterRadial/MeterRadial";
 export { RadioCards } from "./components/RadioCards/RadioCards";
 export type {
   RadioCardsItem,
@@ -435,6 +438,7 @@ export type {
   TableProps,
   TableRow,
   TableScrollbarVisibility,
+  TableVerticalAlign,
   TableSize,
   TableRadius,
 } from "./components/Table/Table";

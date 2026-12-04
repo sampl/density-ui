@@ -15,7 +15,7 @@ Selectable sections and document navigation.
 - Tab close buttons use ghost appearance and secondary emphasis. Set `appearance` and `emphasis` for the selected tab independently.
 - Tab labels align to the start in every style and follow the writing direction. Plain text uses the theme's title weight.
 - Set `radius` to change the rounding on each tab's surface, including the shared surface around a dismissable label and its Close control.
-- Opt into `equalWidth` to give horizontal tabs equal space as the list shrinks. Each tab, including its Close control when present, is capped at 24rem by default. Pass a maximum width to set a different cap.
+- Horizontal tabs keep their content width and scroll instead of shrinking. Opt into `equalWidth` to give horizontal tabs equal space as the list shrinks. Each tab, including its Close control when present, is capped at 24rem by default. Pass a maximum width to set a different cap.
 - Standalone SVG icons that follow the text color use one lower neutral contrast step in either slot. Disabled tabs and primary button-style tabs use the control foreground for their icons.
 - Use `value` and `onValueChange`, and omit item content for document navigation.
 - Tab lists stay on one row or column and scroll in their orientation by default. Panels stay outside the scroll area. Constrain the available width for horizontal tabs or the height for vertical tabs. Use `scrollable={false}` to disable scrolling. Scrollable tab lists show short edge fades where more content is hidden; each fade disappears at its endpoint. Fade color follows the Tabs depth, so set depth to match the surrounding surface for styles without a well.

@@ -1,4 +1,5 @@
 import * as React from "react";
+import type { DensitySize } from "../../../core/index";
 import { getChartColor } from "../../charts/shared/chartColors";
 import {
   getMeterReading,
@@ -7,8 +8,11 @@ import {
   type MeterReadingProps,
 } from "../MeterLinear/meterShared";
 
-export type MeterRadialProps = MeterCommonProps &
+export type MeterRadialSize = DensitySize | "3xs" | "4xs" | "5xs";
+
+export type MeterRadialProps = Omit<MeterCommonProps, "size"> &
   MeterReadingProps & {
+    size?: MeterRadialSize;
     sweepAngle?: number;
     children?: React.ReactNode;
   };

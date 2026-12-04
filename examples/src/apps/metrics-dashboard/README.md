@@ -4,6 +4,8 @@
 
 - [Package guidance](../../../README.md).
 - Icon-led operational navigation, time-range controls, compact request and latency distribution charts, a P95 latency comparison by service, a segmented network utilization dial, stacked disk storage with a matching chart-color legend, a 20-entry alert timeline, and a 22-row service health table.
+- The toolbar uses an icon-only Refresh action and a search icon inside its field. The error action and network utilization dial use yellow.
+- Network utilization and Disk storage share their card without an intervening divider.
 - The body scrolls in a Density ScrollArea on either axis, with the top toolbar and status bar fixed in the preview.
 - Chart content uses its intrinsic grid sizing. Scoped custom-style exceptions retain minimum dashboard tracks, spanning panel placement, the fixed network dial, and alert foregrounds unavailable through Indicator color presets.
 

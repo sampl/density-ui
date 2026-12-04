@@ -137,6 +137,7 @@ function ProfileAttributes({
   return (
     <Table
       className="employee-directory-profile-attributes"
+      verticalAlign="middle"
       size="sm"
       dividers
       columns={[

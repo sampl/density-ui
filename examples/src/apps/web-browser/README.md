@@ -3,7 +3,11 @@
 <!-- cspell:ignore NAIP USGS Orthoimagery Petar Milošević singulation downforce Trolove Geograph ProtoLang -->
 
 - [Package guidance](../../../README.md).
-- A static macOS browser window with rounded tabs, a close button on the active tab, a new-tab button beside the tabs, a profile avatar at the right edge, navigation controls, a centered address bar with a width limit, and a right-aligned group for Pin, Plugins, Meter, and the browser menu.
+  A static macOS browser window with rounded tabs, a close button on the active tab, a new-tab button beside the tabs, a profile avatar at the right edge, navigation controls, a centered address bar with a width limit, and a right-aligned group for Pin, Plugins, Meter, and the browser menu.
+
+## User experience
+
+- The window chrome uses recessed depth −1; the navigation toolbar keeps its base surface with a bottom divider, and the new-tab page sits one step deeper at depth −2.
 - At narrow widths, the address bar sits on its own row.
 - The inset new tab page centers its heading, search field, and favorites vertically as a group.
 - Favorites show GitHub, Gmail, AP News, and NYC 311 with their official favicons.

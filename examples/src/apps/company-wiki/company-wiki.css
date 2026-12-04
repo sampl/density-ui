@@ -70,3 +70,14 @@
     border-block-end: 1px solid var(--dn-color-border);
   }
 }
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The requested byline-to-intro separation exceeds the largest named View gap; this article has only a header and prose body. */
+.company-wiki-article {
+  row-gap: calc(var(--dn-layout-gap) * 4);
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The page emoji is 150% of the largest Text size; Text has no larger size or scale prop. */
+.company-wiki-article-emoji {
+  font-size: calc(var(--dn-size-current-font) * 1.5);
+  line-height: 1;
+}

@@ -5,7 +5,6 @@ import {
   Canvas,
   CanvasOverlay,
   Dialog,
-  DropdownMenu,
   Legend,
   LineChart,
   MapMarker,
@@ -22,7 +21,7 @@ import {
   Zoom,
   type LegendItem,
 } from "density-ui/react";
-import { ChevronDown, Maximize } from "lucide-react";
+import { Maximize } from "lucide-react";
 import {
   memo,
   useId,
@@ -954,84 +953,14 @@ function News() {
 }
 
 const newsCategories = [
-  {
-    id: "ledger-us",
-    label: "US",
-    headline: "States prepare for a long night of counting",
-  },
-  {
-    id: "ledger-world",
-    label: "World",
-    headline: "Coastal cities agree to share flood forecasts",
-  },
-  {
-    id: "election-results",
-    label: "Business",
-  },
-  {
-    id: "ledger-culture",
-    label: "Culture",
-    headline: "A traveling exhibit brings local archives into view",
-  },
-  {
-    id: "ledger-sports",
-    label: "Sports",
-    headline: "The Harbor City Comets clinch a playoff berth",
-  },
-  {
-    id: "ledger-games",
-    label: "Games",
-    headline: "Today’s crossword takes a tour of state capitals",
-  },
-  {
-    id: "ledger-science",
-    label: "Science",
-    headline: "Researchers map an underwater canyon in greater detail",
-    overflow: true,
-  },
-  {
-    id: "ledger-health",
-    label: "Health",
-    headline: "A network of clinics expands evening hours",
-    overflow: true,
-  },
-  {
-    id: "ledger-travel",
-    label: "Travel",
-    headline: "A new rail route connects three mountain towns",
-    overflow: true,
-  },
+  "US",
+  "World",
+  "Business",
+  "Culture",
+  "Sports",
+  "Games",
+  "More",
 ];
-
-function NewsSectionPreviews() {
-  return newsCategories
-    .filter(({ headline }) => headline)
-    .map(({ id, label, headline }) => (
-      <View
-        padding="md"
-        key={id}
-        id={id}
-        className="election-section-preview"
-        role="region"
-        aria-label={`${label} news preview`}
-        depth={1}
-        border="border"
-        gap="sm"
-        tabIndex={-1}
-      >
-        <Text as="h2" className="election-editorial" size="2xl">
-          {label}
-        </Text>
-        <Text size="sm">{headline}</Text>
-        <Text size="xs" emphasis="secondary">
-          Fictional headline from The Daily Ledger.
-        </Text>
-        <Text size="sm">
-          <a href="#election-results">Back to election results</a>
-        </Text>
-      </View>
-    ));
-}
 
 function ElectionMasthead() {
   return (
@@ -1074,34 +1003,13 @@ function ElectionMasthead() {
             gap="lg"
             padding="none"
           >
-            {newsCategories
-              .filter(({ overflow }) => !overflow)
-              .map(({ id, label }) => (
-                <Text key={id} size="sm" emphasis="secondary">
-                  <a href={`#${id}`}>{label}</a>
-                </Text>
-              ))}
-            <DropdownMenu
-              size="sm"
-              items={newsCategories
-                .filter(({ overflow }) => overflow)
-                .map(({ id, label }) => ({
-                  id,
-                  title: label,
-                  type: "link",
-                  href: `#${id}`,
-                }))}
-              trigger={
-                <Button
-                  size="sm"
-                  appearance="ghost"
-                  emphasis="secondary"
-                  padding="none"
-                >
-                  More <ChevronDown size={13} aria-hidden="true" />
-                </Button>
-              }
-            />
+            {newsCategories.map((label) => (
+              <Text key={label} size="sm" emphasis="secondary">
+                <a href="#" onClick={(event) => event.preventDefault()}>
+                  {label}
+                </a>
+              </Text>
+            ))}
           </View>
         </View>
         <View
@@ -1250,7 +1158,6 @@ export default function ElectionNightExample() {
               <AllStatesPanel states={states} />
             </View>
           </View>
-          <NewsSectionPreviews />
         </View>
       </View>
     </View>

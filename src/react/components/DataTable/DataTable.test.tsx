@@ -175,10 +175,9 @@ it("counts expanded rows for pagination and supports a designated hierarchy colu
 });
 
 describe("DataTable", () => {
-  it("centers selection controls while retaining top-aligned ordinary cells", () => {
+  it("keeps nested Table and DataTable alignment independent of its own cells", () => {
     const style = document.createElement("style");
     style.textContent = [
-      "src/react/components/Checkbox/Checkbox.css",
       "src/react/components/Table/Table.css",
       "src/react/components/DataTable/DataTable.css",
     ]
@@ -188,33 +187,127 @@ describe("DataTable", () => {
     try {
       render(
         <DataTable
-          rows={rows}
-          columns={columns}
+          aria-label="Outer"
+          verticalAlign="bottom"
+          rows={rows.slice(0, 1)}
           getRowId={getRowId}
-          selectedRowIds={[]}
-          onSelectedRowIdsChange={vi.fn()}
+          columns={[
+            {
+              id: "nested",
+              header: "Nested tables",
+              cell: () => (
+                <>
+                  <Table
+                    aria-label="Inner table"
+                    columns={[{ key: "name", header: "Name" }]}
+                    rows={[{ name: "Inner" }]}
+                  />
+                  <DataTable
+                    aria-label="Inner data table"
+                    rows={rows.slice(0, 1)}
+                    columns={columns}
+                    getRowId={getRowId}
+                  />
+                </>
+              ),
+            },
+          ]}
         />,
       );
-      const header = screen.getByRole("checkbox", { name: "Select all rows" });
-      const body = screen.getByRole("checkbox", { name: "Select row a" });
-      for (const control of [header, body]) {
-        const cell = control.closest("th,td")!;
-        expect(getComputedStyle(cell).display).toBe("table-cell");
-        expect(getComputedStyle(cell).verticalAlign).toBe("middle");
-        expect(getComputedStyle(control).display).toBe("grid");
-      }
+      const innerTable = screen.getByRole("table", { name: "Inner table" });
       expect(
-        getComputedStyle(screen.getByRole("cell", { name: "Ada" }))
-          .verticalAlign,
+        getComputedStyle(innerTable.querySelector("td")!).verticalAlign,
+      ).toBe("top");
+      const innerDataTable = screen.getByRole("table", {
+        name: "Inner data table",
+      });
+      expect(
+        getComputedStyle(innerDataTable.querySelector("td")!).verticalAlign,
       ).toBe("top");
       expect(
-        getComputedStyle(screen.getByRole("columnheader", { name: "Name" }))
-          .verticalAlign,
-      ).toBe("top");
+        getComputedStyle(
+          innerDataTable.querySelector(".dn-base-ui-data-table-cell")!,
+        ).alignItems,
+      ).toBe("center");
     } finally {
       style.remove();
     }
   });
+
+  it.each([undefined, "top", "middle", "bottom"] as const)(
+    "aligns data, sort headers, and selection controls with %s",
+    (verticalAlign) => {
+      const style = document.createElement("style");
+      style.textContent = [
+        "src/react/components/Checkbox/Checkbox.css",
+        "src/react/components/Table/Table.css",
+        "src/react/components/DataTable/DataTable.css",
+      ]
+        .map((path) => readFileSync(path, "utf8"))
+        .join("\n");
+      document.head.append(style);
+      try {
+        render(
+          <DataTable
+            rows={rows}
+            verticalAlign={verticalAlign}
+            columns={[
+              ...columns,
+              {
+                id: "note",
+                header: "Note",
+                sortable: false,
+                cell: () => "Ready",
+              },
+            ]}
+            getRowId={getRowId}
+            selectedRowIds={[]}
+            onSelectedRowIdsChange={vi.fn()}
+          />,
+        );
+        const header = screen.getByRole("checkbox", {
+          name: "Select all rows",
+        });
+        const body = screen.getByRole("checkbox", { name: "Select row a" });
+        for (const control of [header, body]) {
+          const cell = control.closest("th,td")!;
+          expect(getComputedStyle(cell).display).toBe("table-cell");
+          expect(getComputedStyle(cell).verticalAlign).toBe(
+            verticalAlign ?? "middle",
+          );
+          expect(getComputedStyle(control).display).toBe("grid");
+        }
+        expect(
+          getComputedStyle(screen.getByRole("cell", { name: "Ada" }))
+            .verticalAlign,
+        ).toBe(verticalAlign ?? "top");
+        expect(
+          getComputedStyle(screen.getByRole("columnheader", { name: "Name" }))
+            .verticalAlign,
+        ).toBe(verticalAlign ?? "top");
+        expect(
+          getComputedStyle(screen.getByRole("columnheader", { name: "Note" }))
+            .verticalAlign,
+        ).toBe(verticalAlign ?? "top");
+        const alignment = {
+          top: "flex-start",
+          middle: "center",
+          bottom: "flex-end",
+        }[verticalAlign ?? "middle"];
+        expect(
+          getComputedStyle(
+            screen.getByRole("cell", { name: "Ada" }).firstElementChild!,
+          ).alignItems,
+        ).toBe(alignment);
+        expect(
+          getComputedStyle(screen.getByRole("button", { name: "Name" }))
+            .alignItems,
+        ).toBe(alignment);
+      } finally {
+        style.remove();
+      }
+    },
+  );
 
   it("sorts raw values separately from rich cell content", () => {
     render(<DataTable rows={rows} columns={columns} getRowId={getRowId} />);

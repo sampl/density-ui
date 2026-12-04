@@ -8,6 +8,7 @@ import { hydrateRoot, type Root } from "react-dom/client";
 import { expect, test, vi } from "vitest";
 import TransitOperationsExample from "./TransitOperationsExample";
 import { readFileSync } from "node:fs";
+import { convert } from "@asamuzakjp/css-color";
 import { transitRoutes, transitStations } from "./data/transitGeometry";
 import {
   getExampleById,
@@ -80,7 +81,7 @@ test("the public transit example shows the same trains in the table and map", ()
       .closest("[aria-current]")
       ?.getAttribute("aria-current"),
   ).toBe("true");
-  expect(screen.getByLabelText("Selected train A-071")).toBeTruthy();
+  expect(screen.queryByLabelText("Selected train A-071")).toBeNull();
   expect(screen.queryByLabelText("Selected train details")).toBeNull();
   const positions = screen.getByLabelText("15 illustrative train positions");
   expect(positions.children).toHaveLength(15);
@@ -409,12 +410,79 @@ test("the initial map focuses the geography while keeping its scale visible", ()
     .getAttribute("viewBox")!
     .split(" ")
     .map(Number);
-  expect(1000 / width).toBeCloseTo(1.2, 1);
-  expect(900 / height).toBeCloseTo(1.2, 1);
+  expect(1000 / width).toBeCloseTo(1.32, 2);
+  expect(900 / height).toBeCloseTo(1.32, 2);
+  expect(x + width / 2).toBe(500);
+  expect(y + height / 2).toBe(450);
   const scale = map.querySelector("foreignObject:has(.dn-base-ui-map-scale)")!;
   expect(scale).toBeTruthy();
   expect(Number(scale.getAttribute("x"))).toBeGreaterThanOrEqual(x);
   expect(
     Number(scale.getAttribute("y")) + Number(scale.getAttribute("height")),
   ).toBeLessThanOrEqual(y + height);
+});
+
+test("the map keeps A-071 while omitting its selection outline and text callout", () => {
+  render(<TransitOperationsExample />);
+  const map = screen.getByRole("img", {
+    name: "Actual NYC subway alignments with fictional dispatch positions",
+  });
+  expect(
+    map.querySelector(
+      ".transit-selected-ring, .transit-selected-dot, .transit-map-callout",
+    ),
+  ).toBeNull();
+  expect(within(map).queryByText("A-071 · Signal hold")).toBeNull();
+  const marker = within(map).getByText(
+    "A-071 · Signal hold · 4 min delay",
+  ).parentElement!;
+  expect(marker.querySelector(".transit-vehicle-marker")).toBeTruthy();
+  expect(marker.querySelector(".transit-delay-dot")).toBeTruthy();
+});
+
+test("theme-derived water stays darker than land in dark and light palettes", () => {
+  const styles = readFileSync(
+    "src/apps/transit-operations/transit-operations.css",
+    "utf8",
+  );
+  const water = styles.match(/--transit-map-water:\s*([^;]+);/)![1];
+  for (const palette of ["nord-dark", "nord-light"]) {
+    const theme = readFileSync(
+      `../src/theme/themes/density-${palette}.css`,
+      "utf8",
+    );
+    const land = theme.match(/--dn-color-depth-1:\s*([^;]+);/)![1];
+    const waterColor = water.replace("var(--dn-color-depth-1)", land);
+    const [landLightness] = convert.colorToOklch(land);
+    const [waterLightness] = convert.colorToOklch(waterColor);
+    expect(landLightness - waterLightness).toBeCloseTo(0.08, 5);
+  }
+});
+
+test("transparent land outlines leave route casings visible and the layer picker has no stack icon", () => {
+  const style = document.createElement("style");
+  style.textContent = readFileSync(
+    "src/apps/transit-operations/transit-operations.css",
+    "utf8",
+  );
+  document.head.append(style);
+  try {
+    const { container } = render(<TransitOperationsExample />);
+    expect(
+      getComputedStyle(container.querySelector(".transit-land")!).stroke,
+    ).toBe("transparent");
+    expect(
+      getComputedStyle(container.querySelector(".transit-route-casing")!)
+        .stroke,
+    ).toBe("var(--dn-color-depth-0)");
+    const picker = screen.getByRole("combobox", { name: "Map layer" });
+    expect(picker.textContent).toContain("Subway");
+    expect(
+      picker
+        .closest(".dn-base-ui-canvas-overlay")
+        ?.querySelector(".lucide-layers"),
+    ).toBeNull();
+  } finally {
+    style.remove();
+  }
 });

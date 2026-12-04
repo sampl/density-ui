@@ -126,40 +126,42 @@ test("the election desk lists the fixed snapshot's news in order", () => {
   ).toBeTruthy();
 });
 
-test("news category links have matching local destinations", () => {
+test("masthead news links are illustrative and have no navigation effect", () => {
   render(<ElectionNightExample />);
   const sections = within(screen.getByRole("group", { name: "News sections" }));
-  for (const name of ["US", "World", "Culture", "Sports", "Games"]) {
+  const hash = window.location.hash;
+  for (const name of [
+    "US",
+    "World",
+    "Business",
+    "Culture",
+    "Sports",
+    "Games",
+    "More",
+  ]) {
     const link = sections.getByRole("link", { name });
-    const destination = document.querySelector(link.getAttribute("href")!);
-    expect(destination?.getAttribute("aria-label")).toBe(
-      `${name} news preview`,
-    );
+    expect(link.hasAttribute("aria-haspopup")).toBe(false);
+    expect(fireEvent.click(link)).toBe(false);
+    expect(window.location.hash).toBe(hash);
   }
-  const business = sections.getByRole("link", { name: "Business" });
-  expect(business.getAttribute("href")).toBe("#election-results");
-  expect(
-    screen.queryByRole("region", { name: "Business news preview" }),
-  ).toBeNull();
-  expect(sections.queryByRole("link", { name: "Opinion" })).toBeNull();
-  expect(
-    screen.queryByRole("region", { name: "Opinion news preview" }),
-  ).toBeNull();
+  expect(screen.queryByRole("menu")).toBeNull();
+  expect(sections.queryByRole("button", { name: "More" })).toBeNull();
 });
 
-test("the More menu opens additional local news sections", async () => {
+test("election results have no unrelated category preview pages", () => {
   render(<ElectionNightExample />);
-  const sections = within(screen.getByRole("group", { name: "News sections" }));
-  fireEvent.click(sections.getByRole("button", { name: "More" }));
-  const menu = within(await screen.findByRole("menu"));
-  for (const name of ["Science", "Health", "Travel"]) {
-    const item = menu.getByRole("menuitem", { name });
-    expect(
-      document
-        .querySelector(item.getAttribute("href")!)
-        ?.getAttribute("aria-label"),
-    ).toBe(`${name} news preview`);
-  }
+  expect(
+    screen.queryAllByRole("region", { name: /news preview/ }),
+  ).toHaveLength(0);
+  expect(
+    screen.queryByText("Fictional headline from The Daily Ledger."),
+  ).toBeNull();
+  expect(
+    screen.queryByRole("link", { name: "Back to election results" }),
+  ).toBeNull();
+  expect(
+    screen.getByRole("heading", { name: "From the election desk" }),
+  ).toBeTruthy();
 });
 
 test("party indicators and totals use dedicated blue and red colors", () => {

@@ -396,11 +396,6 @@
   padding: 6px 10px;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- Static news category navigation reveals only the fragment-targeted preview. */
-.election-section-preview:not(:target) {
-  display: none;
-}
-
 @container (max-width: 610px) {
   /* stylelint-disable-next-line examples/no-custom-styles -- The editorial columns use a weighted main track and minimum-width returns column, collapsing on narrow frames. */
   .election-workspace {

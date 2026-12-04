@@ -32,3 +32,35 @@ test("the request and latency time ranges select independently", () => {
     latency.getByRole("button", { name: "5h" }).getAttribute("aria-pressed"),
   ).toBe("true");
 });
+
+test("the toolbar uses icon-only refresh, search adornment, and a yellow error action", () => {
+  render(<MetricsDashboardExample />);
+  const toolbar = within(screen.getByLabelText("Dashboard toolbar"));
+  const refresh = toolbar.getByRole("button", { name: "Refresh" });
+  expect(refresh.textContent).toBe("");
+  expect(refresh.hasAttribute("data-dn-button-square")).toBe(true);
+  expect(refresh.querySelector(".lucide-refresh-cw")).toBeTruthy();
+  const search = toolbar.getByRole("textbox", { name: "Query" });
+  expect(
+    search
+      .closest(".dn-base-ui-input-frame")
+      ?.querySelector(".dn-base-ui-input-frame-slot .lucide-search"),
+  ).toBeTruthy();
+  expect(
+    toolbar
+      .getByRole("button", { name: "Errors" })
+      .getAttribute("data-dn-color"),
+  ).toBe("yellow");
+});
+
+test("network and disk metrics share their card without an intervening divider", () => {
+  render(<MetricsDashboardExample />);
+  const resources = within(screen.getByLabelText("Network and disk metrics"));
+  const network = resources.getByRole("meter", { name: "Network utilization" });
+  expect(network).toBeTruthy();
+  expect(
+    network.querySelector("[data-dn-meter-fill]")?.getAttribute("style"),
+  ).toContain("var(--dn-color-yellow)");
+  expect(resources.getByRole("meter", { name: "Disk storage" })).toBeTruthy();
+  expect(resources.queryByRole("separator")).toBeNull();
+});

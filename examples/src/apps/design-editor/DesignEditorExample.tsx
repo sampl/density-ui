@@ -1,14 +1,14 @@
-import { examplePortraits } from "../../examplePortraits";
 import { StudioMark } from "../StudioMark";
 import {
-  Avatar,
+  Badge,
+  Heading,
+  Tabs,
   Button,
   ButtonGroup,
   Canvas,
   CanvasOverlay,
   Close,
   Field,
-  Indicator,
   Text,
   List,
   NumberInput,
@@ -21,6 +21,7 @@ import {
   Tree,
   View,
   type TreeItem,
+  type TextEmphasis,
 } from "density-ui/react";
 import {
   ChevronsDownUp,
@@ -144,15 +145,6 @@ const layers: TreeItem[] = [
 ];
 
 const pages = ["Exploration", "Website", "Components"];
-
-const assets = [
-  "Alpine landscape",
-  "Mountain ridge",
-  "Snowfield",
-  "Lake reflection",
-  "Pine silhouette",
-  "Sky gradient",
-];
 
 function MountainLandscape() {
   const id = useId();
@@ -312,10 +304,12 @@ function MountainLandscape() {
 function SectionHeader({
   title,
   addLabel,
+  titleEmphasis,
   children,
 }: {
   title: string;
   addLabel: string;
+  titleEmphasis?: TextEmphasis;
   children?: ReactNode;
 }) {
   return (
@@ -325,7 +319,9 @@ function SectionHeader({
       justify="between"
       padding="none"
     >
-      <Text title>{title}</Text>
+      <Text title emphasis={titleEmphasis}>
+        {title}
+      </Text>
       <ButtonGroup aria-label={`${title} actions`} size="sm">
         {children}
         <Button
@@ -507,12 +503,25 @@ export default function DesignEditorExample() {
               padding="none"
             >
               <StudioMark label="Studio" />
-              <View padding="none" align="start" gap="xs">
-                <Text title>Website illustrations</Text>
-                <Text emphasis="secondary" size="sm">
-                  Design team · Draft
-                </Text>
-              </View>
+              <Heading
+                padding="none"
+                title="Website illustrations"
+                subtitle={
+                  <View
+                    orientation="horizontal"
+                    align="center"
+                    gap="xs"
+                    padding="none"
+                  >
+                    <Text emphasis="secondary" size="sm">
+                      Design team
+                    </Text>
+                    <Badge appearance="filled" emphasis="tertiary" size="xs">
+                      Draft
+                    </Badge>
+                  </View>
+                }
+              />
               <Button
                 square
                 appearance="ghost"
@@ -532,7 +541,11 @@ export default function DesignEditorExample() {
             aria-label="Pages"
             gap="xs"
           >
-            <SectionHeader title="Pages" addLabel="Add page">
+            <SectionHeader
+              title="Pages"
+              addLabel="Add page"
+              titleEmphasis="tertiary"
+            >
               <Button
                 square
                 appearance="ghost"
@@ -552,16 +565,6 @@ export default function DesignEditorExample() {
                     title: page,
                     active: current,
                     "aria-current": current ? "page" : undefined,
-                    childrenStart: (
-                      <Indicator
-                        size="sm"
-                        className={
-                          current
-                            ? undefined
-                            : "design-example-page-indicator-inactive"
-                        }
-                      />
-                    ),
                   };
                 })}
               />
@@ -577,7 +580,11 @@ export default function DesignEditorExample() {
             gap="sm"
             flex="fill"
           >
-            <SectionHeader title="Layers" addLabel="Add layer">
+            <SectionHeader
+              title="Layers"
+              addLabel="Add layer"
+              titleEmphasis="tertiary"
+            >
               <Button
                 square
                 appearance="ghost"
@@ -602,26 +609,6 @@ export default function DesignEditorExample() {
                 selectedId="desktop"
                 padding="lg"
                 size="sm"
-              />
-            </ScrollArea>
-          </View>
-          <Separator />
-          <View
-            padding="md"
-            border="none"
-            depth={0}
-            role="group"
-            aria-label="Assets"
-            gap="xs"
-          >
-            <Text title>Assets</Text>
-            <ScrollArea className="design-example-assets-scroll">
-              <List
-                items={assets.map((asset) => ({
-                  id: asset,
-                  title: asset,
-                  childrenStart: <Image size={14} aria-hidden="true" />,
-                }))}
               />
             </ScrollArea>
           </View>
@@ -821,22 +808,17 @@ export default function DesignEditorExample() {
                   <Globe aria-hidden="true" size={14} />
                   Publish
                 </Button>
-                <Avatar
-                  role="img"
-                  aria-label="Sam Pierce Lolla"
-                  alt="Sam Pierce Lolla"
-                  fallback="SPL"
-                  size="sm"
-                  src={examplePortraits[3].src}
-                />
               </View>
             </View>
-            <View orientation="horizontal" padding="none">
-              <Button emphasis="secondary">Design</Button>
-              <Button appearance="ghost" emphasis="secondary">
-                Prototype
-              </Button>
-            </View>
+            <Tabs
+              aria-label="Inspector mode"
+              tabStyle="underline"
+              value="design"
+              items={[
+                { id: "design", label: "Design" },
+                { id: "prototype", label: "Prototype" },
+              ]}
+            />
             <View padding="none" gap="sm">
               <Text title>Desktop</Text>
               <Text emphasis="secondary" size="sm">

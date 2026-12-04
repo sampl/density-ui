@@ -38,6 +38,7 @@
 - Keep changes in the current preview session.
 - Resizable panes are an exception.
 - Drag a rail or focus it and use the arrow keys.
+- Focused resize rails use a stronger themed border line instead of an accent outline, including during pointer drags; high contrast mode uses the system highlight color.
 - Home and End move it to either limit.
 - Each example remembers its pane sizes in the current browser across example switches and reloads.
 - The layout fits saved sizes to the available space.
@@ -77,7 +78,8 @@
 - Use flex View for bars with content at the edges.
 - Centered bars use a grid View with a content-sized middle track and matching outer tracks.
 - The examples share the track alignment and compact spacing in their app stylesheet.
-- AI Chat and Web Browser use button Tabs with pill rounding and equal widths capped at 11rem.
+- IDE uses the compact 16px radial context meter; AI Chat keeps its existing 20px context ring.
+- AI Chat and Web Browser use button Tabs with pill rounding. AI Chat keeps content-width tabs; Web Browser uses equal widths capped at 11rem.
 - Rely on Density's reset, component sizing, inherited foregrounds, and layout defaults instead of repeating those styles in examples.
 - Keep the custom dimensions and spacing needed by each application surface.
 - Use one app root.

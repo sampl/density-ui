@@ -1925,6 +1925,17 @@
         },
         { "name": "style", "required": false, "type": "React.CSSProperties" },
         {
+          "name": "verticalAlign",
+          "required": false,
+          "type": "import(\"density-ui/react\").TableVerticalAlign",
+          "values": ["top", "bottom", "middle"],
+          "description": "Aligns headers, fixed-height cell content, sort labels, and selection controls to top, middle, or bottom without changing row sizing. Omit to retain centered body content and selection controls, top-aligned native headers, and centered sortable labels. Explicit middle centers all of them. Nested tables keep their own alignment.",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-table-vertical-align"
+          }
+        },
+        {
           "name": "zebra",
           "required": false,
           "type": "boolean",
@@ -3557,9 +3568,21 @@
         {
           "name": "size",
           "required": false,
-          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
-          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
-          "description": "Sets arc thickness; inherits the surrounding size when omitted.",
+          "type": "MeterRadialSize",
+          "values": [
+            "2xs",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "3xs",
+            "4xs",
+            "5xs"
+          ],
+          "description": "Sets arc thickness for standard 120px charts; inherits the surrounding size when omitted. Compact radial-only presets 3xs, 4xs, and 5xs set the diameter to 16px, 12px, and 8px with proportional strokes.",
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         { "name": "style", "required": false, "type": "React.CSSProperties" },
@@ -4980,6 +5003,18 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
         },
         { "name": "style", "required": false, "type": "React.CSSProperties" },
+        {
+          "name": "verticalAlign",
+          "required": false,
+          "type": "TableVerticalAlign",
+          "values": ["top", "bottom", "middle"],
+          "defaultValue": "\"top\"",
+          "description": "Aligns headers and cells to top, middle, or bottom. Defaults to top. DataTable also aligns fixed-height cell content, sort labels, and selection controls without changing row sizing. Nested tables keep their own alignment.",
+          "renderedAs": {
+            "kind": "attribute",
+            "name": "data-dn-table-vertical-align"
+          }
+        },
         {
           "name": "zebra",
           "required": false,

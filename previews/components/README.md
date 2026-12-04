@@ -16,6 +16,7 @@
 - The colored icon row shows filled, outline, and ghost success badges alongside filled gray and red badges.
 - The icon-only row shows circular badges across the full size scale.
 - Table gallery examples contain three columns and four body rows. Padding comparisons apply each value uniformly across cells.
+- Table and DataTable compare top, middle, and bottom vertical alignment using short cells beside multiline details. Table defaults to top; DataTable preserves its existing header alignment and centered body content when the option is omitted.
 - DataTable gallery samples add employee department, location, app count, and invitation status.
 - Switch examples omit visible labels except for one comparison with and without text; every switch retains an accessible name.
 - FormActions gallery examples compose primary and secondary buttons, emphasis and status variations, disabled and working actions, and wrapping in a narrow space.
@@ -46,6 +47,7 @@
 - Unknown, inherited, and computed defaults remain unmarked.
 - The gallery checks example coverage against Density-owned props extracted from the public TypeScript types.
 - Finite values use generated rows.
+- MeterRadial includes compact 16px, 12px, and 8px rings beside the standard size choices; these compact sizes do not apply to MeterLinear or the shared size scale.
 - Authored examples show content slots, layout, validation messages, interactive callbacks, and the difference between internal and surrounding-container scrolling in DataTable.
 - The DataTable gallery includes nested project rows with controlled expand/collapse and disclosure controls in the name column.
 - Avatar gallery examples compare no initials, one initial, several initials, and a local photo source.

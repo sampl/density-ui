@@ -4,9 +4,9 @@ import {
   Button,
   Heading,
   Input,
+  Separator,
   Text,
   // List,
-  Separator,
   Tabs,
   View,
   Window,
@@ -127,7 +127,7 @@ export default function WebBrowserExample() {
       role="region"
       padding="none"
       className="example-app-root web-browser"
-      depth={0}
+      depth={-1}
       osControls="mac"
       header={
         <View
@@ -183,6 +183,7 @@ export default function WebBrowserExample() {
         className="web-browser-navigation"
         aria-label="Browser navigation"
         role="toolbar"
+        depth={0}
         layout="grid"
         orientation="horizontal"
         align="center"
@@ -300,15 +301,15 @@ export default function WebBrowserExample() {
           </Button>
         </View>
       </View>
-      <Separator />
 
+      <Separator />
       <View
         className="web-browser-page"
         aria-label="New tab page"
         role="main"
         align="center"
         justify="center"
-        depth={-1}
+        depth={-2}
         padding="none"
       >
         <View className="web-browser-content" padding="none">

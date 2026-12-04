@@ -34,3 +34,12 @@
   inline-size: 1rem;
   block-size: 1rem;
 }
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Explicit ScrollArea roots fill bounded board and card-stack Views while exposing fades; ScrollArea has no View sizing props. */
+.kanban-example .kanban-scroll-area {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+}

@@ -157,3 +157,8 @@
   place-items: center;
   text-align: center;
 }
+
+/* stylelint-disable-next-line examples/no-custom-styles -- This filled RTK status intentionally has no visible border; Badge has no border presentation prop. */
+.planting-header .planting-rtk-status {
+  border: 0;
+}

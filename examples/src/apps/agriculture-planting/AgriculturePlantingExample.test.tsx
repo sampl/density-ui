@@ -4,6 +4,7 @@ import "../../../../src/react/test/setup";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import AgriculturePlantingExample from "./AgriculturePlantingExample";
 
 if (!Element.prototype.getAnimations) {
@@ -153,7 +154,7 @@ test("auto steer changes color in its own bottom-left map overlay", async () => 
   const user = userEvent.setup();
   render(<AgriculturePlantingExample />);
   const map = within(screen.getByLabelText("North field planting map"));
-  const toggle = map.getByRole("button", { name: "Auto steer" });
+  const toggle = map.getByRole("button", { name: "Auto steer ON" });
   expect(
     toggle.querySelector('svg.lucide-navigation[aria-hidden="true"]'),
   ).toBeTruthy();
@@ -168,16 +169,25 @@ test("auto steer changes color in its own bottom-left map overlay", async () => 
   expect(controls.queryByText("Guidance engaged")).toBeNull();
   expect(toggle.getAttribute("aria-pressed")).toBe("true");
   expect(toggle.getAttribute("data-dn-color")).toBe("green");
+  expect(toggle.getAttribute("data-dn-emphasis")).toBe("secondary");
+  expect(toggle.getAttribute("data-dn-appearance")).toBe("filled");
+  expect(toggle.textContent).toContain("Auto steer ON");
   expect(controls.getByText("Right of line")).toBeTruthy();
   expect(controls.getByText("0.8")).toBeTruthy();
   await user.click(toggle);
   expect(toggle.getAttribute("aria-pressed")).toBe("false");
-  expect(toggle.getAttribute("data-dn-color")).toBe("yellow");
+  expect(toggle.getAttribute("data-dn-color")).toBeNull();
+  expect(toggle.getAttribute("data-dn-emphasis")).toBe("secondary");
+  expect(toggle.getAttribute("data-dn-appearance")).toBe("outline");
+  expect(toggle.textContent).toContain("Auto steer OFF");
   expect(controls.queryByText("Guidance disengaged")).toBeNull();
   expect(controls.getByText("Right of line")).toBeTruthy();
   await user.keyboard(" ");
   expect(toggle.getAttribute("aria-pressed")).toBe("true");
   expect(toggle.getAttribute("data-dn-color")).toBe("green");
+  expect(toggle.getAttribute("data-dn-emphasis")).toBe("secondary");
+  expect(toggle.getAttribute("data-dn-appearance")).toBe("filled");
+  expect(toggle.textContent).toContain("Auto steer ON");
 });
 
 test("field map layer tabs keep the planting view selected", async () => {
@@ -191,6 +201,9 @@ test("field map layer tabs keep the planting view selected", async () => {
   expect(tabs.getAttribute("data-dn-tabs-style")).toBe("button");
   expect(tabs.getAttribute("data-dn-size")).toBe("lg");
   expect(tabs.getAttribute("data-dn-padding")).toBe("md");
+  expect(
+    tabs.closest(".dn-base-ui-canvas-overlay")?.getAttribute("data-dn-padding"),
+  ).toBe("none");
   const planting = within(tabs).getByRole("tab", { name: "Planting" });
   expect(planting.getAttribute("aria-selected")).toBe("true");
   for (const name of ["Texture", "Elevation", "Yield"]) {
@@ -447,4 +460,52 @@ test("each camera has a static expand affordance without changing its view", asy
   expect(forward.getAttribute("src")).toBe(imageSource);
   expect(window.location.href).toBe(originalLocation);
   expect(screen.queryByRole("dialog")).toBeNull();
+});
+
+test("zoom controls omit the redundant layer action and RTK uses a green fill", () => {
+  render(<AgriculturePlantingExample />);
+  const map = within(screen.getByLabelText("North field planting map"));
+  expect(map.queryByRole("button", { name: "Map layers" })).toBeNull();
+  const zoom = map.getByRole("group", { name: "Zoom controls" });
+  expect(
+    zoom.closest(".dn-base-ui-canvas-overlay")?.getAttribute("data-dn-padding"),
+  ).toBe("md");
+  expect(map.getByRole("button", { name: "Center on tractor" })).toBeTruthy();
+  const rtk = screen.getByText("RTK fixed");
+  expect(rtk.getAttribute("data-dn-color")).toBe("green");
+  expect(rtk.getAttribute("data-dn-appearance")).toBe("filled");
+});
+
+test("RTK status has no border and uses a small green indicator", () => {
+  const style = document.createElement("style");
+  style.textContent =
+    readFileSync("../src/react/components/Badge/Badge.css", "utf8") +
+    readFileSync(
+      "src/apps/agriculture-planting/agriculture-planting.css",
+      "utf8",
+    );
+  document.head.append(style);
+  try {
+    render(<AgriculturePlantingExample />);
+    const badge = screen.getByText("RTK fixed");
+    expect(getComputedStyle(badge).borderWidth).toBe("0px");
+    expect(badge.querySelector(".lucide-satellite")).toBeNull();
+    const indicator = badge.querySelector(".dn-base-ui-indicator")!;
+    expect(indicator.getAttribute("data-dn-color")).toBe("green");
+    expect(indicator.getAttribute("data-dn-size")).toBe("sm");
+    expect(indicator.getAttribute("data-dn-indicator-style")).toBe("dot");
+  } finally {
+    style.remove();
+  }
+});
+
+test("the pass heading icon uses tertiary emphasis without dimming its title", () => {
+  const { container } = render(<AgriculturePlantingExample />);
+  const icon = container.querySelector(".lucide-circle-arrow-up")!;
+  expect(
+    icon.closest("[data-dn-emphasis]")?.getAttribute("data-dn-emphasis"),
+  ).toBe("tertiary");
+  expect(
+    screen.getByText("Pass 09 / 16").closest('[data-dn-emphasis="tertiary"]'),
+  ).toBeNull();
 });

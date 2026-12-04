@@ -8,7 +8,6 @@ import {
   Input,
   Text,
   List,
-  Select,
   Separator,
   Tree,
   View,
@@ -21,11 +20,12 @@ import {
   Ellipsis,
   PanelLeft,
   Settings,
+  Search,
   Share2,
   Star,
 } from "lucide-react";
 import { ExampleResizeRail } from "../ExampleResizeRail";
-import { StudioMark } from "../StudioMark";
+import studioMark from "./studio-mark.svg?url";
 import { useExamplePaneSizes } from "../useExamplePaneSizes";
 import "./company-wiki.css";
 import { useId, type CSSProperties } from "react";
@@ -47,7 +47,6 @@ const principlesEmoji = "🧭";
 const directoryEmoji = "📇";
 const roadmapEmoji = "🗺️";
 const incidentEmoji = "🚨";
-const handbookOptions = [{ value: "company", title: "Acme" }];
 
 function wikiIcon(emoji: string) {
   return (
@@ -143,7 +142,6 @@ const wikiPages: TreeItem[] = [
 
 export default function CompanyWikiExample() {
   const sidebarId = useId();
-  const workspaceLabelId = useId();
   const [{ sidebar }, setPaneSize] = useExamplePaneSizes("company-wiki");
   return (
     <View
@@ -196,18 +194,18 @@ export default function CompanyWikiExample() {
               gap="sm"
               padding="none"
             >
-              <span id={workspaceLabelId} hidden>
-                Wiki workspace
-              </span>
-              <Select
-                aria-labelledby={workspaceLabelId}
-                childrenStart={<StudioMark />}
-                appearance="ghost"
-                emphasis="primary"
-                items={handbookOptions}
-                size="sm"
-                value="company"
-              />
+              <View flex="fill" padding="none" gap="none">
+                <Input
+                  type="search"
+                  aria-label="Search wiki"
+                  placeholder="Search wiki…"
+                  emphasis="secondary"
+                  size="sm"
+                  childrenStart={<Search aria-hidden="true" size={14} />}
+                  value=""
+                  readOnly
+                />
+              </View>
               <View
                 flex="fixed"
                 gap="none"
@@ -241,19 +239,11 @@ export default function CompanyWikiExample() {
                 </Button>
               </View>
             </View>
-            <Input
-              type="search"
-              aria-label="Search wiki"
-              placeholder="Search wiki…"
-              emphasis="secondary"
-              value=""
-              readOnly
-            />
           </View>
           <View border="none" flex="grow" depth={-1} padding="none" scroll>
             <View padding="md" gap="lg">
               <View role="group" aria-label="Favorites" gap="sm" padding="none">
-                <Text size="xs" title emphasis="secondary">
+                <Text size="xs" title emphasis="tertiary">
                   Favorites
                 </Text>
                 <List
@@ -284,7 +274,7 @@ export default function CompanyWikiExample() {
               </View>
               <Separator render={<View flex="fixed" />} />
               <View gap="sm" padding="none">
-                <Text size="xs" title emphasis="secondary">
+                <Text size="xs" title emphasis="tertiary">
                   Pages
                 </Text>
                 <Tree
@@ -315,14 +305,16 @@ export default function CompanyWikiExample() {
               align="center"
               justify="between"
             >
-              <Avatar
-                role="img"
-                aria-label="Mira Chen"
-                alt=""
-                fallback="MC"
-                size="sm"
-                src={examplePortraits[0].src}
-              />
+              <Button appearance="ghost" emphasis="primary" size="sm">
+                <Avatar
+                  aria-hidden="true"
+                  alt=""
+                  fallback="A"
+                  size="2xs"
+                  src={studioMark}
+                />
+                Acme
+              </Button>
               <View
                 flex="fixed"
                 gap="none"
@@ -438,7 +430,11 @@ export default function CompanyWikiExample() {
                 gap="xl"
               >
                 <View padding="none" gap="lg">
-                  <Text size="3xl" aria-hidden="true">
+                  <Text
+                    size="3xl"
+                    className="company-wiki-article-emoji"
+                    aria-hidden="true"
+                  >
                     🙌
                   </Text>
                   <Content as={View}>

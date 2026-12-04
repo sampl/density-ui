@@ -82,7 +82,6 @@ const fileTreeItems = [
               {
                 id: "ide-example",
                 label: "IdeExample.tsx",
-                active: true,
               },
               { id: "metrics-dashboard", label: "MetricsDashboard.tsx" },
               { id: "content-dashboard", label: "ContentDashboard.tsx" },
@@ -503,9 +502,7 @@ export default function IdeExample() {
     "styles",
     "scripts",
   ]);
-  const [selectedFileId, setSelectedFileId] = useState<string | undefined>(
-    "ide-example",
-  );
+  const [selectedFileId, setSelectedFileId] = useState<string | undefined>();
   const [searchValue, setSearchValue] = useState("");
   const [openSidebarPanels, setOpenSidebarPanels] = useState([
     "files",
@@ -604,23 +601,23 @@ export default function IdeExample() {
           >
             <Button
               type="button"
-              aria-label="Toggle sidebar"
-              size="sm"
-              appearance="ghost"
-              emphasis="primary"
-              square
-            >
-              <PanelLeft aria-hidden="true" size={14} strokeWidth={1.75} />
-            </Button>
-            <Button
-              type="button"
               aria-label="Open chat"
               size="sm"
               appearance="ghost"
-              emphasis="primary"
+              emphasis="tertiary"
               square
             >
               <MessageSquare aria-hidden="true" size={14} strokeWidth={1.75} />
+            </Button>
+            <Button
+              type="button"
+              aria-label="Toggle sidebar"
+              size="sm"
+              appearance="ghost"
+              emphasis="tertiary"
+              square
+            >
+              <PanelLeft aria-hidden="true" size={14} strokeWidth={1.75} />
             </Button>
           </View>
         </View>
@@ -781,7 +778,6 @@ export default function IdeExample() {
                         <Tree
                           size="sm"
                           aria-label="Files"
-                          activeId={editorTabs[0].id}
                           expandedIds={expandedFileIds}
                           onExpandedIdsChange={setExpandedFileIds}
                           selectedId={selectedFileId}
@@ -947,7 +943,8 @@ export default function IdeExample() {
                 <Tabs
                   tabStyle="block"
                   aria-label="Open buffers"
-                  padding="none"
+                  className="ide-editor-tabs"
+                  padding="md"
                   value={editorTabs[0].id}
                   items={editorTabs}
                 />
@@ -1322,7 +1319,7 @@ export default function IdeExample() {
                     aria-label="More agent actions"
                     size="sm"
                     appearance="ghost"
-                    emphasis="primary"
+                    emphasis="tertiary"
                     square
                   >
                     <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
@@ -1398,7 +1395,7 @@ export default function IdeExample() {
                   emphasis="primary"
                   size="sm"
                   submitEmphasis="primary"
-                  childrenEnd={<ExampleContextMeter percent={42} />}
+                  childrenEnd={<ExampleContextMeter percent={42} size="3xs" />}
                   optionsContent={
                     <View
                       align="center"

@@ -228,7 +228,7 @@ test("row details use vertical labels in a two-column field grid", () => {
   render(<DatabaseAdminExample />);
   const inspector = screen.getByRole("complementary", { name: "Row details" });
   expect(within(inspector).queryByRole("heading", { name: "Row" })).toBeNull();
-  expect(within(inspector).getByRole("button", { name: "Close" })).toBeTruthy();
+  expect(within(inspector).queryByRole("button", { name: "Close" })).toBeNull();
   const fields = [
     "Customer ID",
     "Name",
@@ -250,21 +250,103 @@ test("row details use vertical labels in a two-column field grid", () => {
   expect(inspector.parentElement?.style.gridTemplateColumns).toContain("24rem");
 });
 
-test("Export and More share the query toolbar without nesting inside a tab", () => {
+test("Export belongs to the Properties header while More remains in the query toolbar", () => {
   render(<DatabaseAdminExample />);
-  const action = screen.getByRole("button", { name: "Export" });
-  expect(action.closest('[role="tablist"]')).toBeNull();
+  const inspector = screen.getByRole("complementary", { name: "Row details" });
+  const action = within(inspector).getByRole("button", { name: "Export" });
+  const properties = within(inspector).getByRole("button", {
+    name: "Properties",
+  });
+  expect(action.closest(".dn-base-ui-accordion-header-row")).toBe(
+    properties.closest(".dn-base-ui-accordion-header-row"),
+  );
+  expect(action.parentElement?.closest("button")).toBeNull();
+  expect(action.closest(".dn-base-ui-accordion-panel")).toBeNull();
   const actions = screen.getByRole("group", { name: "Query actions" });
   const more = within(actions).getByRole("button", {
     name: "More query actions",
   });
-  expect(more.previousElementSibling).toBe(action);
+  expect(within(actions).getAllByRole("button")).toEqual([more]);
   expect(more.getAttribute("data-dn-appearance")).toBe("ghost");
   expect(more.getAttribute("data-dn-emphasis")).toBe("tertiary");
-  expect(
-    actions.parentElement?.contains(
-      screen.getByRole("tab", { name: "Query builder" }),
-    ),
-  ).toBe(true);
   expect(screen.getByRole("tabpanel", { name: "Query builder" })).toBeTruthy();
+});
+
+test("query tabs and clauses share the panel inset without extra toolbar padding", () => {
+  const stylesheet = document.createElement("style");
+  stylesheet.textContent =
+    readFileSync("../src/react/components/Tabs/Tabs.css", "utf8") +
+    readFileSync("src/apps/database-administration/database-admin.css", "utf8");
+  document.head.append(stylesheet);
+  try {
+    render(<DatabaseAdminExample />);
+    const tabs = screen.getByRole("tablist", { name: "Query mode" });
+    expect(getComputedStyle(tabs).paddingInlineStart).toBe("0");
+    expect(tabs.getAttribute("data-dn-padding")).toBe("md");
+    const panel = screen.getByRole("tabpanel", { name: "Query builder" });
+    const body = within(panel)
+      .getByText("SELECT")
+      .closest(".database-admin-query-body")!;
+    expect(body.getAttribute("data-dn-padding")).toBe("none");
+    const mode = tabs.closest(".database-admin-query-mode")!;
+    expect(
+      mode.parentElement?.classList.contains("database-admin-query-panel"),
+    ).toBe(true);
+  } finally {
+    stylesheet.remove();
+  }
+});
+
+test("inspector sections start with Properties and History open and keep draft actions inside Properties", async () => {
+  const user = userEvent.setup();
+  render(<DatabaseAdminExample />);
+  const inspector = within(
+    screen.getByRole("complementary", { name: "Row details" }),
+  );
+  const properties = inspector.getByRole("button", { name: "Properties" });
+  const history = inspector.getByRole("button", { name: "History" });
+  const permissions = inspector.getByRole("button", { name: "Permissions" });
+  expect(properties.getAttribute("aria-expanded")).toBe("true");
+  expect(history.getAttribute("aria-expanded")).toBe("true");
+  expect(permissions.getAttribute("aria-expanded")).toBe("false");
+  const panel = document.getElementById(
+    properties.getAttribute("aria-controls")!,
+  )!;
+  for (const name of ["Cancel", "Save"]) {
+    expect(panel.contains(inspector.getByRole("button", { name }))).toBe(true);
+  }
+  await user.click(properties);
+  expect(inspector.queryByRole("button", { name: "Save" })).toBeNull();
+  expect(history.getAttribute("aria-expanded")).toBe("true");
+  await user.click(properties);
+  expect(inspector.getByRole("button", { name: "Save" })).toBeTruthy();
+});
+
+test("row history shows five illustrative customer updates while Permissions stays empty", async () => {
+  const user = userEvent.setup();
+  render(<DatabaseAdminExample />);
+  const inspector = within(
+    screen.getByRole("complementary", { name: "Row details" }),
+  );
+  const timeline = inspector.getByRole("list", { name: "Row history" });
+  expect(within(timeline).getAllByRole("listitem")).toHaveLength(5);
+  expect(within(timeline).getByText("CUS-1042 · northstar_prod")).toBeTruthy();
+  expect(within(timeline).getByText("Plan set to Enterprise")).toBeTruthy();
+  expect(within(timeline).getByText("May 14, 2026")).toBeTruthy();
+  const permissions = inspector.getByRole("button", { name: "Permissions" });
+  await user.click(permissions);
+  const panel = document.getElementById(
+    permissions.getAttribute("aria-controls")!,
+  )!;
+  expect(panel.textContent).toBe("");
+  expect(
+    inspector
+      .getByRole("button", { name: "History" })
+      .getAttribute("aria-expanded"),
+  ).toBe("true");
+  expect(
+    inspector
+      .getByRole("button", { name: "Properties" })
+      .getAttribute("aria-expanded"),
+  ).toBe("true");
 });

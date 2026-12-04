@@ -1,9 +1,9 @@
 import { examplePortraits } from "../../examplePortraits";
 import {
+  Accordion,
   Avatar,
   Breadcrumb,
   Button,
-  Close,
   FormActions,
   Indicator,
   Input,
@@ -12,11 +12,13 @@ import {
   Pagination,
   ScrollArea,
   Tabs,
+  Timeline,
   Select,
   Table,
   Tree,
   View,
   type TreeItem,
+  type TimelineItem,
 } from "density-ui/react";
 import {
   Bug,
@@ -295,6 +297,39 @@ const initialCustomer = {
   lastActive: "Today, 10:42 AM",
 };
 
+const rowHistory = [
+  {
+    id: "opened",
+    title: "Row opened",
+    subtitle: `${initialCustomer.id} · northstar_prod`,
+    meta: initialCustomer.lastActive,
+  },
+  {
+    id: "status",
+    title: "Status updated",
+    subtitle: `Status set to ${initialCustomer.status}`,
+    meta: "Nov 19, 2026",
+  },
+  {
+    id: "plan",
+    title: "Plan updated",
+    subtitle: `Plan set to ${initialCustomer.plan}`,
+    meta: "Sep 22, 2026",
+  },
+  {
+    id: "email",
+    title: "Email updated",
+    subtitle: initialCustomer.email,
+    meta: "Jun 3, 2026",
+  },
+  {
+    id: "created",
+    title: "Row created",
+    subtitle: `public.customers · ${initialCustomer.id}`,
+    meta: initialCustomer.created,
+  },
+] satisfies TimelineItem[];
+
 const customerFields = [
   { key: "id", label: "Customer ID" },
   { key: "name", label: "Name" },
@@ -434,6 +469,10 @@ export default function DatabaseAdminExample() {
   const [filterValue, setFilterValue] = useState("active");
   const [customer, setCustomer] = useState(initialCustomer);
   const [draft, setDraft] = useState(initialCustomer);
+  const [openInspectorPanels, setOpenInspectorPanels] = useState([
+    "properties",
+    "history",
+  ]);
 
   function updateDraft(key: keyof typeof initialCustomer, value: string) {
     setDraft((previous) => ({ ...previous, [key]: value }));
@@ -634,220 +673,204 @@ export default function DatabaseAdminExample() {
             overflowY="auto"
             className="database-admin-query-panel"
           >
-            <View
-              layout="grid"
-              padding="none"
-              gap="none"
-              rows={["auto", "fill"]}
-              height="full"
-            >
-              <View padding="none" className="database-admin-query-mode">
-                <Tabs
-                  aria-label="Query mode"
-                  value="build-query"
-                  size="sm"
-                  items={[
-                    {
-                      id: "build-query",
-                      label: "Query builder",
-                      content: (
-                        <View
-                          layout="grid"
-                          gap="xs"
-                          padding="none"
-                          className="database-admin-query-body"
-                        >
-                          <QueryRow label="SELECT">
-                            <View orientation="horizontal" padding="none">
-                              <Button
+            <View padding="none" className="database-admin-query-mode">
+              <Tabs
+                aria-label="Query mode"
+                value="build-query"
+                size="sm"
+                items={[
+                  {
+                    id: "build-query",
+                    label: "Query builder",
+                    content: (
+                      <View
+                        layout="grid"
+                        gap="xs"
+                        padding="none"
+                        className="database-admin-query-body"
+                      >
+                        <QueryRow label="SELECT">
+                          <View orientation="horizontal" padding="none">
+                            <Button
+                              emphasis="secondary"
+                              size="sm"
+                              type="button"
+                            >
+                              id, name, email, plan, status
+                            </Button>
+                          </View>
+                        </QueryRow>
+                        <QueryRow label="FROM">
+                          <Select
+                            aria-label="Source table"
+                            value={sourceTable}
+                            onValueChange={(value) => {
+                              if (typeof value === "string")
+                                setSourceTable(value);
+                            }}
+                            appearance="filled"
+                            emphasis="secondary"
+                            items={[
+                              {
+                                value: "customers",
+                                title: "public.customers",
+                              },
+                              { value: "orders", title: "public.orders" },
+                              { value: "products", title: "public.products" },
+                            ]}
+                            size="sm"
+                          />
+                        </QueryRow>
+                        <View gap="none">
+                          <QueryRow label="WHERE">
+                            <View
+                              align="center"
+                              gap="xs"
+                              orientation="horizontal"
+                              padding="none"
+                            >
+                              <Select
+                                aria-label="Filter column"
+                                value={filterColumn}
+                                onValueChange={(value) => {
+                                  if (typeof value === "string")
+                                    setFilterColumn(value);
+                                }}
+                                appearance="filled"
                                 emphasis="secondary"
+                                items={[
+                                  { value: "status", title: "status" },
+                                  { value: "plan", title: "plan" },
+                                  { value: "created", title: "created" },
+                                ]}
+                                size="sm"
+                              />
+                              <Button
+                                appearance="ghost"
+                                emphasis="primary"
                                 size="sm"
                                 type="button"
                               >
-                                id, name, email, plan, status
+                                is
                               </Button>
+                              <Select
+                                aria-label="Filter value"
+                                value={filterValue}
+                                onValueChange={(value) => {
+                                  if (typeof value === "string")
+                                    setFilterValue(value);
+                                }}
+                                appearance="filled"
+                                emphasis="secondary"
+                                items={[
+                                  { value: "active", title: "active" },
+                                  { value: "paused", title: "paused" },
+                                  { value: "trial", title: "trial" },
+                                ]}
+                                size="sm"
+                              />
                             </View>
                           </QueryRow>
-                          <QueryRow label="FROM">
-                            <Select
-                              aria-label="Source table"
-                              value={sourceTable}
-                              onValueChange={(value) => {
-                                if (typeof value === "string")
-                                  setSourceTable(value);
-                              }}
-                              appearance="filled"
-                              emphasis="secondary"
-                              items={[
-                                {
-                                  value: "customers",
-                                  title: "public.customers",
-                                },
-                                { value: "orders", title: "public.orders" },
-                                { value: "products", title: "public.products" },
-                              ]}
-                              size="sm"
-                            />
-                          </QueryRow>
-                          <View gap="none">
-                            <QueryRow label="WHERE">
+                          <View
+                            aria-label="AND conditions"
+                            gap="none"
+                            padding="none"
+                            role="group"
+                            className="database-admin-condition-group"
+                          >
+                            {[
+                              {
+                                field: "plan",
+                                operator: "is",
+                                value: "Enterprise",
+                              },
+                              { field: "email", operator: "is set" },
+                            ].map(({ field, operator, value }) => (
                               <View
-                                align="center"
-                                gap="xs"
-                                orientation="horizontal"
+                                key={field}
                                 padding="none"
+                                className="database-admin-condition-item"
                               >
-                                <Select
-                                  aria-label="Filter column"
-                                  value={filterColumn}
-                                  onValueChange={(value) => {
-                                    if (typeof value === "string")
-                                      setFilterColumn(value);
-                                  }}
-                                  appearance="filled"
-                                  emphasis="secondary"
-                                  items={[
-                                    { value: "status", title: "status" },
-                                    { value: "plan", title: "plan" },
-                                    { value: "created", title: "created" },
-                                  ]}
-                                  size="sm"
+                                <span
+                                  aria-hidden="true"
+                                  className="database-admin-condition-guide"
                                 />
-                                <Button
-                                  appearance="ghost"
-                                  emphasis="primary"
-                                  size="sm"
-                                  type="button"
-                                >
-                                  is
-                                </Button>
-                                <Select
-                                  aria-label="Filter value"
-                                  value={filterValue}
-                                  onValueChange={(value) => {
-                                    if (typeof value === "string")
-                                      setFilterValue(value);
-                                  }}
-                                  appearance="filled"
-                                  emphasis="secondary"
-                                  items={[
-                                    { value: "active", title: "active" },
-                                    { value: "paused", title: "paused" },
-                                    { value: "trial", title: "trial" },
-                                  ]}
-                                  size="sm"
+                                <span
+                                  aria-hidden="true"
+                                  className="database-admin-condition-branch"
                                 />
-                              </View>
-                            </QueryRow>
-                            <View
-                              aria-label="AND conditions"
-                              gap="none"
-                              padding="none"
-                              role="group"
-                              className="database-admin-condition-group"
-                            >
-                              {[
-                                {
-                                  field: "plan",
-                                  operator: "is",
-                                  value: "Enterprise",
-                                },
-                                { field: "email", operator: "is set" },
-                              ].map(({ field, operator, value }) => (
-                                <View
-                                  key={field}
-                                  padding="none"
-                                  className="database-admin-condition-item"
-                                >
-                                  <span
-                                    aria-hidden="true"
-                                    className="database-admin-condition-guide"
-                                  />
-                                  <span
-                                    aria-hidden="true"
-                                    className="database-admin-condition-branch"
-                                  />
-                                  <QueryRow label="AND">
-                                    <View
-                                      align="center"
-                                      gap="xs"
-                                      orientation="horizontal"
-                                      padding="none"
+                                <QueryRow label="AND">
+                                  <View
+                                    align="center"
+                                    gap="xs"
+                                    orientation="horizontal"
+                                    padding="none"
+                                  >
+                                    <Button
+                                      emphasis="secondary"
+                                      size="sm"
+                                      type="button"
                                     >
+                                      {field}
+                                    </Button>
+                                    <Button
+                                      appearance={
+                                        operator === "is set"
+                                          ? "filled"
+                                          : "ghost"
+                                      }
+                                      emphasis={
+                                        operator === "is set"
+                                          ? "secondary"
+                                          : "primary"
+                                      }
+                                      size="sm"
+                                      type="button"
+                                    >
+                                      {operator}
+                                    </Button>
+                                    {value && (
                                       <Button
                                         emphasis="secondary"
                                         size="sm"
                                         type="button"
                                       >
-                                        {field}
+                                        {value}
                                       </Button>
-                                      <Button
-                                        appearance={
-                                          operator === "is set"
-                                            ? "filled"
-                                            : "ghost"
-                                        }
-                                        emphasis={
-                                          operator === "is set"
-                                            ? "secondary"
-                                            : "primary"
-                                        }
-                                        size="sm"
-                                        type="button"
-                                      >
-                                        {operator}
-                                      </Button>
-                                      {value && (
-                                        <Button
-                                          emphasis="secondary"
-                                          size="sm"
-                                          type="button"
-                                        >
-                                          {value}
-                                        </Button>
-                                      )}
-                                    </View>
-                                  </QueryRow>
-                                </View>
-                              ))}
-                            </View>
+                                    )}
+                                  </View>
+                                </QueryRow>
+                              </View>
+                            ))}
                           </View>
                         </View>
-                      ),
-                    },
-                    { id: "sql", label: "SQL", content: null, disabled: true },
-                  ]}
-                />
-                <View
-                  className="database-admin-query-actions"
-                  orientation="horizontal"
-                  align="center"
-                  gap="sm"
-                  padding="none"
+                      </View>
+                    ),
+                  },
+                  { id: "sql", label: "SQL", content: null, disabled: true },
+                ]}
+              />
+              <View
+                className="database-admin-query-actions"
+                orientation="horizontal"
+                align="center"
+                gap="sm"
+                padding="none"
+                size="sm"
+                width="auto"
+                role="group"
+                aria-label="Query actions"
+              >
+                <Button
+                  appearance="ghost"
+                  emphasis="tertiary"
                   size="sm"
-                  width="auto"
-                  role="group"
-                  aria-label="Query actions"
+                  type="button"
+                  aria-label="More query actions"
+                  square
                 >
-                  <Button
-                    appearance="ghost"
-                    emphasis="secondary"
-                    size="sm"
-                    type="button"
-                  >
-                    Export
-                  </Button>
-                  <Button
-                    appearance="ghost"
-                    emphasis="tertiary"
-                    size="sm"
-                    type="button"
-                    aria-label="More query actions"
-                    square
-                  >
-                    <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
-                  </Button>
-                </View>
+                  <Ellipsis aria-hidden="true" size={14} strokeWidth={1.75} />
+                </Button>
               </View>
             </View>
           </View>
@@ -932,47 +955,87 @@ export default function DatabaseAdminExample() {
           className="database-admin-record-inspector"
         >
           <View
-            padding="md"
-            layout="grid"
+            padding="none"
             border="none"
             depth={0}
             size="sm"
-            columns={["fill", "auto"]}
-            rows={["auto", "fill"]}
             height="full"
+            gap="none"
           >
-            <Close
-              className="database-admin-inspector-close"
-              appearance="ghost"
-              emphasis="primary"
+            <Accordion
+              value={openInspectorPanels}
+              multiple
+              onValueChange={setOpenInspectorPanels}
+              fill
+              size="sm"
+              panelDepth={0}
+              items={[
+                {
+                  id: "properties",
+                  label: "Properties",
+                  chevronPosition: "start",
+                  scroll: true,
+                  headerActions: (
+                    <Button
+                      appearance="ghost"
+                      emphasis="secondary"
+                      size="sm"
+                      type="button"
+                    >
+                      Export
+                    </Button>
+                  ),
+                  content: (
+                    <form
+                      noValidate
+                      onSubmit={(event) => {
+                        event.preventDefault();
+                        setCustomer(draft);
+                      }}
+                    >
+                      <View padding="none" gap="md">
+                        <View layout="grid" columns={2} padding="none" gap="sm">
+                          {customerFields.map(renderCustomerField)}
+                        </View>
+                        <FormActions>
+                          <Button
+                            emphasis="secondary"
+                            onClick={() => setDraft(customer)}
+                            size="md"
+                            type="button"
+                          >
+                            Cancel
+                          </Button>
+                          <Button emphasis="primary" size="md" type="submit">
+                            Save
+                          </Button>
+                        </FormActions>
+                      </View>
+                    </form>
+                  ),
+                },
+                {
+                  id: "history",
+                  label: "History",
+                  chevronPosition: "start",
+                  scroll: true,
+                  content: (
+                    <Timeline
+                      aria-label="Row history"
+                      items={rowHistory}
+                      size="sm"
+                      showHairline
+                    />
+                  ),
+                },
+                {
+                  id: "permissions",
+                  label: "Permissions",
+                  chevronPosition: "start",
+                  content: <View padding="none" />,
+                },
+              ]}
             />
-            <form
-              noValidate
-              onSubmit={(event) => {
-                event.preventDefault();
-                setCustomer(draft);
-              }}
-              className="database-admin-properties"
-            >
-              <ScrollArea>
-                <View layout="grid" columns={2} padding="md" gap="sm">
-                  {customerFields.map(renderCustomerField)}
-                </View>
-              </ScrollArea>
-              <FormActions>
-                <Button
-                  emphasis="secondary"
-                  onClick={() => setDraft(customer)}
-                  size="md"
-                  type="button"
-                >
-                  Cancel
-                </Button>
-                <Button emphasis="primary" size="md" type="submit">
-                  Save
-                </Button>
-              </FormActions>
-            </form>
           </View>
         </aside>
       </View>

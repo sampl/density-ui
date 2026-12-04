@@ -5,7 +5,9 @@ import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { hydrateRoot, type Root } from "react-dom/client";
 import { afterEach, expect, test, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import IdeExample from "./IdeExample";
+import { ExampleContextMeter } from "../ExampleContextMeter";
 
 // jsdom has no Web Animations API; ScrollArea queries active animations.
 Object.defineProperty(HTMLElement.prototype, "getAnimations", {
@@ -143,7 +145,7 @@ test("shows agent context window usage on keyboard focus", async () => {
   expect(meter.getAttribute("aria-valuenow")).toBe("42");
   expect(meter.getAttribute("aria-valuetext")).toBe("42%");
   expect(
-    meter.closest('[data-dn-size="2xs"][data-dn-emphasis="tertiary"]'),
+    meter.closest('[data-dn-size="3xs"][data-dn-emphasis="tertiary"]'),
   ).toBeTruthy();
 
   const model = within(meter.closest("form")!).getByRole("combobox");
@@ -243,6 +245,11 @@ test("editor buffers stay open with a breadcrumb for the fixed active file", asy
 
   expect(buffers.getAllByRole("tab")).toHaveLength(8);
   expect(
+    screen
+      .getByRole("tablist", { name: "Open buffers" })
+      .getAttribute("data-dn-padding"),
+  ).toBe("md");
+  expect(
     within(breadcrumb)
       .getAllByRole("listitem")
       .map((item) => item.textContent),
@@ -259,12 +266,13 @@ test("editor buffers stay open with a breadcrumb for the fixed active file", asy
   const files = within(screen.getByRole("treegrid", { name: "Files" }));
   const openFile = files.getByRole("row", { name: "IdeExample.tsx" });
   const otherFile = files.getByRole("row", { name: "examples.astro" });
-  expect(openFile.getAttribute("aria-current")).toBe("true");
+  expect(openFile.hasAttribute("aria-current")).toBe(false);
+  expect(openFile.getAttribute("aria-selected")).toBe("false");
   await user.click(otherFile);
   expect(otherFile.getAttribute("aria-selected")).toBe("true");
   expect(otherFile.hasAttribute("aria-current")).toBe(false);
   expect(openFile.getAttribute("aria-selected")).toBe("false");
-  expect(openFile.getAttribute("aria-current")).toBe("true");
+  expect(openFile.hasAttribute("aria-current")).toBe(false);
 });
 
 test("shows checked staging controls for staged files only", () => {
@@ -352,5 +360,66 @@ test("editor actions stay quiet and the window toolbar has no bottom border", ()
     expect(
       screen.getByRole("button", { name }).getAttribute("data-dn-emphasis"),
     ).toBe("tertiary");
+  }
+});
+
+test("keeps toolbar and agent actions quiet with chat before sidebar", () => {
+  render(<IdeExample />);
+  const toolbar = within(screen.getByLabelText("IDE toolbar"));
+  const chat = toolbar.getByRole("button", { name: "Open chat" });
+  const sidebar = toolbar.getByRole("button", { name: "Toggle sidebar" });
+  expect(chat.nextElementSibling).toBe(sidebar);
+  for (const button of [
+    chat,
+    sidebar,
+    screen.getByRole("button", { name: "More agent actions" }),
+  ]) {
+    expect(button.getAttribute("data-dn-appearance")).toBe("ghost");
+    expect(button.getAttribute("data-dn-emphasis")).toBe("tertiary");
+  }
+});
+
+test("editor tabs stay flush with their parent while retaining control padding", () => {
+  const style = document.createElement("style");
+  style.textContent =
+    readFileSync("../src/react/components/Tabs/Tabs.css", "utf8") +
+    readFileSync("src/apps/code-editor-ide/ide.css", "utf8");
+  document.head.append(style);
+  try {
+    render(<IdeExample />);
+    const list = screen.getByRole("tablist", { name: "Open buffers" });
+    expect(getComputedStyle(list).padding).toBe("0px");
+    expect(list.getAttribute("data-dn-padding")).toBe("md");
+    expect(list.closest(".ide-editor-tabs")).toBeTruthy();
+  } finally {
+    style.remove();
+  }
+});
+
+test("compact context sizing keeps the existing default ring unchanged", () => {
+  const style = document.createElement("style");
+  style.textContent =
+    readFileSync(
+      "../src/react/components/MeterLinear/MeterLinear.css",
+      "utf8",
+    ) + readFileSync("src/apps/example-app-root.css", "utf8");
+  document.head.append(style);
+  try {
+    const { rerender } = render(
+      <ExampleContextMeter percent={42} size="3xs" />,
+    );
+    const root = () => document.querySelector(".example-context-meter")!;
+    const path = () => root().querySelector("path")!;
+    expect(getComputedStyle(root()).inlineSize).toBe("16px");
+    expect(getComputedStyle(path()).strokeWidth).toBe("15px");
+    rerender(<ExampleContextMeter percent={68} />);
+    expect(root().getAttribute("data-dn-size")).toBe("2xs");
+    expect(getComputedStyle(root()).inlineSize).toBe(
+      "var(--dn-size-current-height)",
+    );
+    expect(getComputedStyle(path()).strokeWidth).toBe("2px");
+    expect(getComputedStyle(path()).vectorEffect).toBe("non-scaling-stroke");
+  } finally {
+    style.remove();
   }
 });

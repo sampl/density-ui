@@ -37,6 +37,26 @@ describe("Tabs", () => {
     ).toBe(false);
   });
 
+  it("keeps ordinary horizontal tabs from shrinking while equal-width tabs share space", () => {
+    const style = document.createElement("style");
+    style.textContent = tabsStyles;
+    document.head.append(style);
+    try {
+      const { rerender } = render(<Tabs items={items} value="overview" />);
+      for (const tab of screen.getAllByRole("tab")) {
+        expect(getComputedStyle(tab.parentElement!).flexShrink).toBe("0");
+        expect(getComputedStyle(tab).flexShrink).toBe("0");
+      }
+      rerender(<Tabs items={items} value="overview" equalWidth />);
+      for (const tab of screen.getAllByRole("tab")) {
+        expect(getComputedStyle(tab.parentElement!).flexShrink).toBe("1");
+        expect(getComputedStyle(tab).flexShrink).toBe("1");
+      }
+    } finally {
+      style.remove();
+    }
+  });
+
   it("shares horizontal space equally up to the requested width, including the Close control", () => {
     const style = document.createElement("style");
     style.textContent = tabsStyles;

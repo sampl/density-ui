@@ -90,7 +90,7 @@ test("sorting orders siblings while keeping descendants below their parents", as
   await user.click(screen.getByRole("button", { name: /^Name$/ }));
   const rows = within(fileTable()).getAllByRole("row").slice(1);
   const names = rows.map((row) => row.textContent);
-  expect(names[0]).toContain("Brand");
+  expect(names[0]).toContain("Architecture overview.pdf");
   expect(
     names.findIndex((name) => name?.includes("Launch checklist.docx")),
   ).toBeGreaterThan(names.findIndex((name) => name?.includes("Product")));
@@ -118,7 +118,7 @@ test("file controls use the app toolbar, a prominent folder trail, and one compa
   expect(screen.queryByRole("heading", { name: "All files" })).toBeNull();
   expect(screen.getByRole("main", { name: "Workspace files" })).toBeTruthy();
   const viewControls = screen.getByLabelText("File view controls");
-  expect(within(viewControls).getByText("32 items")).toBeTruthy();
+  expect(within(viewControls).getByText("64 items")).toBeTruthy();
   expect(
     within(viewControls).getByRole("button", { name: "List view" }),
   ).toBeTruthy();
@@ -236,14 +236,14 @@ test("file and folder artwork is shared with the IDE across browser surfaces", (
   );
 });
 
-test("the workspace shows fourteen root records with grouped navigation and separate date metadata", () => {
+test("the workspace shows twenty-eight root records with grouped navigation and separate date metadata", () => {
   render(<FileBrowserExample />);
-  expect(within(fileTable()).getAllByRole("row")).toHaveLength(15);
+  expect(within(fileTable()).getAllByRole("row")).toHaveLength(29);
   const rowNames = within(fileTable())
     .getAllByRole("row")
     .slice(1)
     .map((row) => row.querySelector("td")?.textContent);
-  expect(new Set(rowNames).size).toBe(14);
+  expect(new Set(rowNames).size).toBe(28);
   const navigation = screen.getByRole("group", {
     name: "File navigation",
   });
@@ -298,7 +298,7 @@ test("illustrative filters retain their selections while file browsing keeps wor
   for (const [name, option] of [
     ["Type", "Documents"],
     ["Sharing", "Workspace"],
-    ["Date", "Past 7 days"],
+    ["Time", "Past 7 days"],
   ]) {
     expect(
       screen.getByRole("combobox", { name }).getAttribute("data-dn-emphasis"),
@@ -312,7 +312,7 @@ test("illustrative filters retain their selections while file browsing keeps wor
       option,
     );
   }
-  expect(within(fileTable()).getAllByRole("row")).toHaveLength(15);
+  expect(within(fileTable()).getAllByRole("row")).toHaveLength(29);
   await user.click(disclosure("Product"));
   expect(fileRow("Project brief.docx")).toBeTruthy();
   await user.type(
@@ -333,18 +333,32 @@ test("the initial file list and expanded siblings are alphabetical, including af
     );
   }
   const rootNames = [
+    "Architecture overview.pdf",
     "Brand",
     "Budget.xlsx",
+    "Campaign cover.png",
     "Customer feedback.docx",
+    "Customer success",
+    "Directory update.docx",
+    "Engineering",
     "Finance",
+    "Launch timeline.xlsx",
+    "Legal",
+    "Marketing",
     "Operations",
+    "People",
+    "Procurement plan.xlsx",
     "Product",
+    "Release notes.docx",
     "Reports",
+    "Research",
+    "Sales",
     "Team goals.docx",
     "Team meeting.docx",
     "Team photo.png",
     "Welcome guide.pdf",
     "Workshop schedule.xlsx",
+    "Workspace diagram.png",
     "Workspace photo.png",
     "Workspace proposal.pdf",
   ];
@@ -366,6 +380,7 @@ test("the initial file list and expanded siblings are alphabetical, including af
   const search = screen.getByRole("searchbox", { name: "Search files" });
   await user.type(search, "Launch");
   expect(names()).toEqual([
+    "Launch timeline.xlsx",
     "Product",
     "Launch",
     "Launch checklist.docx",
@@ -556,4 +571,76 @@ test("sidebar menus use canonical navigation landmarks and keep All files curren
   await user.keyboard("{Enter}");
   expect(allFiles.getAttribute("aria-current")).toBe("page");
   expect(cloudFiles.hasAttribute("aria-current")).toBe(false);
+});
+
+test("quieter storage and navigation labels accompany filled view controls", () => {
+  render(<FileBrowserExample />);
+  expect(
+    screen
+      .getByRole("progressbar", { name: "Storage used" })
+      .getAttribute("data-dn-emphasis"),
+  ).toBe("tertiary");
+  for (const label of ["Team drives", "Favorites"]) {
+    const heading = screen
+      .getAllByText(label)
+      .find((node) => node.hasAttribute("data-dn-text-title"))!;
+    expect(heading.getAttribute("data-dn-emphasis")).toBe("tertiary");
+  }
+  for (const label of ["List view", "Grid view"]) {
+    const button = screen.getByRole("button", { name: label });
+    expect(button.getAttribute("data-dn-emphasis")).toBe("secondary");
+    expect(button.getAttribute("data-dn-appearance")).toBe("filled");
+  }
+  const details = screen.getByRole("button", { name: "Hide file details" });
+  expect(details.getAttribute("data-dn-emphasis")).toBe("tertiary");
+  expect(details.getAttribute("data-dn-appearance")).toBe("ghost");
+});
+
+test("the expanded fixture has fourteen folders and fifty files with searchable new records", async () => {
+  const user = userEvent.setup();
+  render(<FileBrowserExample />);
+  await user.type(screen.getByRole("searchbox", { name: "Search files" }), ".");
+  expect(fileTable().querySelectorAll("tbody tr")).toHaveLength(64);
+  expect(fileTable().querySelectorAll("button[aria-expanded]")).toHaveLength(
+    14,
+  );
+  expect(
+    within(
+      screen.getByRole("status", { name: "File browser status" }),
+    ).getByText(/50 files/),
+  ).toBeTruthy();
+  expect(fileRow("Release notes.docx")).toBeTruthy();
+  expect(fileRow("Launch timeline.xlsx")).toBeTruthy();
+});
+
+test("compact filter labels lead to a quiet static filter action", async () => {
+  const user = userEvent.setup();
+  render(<FileBrowserExample />);
+  const row = screen.getByLabelText("File filters");
+  for (const name of ["Type", "Sharing", "Time"]) {
+    expect(within(row).getByRole("combobox", { name }).textContent).toBe(name);
+  }
+  const action = within(row).getByRole("button", { name: "Filters" });
+  expect(row.lastElementChild).toBe(action);
+  expect(action.getAttribute("data-dn-appearance")).toBe("ghost");
+  expect(action.getAttribute("data-dn-emphasis")).toBe("tertiary");
+  expect(action.querySelector(".lucide-filter")).toBeTruthy();
+  await user.click(action);
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(fileTable().querySelectorAll("tbody tr")).toHaveLength(28);
+});
+
+test("all sidebar navigation items use the largest padding while keeping small size", () => {
+  render(<FileBrowserExample />);
+  const sidebar = within(
+    screen.getByRole("group", { name: "File navigation" }),
+  );
+  const menus = sidebar.getAllByRole("navigation");
+  expect(menus).toHaveLength(5);
+  for (const menu of menus) {
+    for (const item of within(menu).getAllByRole("button")) {
+      expect(item.getAttribute("data-dn-padding")).toBe("lg");
+      expect(item.getAttribute("data-dn-size")).toBe("sm");
+    }
+  }
 });

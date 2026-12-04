@@ -1,4 +1,7 @@
 import * as React from "react";
+import { readFileSync } from "node:fs";
+import type { MeterRadialSize } from "../MeterRadial/MeterRadial";
+import type { DensitySize } from "../../../core/index";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { MeterLinear } from "./MeterLinear";
@@ -411,4 +414,70 @@ describe("radial geometry", () => {
     expect(heading.closest('[aria-hidden="true"]')).toBeNull();
     expect(screen.queryByText("40%")).toBeNull();
   });
+});
+
+describe("compact radial sizes", () => {
+  it("extends only the radial size contract", () => {
+    expectTypeOf<
+      React.ComponentProps<typeof MeterLinear>["size"]
+    >().toEqualTypeOf<DensitySize | undefined>();
+    expectTypeOf<MeterRadialSize>().toEqualTypeOf<
+      DensitySize | "3xs" | "4xs" | "5xs"
+    >();
+  });
+
+  it.each([
+    ["3xs", "16px", "2px"],
+    ["4xs", "12px", "1.5px"],
+    ["5xs", "8px", "1px"],
+  ] as const)(
+    "renders %s as a compact ring with a proportional stroke",
+    (size, diameter, stroke) => {
+      const style = document.createElement("style");
+      style.textContent = readFileSync(
+        "src/react/components/MeterLinear/MeterLinear.css",
+        "utf8",
+      );
+      document.head.append(style);
+      try {
+        render(<MeterRadial aria-label="Context" size={size} value={42} />);
+        const root = document.querySelector<HTMLElement>(
+          ".dn-base-ui-radial-meter",
+        )!;
+        const ring = root.querySelector("svg")!;
+        expect(root.dataset.dnSize).toBe(size);
+        expect(getComputedStyle(root).inlineSize).toBe(diameter);
+        const path = root.querySelector("path")!;
+        expect(getComputedStyle(path).strokeWidth).toBe("15px");
+        expect((15 * parseFloat(diameter)) / 120).toBe(parseFloat(stroke));
+        expect(ring.getAttribute("viewBox")).toBe("0 0 120 120");
+        expect(screen.getByRole("meter").getAttribute("aria-valuenow")).toBe(
+          "42",
+        );
+      } finally {
+        style.remove();
+      }
+    },
+  );
+
+  it.each([undefined, "2xs", "md", "3xl"] as const)(
+    "keeps the existing %s chart diameter",
+    (size) => {
+      const style = document.createElement("style");
+      style.textContent = readFileSync(
+        "src/react/components/MeterLinear/MeterLinear.css",
+        "utf8",
+      );
+      document.head.append(style);
+      try {
+        render(<MeterRadial aria-label="Reading" size={size} value={50} />);
+        expect(
+          getComputedStyle(document.querySelector(".dn-base-ui-radial-meter")!)
+            .inlineSize,
+        ).toBe("120px");
+      } finally {
+        style.remove();
+      }
+    },
+  );
 });

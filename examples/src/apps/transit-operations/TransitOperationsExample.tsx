@@ -5,7 +5,6 @@ import {
   Canvas,
   CanvasOverlay,
   Heading,
-  MapLocationDot,
   MapScale,
   MeterLinear,
   ScrollArea,
@@ -16,7 +15,7 @@ import {
   View,
   Zoom,
 } from "density-ui/react";
-import { ChevronRight, Layers, LocateFixed } from "lucide-react";
+import { ChevronRight, LocateFixed } from "lucide-react";
 import mtaLogo from "./assets/mta-logo.svg?url";
 import {
   projectTransit,
@@ -433,8 +432,6 @@ const alerts = [
 function TransitMap() {
   const layerLabelId = useId();
   const waterPatternId = useId();
-  const selected = vehicles[0];
-  const [selectedX, selectedY] = projectTransit(selected.lon, selected.lat);
   const labels = [
     { name: "Lower Manhattan", lon: -74.011, lat: 40.728, district: true },
     { name: "Brooklyn", lon: -73.963, lat: 40.69, district: true },
@@ -480,7 +477,6 @@ function TransitMap() {
               align="center"
               gap="xs"
             >
-              <Layers size={13} />
               <span id={layerLabelId} hidden>
                 Map layer
               </span>
@@ -638,40 +634,8 @@ function TransitMap() {
             );
           })}
         </g>
-        <circle
-          cx={selectedX}
-          cy={selectedY}
-          r="23"
-          className="transit-selected-ring"
-        />
-        <foreignObject
-          x={selectedX - 60}
-          y={selectedY - 60}
-          width="120"
-          height="120"
-          overflow="visible"
-        >
-          <MapLocationDot
-            label="Selected train A-071"
-            className="transit-selected-dot"
-            size="xs"
-            accuracyRadius={30}
-          />
-        </foreignObject>
-        <g
-          transform={`translate(${selectedX + 27} ${selectedY + 12})`}
-          className="transit-map-callout"
-        >
-          <rect width="166" height="48" rx="4" />
-          <text x="10" y="18">
-            A-071 · Signal hold
-          </text>
-          <text x="10" y="36">
-            Southbound · +4 min
-          </text>
-        </g>
         {/* Keeping the scale in the SVG makes its geographic distance resize with the map. */}
-        <foreignObject x="115" y="723" width="160" height="45">
+        <foreignObject x="155" y="723" width="160" height="45">
           <MapScale metersPerPixel={8.4} maxWidth={120} />
         </foreignObject>
       </svg>

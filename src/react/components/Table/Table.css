@@ -34,7 +34,28 @@
     calc(var(--dn-padding-4) * var(--dn-padding-scale));
   /* stylelint-enable density/no-rogue-tokens */
   text-align: left;
+}
+/* Alignment belongs to this table, including when cells contain another table. */
+.dn-base-ui-table > :is(thead, tbody, tfoot) > tr > :is(th, td) {
   vertical-align: top;
+}
+.dn-base-ui-table[data-dn-table-vertical-align="top"]
+  > :is(thead, tbody, tfoot)
+  > tr
+  > :is(th, td) {
+  vertical-align: top;
+}
+.dn-base-ui-table[data-dn-table-vertical-align="middle"]
+  > :is(thead, tbody, tfoot)
+  > tr
+  > :is(th, td) {
+  vertical-align: middle;
+}
+.dn-base-ui-table[data-dn-table-vertical-align="bottom"]
+  > :is(thead, tbody, tfoot)
+  > tr
+  > :is(th, td) {
+  vertical-align: bottom;
 }
 .dn-base-ui-table-wrapper:not([data-dn-border="border"]) {
   padding: 0;

@@ -17,6 +17,7 @@ import "./Table.css";
 export type TableSize = DensitySize;
 export type TableEmphasis = DensityEmphasis;
 export type TablePadding = DensityPadding;
+export type TableVerticalAlign = "top" | "middle" | "bottom";
 export type TableRadius = Exclude<DensityRadius, "full">;
 export type TableScrollbarVisibility = ScrollAreaScrollbarVisibility;
 
@@ -48,6 +49,7 @@ export type TableProps = {
   size?: TableSize;
   emphasis?: TableEmphasis;
   padding?: TablePadding;
+  verticalAlign?: TableVerticalAlign;
   dividers?: boolean;
   zebra?: boolean;
   hover?: boolean;
@@ -71,6 +73,7 @@ export function Table({
   size,
   emphasis,
   padding = "md",
+  verticalAlign = "top",
   dividers = false,
   zebra = false,
   hover = false,
@@ -94,6 +97,7 @@ export function Table({
       aria-labelledby={ariaLabelledBy}
       data-dn-size={size}
       data-dn-emphasis={emphasis}
+      data-dn-table-vertical-align={verticalAlign}
       data-dn-dividers={dividers ? "" : undefined}
       data-dn-zebra={zebra ? "" : undefined}
       data-dn-row-hover={hover || onRowClick ? "" : undefined}

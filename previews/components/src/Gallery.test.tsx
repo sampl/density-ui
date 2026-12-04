@@ -46,6 +46,26 @@ describe("Gallery", () => {
     }
   });
 
+  it.each(["table", "data-table"])(
+    "shows meaningful vertical alignment comparisons for %s",
+    (component) => {
+      window.location.hash = `#${component}`;
+      render(<Gallery />);
+
+      const comparison = within(screen.getByLabelText("verticalAlign"));
+      const tables = comparison.getAllByRole("table");
+      expect(
+        tables.map((table) =>
+          table.getAttribute("data-dn-table-vertical-align"),
+        ),
+      ).toEqual(["top", "middle", "bottom"]);
+      for (const table of tables) {
+        const details = within(table).getByText("Public API").parentElement;
+        expect(details?.textContent).toContain("Maya Chen");
+      }
+    },
+  );
+
   it("keeps the ordinary Textarea specimen editable without controlled-field warnings", async () => {
     window.location.hash = "#textarea";
     const user = userEvent.setup();
@@ -292,6 +312,8 @@ describe("Gallery", () => {
         .map((value) => value.label);
 
     expect(defaultValues("table", "padding")).toEqual(["md"]);
+    expect(defaultValues("table", "verticalAlign")).toEqual(["top"]);
+    expect(defaultValues("data-table", "verticalAlign")).toEqual([]);
     expect(defaultValues("window", "osControls")).toEqual(["none"]);
     expect(defaultValues("map-scale", "maxWidth")).toEqual(["120 px"]);
     expect(defaultValues("list", "ordered")).toEqual(["false"]);
@@ -662,6 +684,32 @@ describe("Gallery", () => {
     expect(arc.values.every((value) => !("startAngle" in value.props))).toBe(
       true,
     );
+  });
+
+  it("offers compact meter sizes only in the radial gallery", () => {
+    const sizes = (id: string) =>
+      getComponentPreviewVariantRows(id)
+        .find((row) => row.label === "size")!
+        .values.map((value) => value.props.size)
+        .sort();
+    const standardSizes = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"];
+
+    expect(sizes("meter-linear")).toEqual([...standardSizes].sort());
+    expect(sizes("meter-radial")).toEqual(
+      [...standardSizes, "3xs", "4xs", "5xs"].sort(),
+    );
+
+    window.location.hash = "#meter-radial";
+    render(<Gallery />);
+    const meters = within(screen.getByLabelText("size")).getAllByRole("meter");
+    expect(meters).toHaveLength(11);
+    for (const meter of meters) {
+      expect(
+        meter
+          .closest(".dn-base-ui-radial-meter")!
+          .querySelector(".dn-base-ui-meter-center"),
+      ).toBeNull();
+    }
   });
 
   it.each(["meter-linear", "meter-radial"])(

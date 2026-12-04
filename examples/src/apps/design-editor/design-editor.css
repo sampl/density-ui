@@ -25,14 +25,6 @@
 .design-example-pages-scroll {
   max-block-size: 6rem;
 }
-/* stylelint-disable-next-line examples/no-custom-styles -- The asset list needs a separate maximum height; ScrollArea has no dimension props. */
-.design-example-assets-scroll {
-  max-block-size: 8rem;
-}
-/* stylelint-disable-next-line examples/no-custom-styles -- Inactive page dots use tertiary text contrast rather than Indicator status or chart hues; Indicator has no emphasis prop. */
-.design-example-page-indicator-inactive {
-  color: var(--dn-color-text-tertiary);
-}
 /* stylelint-disable-next-line examples/no-custom-styles -- The authored design frame must stay centered and inset within its canvas. */
 .design-example-frame-wrap {
   position: absolute;

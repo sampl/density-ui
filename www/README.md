@@ -318,6 +318,7 @@
 - Field documentation compares control-side and label-side hints, plus start- and end-aligned controls, in horizontal settings rows; errors remain below the control.
 
 - Input-like component examples use local React state and the public controlled APIs so every demo remains interactive and easy to copy.
+- Table and DataTable demonstrate top, middle, and bottom cell alignment beside multiline details. Table defaults to top; DataTable preserves its existing header alignment and centered body content when the option is omitted.
 
 - InfoHover and Close use fixed low trigger padding.
 - InfoHover docs use its built-in circled information trigger.
@@ -341,6 +342,7 @@
 - Progress, Slider, both meters, and Spinner share item-colored tracks and foreground emphasis for active fills, arcs, and slider thumbs.
 - Emphasis follows its surrounding scope and defaults to primary; explicit meter colors remain intact.
 - MeterLinear and MeterRadial document measurements separately from task Progress.
+- MeterRadial size examples include compact 16px, 12px, and 8px status rings with captions outside the rings; standard sizes retain their 120px diameter.
 - Examples cover horizontal and vertical bars, equal blocks, rings and partial arcs, optional value text, and overflow.
 - Radial examples use Stat for custom numeric center content and a vertical Legend for stacked quantities.
 - Scalar color examples use the theme’s chart palette.

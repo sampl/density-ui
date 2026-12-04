@@ -64,13 +64,10 @@
 .transit-sidebar-scroll {
   block-size: 100%;
 }
-/* stylelint-disable-next-line examples/no-custom-styles -- The map water tint must match the SVG water outside the geographic land paths. */
+/* stylelint-disable-next-line examples/no-custom-styles -- Geographic water derives from the land surface with lower perceptual lightness in every theme, and the Canvas must match the SVG beyond the land paths. */
 .transit-map {
-  background: color-mix(
-    in oklch,
-    var(--dn-color-depth--1),
-    var(--dn-color-map-location) 9%
-  );
+  --transit-map-water: oklch(from var(--dn-color-depth-1) calc(l - 0.08) c h);
+  background: var(--transit-map-water);
 }
 /* stylelint-disable-next-line examples/no-custom-styles -- The geographic SVG fills and positions itself against the Canvas scene. */
 .transit-map-scene {
@@ -80,16 +77,12 @@
 }
 /* stylelint-disable-next-line examples/no-custom-styles -- The geographic water shapes use the same tinted fill as the Canvas background. */
 .transit-water {
-  fill: color-mix(
-    in oklch,
-    var(--dn-color-depth--1),
-    var(--dn-color-map-location) 9%
-  );
+  fill: var(--transit-map-water);
 }
-/* stylelint-disable-next-line examples/no-custom-styles -- The bundled borough geometry needs SVG fills and coastline strokes. */
+/* stylelint-disable-next-line examples/no-custom-styles -- The bundled borough geometry keeps transparent coastline strokes so subway route casings stand out. */
 .transit-land {
   fill: var(--dn-color-depth-1);
-  stroke: var(--dn-color-border-strong);
+  stroke: transparent;
   stroke-width: 1;
 }
 /* stylelint-disable-next-line examples/no-custom-styles -- The custom water pattern uses a faint geographic SVG stroke. */
@@ -222,33 +215,6 @@
   fill: var(--dn-color-yellow);
   stroke: var(--dn-color-depth-0);
   stroke-width: 1.5;
-}
-/* stylelint-disable-next-line examples/no-custom-styles -- The selected train is located by a dashed SVG ring. */
-.transit-selected-ring {
-  fill: none;
-  stroke: var(--dn-color-yellow);
-  stroke-width: 2;
-  stroke-dasharray: 3 3;
-}
-/* stylelint-disable-next-line examples/no-custom-styles -- The location dot is centered within a geographic SVG foreignObject. */
-.transit-selected-dot {
-  position: absolute;
-  inset-inline-start: 50%;
-  inset-block-start: 50%;
-  transform: translate(-50%, -50%);
-  opacity: 0.45;
-}
-/* stylelint-disable-next-line examples/no-custom-styles -- The selected train callout needs an SVG surface and warning outline. */
-.transit-map-callout rect {
-  fill: var(--dn-color-depth-0);
-  stroke: var(--dn-color-yellow);
-  stroke-width: 1;
-}
-/* stylelint-disable-next-line examples/no-custom-styles -- The selected train callout uses SVG text rather than HTML typography. */
-.transit-map-callout text {
-  fill: var(--dn-color-text);
-  font-family: var(--dn-font-family-mono);
-  font-size: var(--dn-size-xs-font);
 }
 /* stylelint-disable-next-line examples/no-custom-styles -- Service alerts retain a two-pixel warning-colored leading rule rather than View’s standard one-pixel neutral border. */
 .transit-alert {

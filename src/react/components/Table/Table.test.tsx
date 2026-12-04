@@ -147,6 +147,54 @@ describe("Table", () => {
     }
   });
 
+  it.each(["top", "middle", "bottom"] as const)(
+    "aligns its own headers and cells to %s without affecting a nested table",
+    (verticalAlign) => {
+      const style = document.createElement("style");
+      style.textContent = readFileSync(
+        "src/react/components/Table/Table.css",
+        "utf8",
+      );
+      document.head.append(style);
+      try {
+        render(
+          <Table
+            aria-label="Outer"
+            verticalAlign={verticalAlign}
+            columns={[
+              { key: "name", header: "Name", rowHeader: true },
+              columns[1],
+            ]}
+            rows={[
+              {
+                name: "Ada",
+                role: (
+                  <Table
+                    aria-label="Nested"
+                    columns={columns}
+                    rows={rows.slice(0, 1)}
+                  />
+                ),
+              },
+            ]}
+          />,
+        );
+        const outer = screen.getByRole("table", { name: "Outer" });
+        const inner = screen.getByRole("table", { name: "Nested" });
+        for (const cell of outer.querySelectorAll(
+          ":scope > thead > tr > th, :scope > tbody > tr > th, :scope > tbody > tr > td",
+        )) {
+          expect(getComputedStyle(cell).verticalAlign).toBe(verticalAlign);
+        }
+        for (const cell of inner.querySelectorAll("th, td")) {
+          expect(getComputedStyle(cell).verticalAlign).toBe("top");
+        }
+      } finally {
+        style.remove();
+      }
+    },
+  );
+
   it("applies accessible names to the native table", () => {
     const { rerender } = render(
       <Table aria-label="Staff" columns={columns} rows={rows} />,

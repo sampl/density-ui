@@ -128,6 +128,39 @@
   stroke-width: max(0.1875rem, calc(var(--dn-size-current-height) * 0.18));
 }
 
+/* Compact presets size the whole ring; standard chart presets retain 120px. */
+.dn-base-ui-radial-meter:is(
+  [data-dn-size="3xs"],
+  [data-dn-size="4xs"],
+  [data-dn-size="5xs"]
+) {
+  --dn-size-current-font: var(--dn-size-2xs-font);
+  --dn-size-current-line: var(--dn-size-2xs-line);
+  gap: 2px;
+}
+
+.dn-base-ui-radial-meter[data-dn-size="3xs"] {
+  inline-size: 16px;
+}
+
+.dn-base-ui-radial-meter[data-dn-size="4xs"] {
+  inline-size: 12px;
+}
+
+.dn-base-ui-radial-meter[data-dn-size="5xs"] {
+  inline-size: 8px;
+}
+
+/* SVG units scale to 2px, 1.5px, and 1px without extending beyond the ring box. */
+.dn-base-ui-radial-meter:is(
+    [data-dn-size="3xs"],
+    [data-dn-size="4xs"],
+    [data-dn-size="5xs"]
+  )
+  :is(.dn-base-ui-meter-ring-track, .dn-base-ui-meter-ring-fill) {
+  stroke-width: 15px;
+}
+
 .dn-base-ui-meter-ring-track {
   stroke: var(--dn-color-item);
 }

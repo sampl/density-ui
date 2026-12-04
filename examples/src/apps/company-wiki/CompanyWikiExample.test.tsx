@@ -2,7 +2,6 @@
 import "../../../../src/react/test/setup";
 import { readFileSync } from "node:fs";
 import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import CompanyWikiExample from "./CompanyWikiExample";
 
@@ -27,6 +26,12 @@ test("article prose shares the header inset without removing list indentation", 
     level: 1,
   });
   const intro = within(article).getByText(/^Welcome to Aster!/);
+  expect(getComputedStyle(article).rowGap).toBe(
+    "calc(var(--dn-layout-gap) * 4)",
+  );
+  expect(getComputedStyle(within(article).getByText("🙌")).fontSize).toBe(
+    "calc(var(--dn-size-current-font) * 1.5)",
+  );
   for (const element of [title, intro]) {
     const prose = element.closest(".dn-base-ui-content")!;
     expect(getComputedStyle(prose).paddingInline).toBe("0");
@@ -44,9 +49,6 @@ test("the wiki presents a selected article in its nested page tree", () => {
   );
   const scrollViewport = ".dn-base-ui-scroll-area-viewport";
   const header = sidebar.getByRole("group", { name: "Wiki sidebar header" });
-  expect(
-    within(header).getByRole("combobox", { name: "Wiki workspace" }),
-  ).toBeTruthy();
   expect(
     within(header).getByRole("searchbox", { name: "Search wiki" }),
   ).toBeTruthy();
@@ -71,7 +73,8 @@ test("the wiki presents a selected article in its nested page tree", () => {
   expect(sidebar.getByRole("button", { name: "Settings" })).toBeTruthy();
   expect(sidebar.queryByRole("button", { name: "Chat" })).toBeNull();
   const footer = sidebar.getByRole("group", { name: "Wiki sidebar footer" });
-  expect(within(footer).getByRole("img", { name: "Mira Chen" })).toBeTruthy();
+  expect(within(footer).getByRole("button", { name: "Acme" })).toBeTruthy();
+  expect(within(footer).queryByRole("img", { name: "Mira Chen" })).toBeNull();
   expect(within(footer).queryByText("Mira Chen")).toBeNull();
   expect(footer.contains(calendar)).toBe(true);
   expect(footer.closest(scrollViewport)).toBeNull();
@@ -125,21 +128,37 @@ test("the wiki presents a selected article in its nested page tree", () => {
   ).toBeTruthy();
 });
 
-test("the sidebar shows the shared mark and the selected company", async () => {
-  const user = userEvent.setup();
+test("the workspace button has a compact logo avatar in the sidebar footer", () => {
   render(<CompanyWikiExample />);
+  const footer = screen.getByRole("group", { name: "Wiki sidebar footer" });
+  const workspace = within(footer).getByRole("button", { name: "Acme" });
+  expect(screen.queryByRole("combobox")).toBeNull();
+  expect(workspace.querySelector(".dn-base-ui-button-chevron")).toBeNull();
+  const avatar = workspace.querySelector(".dn-base-ui-avatar")!;
+  expect(avatar.getAttribute("data-dn-size")).toBe("2xs");
+});
 
-  const picker = screen.getByRole("combobox", { name: "Wiki workspace" });
-  expect(within(picker).getByText("Acme")).toBeTruthy();
-  expect(picker.querySelector('svg[aria-hidden="true"] path')).toBeTruthy();
-  await user.click(picker);
-
-  const options = within(await screen.findByRole("listbox")).getAllByRole(
-    "option",
+test("search shares a row with sidebar controls and fills its remaining space", () => {
+  render(<CompanyWikiExample />);
+  const header = screen.getByRole("group", { name: "Wiki sidebar header" });
+  const search = within(header).getByRole("searchbox", { name: "Search wiki" });
+  const frame = search.closest(".dn-base-ui-input-frame")!;
+  expect(frame.querySelector(".dn-base-ui-input-frame-slot svg")).toBeTruthy();
+  const searchTrack = frame.parentElement!;
+  expect(searchTrack.getAttribute("data-dn-flex")).toBe("fill");
+  expect(searchTrack.parentElement?.getAttribute("data-dn-orientation")).toBe(
+    "horizontal",
   );
-  expect(options).toHaveLength(1);
-  expect(options[0].textContent).toBe("Acme");
-  expect(options[0].getAttribute("aria-selected")).toBe("true");
+  expect(
+    searchTrack.nextElementSibling?.contains(
+      within(header).getByRole("button", { name: "Toggle sidebar" }),
+    ),
+  ).toBe(true);
+  for (const label of ["Favorites", "Pages"]) {
+    expect(screen.getByText(label).getAttribute("data-dn-emphasis")).toBe(
+      "tertiary",
+    );
+  }
 });
 
 test("the page toolbar pairs the breadcrumb with page actions", () => {

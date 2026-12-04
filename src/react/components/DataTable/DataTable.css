@@ -55,8 +55,11 @@
   white-space: nowrap;
 }
 
-/* Selection has no fixed-height content viewport; center its control in the cell. */
-.dn-base-ui-data-table .dn-base-ui-data-table-select {
+/* Omitted alignment retains centered selection beside the existing top-aligned cells. */
+.dn-base-ui-table:not([data-dn-table-vertical-align])
+  > :is(thead, tbody)
+  > tr
+  > .dn-base-ui-data-table-select {
   vertical-align: middle;
 }
 
@@ -128,4 +131,36 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+/* Native cell alignment also positions content within the fixed row budget. */
+.dn-base-ui-table[data-dn-table-vertical-align="top"]
+  > tbody
+  > tr
+  > td
+  > .dn-base-ui-data-table-cell,
+.dn-base-ui-table[data-dn-table-vertical-align="top"]
+  > thead
+  > tr
+  > th
+  > .dn-base-ui-data-table-sort {
+  align-items: flex-start;
+}
+
+.dn-base-ui-table[data-dn-table-vertical-align="bottom"]
+  > tbody
+  > tr
+  > td
+  > .dn-base-ui-data-table-cell,
+.dn-base-ui-table[data-dn-table-vertical-align="bottom"]
+  > thead
+  > tr
+  > th
+  > .dn-base-ui-data-table-sort {
+  align-items: flex-end;
+}
+
+/* Square buttons otherwise center themselves independently of their table cell. */
+.dn-base-ui-data-table-cell > .dn-base-ui-button {
+  align-self: auto;
 }

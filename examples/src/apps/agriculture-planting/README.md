@@ -11,10 +11,12 @@
 - There is no footer.
 - The transparent map scale sits at the bottom center.
 - Three camera previews sit in a row under the map and use locally bundled still images.
-- The pass uses a circular heading arrow and shares the compass’s near-north heading.
+- The pass uses a tertiary circular heading arrow and shares the compass’s near-north heading.
 - The bottom left shows ground speed above a separate auto steer overlay with an icon-labeled toggle and right-of-line offset.
-- The toggle is green when on and yellow when off.
-- Four button-style tabs with medium padding above the compass illustrate map layers with Planting selected.
+- Auto steer ON uses a secondary green fill; Auto steer OFF uses a neutral secondary outline. Pointer and keyboard activation keep the same local toggle behavior.
+- RTK fixed uses a borderless green filled badge with a small green status dot.
+- Four button-style tabs with medium padding above the compass illustrate map layers with Planting selected. The outer overlay adds no second inset, matching the zoom overlay’s single medium inset.
+- The zoom overlay contains zoom controls and Center on tractor; layer selection stays in the top tabs.
 - The 16 planter row cards are spaced apart.
 - Forward field and Side planter use generated stills from the tractor cab and beside the planter row units.
 - The rear view uses Michael Trolove’s [Drilling Wheat](https://commons.wikimedia.org/wiki/File:Drilling_Wheat_-_geograph.org.uk_-_1010100.jpg) photograph from Geograph, via Wikimedia Commons, under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
@@ -51,4 +53,4 @@
 
 Retained one-off styles (replace when Density supports the same presentation without changing the examples):
 
-- **Planting console**: Wide cab layout, map and field geometry, tractor and implement placement, row health cell styling, and the success color on the field progress indicator.
+- **Planting console**: Wide cab layout, map and field geometry, tractor and implement placement, row health cell styling, the success color on the field progress indicator, and the borderless RTK badge.

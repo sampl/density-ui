@@ -70,7 +70,7 @@ test("the document editor presents a compact editing toolbar above a sample docu
   expect(
     within(formattingTools).queryByRole("combobox", { name: "Document mode" }),
   ).toBeNull();
-  expect(screen.queryByRole("button", { name: "Share" })).toBeNull();
+  expect(screen.getByRole("button", { name: "Share" })).toBeTruthy();
   expect(
     toolbar.getByRole("button", { name: "Print" }).previousElementSibling,
   ).toBe(toolbar.getByRole("button", { name: "Show paragraph marks" }));
@@ -139,7 +139,7 @@ test("the document editor presents a compact editing toolbar above a sample docu
     toolButtons.indexOf(toolbar.getByRole("button", { name: "Insert link" })),
   );
   const document = within(
-    screen.getByRole("article", { name: "Project brief document" }),
+    screen.getByRole("article", { name: "Client proposal - Feb 2027 FINAL" }),
   );
   expect(
     document.getByRole("heading", { name: "A calmer workspace", level: 1 }),
@@ -201,18 +201,18 @@ test("the canvas has horizontal and vertical document rulers", () => {
   expect(vertical.closest('[aria-label="Document canvas"]')).toBeTruthy();
 });
 
-test("Windows chrome stays outside the shared document and annotation scroller", async () => {
+test("Mac chrome stays outside the shared document and annotation scroller", async () => {
   const user = userEvent.setup();
   render(<DocumentEditorExample />);
 
   const app = screen.getByLabelText("Document editor example");
-  expect(app.getAttribute("data-dn-window-os-controls")).toBe("windows");
+  expect(app.getAttribute("data-dn-window-os-controls")).toBe("mac");
   const windowBar = screen
-    .getByText("Project brief")
+    .getByText("Client proposal - Feb 2027 FINAL")
     .closest(".dn-base-ui-window-header") as HTMLElement;
   expect(windowBar).toBeTruthy();
   const filename = within(windowBar).getByRole("button", {
-    name: "Project brief",
+    name: "Client proposal - Feb 2027 FINAL",
   });
   expect(filename.getAttribute("aria-haspopup")).toBeNull();
   await user.click(filename);
@@ -221,17 +221,19 @@ test("Windows chrome stays outside the shared document and annotation scroller",
   const controls = within(
     screen.getByRole("group", { name: "Window controls" }),
   );
-  for (const name of ["Minimize", "Maximize", "Close"]) {
+  for (const name of ["Minimize", "Zoom", "Close"]) {
     expect(controls.getByRole("button", { name })).toBeTruthy();
   }
-  expect(app.querySelector(".dn-base-ui-window-controls-mac")).toBeNull();
+  expect(app.querySelector(".dn-base-ui-window-controls-mac")).toBeTruthy();
   const scroller = screen.getByRole("region", { name: "Document scroll area" });
   expect(scroller.getAttribute("data-dn-depth")).toBe("-2");
   expect(
     scroller.querySelectorAll(".dn-base-ui-view-scroll-area"),
   ).toHaveLength(1);
   expect(
-    within(scroller).getByRole("article", { name: "Project brief document" }),
+    within(scroller).getByRole("article", {
+      name: "Client proposal - Feb 2027 FINAL",
+    }),
   ).toBeTruthy();
   expect(scroller.getAttribute("data-dn-view-height")).toBeNull();
   expect(scroller.contains(windowBar)).toBe(false);
@@ -271,7 +273,7 @@ test("Windows chrome stays outside the shared document and annotation scroller",
     ),
   ).toBeTruthy();
   expect(within(reply).queryByText("Jordan Lee")).toBeNull();
-  expect(screen.queryByRole("button", { name: /^Comments$/ })).toBeNull();
+  expect(screen.getByRole("button", { name: /^Comments$/ })).toBeTruthy();
 });
 
 test("paragraph styles keep the selected label without changing the document", async () => {
@@ -385,4 +387,108 @@ test("footer zoom keeps local state and modes leave the document as a visual pre
     screen.getByRole("heading", { name: "A calmer workspace", level: 1 }),
   ).toBeTruthy();
   expect(screen.queryByRole("textbox")).toBeNull();
+});
+
+test("document controls and comment emphasis match the visual workspace", () => {
+  render(<DocumentEditorExample />);
+  const mode = screen.getByRole("combobox", { name: "Document mode" });
+  expect(mode.querySelector(".dn-base-ui-select-caret")).toBeNull();
+  expect(
+    mode
+      .querySelector(".lucide-pencil")!
+      .closest('[data-dn-emphasis="secondary"]'),
+  ).not.toBe(mode);
+  const controls = mode.parentElement!;
+  expect(
+    within(controls)
+      .getAllByRole("button")
+      .map((button) => button.getAttribute("aria-label") || button.textContent),
+  ).toEqual(["Version history", "Comments", "Share"]);
+  for (const name of ["Version history", "Comments", "Share"]) {
+    const button = within(controls).getByRole("button", { name });
+    expect(button.getAttribute("data-dn-appearance")).toBe("ghost");
+    expect(button.getAttribute("data-dn-emphasis")).toBe("tertiary");
+    expect(button.getAttribute("data-dn-button-square")).not.toBeNull();
+  }
+  expect(
+    within(controls)
+      .getByRole("button", { name: "Share" })
+      .getAttribute("data-dn-appearance"),
+  ).toBe("ghost");
+  expect(mode.previousElementSibling).toBe(
+    within(controls).getByRole("button", { name: "Share" }),
+  );
+  expect(screen.queryByRole("button", { name: "AI assistance" })).toBeNull();
+  const filename = screen.getByRole("button", {
+    name: "Client proposal - Feb 2027 FINAL",
+  });
+  expect(filename.querySelector(".lucide-star")).toBeTruthy();
+  expect(
+    within(controls)
+      .getByRole("button", { name: "Share" })
+      .querySelector(".lucide-share-2"),
+  ).toBeTruthy();
+  for (const name of ["Jordan Lee", "Mira Chen", "Alex Park"]) {
+    expect(screen.getByText(name).getAttribute("data-dn-emphasis")).toBe(
+      "secondary",
+    );
+  }
+  for (const time of ["9:42 am", "Just now", "Yesterday"]) {
+    expect(screen.getByText(time).getAttribute("data-dn-emphasis")).toBe(
+      "tertiary",
+    );
+  }
+  for (const text of [
+    "Could we include the support team in the first round of interviews?",
+    "Yes. I have added two support sessions to the research plan.",
+    "Let’s capture how long each task takes so we can compare the next prototype.",
+  ])
+    expect(screen.getByText(text).getAttribute("data-dn-emphasis")).toBe(
+      "primary",
+    );
+  expect(
+    screen.getByText("Page 1 of 1 · English (US) · US letter"),
+  ).toBeTruthy();
+  const zoom = screen.getByRole("group", { name: "Document zoom controls" });
+  expect(zoom.firstElementChild!.textContent).toBe("Saved 2 minutes ago ·");
+});
+
+test("formatting actions use primary emphasis without changing the leading pickers", () => {
+  render(<DocumentEditorExample />);
+  const formatting = within(
+    screen.getByRole("region", { name: "Formatting tools" }),
+  );
+  for (const name of [
+    "Bold",
+    "Italic",
+    "Underline",
+    "Cut",
+    "Copy",
+    "Paste",
+    "Align left",
+    "Align center",
+    "Align right",
+    "Bulleted list",
+    "Numbered list",
+    "Undo",
+    "Redo",
+    "Insert image",
+    "Insert table",
+    "Highlight color",
+    "Insert link",
+    "Show paragraph marks",
+    "Print",
+    "Clear formatting",
+  ]) {
+    expect(
+      formatting.getByRole("button", { name }).getAttribute("data-dn-emphasis"),
+    ).toBe("primary");
+  }
+  for (const name of ["Paragraph style", "Font family", "Font size"]) {
+    expect(
+      formatting
+        .getByRole("combobox", { name })
+        .getAttribute("data-dn-emphasis"),
+    ).toBe("primary");
+  }
 });

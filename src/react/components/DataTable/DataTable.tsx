@@ -85,6 +85,7 @@ export function DataTable<T>({
   size,
   emphasis,
   padding = "md",
+  verticalAlign,
   dividers = true,
   zebra = false,
   hover = false,
@@ -235,6 +236,7 @@ export function DataTable<T>({
         aria-busy={loading || undefined}
         data-dn-size={size}
         data-dn-emphasis={emphasis}
+        data-dn-table-vertical-align={verticalAlign}
         data-dn-dividers={dividers && !loading ? "" : undefined}
         data-dn-zebra={zebra ? "" : undefined}
         data-dn-row-hover={hover || onRowClick ? "" : undefined}
