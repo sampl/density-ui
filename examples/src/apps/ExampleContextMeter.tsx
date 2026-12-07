@@ -18,6 +18,7 @@ export function ExampleContextMeter({
           className="example-context-meter"
           emphasis="tertiary"
           size={size}
+          thickness="sm"
           tabIndex={0}
           value={percent}
           valueText={value}

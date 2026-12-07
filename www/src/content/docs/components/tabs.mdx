@@ -114,7 +114,9 @@ Use `button` for independent controls, `block` for tabs that include block-like 
 
 ## Padding
 
-`padding` controls the tab-list inset with `"none"`, `"sm"`, `"md"`, or `"lg"` and defaults to `"md"`. Insets scale with size and the theme padding factor. Descendant components keep their own padding.
+`padding` controls the space inside each tab with `"none"`, `"sm"`, `"md"`, or `"lg"` and defaults to `"md"`. Insets scale with size and the theme padding factor. The tab list stays unpadded in every style and orientation; panels and nested components keep their own padding. Use a surrounding `View` only when outer spacing is needed, such as pill tabs that would otherwise touch a panel edge.
+
+If Tabs also renders panels, pass `listWrapper={(list) => <View padding="md">{list}</View>}` to inset only the strip. The wrapper receives the complete list region, including its ScrollArea when scrolling is enabled. Give a vertical wrapper a bounded height to keep its strip scrollable.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <TabsPaddingExample client:load />

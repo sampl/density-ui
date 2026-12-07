@@ -342,7 +342,8 @@
 - Progress, Slider, both meters, and Spinner share item-colored tracks and foreground emphasis for active fills, arcs, and slider thumbs.
 - Emphasis follows its surrounding scope and defaults to primary; explicit meter colors remain intact.
 - MeterLinear and MeterRadial document measurements separately from task Progress.
-- MeterRadial size examples include compact 16px, 12px, and 8px status rings with captions outside the rings; standard sizes retain their 120px diameter.
+- MeterRadial and Avatar document matching physical sizes from 8px through 44px. Radial size captions stay outside the rings; larger center-content examples set their diameter explicitly.
+- Progress, Slider, and both meters document independent 2px, 4px, and 6px thicknesses, defaulting to 2px. Tiny radial strokes cap at one quarter of the diameter to keep the center open.
 - Examples cover horizontal and vertical bars, equal blocks, rings and partial arcs, optional value text, and overflow.
 - Radial examples use Stat for custom numeric center content and a vertical Legend for stacked quantities.
 - Scalar color examples use the theme’s chart palette.

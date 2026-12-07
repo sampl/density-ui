@@ -49,6 +49,14 @@ const internalSizeVariables = internalSizeTokenNames.map((name) =>
 );
 
 const internalTokenVariables = [
+  createVariable({
+    name: "--dn-track-thickness",
+    category: "Track geometry",
+    description:
+      "Internal local track thickness shared by meters, progress, and sliders.",
+    owner: "src/react/shared/trackThickness.css",
+    visibility: "internal",
+  }),
   ...[1, 2, 3, 4, 5, 6, 7, 8].map((step) =>
     createVariable({
       name: `--dn-padding-${step}`,
@@ -312,6 +320,7 @@ const debugAttributeVariables = [
   "shadow",
   "show-indicator",
   "size",
+  "thickness",
   "stat-value-group",
   "table-scroll",
   "table-vertical-align",

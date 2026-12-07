@@ -15,7 +15,7 @@
 - The bottom left shows ground speed above a separate auto steer overlay with an icon-labeled toggle and right-of-line offset.
 - Auto steer ON uses a secondary green fill; Auto steer OFF uses a neutral secondary outline. Pointer and keyboard activation keep the same local toggle behavior.
 - RTK fixed uses a borderless green filled badge with a small green status dot.
-- Four button-style tabs with medium padding above the compass illustrate map layers with Planting selected. The outer overlay adds no second inset, matching the zoom overlay’s single medium inset.
+- Four button-style tabs with medium internal padding above the compass illustrate map layers with Planting selected. A padded group keeps their surfaces away from the overlay edges, matching the zoom overlay’s single medium inset.
 - The zoom overlay contains zoom controls and Center on tractor; layer selection stays in the top tabs.
 - The 16 planter row cards are spaced apart.
 - Forward field and Side planter use generated stills from the tractor cab and beside the planter row units.
@@ -31,7 +31,7 @@
 - Credit: USGS, USDA, The National Map: Orthoimagery.
 - Field identity, boundary, passes, and readings are fictional sample overlays.
 - No runtime network request is required.
-- Extra-large button-style Planting and Rx tabs sit in a padded list above the independently scrolling sidebar content.
+- Extra-large button-style Planting and Rx tabs sit in a padded group above the independently scrolling sidebar content. The group inset leaves the tab panels unchanged.
 - Planting opens by default, with green field progress first and spacing consistency second, including a 50-point recent seed-spacing chart.
 - The Rx tab’s Cedar CX-114 corn prescription shows three zone rates, active and next zones, and prescribed versus actual population, with a static Open prescription button.
 - Placement quality shows singulation, skips, and multiples.

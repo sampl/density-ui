@@ -192,12 +192,12 @@ describe("Avatar", () => {
       expect(start.top).toBe("0px");
       expect(start.left).toBe("0px");
       expect(start.padding).toBe("2px");
-      expect(start.margin).toBe("-2px");
+      expect(start.margin).toBe("calc(-2px * var(--dn-avatar-scale, 1))");
       expect(end.position).toBe("absolute");
       expect(end.bottom).toBe("0px");
       expect(end.right).toBe("0px");
       expect(end.padding).toBe("2px");
-      expect(end.margin).toBe("-2px");
+      expect(end.margin).toBe("calc(-2px * var(--dn-avatar-scale, 1))");
       expect(screen.getByText("S").getAttribute("data-dn-radius")).toBe("full");
       expect(getComputedStyle(screen.getByText("S")).overflow).toBe("hidden");
     } finally {
@@ -241,7 +241,9 @@ describe("Avatar", () => {
     );
     expect(avatar?.getAttribute("data-dn-color")).toBe("purple");
     expect(avatar?.style.borderStyle).toBe("solid");
-    expect(avatar?.style.borderWidth).toBe("2px");
+    expect(avatar?.style.borderWidth).toBe(
+      "calc(2px * var(--dn-avatar-scale, 1))",
+    );
     expect(avatar?.style.marginLeft).toBe("4px");
     expect(avatar?.hasAttribute("color")).toBe(false);
 

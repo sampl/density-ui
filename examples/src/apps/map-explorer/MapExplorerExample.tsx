@@ -134,7 +134,6 @@ export default function MapExplorerExample() {
             aria-label="Places"
             value="saved"
             tabStyle="underline"
-            padding="none"
             items={[
               { id: "saved", label: "Saved" },
               { id: "recent", label: "Recent" },

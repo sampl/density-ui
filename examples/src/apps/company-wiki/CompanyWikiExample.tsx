@@ -8,6 +8,7 @@ import {
   Input,
   Text,
   List,
+  ScrollArea,
   Separator,
   Tree,
   View,
@@ -214,15 +215,6 @@ export default function CompanyWikiExample() {
                 width="auto"
               >
                 <Button
-                  aria-label="Toggle sidebar"
-                  appearance="ghost"
-                  emphasis="tertiary"
-                  size="sm"
-                  square
-                >
-                  <PanelLeft aria-hidden="true" size={16} strokeWidth={1.75} />
-                </Button>
-                <Button
                   aria-label="Notifications, unread"
                   className="company-wiki-notifications"
                   appearance="ghost"
@@ -240,7 +232,13 @@ export default function CompanyWikiExample() {
               </View>
             </View>
           </View>
-          <View border="none" flex="grow" depth={-1} padding="none" scroll>
+          <ScrollArea
+            showFades
+            fadeDepth={-1}
+            render={
+              <View border="none" flex="grow" depth={-1} padding="none" />
+            }
+          >
             <View padding="md" gap="lg">
               <View role="group" aria-label="Favorites" gap="sm" padding="none">
                 <Text size="xs" title emphasis="tertiary">
@@ -252,21 +250,25 @@ export default function CompanyWikiExample() {
                     {
                       id: "principles",
                       title: "Operating principles",
+                      emphasis: "secondary",
                       childrenStart: wikiIcon(principlesEmoji),
                     },
                     {
                       id: "directory",
                       title: "Team directory",
+                      emphasis: "secondary",
                       childrenStart: wikiIcon(directoryEmoji),
                     },
                     {
                       id: "roadmap",
                       title: "Product roadmap",
+                      emphasis: "secondary",
                       childrenStart: wikiIcon(roadmapEmoji),
                     },
                     {
                       id: "incident-response",
                       title: "Incident response",
+                      emphasis: "secondary",
                       childrenStart: wikiIcon(incidentEmoji),
                     },
                   ]}
@@ -288,7 +290,7 @@ export default function CompanyWikiExample() {
                 />
               </View>
             </View>
-          </View>
+          </ScrollArea>
           <View
             border="none"
             role="group"
@@ -305,7 +307,7 @@ export default function CompanyWikiExample() {
               align="center"
               justify="between"
             >
-              <Button appearance="ghost" emphasis="primary" size="sm">
+              <Button appearance="ghost" emphasis="tertiary" size="sm">
                 <Avatar
                   aria-hidden="true"
                   alt=""
@@ -373,13 +375,29 @@ export default function CompanyWikiExample() {
             border="none"
             gap="xl"
           >
-            <Breadcrumb
-              items={[
-                { label: "People" },
-                { label: "Getting started" },
-                { label: onboardingTitle },
-              ]}
-            />
+            <View
+              orientation="horizontal"
+              align="center"
+              padding="none"
+              gap="sm"
+            >
+              <Button
+                aria-label="Toggle sidebar"
+                appearance="ghost"
+                emphasis="tertiary"
+                size="sm"
+                square
+              >
+                <PanelLeft aria-hidden="true" size={16} strokeWidth={1.75} />
+              </Button>
+              <Breadcrumb
+                items={[
+                  { label: "People" },
+                  { label: "Getting started" },
+                  { label: onboardingTitle },
+                ]}
+              />
+            </View>
             <View
               className="example-bar-group"
               orientation="horizontal"
@@ -468,21 +486,18 @@ export default function CompanyWikiExample() {
                     week.
                   </p>
                   <h2>Your first day</h2>
-                  <ol>
-                    <li>
-                      <strong>Set up your account.</strong> Sign in to your work
-                      email and turn on two-factor authentication.
-                    </li>
-                    <li>
-                      <strong>Meet your onboarding buddy.</strong> Bring any
-                      questions about tools, team routines, or who to ask for
-                      help.
-                    </li>
-                    <li>
-                      <strong>Check your calendar.</strong> Confirm your welcome
-                      session and first meeting with your manager.
-                    </li>
-                  </ol>
+                  <p>
+                    Set up your account - Sign in to your work email and turn on
+                    two-factor authentication.
+                  </p>
+                  <p>
+                    Meet your onboarding buddy - Bring any questions about
+                    tools, team routines, or who to ask for help.
+                  </p>
+                  <p>
+                    Check your calendar - Confirm your welcome session and first
+                    meeting with your manager.
+                  </p>
                   <h2>Your first week</h2>
                   <p>
                     Review your team’s working agreements and agree on a small
@@ -497,26 +512,21 @@ export default function CompanyWikiExample() {
                     manager can help you choose a project with a clear finish
                     line and people you can ask for feedback along the way.
                   </p>
-                  <ul>
-                    <li>
-                      <strong>Follow a project from start to finish.</strong>{" "}
-                      Ask a teammate to walk you through a recent decision, the
-                      work it led to, and how the team checked the result.
-                    </li>
-                    <li>
-                      <strong>Meet the people you’ll work with.</strong> Ask
-                      your manager for two or three introductions outside your
-                      immediate team. Find out when each person likes to be
-                      looped in.
-                    </li>
-                    <li>
-                      <strong>
-                        Review your first month with your manager.
-                      </strong>{" "}
-                      Bring one thing that went well, one open question, and an
-                      idea for what you’d like to take on next.
-                    </li>
-                  </ul>
+                  <p>
+                    Follow a project from start to finish - Ask a teammate to
+                    walk you through a recent decision, the work it led to, and
+                    how the team checked the result.
+                  </p>
+                  <p>
+                    Meet the people you’ll work with - Ask your manager for two
+                    or three introductions outside your immediate team. Find out
+                    when each person likes to be looped in.
+                  </p>
+                  <p>
+                    Review your first month with your manager - Bring one thing
+                    that went well, one open question, and an idea for what
+                    you’d like to take on next.
+                  </p>
                   <h2>Where to get help</h2>
                   <p>
                     Start with your onboarding buddy when you’re unsure who owns

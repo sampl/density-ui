@@ -9,7 +9,7 @@
 
 - The masthead has two rows, illustrative category links including More, a Log in demo dialog, and an illustrative Subscribe button.
 - Category links do not open menus, change the URL, or scroll to additional pages; the dashboard contains only election coverage.
-- All race tabs are operable, and the preview keeps President selected and the presidential dashboard visible. Medium padding and gaps keep the top tabs comfortably spaced.
+- All race tabs are operable, and the preview keeps President selected and the presidential dashboard visible. Medium internal padding and gaps keep the top tabs comfortably spaced without another inset around the list.
 - The electoral vote meter tracks calls toward 270, with each candidate’s electoral total below their name and party and their popular vote total and share beneath the meter.
 - The title row shows the No winner called badge and the snapshot time.
 - Standard Density padding and uniform gaps space the masthead, title, and results; the two masthead rows remain joined.

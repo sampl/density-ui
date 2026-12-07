@@ -24,6 +24,8 @@ import meterLinearDirectionExampleCode from "@/components/examples/components/me
 import MeterLinearEmphasisExample from "@/components/examples/components/meter-linear/MeterLinearEmphasisExample";
 import meterLinearEmphasisExampleCode from "@/components/examples/components/meter-linear/MeterLinearEmphasisExample.tsx?raw";
 import MeterLinearSizeExample from "@/components/examples/components/meter-linear/MeterLinearSizeExample";
+import MeterLinearThicknessExample from "@/components/examples/components/meter-linear/MeterLinearThicknessExample";
+import meterLinearThicknessExampleCode from "@/components/examples/components/meter-linear/MeterLinearThicknessExample.tsx?raw";
 import meterLinearSizeExampleCode from "@/components/examples/components/meter-linear/MeterLinearSizeExample.tsx?raw";
 
 # MeterLinear
@@ -112,7 +114,7 @@ Emphasis follows Density scopes unless set explicitly and defaults to primary wi
 
 ## Size
 
-Size controls track thickness. Larger sizes make the fill more prominent. It does not set a vertical meter’s height.
+Size controls text and spacing. Set `thickness` for the track cross-section and give vertical meters an explicit height.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterLinearSizeExample client:load />
@@ -120,6 +122,15 @@ Size controls track thickness. Larger sizes make the fill more prominent. It doe
 <CodeBlock code={meterLinearSizeExampleCode} />
 
 Valid scalar ranges have finite bounds with `min < max`. Inherited Base UI formatting, locale, and native ARIA props pass through; numeric values are controlled by the caller. Threshold ranges are not included.
+
+## Thickness
+
+Set `thickness` to `sm`, `md`, or `lg` for a 2px, 4px, or 6px track. The default is `sm`, independent of `size`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <MeterLinearThicknessExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={meterLinearThicknessExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

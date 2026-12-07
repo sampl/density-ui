@@ -1,0 +1,13 @@
+/* Each component supplies an explicit local default, so thickness never inherits. */
+:where([data-dn-thickness="sm"]) {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private shared track geometry. */
+  --dn-track-thickness: 2px;
+}
+:where([data-dn-thickness="md"]) {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private shared track geometry. */
+  --dn-track-thickness: 4px;
+}
+:where([data-dn-thickness="lg"]) {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private shared track geometry. */
+  --dn-track-thickness: 6px;
+}

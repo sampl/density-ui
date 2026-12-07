@@ -281,8 +281,13 @@ test("query tabs and clauses share the panel inset without extra toolbar padding
   try {
     render(<DatabaseAdminExample />);
     const tabs = screen.getByRole("tablist", { name: "Query mode" });
-    expect(getComputedStyle(tabs).paddingInlineStart).toBe("0");
-    expect(tabs.getAttribute("data-dn-padding")).toBe("md");
+    expect(getComputedStyle(tabs).paddingLeft).toBe("0px");
+    expect(getComputedStyle(tabs).paddingInlineEnd).toBe("3rem");
+    expect(
+      within(tabs)
+        .getByRole("tab", { name: "Query builder" })
+        .getAttribute("data-dn-padding"),
+    ).toBe("md");
     const panel = screen.getByRole("tabpanel", { name: "Query builder" });
     const body = within(panel)
       .getByText("SELECT")

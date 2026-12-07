@@ -24,6 +24,8 @@
 }
 
 .dn-base-ui-avatar {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Each avatar resets its compact scale locally. */
+  --dn-avatar-scale: 1;
   align-items: center;
   background: var(--dn-color-item);
   box-sizing: border-box;
@@ -80,7 +82,8 @@
   background: var(--dn-color-depth-current, var(--dn-color-depth-0));
   display: inline-flex;
   justify-content: center;
-  margin: -2px;
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Keep corner content anchored while its surround scales. */
+  margin: calc(-2px * var(--dn-avatar-scale, 1));
   padding: 2px;
   position: absolute;
   text-transform: none;
@@ -100,4 +103,41 @@
 :where([data-dn-debug-mode]) .dn-base-ui-avatar {
   color: var(--dn-color-debug) !important;
   outline: 1px solid var(--dn-color-debug) !important;
+}
+
+/* Preserve all identity and corner content while reducing compact anatomy together. */
+.dn-base-ui-avatar[data-dn-size="3xs"] {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Compact proportion relative to the 20px 2xs avatar. */
+  --dn-avatar-scale: 0.8;
+}
+.dn-base-ui-avatar[data-dn-size="4xs"] {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Compact proportion relative to the 20px 2xs avatar. */
+  --dn-avatar-scale: 0.6;
+}
+.dn-base-ui-avatar[data-dn-size="5xs"] {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Compact proportion relative to the 20px 2xs avatar. */
+  --dn-avatar-scale: 0.4;
+}
+.dn-base-ui-avatar:is(
+  [data-dn-size="3xs"],
+  [data-dn-size="4xs"],
+  [data-dn-size="5xs"]
+) {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Compact rings have no gap, even within a larger size scope. */
+  --dn-avatar-ring-gap: 0px;
+}
+.dn-base-ui-avatar-fallback {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Scale only fallback text; corner content is transformed once as a whole. */
+  font-size: calc(1em * var(--dn-avatar-scale, 1));
+}
+.dn-base-ui-avatar-start,
+.dn-base-ui-avatar-end {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Caller icons and their surround shrink together. */
+  transform: scale(var(--dn-avatar-scale, 1));
+}
+.dn-base-ui-avatar-start {
+  transform-origin: top left;
+}
+.dn-base-ui-avatar-end {
+  transform-origin: bottom right;
 }

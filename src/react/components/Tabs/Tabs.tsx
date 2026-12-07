@@ -52,6 +52,7 @@ export type TabsProps = Omit<
   tabStyle?: TabsTabStyle;
   listProps?: Omit<React.HTMLAttributes<HTMLDivElement>, "children">;
   listRef?: React.Ref<HTMLDivElement>;
+  listWrapper?: (list: React.ReactNode) => React.ReactNode;
   onItemDismiss?: (id: string) => void;
 };
 
@@ -102,6 +103,7 @@ export const Tabs = React.forwardRef<
     tabStyle = "button",
     listProps,
     listRef,
+    listWrapper,
     onItemDismiss,
     "aria-label": ariaLabel,
     className,
@@ -129,7 +131,6 @@ export const Tabs = React.forwardRef<
       data-dn-depth={tabStyle === "well" ? resolvedDepth : undefined}
       data-dn-radius={tabStyle === "well" ? "md" : undefined}
       data-dn-orientation={orientation}
-      data-dn-padding={padding}
       data-dn-tabs-equal-width={shareWidth ? "" : undefined}
       data-dn-tabs-style={tabStyle}
       data-dn-size={size}
@@ -186,6 +187,7 @@ export const Tabs = React.forwardRef<
               data-dn-tabs-style={tabStyle}
               data-dn-active={selected ? "" : undefined}
               data-dn-size={size}
+              data-dn-padding={padding}
               data-selected={
                 item.dismissable ? undefined : selected ? "" : undefined
               }
@@ -248,6 +250,20 @@ export const Tabs = React.forwardRef<
     </BaseTabs.List>
   );
 
+  const listRegion = scrollable ? (
+    <ScrollArea
+      className="dn-base-ui-tabs-scroll-area"
+      orientation={orientation}
+      scrollbarVisibility="none"
+      showFades
+      fadeDepth={resolvedDepth}
+    >
+      {tabList}
+    </ScrollArea>
+  ) : (
+    tabList
+  );
+
   return (
     <BaseTabs.Root
       ref={ref}
@@ -262,20 +278,13 @@ export const Tabs = React.forwardRef<
       orientation={orientation}
       {...rootProps}
       data-dn-gap={hasContent ? gap : undefined}
-      data-dn-padding={padding}
     >
-      {scrollable ? (
-        <ScrollArea
-          className="dn-base-ui-tabs-scroll-area"
-          orientation={orientation}
-          scrollbarVisibility="none"
-          showFades
-          fadeDepth={resolvedDepth}
-        >
-          {tabList}
-        </ScrollArea>
+      {listWrapper ? (
+        <div className="dn-base-ui-tabs-list-wrapper">
+          {listWrapper(listRegion)}
+        </div>
       ) : (
-        tabList
+        listRegion
       )}
       {items.map((item) =>
         item.content != null ? (

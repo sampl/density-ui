@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { DensitySize } from "../../../core/index";
+import type { PhysicalSize } from "../../shared/physicalSize";
 import { getChartColor } from "../../charts/shared/chartColors";
 import {
   getMeterReading,
@@ -8,7 +8,7 @@ import {
   type MeterReadingProps,
 } from "../MeterLinear/meterShared";
 
-export type MeterRadialSize = DensitySize | "3xs" | "4xs" | "5xs";
+export type MeterRadialSize = PhysicalSize;
 
 export type MeterRadialProps = Omit<MeterCommonProps, "size"> &
   MeterReadingProps & {
@@ -20,8 +20,8 @@ export type MeterRadialProps = Omit<MeterCommonProps, "size"> &
 function pointAt(angle: number) {
   const radians = (angle * Math.PI) / 180;
   return [
-    Math.round((60 + 50 * Math.sin(radians)) * 1e6) / 1e6,
-    Math.round((60 - 50 * Math.cos(radians)) * 1e6) / 1e6,
+    Math.round((50 + 50 * Math.sin(radians)) * 1e6) / 1e6,
+    Math.round((50 - 50 * Math.cos(radians)) * 1e6) / 1e6,
   ].join(" ");
 }
 
@@ -73,7 +73,7 @@ export const MeterRadial = React.forwardRef<HTMLDivElement, MeterRadialProps>(
           <svg
             aria-hidden="true"
             className="dn-base-ui-meter-ring"
-            viewBox="0 0 120 120"
+            viewBox="0 0 100 100"
           >
             {Array.from({ length: reading.segments }, (_, index) => {
               const blockStart = (index * 100) / reading.segments;

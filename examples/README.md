@@ -78,8 +78,9 @@
 - Use flex View for bars with content at the edges.
 - Centered bars use a grid View with a content-sized middle track and matching outer tracks.
 - The examples share the track alignment and compact spacing in their app stylesheet.
-- IDE uses the compact 16px radial context meter; AI Chat keeps its existing 20px context ring.
+- IDE uses the compact 12px radial context meter; AI Chat keeps its existing 20px context ring.
 - AI Chat and Web Browser use button Tabs with pill rounding. AI Chat keeps content-width tabs; Web Browser uses equal widths capped at 11rem.
+- Tabs keep normal padding inside each control without adding an outer list inset. Existing chrome supplies surrounding spacing; add a padded group only where button tabs would meet a pane or overlay edge.
 - Rely on Density's reset, component sizing, inherited foregrounds, and layout defaults instead of repeating those styles in examples.
 - Keep the custom dimensions and spacing needed by each application surface.
 - Use one app root.

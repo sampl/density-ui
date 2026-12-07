@@ -10,6 +10,8 @@ import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.as
 import ProgressExample from "@/components/examples/components/progress/ProgressExample";
 import ProgressEmphasisExample from "@/components/examples/components/progress/ProgressEmphasisExample";
 import ProgressSizeExample from "@/components/examples/components/progress/ProgressSizeExample";
+import ProgressThicknessExample from "@/components/examples/components/progress/ProgressThicknessExample";
+import progressThicknessExampleCode from "@/components/examples/components/progress/ProgressThicknessExample.tsx?raw";
 import ProgressValueExample from "@/components/examples/components/progress/ProgressValueExample";
 import progressExampleCode from "@/components/examples/components/progress/ProgressExample.tsx?raw";
 import progressEmphasisExampleCode from "@/components/examples/components/progress/ProgressEmphasisExample.tsx?raw";
@@ -47,10 +49,22 @@ Set `emphasis` to `primary`, `secondary`, or `tertiary` to choose the matching f
 </InteractiveExampleWrapper>
 <CodeBlock code={progressEmphasisExampleCode} />
 ## Size
+
+Size controls text and spacing; thickness controls the track.
+
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <ProgressSizeExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={progressSizeExampleCode} />
+
+## Thickness
+
+Set `thickness` to `sm`, `md`, or `lg` for a 2px, 4px, or 6px track. The default is `sm`, independent of `size`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <ProgressThicknessExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={progressThicknessExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

@@ -546,7 +546,7 @@ export default function MetricsDashboardExample() {
                   max={1000}
                   sweepAngle={240}
                   segments={10}
-                  size="xl"
+                  thickness="lg"
                   className="metrics-dashboard-network-meter"
                   valueText="620 Mbps of 1,000 Mbps capacity (62%)"
                 >

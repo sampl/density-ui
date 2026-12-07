@@ -52,6 +52,20 @@ type DocumentedProp = {
   declaredDefault?: string;
 };
 
+const physicalSizes = [
+  "5xs",
+  "4xs",
+  "3xs",
+  "2xs",
+  "xs",
+  "sm",
+  "md",
+  "lg",
+  "xl",
+  "2xl",
+  "3xl",
+];
+
 const buttonTreatments = [
   { appearance: "filled", emphasis: "primary" },
   { appearance: "filled", emphasis: "secondary" },
@@ -297,11 +311,15 @@ export const finitePreviewPropsByComponent = Object.fromEntries(
       componentId(component.name),
       component.props.map((prop): DocumentedProp => ({
         name: prop.name,
-        values: prop.name.toLowerCase().endsWith("depth")
-          ? densityDepths.filter((depth) =>
-              prop.values?.includes(String(depth)),
-            )
-          : getFinitePropValues(prop.values),
+        values:
+          prop.name === "size" &&
+          ["Avatar", "MeterRadial"].includes(component.name)
+            ? physicalSizes.filter((size) => prop.values?.includes(size))
+            : prop.name.toLowerCase().endsWith("depth")
+              ? densityDepths.filter((depth) =>
+                  prop.values?.includes(String(depth)),
+                )
+              : getFinitePropValues(prop.values),
         declaredDefault: prop.defaultValue,
       })),
     ]),

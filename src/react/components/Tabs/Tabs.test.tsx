@@ -7,7 +7,7 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { setDensityDebugMode, Tabs } from "../../index";
+import { Button, setDensityDebugMode, Tabs, View } from "../../index";
 
 const items = [
   { id: "overview", label: "Overview" },
@@ -475,47 +475,132 @@ describe("Tabs", () => {
     ).toBe("SettingsClose");
   });
 
-  it("applies local padding to tab-list and tab anatomy", () => {
-    const { rerender } = render(
-      <Tabs
-        aria-label="Project sections"
-        items={items}
-        tabStyle="block"
-        value="overview"
-      />,
-    );
+  it.each(["button", "block", "underline", "well"] as const)(
+    "keeps the %s list flush while padding only its tab controls",
+    (tabStyle) => {
+      const style = document.createElement("style");
+      style.textContent = tabsStyles;
+      document.head.append(style);
+      try {
+        const { rerender } = render(
+          <View padding="none">
+            <Tabs items={items} tabStyle={tabStyle} value="overview" />
+          </View>,
+        );
+        for (const tab of screen.getAllByRole("tab")) {
+          expect(tab.getAttribute("data-dn-padding")).toBe("md");
+        }
+        for (const orientation of ["horizontal", "vertical"] as const) {
+          for (const padding of ["none", "sm", "md", "lg"] as const) {
+            rerender(
+              <View padding="lg">
+                <Tabs
+                  items={items}
+                  orientation={orientation}
+                  padding={padding}
+                  tabStyle={tabStyle}
+                  value="overview"
+                />
+              </View>,
+            );
+            const list = screen.getByRole("tablist");
+            expect(getComputedStyle(list).padding).toBe("0px");
+            expect(list.hasAttribute("data-dn-padding")).toBe(false);
+            for (const tab of screen.getAllByRole("tab")) {
+              expect(tab.getAttribute("data-dn-padding")).toBe(padding);
+            }
+          }
+        }
+      } finally {
+        style.remove();
+      }
+    },
+  );
 
-    const tabList = screen.getByRole("tablist");
-    expect(tabList.getAttribute("data-dn-padding")).toBe("md");
-    expect(tabList.classList.contains("dn-base-ui-tabs-list")).toBe(true);
-    expect((tabList as HTMLElement).style.padding).toBe("");
-    expect(
-      screen
-        .getByRole("tab", { name: "Overview" })
-        .hasAttribute("data-dn-padding"),
-    ).toBe(false);
-    expect(tabsStyles).toMatch(
-      /\.dn-base-ui-tabs-list\s*\{[^}]*width:\s*100%;/s,
-    );
+  it.each(["horizontal", "vertical"] as const)(
+    "wraps only the %s list region while keeping panels outside",
+    (orientation) => {
+      const style = document.createElement("style");
+      style.textContent = tabsStyles;
+      document.head.append(style);
+      const listRef = { current: null as HTMLDivElement | null };
+      const contentItems = [
+        { ...items[0], content: <p>Overview content</p> },
+        { ...items[1], content: <p>Activity content</p> },
+      ];
+      try {
+        const { rerender } = render(
+          <Tabs items={contentItems} value="overview" />,
+        );
+        for (const scrollable of [true, false]) {
+          rerender(
+            <Tabs
+              items={contentItems}
+              listRef={listRef}
+              listWrapper={(list) => (
+                <View padding="lg" height="full" data-testid="list-wrapper">
+                  {list}
+                </View>
+              )}
+              orientation={orientation}
+              scrollable={scrollable}
+              value="overview"
+            />,
+          );
+          const wrapper = screen.getByTestId("list-wrapper");
+          const list = screen.getByRole("tablist");
+          expect(wrapper.contains(list)).toBe(true);
+          expect(listRef.current).toBe(list);
+          expect(wrapper.contains(screen.getByRole("tabpanel"))).toBe(false);
+          expect(getComputedStyle(list).padding).toBe("0px");
+          for (const tab of screen.getAllByRole("tab")) {
+            expect(tab.getAttribute("data-dn-padding")).toBe("md");
+          }
+          const region = wrapper.parentElement!;
+          expect(getComputedStyle(region).gridColumn).toBe("1");
+          expect(getComputedStyle(region).gridRow).toBe("1");
+          expect(Boolean(list.closest(".dn-base-ui-tabs-scroll-area"))).toBe(
+            scrollable,
+          );
+          if (orientation === "vertical") {
+            expect(getComputedStyle(region).height).toBe("100%");
+          }
+        }
+      } finally {
+        style.remove();
+      }
+    },
+  );
 
-    rerender(
+  it("keeps tab padding separate from panels and Close", () => {
+    render(
       <Tabs
-        aria-label="Project sections"
-        items={items}
+        items={[
+          {
+            id: "overview",
+            label: "Overview",
+            content: <Button>Panel action</Button>,
+            dismissable: true,
+          },
+        ]}
         padding="none"
-        tabStyle="block"
         value="overview"
       />,
     );
-
-    expect(screen.getByRole("tablist").getAttribute("data-dn-padding")).toBe(
-      "none",
-    );
     expect(
       screen
-        .getByRole("tab", { name: "Overview" })
+        .getByRole("tablist")
+        .closest(".dn-base-ui-tabs")!
         .hasAttribute("data-dn-padding"),
     ).toBe(false);
+    expect(screen.getByRole("tabpanel").hasAttribute("data-dn-padding")).toBe(
+      false,
+    );
+    for (const name of ["Panel action", "Close"]) {
+      expect(
+        screen.getByRole("button", { name }).getAttribute("data-dn-padding"),
+      ).toBe("md");
+    }
   });
 
   it("gives only the selected block tab its parent depth", () => {
@@ -638,7 +723,7 @@ describe("Tabs", () => {
       /\.dn-base-ui-tabs-with-content\s*\{[^}]*display:\s*grid;/s,
     );
     expect(tabsStyles).toMatch(
-      /\.dn-base-ui-tabs-with-content\s*>\s*:is\(\.dn-base-ui-tabs-list,\s*\.dn-base-ui-tabs-scroll-area\)\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*1;/s,
+      /\.dn-base-ui-tabs-with-content\s*>\s*:is\(\s*\.dn-base-ui-tabs-list,\s*\.dn-base-ui-tabs-scroll-area,\s*\.dn-base-ui-tabs-list-wrapper\s*\)\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*1;/s,
     );
     expect(tabsStyles).toMatch(
       /\.dn-base-ui-tabs-with-content\s+\.dn-base-ui-tabs-panel\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*2;/s,
@@ -647,7 +732,7 @@ describe("Tabs", () => {
       /\.dn-base-ui-tabs\.dn-base-ui-tabs-vertical\.dn-base-ui-tabs-with-content\s*\{[^}]*grid-template-columns:\s*auto minmax\(0, 1fr\);[^}]*min-width:\s*0;[^}]*width:\s*100%;/s,
     );
     expect(tabsStyles).toMatch(
-      /\.dn-base-ui-tabs\.dn-base-ui-tabs-vertical\.dn-base-ui-tabs-with-content\s*>\s*:is\(\.dn-base-ui-tabs-list,\s*\.dn-base-ui-tabs-scroll-area\)\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*1;/s,
+      /\.dn-base-ui-tabs\.dn-base-ui-tabs-vertical\.dn-base-ui-tabs-with-content\s*>\s*:is\(\s*\.dn-base-ui-tabs-list,\s*\.dn-base-ui-tabs-scroll-area,\s*\.dn-base-ui-tabs-list-wrapper\s*\)\s*\{[^}]*grid-column:\s*1;[^}]*grid-row:\s*1;/s,
     );
     expect(tabsStyles).toMatch(
       /\.dn-base-ui-tabs\.dn-base-ui-tabs-vertical\.dn-base-ui-tabs-with-content\s*\.dn-base-ui-tabs-panel\s*\{[^}]*grid-column:\s*2;[^}]*grid-row:\s*1;/s,

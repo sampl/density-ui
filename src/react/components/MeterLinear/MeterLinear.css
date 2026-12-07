@@ -40,7 +40,7 @@
 .dn-base-ui-meter-track {
   display: flex;
   inline-size: 100%;
-  block-size: max(0.1875rem, calc(var(--dn-size-current-height) * 0.18));
+  block-size: var(--dn-track-thickness);
   overflow: hidden;
 }
 
@@ -91,7 +91,7 @@
 .dn-base-ui-meter[data-dn-meter-orientation="vertical"]
   .dn-base-ui-meter-track {
   flex-direction: column-reverse;
-  inline-size: max(0.1875rem, calc(var(--dn-size-current-height) * 0.18));
+  inline-size: var(--dn-track-thickness);
   block-size: 100%;
 }
 
@@ -111,54 +111,31 @@
 }
 
 .dn-base-ui-radial-meter {
-  inline-size: 120px;
+  inline-size: var(--dn-size-current-height);
   flex: none;
+  container-type: inline-size;
 }
 
 .dn-base-ui-meter-ring {
+  /* The query resolves against the meter's actual width, including CSS overrides. */
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Private ring geometry preserves a hole in tiny meters. */
+  --dn-meter-effective-thickness: min(var(--dn-track-thickness), 25cqi);
   display: block;
   inline-size: 100%;
   aspect-ratio: 1;
+  box-sizing: border-box;
+  /* Padding insets the path centerline by half its physical stroke. */
+  /* stylelint-disable-next-line density/no-rogue-tokens -- The SVG path reaches the content-box boundary. */
+  padding: calc(var(--dn-meter-effective-thickness) / 2);
   overflow: visible;
 }
 
 .dn-base-ui-meter-ring-track,
 .dn-base-ui-meter-ring-fill {
   fill: none;
-  stroke-width: max(0.1875rem, calc(var(--dn-size-current-height) * 0.18));
-}
-
-/* Compact presets size the whole ring; standard chart presets retain 120px. */
-.dn-base-ui-radial-meter:is(
-  [data-dn-size="3xs"],
-  [data-dn-size="4xs"],
-  [data-dn-size="5xs"]
-) {
-  --dn-size-current-font: var(--dn-size-2xs-font);
-  --dn-size-current-line: var(--dn-size-2xs-line);
-  gap: 2px;
-}
-
-.dn-base-ui-radial-meter[data-dn-size="3xs"] {
-  inline-size: 16px;
-}
-
-.dn-base-ui-radial-meter[data-dn-size="4xs"] {
-  inline-size: 12px;
-}
-
-.dn-base-ui-radial-meter[data-dn-size="5xs"] {
-  inline-size: 8px;
-}
-
-/* SVG units scale to 2px, 1.5px, and 1px without extending beyond the ring box. */
-.dn-base-ui-radial-meter:is(
-    [data-dn-size="3xs"],
-    [data-dn-size="4xs"],
-    [data-dn-size="5xs"]
-  )
-  :is(.dn-base-ui-meter-ring-track, .dn-base-ui-meter-ring-fill) {
-  stroke-width: 15px;
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Pixel thickness stays independent of SVG scaling. */
+  stroke-width: var(--dn-meter-effective-thickness);
+  vector-effect: non-scaling-stroke;
 }
 
 .dn-base-ui-meter-ring-track {

@@ -1,0 +1,21 @@
+/* Compact circular sizes stay local instead of extending every control's scale. */
+:where(.dn-base-ui-avatar, .dn-base-ui-radial-meter)[data-dn-size="3xs"] {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Component-only compact presets override the inherited control height. */
+  --dn-size-current-height: 16px;
+}
+:where(.dn-base-ui-avatar, .dn-base-ui-radial-meter)[data-dn-size="4xs"] {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Component-only compact presets override the inherited control height. */
+  --dn-size-current-height: 12px;
+}
+:where(.dn-base-ui-avatar, .dn-base-ui-radial-meter)[data-dn-size="5xs"] {
+  /* stylelint-disable-next-line density/no-rogue-tokens -- Component-only compact presets override the inherited control height. */
+  --dn-size-current-height: 8px;
+}
+:where(.dn-base-ui-avatar, .dn-base-ui-radial-meter):is(
+  [data-dn-size="3xs"],
+  [data-dn-size="4xs"],
+  [data-dn-size="5xs"]
+) {
+  --dn-size-current-font: var(--dn-size-2xs-font);
+  --dn-size-current-line: var(--dn-size-2xs-line);
+}

@@ -130,15 +130,14 @@
   position: relative;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The panel owns the shared left inset; reserve action width at the other end without changing tab-control padding. Tabs has no separate list-padding prop. */
+/* stylelint-disable-next-line examples/no-custom-styles -- Reserve trailing width for the query action while the panel owns the shared left inset. */
 .database-admin-query-mode .dn-base-ui-tabs-list {
-  padding-inline-start: 0;
   padding-inline-end: 3rem;
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- The illustrative query actions share the tab header while remaining outside its tab controls. */
 .database-admin-query-actions {
   position: absolute;
-  inset-block-start: var(--dn-padding-4);
+  inset-block-start: 0;
   inset-inline-end: 0;
 }

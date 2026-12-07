@@ -760,7 +760,6 @@ export default function AiChatAppExample() {
               radius="full"
               gap="xs"
               size="md"
-              padding="none"
             />
             <Button
               aria-label="New tab"

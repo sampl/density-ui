@@ -18,6 +18,7 @@
       [data-dn-reveal],
       [data-dn-reveal-target],
       [data-dn-size],
+      [data-dn-thickness],
       [data-dn-text-title],
       [data-dn-title-pair-title],
       [data-dn-title-pair-subtitle],
@@ -124,6 +125,7 @@
       [data-dn-shadow],
       [data-dn-show-indicator],
       [data-dn-size],
+      [data-dn-thickness],
       [data-dn-stat-value-group],
       [data-dn-table-scroll],
       [data-dn-table-vertical-align],
@@ -248,6 +250,7 @@
     --dn-debug-attribute-shadow: "";
     --dn-debug-attribute-show-indicator: "";
     --dn-debug-attribute-size: "";
+    --dn-debug-attribute-thickness: "";
     --dn-debug-attribute-stat-value-group: "";
     --dn-debug-attribute-table-scroll: "";
     --dn-debug-attribute-table-vertical-align: "";
@@ -376,7 +379,7 @@
           var(--dn-debug-attribute-separator-gap)
           var(--dn-debug-attribute-shadow)
           var(--dn-debug-attribute-show-indicator)
-          var(--dn-debug-attribute-size)
+          var(--dn-debug-attribute-size) var(--dn-debug-attribute-thickness)
           var(--dn-debug-attribute-stat-value-group)
           var(--dn-debug-attribute-table-scroll)
           var(--dn-debug-attribute-table-vertical-align)
@@ -700,6 +703,10 @@
     &:where([data-dn-show-indicator]) {
       --dn-debug-attribute-show-indicator: "show-indicator="
         attr(data-dn-show-indicator) " ";
+    }
+
+    &:where([data-dn-thickness]) {
+      --dn-debug-attribute-thickness: "thickness=" attr(data-dn-thickness) " ";
     }
 
     &:where([data-dn-size]) {

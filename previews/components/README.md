@@ -47,7 +47,8 @@
 - Unknown, inherited, and computed defaults remain unmarked.
 - The gallery checks example coverage against Density-owned props extracted from the public TypeScript types.
 - Finite values use generated rows.
-- MeterRadial includes compact 16px, 12px, and 8px rings beside the standard size choices; these compact sizes do not apply to MeterLinear or the shared size scale.
+- Avatar and MeterRadial compare physical sizes from 8px through 44px in ascending order. Their tiny sizes do not extend the global size scale.
+- Progress, Slider, MeterLinear, and MeterRadial compare thickness separately from size, using 2px, 4px, and 6px tracks or strokes.
 - Authored examples show content slots, layout, validation messages, interactive callbacks, and the difference between internal and surrounding-container scrolling in DataTable.
 - The DataTable gallery includes nested project rows with controlled expand/collapse and disclosure controls in the name column.
 - Avatar gallery examples compare no initials, one initial, several initials, and a local photo source.

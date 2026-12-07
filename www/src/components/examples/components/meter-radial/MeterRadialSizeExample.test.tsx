@@ -11,7 +11,19 @@ describe("MeterRadial size documentation", () => {
     );
 
     expect(document.querySelectorAll('[role="meter"]')).toHaveLength(11);
-    for (const size of ["5xs", "4xs", "3xs"]) {
+    for (const size of [
+      "5xs",
+      "4xs",
+      "3xs",
+      "2xs",
+      "xs",
+      "sm",
+      "md",
+      "lg",
+      "xl",
+      "2xl",
+      "3xl",
+    ]) {
       const meter = document.querySelector(
         `[role="meter"][aria-label="${size} reading"]`,
       );

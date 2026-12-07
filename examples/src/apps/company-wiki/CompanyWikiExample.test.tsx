@@ -60,13 +60,12 @@ test("the wiki presents a selected article in its nested page tree", () => {
   expect(favorites.getAllByRole("listitem")).toHaveLength(4);
   const calendar = sidebar.getByRole("button", { name: "Calendar" });
   const help = sidebar.getByRole("button", { name: "Help" });
-  const sidebarToggle = sidebar.getByRole("button", { name: "Toggle sidebar" });
+  expect(sidebar.queryByRole("button", { name: "Toggle sidebar" })).toBeNull();
   const notifications = sidebar.getByRole("button", {
     name: "Notifications, unread",
   });
   expect(calendar.nextElementSibling).toBe(help);
-  expect(sidebarToggle.nextElementSibling).toBe(notifications);
-  for (const button of [calendar, help, sidebarToggle, notifications]) {
+  for (const button of [calendar, help, notifications]) {
     expect(button.getAttribute("data-dn-emphasis")).toBe("tertiary");
     expect(button.getAttribute("data-dn-appearance")).toBe("ghost");
   }
@@ -85,8 +84,24 @@ test("the wiki presents a selected article in its nested page tree", () => {
   const body = tree.closest(scrollViewport);
   expect(body).toBeTruthy();
   expect(favoritesGroup.closest(scrollViewport)).toBe(body);
+  const scrollArea = body!.closest(".dn-base-ui-scroll-area")!;
+  const fades = scrollArea.querySelectorAll(".dn-base-ui-scroll-area-fade");
+  expect(fades).toHaveLength(2);
+  for (const fade of fades) {
+    expect(
+      (fade as HTMLElement).style.getPropertyValue("--dn-fade-color"),
+    ).toBe("var(--dn-color-depth--1)");
+  }
   const pageRows = within(tree).getAllByRole("row");
   expect(pageRows).toHaveLength(28);
+  const favoriteEmphasis = favorites
+    .getByText("Operating principles")
+    .closest(".dn-base-ui-list-item")
+    ?.getAttribute("data-dn-emphasis");
+  expect(favoriteEmphasis).toBe("secondary");
+  for (const row of favoritesGroup.querySelectorAll(".dn-base-ui-list-item")) {
+    expect(row.getAttribute("data-dn-emphasis")).toBe(favoriteEmphasis);
+  }
   for (const row of pageRows) {
     expect(
       row.closest(".dn-base-ui-tree")?.getAttribute("data-dn-padding"),
@@ -95,7 +110,7 @@ test("the wiki presents a selected article in its nested page tree", () => {
       row
         .querySelector(".dn-base-ui-tree-row")
         ?.getAttribute("data-dn-emphasis"),
-    ).toBe("secondary");
+    ).toBe(favoriteEmphasis);
   }
   for (const name of ["Company", "People", "Engineering"]) {
     expect(
@@ -132,13 +147,14 @@ test("the workspace button has a compact logo avatar in the sidebar footer", () 
   render(<CompanyWikiExample />);
   const footer = screen.getByRole("group", { name: "Wiki sidebar footer" });
   const workspace = within(footer).getByRole("button", { name: "Acme" });
+  expect(workspace.getAttribute("data-dn-emphasis")).toBe("tertiary");
   expect(screen.queryByRole("combobox")).toBeNull();
   expect(workspace.querySelector(".dn-base-ui-button-chevron")).toBeNull();
   const avatar = workspace.querySelector(".dn-base-ui-avatar")!;
   expect(avatar.getAttribute("data-dn-size")).toBe("2xs");
 });
 
-test("search shares a row with sidebar controls and fills its remaining space", () => {
+test("search shares a row with notifications and fills its remaining space", () => {
   render(<CompanyWikiExample />);
   const header = screen.getByRole("group", { name: "Wiki sidebar header" });
   const search = within(header).getByRole("searchbox", { name: "Search wiki" });
@@ -151,7 +167,7 @@ test("search shares a row with sidebar controls and fills its remaining space", 
   );
   expect(
     searchTrack.nextElementSibling?.contains(
-      within(header).getByRole("button", { name: "Toggle sidebar" }),
+      within(header).getByRole("button", { name: "Notifications, unread" }),
     ),
   ).toBe(true);
   for (const label of ["Favorites", "Pages"]) {
@@ -168,6 +184,12 @@ test("the page toolbar pairs the breadcrumb with page actions", () => {
   const breadcrumb = within(toolbar).getByRole("navigation", {
     name: "Breadcrumb",
   });
+  const sidebarToggle = within(toolbar).getByRole("button", {
+    name: "Toggle sidebar",
+  });
+  expect(sidebarToggle.nextElementSibling).toBe(breadcrumb);
+  expect(sidebarToggle.getAttribute("data-dn-emphasis")).toBe("tertiary");
+  expect(sidebarToggle.getAttribute("data-dn-appearance")).toBe("ghost");
   expect(
     within(breadcrumb)
       .getByText("New hire onboarding")

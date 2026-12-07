@@ -24,6 +24,8 @@ import meterRadialColorExampleCode from "@/components/examples/components/meter-
 import MeterRadialEmphasisExample from "@/components/examples/components/meter-radial/MeterRadialEmphasisExample";
 import meterRadialEmphasisExampleCode from "@/components/examples/components/meter-radial/MeterRadialEmphasisExample.tsx?raw";
 import MeterRadialSizeExample from "@/components/examples/components/meter-radial/MeterRadialSizeExample";
+import MeterRadialThicknessExample from "@/components/examples/components/meter-radial/MeterRadialThicknessExample";
+import meterRadialThicknessExampleCode from "@/components/examples/components/meter-radial/MeterRadialThicknessExample.tsx?raw";
 import meterRadialSizeExampleCode from "@/components/examples/components/meter-radial/MeterRadialSizeExample.tsx?raw";
 
 # MeterRadial
@@ -112,9 +114,9 @@ Emphasis follows Density scopes unless set explicitly and defaults to primary wi
 
 ## Size
 
-Standard sizes from `"2xs"` through `"3xl"` control track thickness while retaining the default 120px diameter. Larger sizes make the fill more prominent; override `style.width` to change a standard meter's diameter.
+`size` sets the outside ring diameter, matching Avatar: `5xs` through `3xl` give 8, 12, 16, 20, 22, 24, 28, 32, 36, 40, and 44px. Omitted size inherits the surrounding Density size, with a 28px root default. Use `style.width` for larger chart diameters.
 
-For compact status readings, `"3xs"`, `"4xs"`, and `"5xs"` provide 16px, 12px, and 8px rings. These sizes belong to MeterRadial only. Keep labels and value text outside these small rings, and supply an accessible name with `aria-label` or `aria-labelledby`.
+Keep labels and value text outside small rings, and supply an accessible name with `aria-label` or `aria-labelledby`. Give rings with center content an explicit diameter large enough for that content.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterRadialSizeExample client:load />
@@ -122,6 +124,17 @@ For compact status readings, `"3xs"`, `"4xs"`, and `"5xs"` provide 16px, 12px, a
 <CodeBlock code={meterRadialSizeExampleCode} />
 
 Valid scalar ranges have finite bounds with `min < max`. Inherited Base UI formatting, locale, and native ARIA props pass through; numeric values are controlled by the caller. Threshold ranges are not included.
+
+## Thickness
+
+Set `thickness` to `sm`, `md`, or `lg` for a 2px, 4px, or 6px stroke. The default is `sm`, independent of `size`.
+
+Tiny rings cap the stroke at one quarter of their rendered diameter to keep the center open.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <MeterRadialThicknessExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={meterRadialThicknessExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

@@ -200,11 +200,13 @@ test("field map layer tabs keep the planting view selected", async () => {
   ).toBe("top-right");
   expect(tabs.getAttribute("data-dn-tabs-style")).toBe("button");
   expect(tabs.getAttribute("data-dn-size")).toBe("lg");
-  expect(tabs.getAttribute("data-dn-padding")).toBe("md");
+  const inset = tabs.closest('[data-dn-layout][data-dn-padding="md"]');
+  expect(inset?.getAttribute("data-dn-size")).toBe("lg");
   expect(
     tabs.closest(".dn-base-ui-canvas-overlay")?.getAttribute("data-dn-padding"),
   ).toBe("none");
   const planting = within(tabs).getByRole("tab", { name: "Planting" });
+  expect(planting.getAttribute("data-dn-padding")).toBe("md");
   expect(planting.getAttribute("aria-selected")).toBe("true");
   for (const name of ["Texture", "Elevation", "Yield"]) {
     const tab = within(tabs).getByRole("tab", { name });
@@ -235,9 +237,14 @@ test("Rx opens the prescription panel and keeps the product, zone, and rates tog
   render(<AgriculturePlantingExample />);
   const tablist = screen.getByRole("tablist", { name: "Planting sidebar" });
   expect(tablist.getAttribute("data-dn-tabs-style")).toBe("button");
-  expect(tablist.getAttribute("data-dn-padding")).toBe("md");
+  const inset = tablist.closest('[data-dn-layout][data-dn-padding="md"]');
+  expect(inset?.getAttribute("data-dn-size")).toBe("xl");
   const tabs = within(tablist);
   const planting = tabs.getByRole("tab", { name: "Planting" });
+  expect(planting.getAttribute("data-dn-padding")).toBe("md");
+  expect(
+    inset?.contains(screen.getByRole("tabpanel", { name: "Planting" })),
+  ).toBe(false);
   const rx = tabs.getByRole("tab", { name: "Rx" });
   expect(planting.getAttribute("data-dn-size")).toBe("xl");
   expect(rx.getAttribute("data-dn-size")).toBe("xl");

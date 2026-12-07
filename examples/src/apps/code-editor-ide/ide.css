@@ -146,8 +146,3 @@
 .ide-global-nav-footer {
   justify-items: center;
 }
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The editor strip meets its parent edges while each tab keeps its normal internal insets; Tabs has no separate list-padding prop. */
-.ide-editor-tabs .dn-base-ui-tabs-list {
-  padding: 0;
-}

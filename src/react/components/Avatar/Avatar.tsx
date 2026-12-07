@@ -1,9 +1,11 @@
 import * as React from "react";
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
-import { type DensityColor, type DensitySize } from "../../../core/index";
+import { type DensityColor } from "../../../core/index";
+import type { PhysicalSize } from "../../shared/physicalSize";
+import "../../shared/physicalSize.css";
 import "./Avatar.css";
 
-export type AvatarSize = DensitySize;
+export type AvatarSize = PhysicalSize;
 
 export type AvatarProps = Omit<
   React.ComponentPropsWithoutRef<typeof BaseAvatar.Root>,
@@ -42,7 +44,7 @@ export const Avatar = React.forwardRef<
   const borderStyle: React.CSSProperties = {
     borderColor: "var(--dn-color-current-foreground)",
     borderStyle: "solid",
-    borderWidth: 2,
+    borderWidth: "calc(2px * var(--dn-avatar-scale, 1))",
   };
   const rootStyle: AvatarProps["style"] =
     color == null

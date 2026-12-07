@@ -5,7 +5,7 @@
 - [Package guidance](../../../README.md).
 - A static Google Maps-inspired layout with docked saved places, a fictional waterfront street map, and floating search, layers, location, compass, scale, zoom, and 3D controls.
 - Saved-place details show the category and description on one line.
-- The sidebar has underlined Saved and Recent tabs, a plus button for a new route, and a timeline of nine saved places with a name, category, details, and a status badge.
+- The sidebar has underlined Saved and Recent tabs with normal internal padding, a plus button for a new route, and a timeline of nine saved places with a name, category, details, and a status badge.
 - Density theme colors distinguish land, water, streets, buildings, parks, and place markers.
 - The selected route uses the theme's map location color.
 - Rectangular piers extend from the water into the land, with the shoreline covering their inner ends.

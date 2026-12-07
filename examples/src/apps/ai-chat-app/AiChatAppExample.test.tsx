@@ -257,6 +257,9 @@ test("the chat header shares the conversation and the preview shows a document t
   const tabs = preview.getByRole("tablist", { name: "Document tabs" });
   expect(tabs.getAttribute("data-dn-tabs-style")).toBe("button");
   expect(tabs.hasAttribute("data-dn-tabs-equal-width")).toBe(false);
+  for (const tab of within(tabs).getAllByRole("tab")) {
+    expect(tab.getAttribute("data-dn-padding")).toBe("md");
+  }
   expect(
     within(tabs).getByRole("tab", { name: "Launch plan", selected: true }),
   ).toBeTruthy();

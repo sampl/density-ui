@@ -6,6 +6,8 @@ import type {
   DensitySize,
 } from "../../../core/index";
 import { Field, type FieldOrientation } from "../Field/Field";
+import type { TrackThickness } from "../../shared/trackThickness";
+import "../../shared/trackThickness.css";
 import "./Slider.css";
 
 export type SliderSize = DensitySize;
@@ -23,6 +25,7 @@ export type SliderProps = React.ComponentPropsWithoutRef<
   showValue?: boolean;
   valueLabel?: React.ReactNode;
   size?: SliderSize;
+  thickness?: TrackThickness;
   radius?: SliderRadius;
   emphasis?: SliderEmphasis;
 };
@@ -41,6 +44,7 @@ export const Slider = React.forwardRef<
     showValue = false,
     valueLabel,
     size,
+    thickness = "sm",
     radius = "md",
     emphasis,
     className,
@@ -55,6 +59,7 @@ export const Slider = React.forwardRef<
       ref={ref}
       className={rootClassName}
       data-dn-size={size}
+      data-dn-thickness={thickness}
       data-dn-emphasis={emphasis}
       {...rootProps}
     >

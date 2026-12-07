@@ -1,3 +1,4 @@
+export type { TrackThickness } from "./shared/trackThickness";
 import "./components/Command/Command.css";
 
 export { AreaChart } from "./components/AreaChart/AreaChart";

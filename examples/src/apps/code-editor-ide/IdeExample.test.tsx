@@ -145,7 +145,7 @@ test("shows agent context window usage on keyboard focus", async () => {
   expect(meter.getAttribute("aria-valuenow")).toBe("42");
   expect(meter.getAttribute("aria-valuetext")).toBe("42%");
   expect(
-    meter.closest('[data-dn-size="3xs"][data-dn-emphasis="tertiary"]'),
+    meter.closest('[data-dn-size="4xs"][data-dn-emphasis="tertiary"]'),
   ).toBeTruthy();
 
   const model = within(meter.closest("form")!).getByRole("combobox");
@@ -246,7 +246,7 @@ test("editor buffers stay open with a breadcrumb for the fixed active file", asy
   expect(buffers.getAllByRole("tab")).toHaveLength(8);
   expect(
     screen
-      .getByRole("tablist", { name: "Open buffers" })
+      .getByRole("tab", { name: "IdeExample.tsx" })
       .getAttribute("data-dn-padding"),
   ).toBe("md");
   expect(
@@ -389,37 +389,21 @@ test("editor tabs stay flush with their parent while retaining control padding",
     render(<IdeExample />);
     const list = screen.getByRole("tablist", { name: "Open buffers" });
     expect(getComputedStyle(list).padding).toBe("0px");
-    expect(list.getAttribute("data-dn-padding")).toBe("md");
+    for (const tab of within(list).getAllByRole("tab")) {
+      expect(tab.getAttribute("data-dn-padding")).toBe("md");
+    }
     expect(list.closest(".ide-editor-tabs")).toBeTruthy();
   } finally {
     style.remove();
   }
 });
 
-test("compact context sizing keeps the existing default ring unchanged", () => {
-  const style = document.createElement("style");
-  style.textContent =
-    readFileSync(
-      "../src/react/components/MeterLinear/MeterLinear.css",
-      "utf8",
-    ) + readFileSync("src/apps/example-app-root.css", "utf8");
-  document.head.append(style);
-  try {
-    const { rerender } = render(
-      <ExampleContextMeter percent={42} size="3xs" />,
-    );
-    const root = () => document.querySelector(".example-context-meter")!;
-    const path = () => root().querySelector("path")!;
-    expect(getComputedStyle(root()).inlineSize).toBe("16px");
-    expect(getComputedStyle(path()).strokeWidth).toBe("15px");
-    rerender(<ExampleContextMeter percent={68} />);
-    expect(root().getAttribute("data-dn-size")).toBe("2xs");
-    expect(getComputedStyle(root()).inlineSize).toBe(
-      "var(--dn-size-current-height)",
-    );
-    expect(getComputedStyle(path()).strokeWidth).toBe("2px");
-    expect(getComputedStyle(path()).vectorEffect).toBe("non-scaling-stroke");
-  } finally {
-    style.remove();
-  }
+test("context meters use physical size and explicit thin thickness", () => {
+  const { rerender } = render(<ExampleContextMeter percent={42} size="3xs" />);
+  const root = () => document.querySelector(".example-context-meter")!;
+  expect(root().getAttribute("data-dn-size")).toBe("3xs");
+  expect(root().getAttribute("data-dn-thickness")).toBe("sm");
+  rerender(<ExampleContextMeter percent={68} />);
+  expect(root().getAttribute("data-dn-size")).toBe("2xs");
+  expect(root().getAttribute("data-dn-thickness")).toBe("sm");
 });

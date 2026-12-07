@@ -944,7 +944,6 @@ export default function IdeExample() {
                   tabStyle="block"
                   aria-label="Open buffers"
                   className="ide-editor-tabs"
-                  padding="md"
                   value={editorTabs[0].id}
                   items={editorTabs}
                 />
@@ -1395,7 +1394,7 @@ export default function IdeExample() {
                   emphasis="primary"
                   size="sm"
                   submitEmphasis="primary"
-                  childrenEnd={<ExampleContextMeter percent={42} size="3xs" />}
+                  childrenEnd={<ExampleContextMeter percent={42} size="4xs" />}
                   optionsContent={
                     <View
                       align="center"

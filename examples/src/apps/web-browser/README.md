@@ -8,6 +8,7 @@
 ## User experience
 
 - The window chrome uses recessed depth −1; the navigation toolbar keeps its base surface with a bottom divider, and the new-tab page sits one step deeper at depth −2.
+- Tabs keep normal internal padding around their icons and labels; the surrounding chrome supplies the strip inset.
 - At narrow widths, the address bar sits on its own row.
 - The inset new tab page centers its heading, search field, and favorites vertically as a group.
 - Favorites show GitHub, Gmail, AP News, and NYC 311 with their official favicons.

@@ -1,5 +1,4 @@
 import * as React from "react";
-import { readFileSync } from "node:fs";
 import type { MeterRadialSize } from "../MeterRadial/MeterRadial";
 import type { DensitySize } from "../../../core/index";
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -341,7 +340,7 @@ describe("radial geometry", () => {
     expect(document.querySelectorAll("[data-dn-meter-fill]")).toHaveLength(26);
     expect(
       document.querySelector("[data-dn-meter-fill]")?.getAttribute("d"),
-    ).toMatch(/^M 60\.87262 10\.007615 /);
+    ).toMatch(/^M 50\.87262 0\.007615 /);
     expect(screen.getByRole("meter").getAttribute("aria-valuenow")).toBe("26");
   });
   it("separates stacked arcs, keeps tiny categories visible, and closes a full stack seam", () => {
@@ -355,8 +354,8 @@ describe("radial geometry", () => {
       />,
     );
     const fullFills = document.querySelectorAll("[data-dn-meter-fill]");
-    expect(fullFills[0].getAttribute("d")).toMatch(/^M 60\.87262 10\.007615 /);
-    expect(fullFills[1].getAttribute("d")).toMatch(/^M 59\.12738 109\.992385 /);
+    expect(fullFills[0].getAttribute("d")).toMatch(/^M 50\.87262 0\.007615 /);
+    expect(fullFills[1].getAttribute("d")).toMatch(/^M 49\.12738 99\.992385 /);
     rerender(
       <MeterRadial
         aria-label="Reading"
@@ -370,7 +369,7 @@ describe("radial geometry", () => {
     );
     const fills = document.querySelectorAll("[data-dn-meter-fill]");
     expect(fills).toHaveLength(3);
-    expect(fills[0].getAttribute("d")).toMatch(/^M 60 10 /);
+    expect(fills[0].getAttribute("d")).toMatch(/^M 50 0 /);
     expect(fills[1].getAttribute("d")).not.toBe("");
     expect(fills[1].getAttribute("d")).toContain(" A 50 50 0 0 1 ");
   });
@@ -393,14 +392,14 @@ describe("radial geometry", () => {
     rerender(<MeterRadial aria-label="Reading" sweepAngle={180} value={50} />);
     expect(
       document.querySelector("[data-dn-meter-track]")?.getAttribute("d"),
-    ).toBe("M 10 60 A 50 50 0 0 1 110 60");
+    ).toBe("M 0 50 A 50 50 0 0 1 100 50");
     expect(
       document.querySelector("[data-dn-meter-fill]")?.getAttribute("d"),
-    ).toBe("M 10 60 A 50 50 0 0 1 60 10");
+    ).toBe("M 0 50 A 50 50 0 0 1 50 0");
     rerender(<MeterRadial aria-label="Reading" sweepAngle={240} value={50} />);
     expect(
       document.querySelector("[data-dn-meter-track]")?.getAttribute("d"),
-    ).toBe("M 16.69873 85 A 50 50 0 1 1 103.30127 85");
+    ).toBe("M 6.69873 75 A 50 50 0 1 1 93.30127 75");
   });
 
   it("keeps arbitrary center content outside meter semantics and replaces the default value", () => {
@@ -416,8 +415,8 @@ describe("radial geometry", () => {
   });
 });
 
-describe("compact radial sizes", () => {
-  it("extends only the radial size contract", () => {
+describe("radial sizes", () => {
+  it("retains standard linear sizes and adds tiny radial sizes", () => {
     expectTypeOf<
       React.ComponentProps<typeof MeterLinear>["size"]
     >().toEqualTypeOf<DensitySize | undefined>();
@@ -426,58 +425,40 @@ describe("compact radial sizes", () => {
     >();
   });
 
-  it.each([
-    ["3xs", "16px", "2px"],
-    ["4xs", "12px", "1.5px"],
-    ["5xs", "8px", "1px"],
-  ] as const)(
-    "renders %s as a compact ring with a proportional stroke",
-    (size, diameter, stroke) => {
-      const style = document.createElement("style");
-      style.textContent = readFileSync(
-        "src/react/components/MeterLinear/MeterLinear.css",
-        "utf8",
-      );
-      document.head.append(style);
-      try {
-        render(<MeterRadial aria-label="Context" size={size} value={42} />);
-        const root = document.querySelector<HTMLElement>(
-          ".dn-base-ui-radial-meter",
-        )!;
-        const ring = root.querySelector("svg")!;
-        expect(root.dataset.dnSize).toBe(size);
-        expect(getComputedStyle(root).inlineSize).toBe(diameter);
-        const path = root.querySelector("path")!;
-        expect(getComputedStyle(path).strokeWidth).toBe("15px");
-        expect((15 * parseFloat(diameter)) / 120).toBe(parseFloat(stroke));
-        expect(ring.getAttribute("viewBox")).toBe("0 0 120 120");
-        expect(screen.getByRole("meter").getAttribute("aria-valuenow")).toBe(
-          "42",
-        );
-      } finally {
-        style.remove();
-      }
-    },
-  );
-
-  it.each([undefined, "2xs", "md", "3xl"] as const)(
-    "keeps the existing %s chart diameter",
+  it.each(["3xs", "4xs", "5xs", "2xs", "md", "3xl"] as const)(
+    "keeps the %s size separate from thickness and reading",
     (size) => {
-      const style = document.createElement("style");
-      style.textContent = readFileSync(
-        "src/react/components/MeterLinear/MeterLinear.css",
-        "utf8",
+      const { rerender } = render(
+        <MeterRadial
+          aria-label="Context"
+          size={size}
+          thickness="lg"
+          value={42}
+        />,
       );
-      document.head.append(style);
-      try {
-        render(<MeterRadial aria-label="Reading" size={size} value={50} />);
-        expect(
-          getComputedStyle(document.querySelector(".dn-base-ui-radial-meter")!)
-            .inlineSize,
-        ).toBe("120px");
-      } finally {
-        style.remove();
-      }
+      const root = () =>
+        document.querySelector<HTMLElement>(".dn-base-ui-radial-meter")!;
+      const path = () =>
+        root().querySelector("[data-dn-meter-fill]")!.getAttribute("d");
+      const initialPath = path();
+      expect(root().dataset.dnSize).toBe(size);
+      expect(root().dataset.dnThickness).toBe("lg");
+      expect(root().querySelector("svg")!.getAttribute("viewBox")).toBe(
+        "0 0 100 100",
+      );
+      rerender(
+        <MeterRadial
+          aria-label="Context"
+          size={size}
+          thickness="sm"
+          value={42}
+        />,
+      );
+      expect(path()).toBe(initialPath);
+      expect(root().dataset.dnSize).toBe(size);
+      expect(screen.getByRole("meter").getAttribute("aria-valuenow")).toBe(
+        "42",
+      );
     },
   );
 });

@@ -5,7 +5,13 @@ export default function MeterRadialColorExample() {
   return (
     <View padding="md" orientation="horizontal" wrap gap="xl">
       {chartColorExamples.map(({ color, label }) => (
-        <MeterRadial label={label} color={color} key={color} value={64} />
+        <MeterRadial
+          style={{ width: 120 }}
+          label={label}
+          color={color}
+          key={color}
+          value={64}
+        />
       ))}
     </View>
   );

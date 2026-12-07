@@ -30,15 +30,10 @@ it("uses a visible neutral track", () => {
   ).toContain("background: var(--dn-color-item)");
 });
 
-it("uses a narrow track at smaller sizes", () => {
-  const progressStyles = readFileSync(
-    "./src/react/components/Progress/Progress.css",
-    "utf8",
-  );
-
-  expect(progressStyles).toMatch(
-    /\.dn-base-ui-progress-track\s*\{[^}]*height:\s*max\(0\.125rem,\s*calc\(var\(--dn-size-current-height\)\s*\*\s*0\.12\)\)/s,
-  );
+it("uses independent shared track thickness", () => {
+  expect(
+    readFileSync("./src/react/components/Progress/Progress.css", "utf8"),
+  ).toContain("height: var(--dn-track-thickness)");
 });
 
 it("keeps the same track for all emphasis tiers", () => {

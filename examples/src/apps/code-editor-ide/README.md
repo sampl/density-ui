@@ -17,7 +17,7 @@
 - Color file-type icons are consistent across tabs, the breadcrumb, Files, and Changes.
 - Changes uses static lists with individually tabbable checkboxes labeled Unstage for staged files and Stage for unstaged files.
 - The agent transcript has internal padding and independent scrolling above its composer, which pairs a tertiary ghost model picker with a primary send button.
-- A compact 16px context meter near Send shows sample usage on hover or keyboard focus.
+- A compact 12px context meter near Send uses a 2px stroke and shows sample usage on hover or keyboard focus.
 - Terminal action icons use a ghost appearance and secondary emphasis.
 - Live collab and Connect sit at the right of the status bar beside notifications.
 - The status bar leaves more space between items than between each icon and its label.
@@ -30,4 +30,4 @@
 
 Retained one-off styles (replace when Density supports the same presentation without changing the examples):
 
-- **IDE**. Toolbar search sizing, resizable tracks, sidebar and editor dimensions, footer and file-row alignment, accordion insets, tab-list inset removal, and tab action padding. Editor and terminal typography, scroll viewport bounds, code and line number layout and selection, terminal toolbar padding, and syntax and diagnostic colors. Agent pane dimensions and composer border.
+- **IDE**. Toolbar search sizing, resizable tracks, sidebar and editor dimensions, footer and file-row alignment, accordion insets, and tab action padding. Editor and terminal typography, scroll viewport bounds, code and line number layout and selection, terminal toolbar padding, and syntax and diagnostic colors. Agent pane dimensions and composer border.

@@ -232,7 +232,10 @@
         "description": "Uses the Density color’s foreground for the ring around the image or fallback initials.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-color" }
       },
-      "size": { "renderedAs": { "kind": "attribute", "name": "data-dn-size" } }
+      "size": {
+        "description": "Sets the physical diameter; inherits the surrounding standard size when omitted. Tiny presets 3xs, 4xs, and 5xs provide 16px, 12px, and 8px avatars, with proportionally smaller initials, rings, and corner content.",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+      }
     },
     "requirements": { "props": { "size": ["renderedAs"] } }
   },
@@ -1148,6 +1151,11 @@
   },
   "MeterLinear": {
     "props": {
+      "thickness": {
+        "description": "Sets track thickness to sm (2px), md (4px), or lg (6px), independently of size. Defaults to sm and does not inherit.",
+        "defaultValue": "\"sm\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-thickness" }
+      },
       "color": {
         "description": "Sets a scalar fill to a chart color or shared Density color. Omit to retain the surrounding foreground and emphasis; stacked quantities use per-item colors."
       },
@@ -1156,7 +1164,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
       "size": {
-        "description": "Sets track thickness; inherits the surrounding size when omitted.",
+        "description": "Sets label typography and spacing; inherits the surrounding size when omitted. Track thickness is independent.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
       },
       "label": {
@@ -1211,6 +1219,11 @@
   },
   "MeterRadial": {
     "props": {
+      "thickness": {
+        "description": "Sets track thickness to sm (2px), md (4px), or lg (6px), independently of size. Defaults to sm and does not inherit. The effective ring stroke is capped at one quarter of its rendered diameter to preserve the center opening.",
+        "defaultValue": "\"sm\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-thickness" }
+      },
       "color": {
         "description": "Sets a scalar fill to a chart color or shared Density color. Omit to retain the surrounding foreground and emphasis; stacked quantities use per-item colors."
       },
@@ -1219,7 +1232,7 @@
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
       "size": {
-        "description": "Sets arc thickness for standard 120px charts; inherits the surrounding size when omitted. Compact radial-only presets 3xs, 4xs, and 5xs set the diameter to 16px, 12px, and 8px with proportional strokes.",
+        "description": "Sets the outside ring diameter to match Avatar; inherits the surrounding standard size when omitted. Compact presets 3xs, 4xs, and 5xs provide 16px, 12px, and 8px rings.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
       },
       "label": {
@@ -1258,7 +1271,7 @@
       }
     },
     "passthrough": {
-      "description": "Base UI Meter accessibility, formatting, and native props target the semantic meter. Style and className target its layout wrapper; style can override the default 120px diameter."
+      "description": "Base UI Meter accessibility, formatting, and native props target the semantic meter. Style and className target its layout wrapper; style can override the ring diameter."
     },
     "relatedComponents": [
       {
@@ -1277,6 +1290,11 @@
   },
   "Progress": {
     "props": {
+      "thickness": {
+        "description": "Sets track thickness to sm (2px), md (4px), or lg (6px), independently of size. Defaults to sm and does not inherit.",
+        "defaultValue": "\"sm\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-thickness" }
+      },
       "emphasis": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-emphasis" }
       },
@@ -1403,6 +1421,11 @@
   },
   "Slider": {
     "props": {
+      "thickness": {
+        "description": "Sets track thickness to sm (2px), md (4px), or lg (6px), independently of size. Defaults to sm and does not inherit.",
+        "defaultValue": "\"sm\"",
+        "renderedAs": { "kind": "attribute", "name": "data-dn-thickness" }
+      },
       "showFill": {
         "description": "Shows the active range fill by default. Set false to keep only the rail and thumb."
       },
@@ -1615,8 +1638,11 @@
       "orientation": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
       },
+      "listWrapper": {
+        "description": "Wraps the complete scrolling or non-scrolling tab-list region without wrapping panels. Use a View only when the strip needs separate outer spacing; constrain its height for bounded vertical scrolling."
+      },
       "padding": {
-        "description": "Controls local size- and theme-derived insets, defaulting to md. none, sm, md, and lg multiply insets by 0, 0.75, 1, and 1.5 without changing descendant component padding.",
+        "description": "Controls only the space inside each tab, defaulting to md. none, sm, md, and lg multiply size- and theme-derived insets by 0, 0.75, 1, and 1.5. The tab list stays unpadded; panels, nested components, and Close controls keep their own padding.",
         "renderedAs": { "kind": "attribute", "name": "data-dn-padding" }
       },
       "radius": {

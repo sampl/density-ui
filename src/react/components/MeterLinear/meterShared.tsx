@@ -4,6 +4,9 @@ import type { DensityEmphasis, DensitySize } from "../../../core/index";
 import { getCategoricalChartColor } from "../../charts/shared/chartColors";
 import type { ChartColor } from "../../charts/shared/chartTypes";
 import type { MeterRadialSize } from "../MeterRadial/MeterRadial";
+import type { TrackThickness } from "../../shared/trackThickness";
+import "../../shared/trackThickness.css";
+import "../../shared/physicalSize.css";
 import "./MeterLinear.css";
 
 export type MeterItem = {
@@ -30,6 +33,7 @@ export type MeterCommonProps = Omit<
   valueText?: string;
   emphasis?: DensityEmphasis;
   size?: DensitySize;
+  thickness?: TrackThickness;
   max?: number;
 };
 
@@ -150,6 +154,7 @@ export function MeterFrame({
   valueText,
   emphasis,
   size,
+  thickness = "sm",
   format,
   locale,
   getAriaValueText,
@@ -181,6 +186,7 @@ export function MeterFrame({
         .filter(Boolean)
         .join(" ")}
       data-dn-size={size}
+      data-dn-thickness={thickness}
       data-dn-emphasis={emphasis}
       data-dn-meter-orientation={orientation}
       style={style}

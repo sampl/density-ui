@@ -36,15 +36,3 @@
 :where(.example-centered-bar) > :last-child {
   justify-self: end;
 }
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The existing 2xs context meter matches control height rather than the standard 120px chart width; compact radial presets use their own diameter. */
-.example-context-meter.dn-base-ui-radial-meter[data-dn-size="2xs"] {
-  inline-size: var(--dn-size-current-height);
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The existing 2xs context ring keeps a constant thin SVG stroke; compact radial presets provide proportional strokes. */
-.example-context-meter[data-dn-size="2xs"]
-  :is(.dn-base-ui-meter-ring-track, .dn-base-ui-meter-ring-fill) {
-  stroke-width: 2px;
-  vector-effect: non-scaling-stroke;
-}

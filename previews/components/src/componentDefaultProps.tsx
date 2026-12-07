@@ -420,7 +420,11 @@ export default function getComponentDefaultProps(
                   ? { height: 180 }
                   : { width: 240 },
             }
-          : {}),
+          : variantProps.showValue ||
+              variantProps.label ||
+              variantProps.children
+            ? { style: { width: 120 } }
+            : {}),
       };
     case "scroll-area":
       return {

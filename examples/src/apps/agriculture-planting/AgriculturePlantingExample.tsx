@@ -557,6 +557,11 @@ function PlantingSidebar() {
         padding="md"
         gap="none"
         className="planting-readings-tabs"
+        listWrapper={(list) => (
+          <View padding="md" size="xl">
+            {list}
+          </View>
+        )}
         items={[
           {
             id: "planting",
@@ -732,19 +737,21 @@ export default function AgriculturePlantingExample() {
                     </View>
                   </CanvasOverlay>
                   <CanvasOverlay position="top-right" padding="none">
-                    <Tabs
-                      aria-label="Field map layers"
-                      value="planting"
-                      tabStyle="button"
-                      size="lg"
-                      padding="md"
-                      items={[
-                        { id: "planting", label: "Planting" },
-                        { id: "texture", label: "Texture" },
-                        { id: "elevation", label: "Elevation" },
-                        { id: "yield", label: "Yield" },
-                      ]}
-                    />
+                    <View padding="md" size="lg">
+                      <Tabs
+                        aria-label="Field map layers"
+                        value="planting"
+                        tabStyle="button"
+                        size="lg"
+                        padding="md"
+                        items={[
+                          { id: "planting", label: "Planting" },
+                          { id: "texture", label: "Texture" },
+                          { id: "elevation", label: "Elevation" },
+                          { id: "yield", label: "Yield" },
+                        ]}
+                      />
+                    </View>
                   </CanvasOverlay>
                   <CanvasOverlay position="top-right" surface="transparent">
                     <MapCompass angle={passHeading} size="xl" />

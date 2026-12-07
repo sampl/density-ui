@@ -15,6 +15,8 @@ import SliderOrientationExample from "@/components/examples/components/slider/Sl
 import SliderShowValueExample from "@/components/examples/components/slider/SliderShowValueExample";
 import SliderValueLabelExample from "@/components/examples/components/slider/SliderValueLabelExample";
 import SliderSizeExample from "@/components/examples/components/slider/SliderSizeExample";
+import SliderThicknessExample from "@/components/examples/components/slider/SliderThicknessExample";
+import sliderThicknessExampleCode from "@/components/examples/components/slider/SliderThicknessExample.tsx?raw";
 import sliderExampleCode from "@/components/examples/components/slider/SliderExample.tsx?raw";
 import sliderErrorExampleCode from "@/components/examples/components/slider/SliderErrorExample.tsx?raw";
 import sliderFieldExampleCode from "@/components/examples/components/slider/SliderFieldExample.tsx?raw";
@@ -86,6 +88,9 @@ Use `orientation="vertical"` to change the slider axis. Give a vertical slider a
 </InteractiveExampleWrapper>
 <CodeBlock code={sliderValueLabelExampleCode} />
 ## Size
+
+Size controls the thumb, control dimensions, text, and spacing; thickness controls only the track.
+
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <SliderSizeExample client:load />
 </InteractiveExampleWrapper>
@@ -100,6 +105,15 @@ Rounding defaults to medium. The thumb uses the selected radius, and the track a
 </InteractiveExampleWrapper>
 
 <CodeBlock code={sliderRadiusExampleCode} />
+
+## Thickness
+
+Set `thickness` to `sm`, `md`, or `lg` for a 2px, 4px, or 6px track. The default is `sm`, independent of `size`.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <SliderThicknessExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={sliderThicknessExampleCode} />
 
 </Fragment>
 <Fragment slot="api">

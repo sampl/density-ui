@@ -72,8 +72,8 @@
 - Use ScrollArea for custom scrollbars, edge fades, or scroll anchoring.
 - MeterLinear shows horizontal or vertical measurements; MeterRadial shows rings and partial arcs with optional static center content.
 - Both use Base UI meter semantics, support continuous or equal-block scalar readings and separate stacked-quantity mode, and keep actual overflow in value text while capping the visual fill.
-- Size controls track thickness; stacked sections have small visual gaps.
-- Radial charts retain their 120px diameter for standard sizes. Radial-only compact sizes 3xs, 4xs, and 5xs provide 16px, 12px, and 8px rings with proportional strokes; use nearby text or a tooltip for their readings. Linear meter sizes are unchanged.
+- Progress, Slider, and both meters separate size from track thickness: small, medium, and large thicknesses are 2px, 4px, and 6px, defaulting to small. Stacked sections have small visual gaps.
+- Radial physical sizes match Avatar from 8px through 44px, including shared tiny sizes. Omitted size inherits its scope, with a 28px root default. Larger chart diameters remain caller-owned. Tiny radial strokes cap at one quarter of the diameter to keep the center open; put small-ring readings in nearby text or a tooltip.
 - Radial partial arcs are symmetric over the top with a bottom opening, controlled by their sweep.
 - Values are opt-in; callers supply readable category breakdowns.
 - Use Progress for task completion.

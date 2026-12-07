@@ -10,7 +10,7 @@
 - Launch plan is the fixed selected tab. Its body offers Browser tab, Terminal, Side chat, Page, Artifact, Files, and Slides as illustrative add-view controls.
 - Each option has a raised rounded surface and a secondary icon. The stack stays centered within the sidebar with a capped width; short sidebars scroll the full stack.
 - The conversation and notebook share the remaining width equally by default; saved pane widths continue to take priority.
-- The notebook tab strip uses a base surface and meets the document without a border or gap. Tabs retain their content widths so the selected label fits beside its close control.
+- The notebook tab strip uses a base surface and meets the document without a border or gap. Tabs retain their content widths and normal internal padding so icons and the selected label fit beside the close control. The surrounding strip supplies the outer inset.
 - An icon in the chat header shows where to share the conversation.
 - The sidebar keeps actions in the header without a divider below the actions, scrolls 16 sample chats in three groups, and shows a Karl Lagerfeld settings row in the footer.
 - The transcript stays between the chat toolbar and composer. Its ScrollArea starts at the latest message and offers Return to bottom after scrolling away. The composer stays in normal flow without hiding message content.

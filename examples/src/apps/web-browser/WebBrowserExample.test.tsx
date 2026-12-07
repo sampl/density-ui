@@ -1,8 +1,18 @@
 // @vitest-environment jsdom
 import "../../../../src/react/test/setup";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import WebBrowserExample from "./WebBrowserExample";
+
+test("browser tabs keep internal padding inside the existing chrome inset", () => {
+  render(<WebBrowserExample />);
+  const list = screen.getByRole("tablist", { name: "Browser tabs" });
+  expect(list.closest(".document-tab-strip")).toBeTruthy();
+  for (const tab of within(list).getAllByRole("tab")) {
+    expect(tab.getAttribute("data-dn-padding")).toBe("md");
+  }
+  expect(within(list).getByRole("button", { name: "Close" })).toBeTruthy();
+});
 
 test("the new-tab page sits one depth below the window while navigation keeps its base surface", () => {
   render(<WebBrowserExample />);

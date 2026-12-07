@@ -686,18 +686,22 @@ describe("Gallery", () => {
     );
   });
 
-  it("offers compact meter sizes only in the radial gallery", () => {
+  it("orders physical sizes and keeps compact sizes local to Avatar and MeterRadial", () => {
     const sizes = (id: string) =>
       getComponentPreviewVariantRows(id)
         .find((row) => row.label === "size")!
-        .values.map((value) => value.props.size)
-        .sort();
+        .values.map((value) => value.props.size);
     const standardSizes = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"];
 
-    expect(sizes("meter-linear")).toEqual([...standardSizes].sort());
-    expect(sizes("meter-radial")).toEqual(
-      [...standardSizes, "3xs", "4xs", "5xs"].sort(),
-    );
+    expect(sizes("meter-linear")).toEqual(standardSizes);
+    expect(sizes("meter-radial")).toEqual([
+      "5xs",
+      "4xs",
+      "3xs",
+      ...standardSizes,
+    ]);
+
+    expect(sizes("avatar")).toEqual(["5xs", "4xs", "3xs", ...standardSizes]);
 
     window.location.hash = "#meter-radial";
     render(<Gallery />);
@@ -711,6 +715,21 @@ describe("Gallery", () => {
       ).toBeNull();
     }
   });
+
+  it.each(["meter-linear", "meter-radial", "progress", "slider"])(
+    "offers independent ascending thickness choices for %s",
+    (id) => {
+      const thickness = getComponentPreviewVariantRows(id).find(
+        (row) => row.label === "thickness",
+      )!;
+      expect(
+        thickness.values.map((variant) => variant.props.thickness),
+      ).toEqual(["sm", "md", "lg"]);
+      expect(
+        thickness.values.every((variant) => !("size" in variant.props)),
+      ).toBe(true);
+    },
+  );
 
   it.each(["meter-linear", "meter-radial"])(
     "shows the full chart palette for scalar %s readings",

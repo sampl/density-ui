@@ -6,6 +6,7 @@ export default function MeterRadialItemsExample() {
   return (
     <View padding="md" gap="lg" style={{ width: "100%" }}>
       <MeterRadial
+        style={{ width: 120 }}
         aria-label="Storage used"
         aria-describedby={breakdownId}
         items={[

@@ -148,7 +148,6 @@ export default function WebBrowserExample() {
               equalWidth={{ maxWidth: "11rem" }}
               gap="xs"
               size="md"
-              padding="none"
             />
             <Button
               aria-label="New tab"
