@@ -78,7 +78,7 @@
 - Density Modern light uses pure white for the base and both raised depths, with slight cool grays for the recessed depths.
 - Raised-depth table stripes use the nearest recessed gray to stay visible.
 - Its dark depths use five distinct shades, from darker recessed surfaces to lighter raised surfaces.
-- Onyx retains Modern’s typography and accents, with darker neutral charcoal surfaces and rounder corners.
+- Onyx retains Modern’s typography and accents, with darker charcoal surfaces, subdued neutral borders and card outlines, and rounder corners.
 - One Dark, Solarized, Gruvbox, Dracula, and Catppuccin dark use subdued general borders; Nord, Studio, and Sculpted dark use slightly lighter general borders.
 - Theme names omit the trailing dark mode label; the One Dark family name remains intact.
 - Light palettes separate darker secondary buttons from lighter canvas surfaces; dark palettes retain their original secondary button colors.

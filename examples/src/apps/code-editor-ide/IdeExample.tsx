@@ -631,6 +631,7 @@ export default function IdeExample() {
       <View
         layout="grid"
         padding="none"
+        border="border"
         gap="none"
         rows={["fill", "auto"]}
         flex="grow"
@@ -881,17 +882,20 @@ export default function IdeExample() {
                     scroll: true,
                     content: (
                       <View
-                        className="ide-accordion-panel"
                         width="auto"
-                        padding="none"
+                        emphasis="tertiary"
+                        padding="lg"
                         gap="none"
                       >
                         <Timeline
                           aria-label="Commit history"
                           size="xs"
+                          textOrientation="horizontal"
                           items={commitHistory.map((commit) => ({
                             id: commit.hash,
-                            title: commit.title,
+                            title: (
+                              <Text emphasis="tertiary">{commit.title}</Text>
+                            ),
                             subtitle: `${commit.hash} · ${commit.date}`,
                           }))}
                         />
@@ -1140,7 +1144,7 @@ export default function IdeExample() {
                 layout="grid"
                 align="center"
                 gap="xl"
-                padding="none"
+                padding="sm"
                 border="block-end"
                 columns={["fill", "auto"]}
                 className="ide-terminal-toolbar"

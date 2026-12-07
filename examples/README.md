@@ -111,6 +111,7 @@
 - [Mars rover](src/apps/mars-rover/README.md).
 - [Planting console](src/apps/agriculture-planting/README.md).
 - [Map explorer](src/apps/map-explorer/README.md) (secret).
+- [Precipitation dashboard](src/apps/precipitation-dashboard/README.md) (secret). A political base map, recent precipitation, and a five-day forecast for Atlanta.
 - [Design editor](src/apps/design-editor/README.md).
 - [AI chat](src/apps/ai-chat-app/README.md).
 - [Content dashboard](src/apps/content-dashboard-cms/README.md) (secret).

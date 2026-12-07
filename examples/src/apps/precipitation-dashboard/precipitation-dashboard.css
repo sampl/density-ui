@@ -1,0 +1,15 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- Layers uses a fixed width; View and CanvasOverlay have no fixed-width prop. */
+.precipitation-map-options {
+  inline-size: 12rem;
+  max-inline-size: 100%;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Reserve room below the scrolling Layers overlay for the legend and scale; CanvasOverlay has no reserved-space prop. */
+.dn-base-ui-canvas-overlay.precipitation-layers-overlay {
+  max-block-size: max(
+    0px,
+    calc(
+      100% - 2 * var(--dn-size-current-height) - 2 * var(--dn-size-current-gap)
+    )
+  );
+}

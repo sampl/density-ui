@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
+import { convert } from "@asamuzakjp/css-color";
 import postcss from "postcss";
 import { expect, it } from "vitest";
+import { contrastRatio } from "../../src/theme/contrast.mjs";
 import {
   densityThemeVariables,
   densityThemes,
@@ -87,4 +89,31 @@ it("gives Onyx darker neutral surfaces and rounder corners than Modern", () => {
   expect(
     densityThemes.find(({ id }) => id === "density-onyx-dark"),
   ).toMatchObject({ name: "Onyx", draft: true, colorMode: "dark" });
+});
+
+it("halves Onyx neutral border luminance and the translucent card outline opacity", () => {
+  const onyx = tokens("density-onyx-dark");
+  const previousBorders = {
+    border: "#414141",
+    "border-strong": "#727272",
+    "clickable-outline-normal-border": "#555555",
+    "clickable-outline-disabled-border": "#323232",
+    "clickable-outline-hover-border": "#727272",
+    "clickable-outline-active-border": "#727272",
+    "clickable-outline-focus-border": "#727272",
+    "clickable-outline-selected-border": "#727272",
+    "clickable-outline-selected-active-border": "#727272",
+  };
+  const luminance = (color) =>
+    (contrastRatio(convert.colorToRgb(color), [0, 0, 0, 1]) - 1) * 0.05;
+
+  for (const [token, previous] of Object.entries(previousBorders)) {
+    expect(luminance(onyx.get(`--dn-color-${token}`))).toBeLessThanOrEqual(
+      luminance(previous) / 2,
+    );
+  }
+  expect(convert.colorToRgb(onyx.get("--dn-color-card-border"))).toEqual([
+    255, 255, 255, 0.05,
+  ]);
+  expect(onyx.get("--dn-color-focus")).toBe("var(--dn-color-text-tertiary)");
 });

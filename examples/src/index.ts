@@ -5,6 +5,7 @@ export { default as TransitOperationsExample } from "./apps/transit-operations/T
 export { default as AgriculturePlantingExample } from "./apps/agriculture-planting/AgriculturePlantingExample";
 export { default as MarsRoverExample } from "./apps/mars-rover/MarsRoverExample";
 export { default as MapExplorerExample } from "./apps/map-explorer/MapExplorerExample";
+export { default as PrecipitationDashboardExample } from "./apps/precipitation-dashboard/PrecipitationDashboardExample";
 export { default as DesignEditorExample } from "./apps/design-editor/DesignEditorExample";
 export { default as AiChatAppExample } from "./apps/ai-chat-app/AiChatAppExample";
 export { default as CompanyWikiExample } from "./apps/company-wiki/CompanyWikiExample";

@@ -56,8 +56,8 @@
   --dn-color-accent: #d1d5db;
   --dn-color-accent-hover: #e5e7eb;
   --dn-color-accent-active: #f3f4f6;
-  --dn-color-border: #414141;
-  --dn-color-border-strong: #727272;
+  --dn-color-border: #2d2d2d;
+  --dn-color-border-strong: #515151;
   --dn-color-skeleton-translucent: rgb(255 255 255 / 8%);
   --dn-color-surface-hover-translucent: rgb(255 255 255 / 4%);
   --dn-color-surface-selected-translucent: rgb(255 255 255 / 8%);
@@ -90,20 +90,20 @@
 
   /* Outline clickable */
   --dn-color-clickable-outline-active-background: #383838;
-  --dn-color-clickable-outline-active-border: #727272;
+  --dn-color-clickable-outline-active-border: #515151;
   --dn-color-clickable-outline-disabled-background: transparent;
-  --dn-color-clickable-outline-disabled-border: #323232;
+  --dn-color-clickable-outline-disabled-border: #212121;
   --dn-color-clickable-outline-disabled-foreground: #727272;
   --dn-color-clickable-outline-focus-background: #292929;
-  --dn-color-clickable-outline-focus-border: #727272;
+  --dn-color-clickable-outline-focus-border: #515151;
   --dn-color-clickable-outline-hover-background: #292929;
-  --dn-color-clickable-outline-hover-border: #727272;
+  --dn-color-clickable-outline-hover-border: #515151;
   --dn-color-clickable-outline-normal-background: transparent;
-  --dn-color-clickable-outline-normal-border: #555555;
+  --dn-color-clickable-outline-normal-border: #3c3c3c;
   --dn-color-clickable-outline-selected-active-background: #383838;
-  --dn-color-clickable-outline-selected-active-border: #727272;
+  --dn-color-clickable-outline-selected-active-border: #515151;
   --dn-color-clickable-outline-selected-background: #292929;
-  --dn-color-clickable-outline-selected-border: #727272;
+  --dn-color-clickable-outline-selected-border: #515151;
 
   /* Primary clickable */
   --dn-color-clickable-primary-active-background: #d1d5db;
@@ -126,7 +126,7 @@
   --dn-color-clickable-secondary-selected-background: #383838;
 
   /* Card tokens */
-  --dn-color-card-border: rgb(255 255 255 / 10%);
+  --dn-color-card-border: rgb(255 255 255 / 5%);
   --dn-color-card-shadow: rgb(0 0 0 / 28%);
   --dn-color-card-shadow-subtle: color-mix(
     in srgb,

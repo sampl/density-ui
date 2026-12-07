@@ -168,6 +168,7 @@ test("catalog includes the intended public and secret examples", () => {
       { id: "saas-login", secret: true },
       { id: "kanban-board", secret: false },
       { id: "map-explorer", secret: true },
+      { id: "precipitation-dashboard", secret: true },
       { id: "agriculture-planting", secret: false },
       { id: "mars-rover", secret: false },
       { id: "transit-operations", secret: false },
@@ -386,6 +387,7 @@ test("home automation shows climate, fixed light states, and simulated room pres
 test("all examples author Density presentation through React props", () => {
   for (const fileName of [
     "map-explorer/MapExplorerExample.tsx",
+    "precipitation-dashboard/PrecipitationDashboardExample.tsx",
     "agriculture-planting/AgriculturePlantingExample.tsx",
     "design-editor/DesignEditorExample.tsx",
     "web-browser/WebBrowserExample.tsx",
@@ -865,6 +867,28 @@ test("IDE accordion sections render without panel padding", () => {
   }
 });
 
+test("IDE commit history insets and mutes inline commit details", () => {
+  const Example =
+    examplesModule.getPublicExampleById("code-editor-ide").component;
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(Example)))
+    .window;
+  const timeline = document.querySelector('ol[aria-label="Commit history"]');
+  assert.equal(timeline?.parentElement?.dataset.dnEmphasis, "tertiary");
+  assert.equal(timeline?.parentElement?.dataset.dnPadding, "lg");
+  const commitText = timeline?.querySelector("[data-dn-title-pair]");
+  const commitTitle = commitText?.querySelector(
+    "[data-dn-title-pair-title] > span",
+  );
+
+  assert.ok(commitText);
+  assert.equal(commitTitle?.dataset.dnEmphasis, "tertiary");
+  assert.equal(commitText.getAttribute("data-dn-orientation"), "horizontal");
+  assert.equal(
+    commitText.querySelector("[data-dn-title-pair-subtitle]").textContent,
+    "a7d3f9c · Aug 12",
+  );
+});
+
 test("IDE editor tabs scroll independently of their actions", () => {
   const Example =
     examplesModule.getPublicExampleById("code-editor-ide").component;
@@ -988,6 +1012,32 @@ test("metrics shows network utilization and a described disk storage breakdown",
     ],
   );
   assert.equal(resources.querySelectorAll('[role="meter"]').length, 2);
+});
+
+test("IDE outlines the workspace and pads the terminal toolbar", () => {
+  const { document } = new JSDOM(
+    renderToStaticMarkup(createElement(IdeExample)),
+  ).window;
+  const workspace = document.querySelector(
+    ".dn-base-ui-window-body > [data-dn-border]",
+  );
+  assert.equal(workspace.getAttribute("data-dn-border"), "border");
+  for (const label of [
+    "Workspace views",
+    "Project files",
+    "Editor",
+    "Agent chat",
+    "IDE status",
+  ]) {
+    assert.ok(workspace.querySelector(`[aria-label="${label}"]`));
+  }
+  assert.ok(document.querySelector('[aria-label="IDE toolbar"]'));
+  assert.equal(workspace.querySelector('[aria-label="IDE toolbar"]'), null);
+
+  const toolbar = workspace.querySelector(".ide-terminal-toolbar");
+  assert.equal(toolbar.getAttribute("data-dn-padding"), "sm");
+  assert.ok(toolbar.querySelector('[role="tablist"]'));
+  assert.ok(toolbar.querySelector('[aria-label="New terminal"]'));
 });
 
 test("IDE aligns collaboration status right and softens terminal actions", () => {
@@ -1778,6 +1828,7 @@ test.each([
   "onboarding-wizard",
   "saas-login",
   "map-explorer",
+  "precipitation-dashboard",
   "protolang",
 ])("%s remains private", async (id) => {
   const example = examplesModule.getExampleById(id);

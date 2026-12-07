@@ -25,6 +25,7 @@ import SettingsPageExample from "./apps/settings-page/SettingsPageExample";
 import VideoEditorExample from "./apps/video-editor/VideoEditorExample";
 
 import MapExplorerExample from "./apps/map-explorer/MapExplorerExample";
+import PrecipitationDashboardExample from "./apps/precipitation-dashboard/PrecipitationDashboardExample";
 import DesignEditorExample from "./apps/design-editor/DesignEditorExample";
 import WebBrowserExample from "./apps/web-browser/WebBrowserExample";
 import DocumentEditorExample from "./apps/document-editor/DocumentEditorExample";
@@ -36,6 +37,7 @@ export type ExampleId =
   | "agriculture-planting"
   | "mars-rover"
   | "map-explorer"
+  | "precipitation-dashboard"
   | "design-editor"
   | "code-editor-ide"
   | "digital-audio-workstation"
@@ -250,6 +252,16 @@ export const allExamples: readonly Example[] = [
     explanation:
       "A static Google Maps-inspired interface with an illustrative street map, docked saved places, and floating search, layers, compass, location, and scale controls.",
     component: MapExplorerExample,
+  },
+  {
+    id: "precipitation-dashboard",
+    defaultTheme: "density-modern-dark",
+    secret: true,
+    title: "Precipitation dashboard",
+    summary: "A political map with a weather forecast sidebar.",
+    explanation:
+      "A political map of Canada, Mexico, and the contiguous United States sits alongside a sample 48-hour precipitation total and five-day forecast for Atlanta.",
+    component: PrecipitationDashboardExample,
   },
   {
     id: "agriculture-planting",

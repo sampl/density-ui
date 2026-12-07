@@ -326,6 +326,7 @@ test("picker groups public and secret examples and shares selection with navigat
     "Onboarding wizard",
     "SaaS login",
     "Map explorer",
+    "Precipitation dashboard",
     "Language learning",
   ]);
 
