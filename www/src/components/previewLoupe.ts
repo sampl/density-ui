@@ -37,7 +37,7 @@ export function initializePreviewLoupe(shell: HTMLElement) {
   const followedExample = followsPreview
     ? example.querySelector<HTMLElement>("[data-preview-loupe-url]")
     : null;
-  let enabled = !toggle || toggle.getAttribute("aria-pressed") === "true";
+  let enabled = !toggle || toggle.getAttribute("aria-checked") === "true";
   let pointer: { x: number; y: number } | undefined;
   let plane: HTMLElement | null = null;
   let render: HTMLElement | null = null;
@@ -140,7 +140,7 @@ export function initializePreviewLoupe(shell: HTMLElement) {
   if (toggle) {
     toggle.addEventListener("click", () => {
       enabled = !enabled;
-      toggle.setAttribute("aria-pressed", String(enabled));
+      toggle.setAttribute("aria-checked", String(enabled));
       if (!enabled) hide();
     });
   }

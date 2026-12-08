@@ -79,12 +79,6 @@ const exampleIds = exampleOptions.map(({ id }) => id);
     block-size: 100%;
   }
 
-  /* Keep the last toolbar control's tooltip inside the preview width. */
-  .theme-gallery :global(.component-example-control[data-example-tooltip]::after) {
-    inset-inline: auto 0;
-    translate: none;
-  }
-
   .theme-gallery :global(.theme-gallery-example-picker) {
     position: relative;
     display: inline-flex;
@@ -100,7 +94,7 @@ const exampleIds = exampleOptions.map(({ id }) => id);
     min-width: 0;
     min-height: 32px;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 0;
     padding-inline: 8px 30px;
     background: var(--surface);
     color: var(--text);

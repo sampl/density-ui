@@ -68,8 +68,13 @@ test("the example toolbar links to a standalone preview in a new tab", () => {
   );
   expect(links).toHaveLength(1);
   expect(links[0]).toContain('target="_blank"');
-  expect(links[0]).toContain('aria-label="Open example in a new tab"');
-  expect(links[0]).toMatch(/>\s*<\w+\b[^>]*aria-hidden="true"[^>]*\/>\s*<\/a>/);
+  expect(links[0]).toContain('role="menuitem"');
+  expect(links[0]).toMatch(
+    /<ExternalLink aria-hidden="true"[^>]*\/>\s*Open example in a new tab/,
+  );
+  expect(wrapper).toMatch(
+    /<DropdownMenu[^>]*label="More preview actions"[^>]*>[\s\S]*data-dn-debug-toggle[\s\S]*data-preview-inspect[\s\S]*<Search[^>]*\/>\s*Zoom[\s\S]*data-example-standalone-link[\s\S]*<\/DropdownMenu>[\s\S]*<DropdownMenu label="Theme">/,
+  );
 });
 
 test("standalone previews render only the interactive example in its default theme and opt out of indexing", () => {

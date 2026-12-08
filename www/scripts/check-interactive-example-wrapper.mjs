@@ -57,7 +57,7 @@ expectMatch(
 );
 expectMatch(
   wrapper,
-  /const pickerThemes = getDensityThemePickerThemes\(""\);[\s\S]*allowThemePicker && \([\s\S]*data-dn-theme-picker[\s\S]*optgroup[\s\S]*pickerThemes\.filter/,
+  /const pickerThemes = getDensityThemePickerThemes\(""\);[\s\S]*allowThemePicker && \([\s\S]*<DropdownMenu label="Theme">[\s\S]*role="group"[\s\S]*pickerThemes\.filter[\s\S]*data-dn-theme-picker/,
   "renders a theme picker from the exported theme list only when requested",
 );
 expectMatch(
@@ -77,7 +77,7 @@ expectMatch(
 );
 expectMatch(
   appearance,
-  /preview\.dataset\.dnTheme = themeId[\s\S]*setPreviewTheme\(preview, select\.value\)/,
+  /preview\.dataset\.dnTheme = themeId[\s\S]*setPreviewTheme\(preview, option\.dataset\.dnThemePicker!\)/,
   "updates only the owning preview root when its theme changes",
 );
 expectNoMatch(

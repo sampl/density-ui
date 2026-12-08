@@ -160,7 +160,7 @@
 - Example list rows, including More examples on detail pages, use generated 1200×675 PNGs from `public/example-previews/`. They retain linked hover and keyboard-focus previews without mounting live example apps.
 - Detail and inspection pages remain interactive and use the example's default palette.
 - Each public example has a standalone preview that fills the browser viewport with the interactive app, using its default palette with debug off.
-- The link icon in the example detail, theme gallery, and Trading terminal docs toolbars opens the displayed example in a new tab.
+- The overflow menu in the example detail, theme gallery, and Trading terminal docs toolbars opens the displayed example in a new tab.
 - Standalone previews request no indexing and stay out of the sitemap.
 - Generate screenshots with `pnpm generate:example-previews` from the repository root; selected IDs and `--check` are supported. See `../previews/examples/README.md` for the workflow.
 - Refresh screenshots frequently after visual changes; regeneration is not required after every edit. Secret screenshots stay outside website assets.
@@ -259,8 +259,8 @@
 - Non-doc previews opt out with `showSurface={false}`.
 - The homepage showcase and example cards own their 16:9 frames.
 - Every full-app showcase fills its virtual frame before scaling, so the site can size and clip the display independently.
-- Docs examples and individual example pages include a debug toggle and one grouped palette picker; the debug control turns Density CSS diagnostics on for the page, while theme selection affects only its preview.
-- Full-app example detail pages include an Inspect toggle that starts off.
+- Docs examples and individual example pages offer Debug mode in the overflow menu. It turns Density CSS diagnostics on for the page.
+- Full-app example detail pages also offer Zoom in the overflow menu. It starts off.
 - The circular loupe follows the pointer and shows a separately rendered, enlarged view of the example in its original state.
 - Cards, detail pages, and standard full-app embeds open in each example’s default palette.
 - Election night opens in Density Modern light and Trading terminal opens in Density Modern.
@@ -283,10 +283,9 @@
 - Hovering temporarily previews another palette; selecting it commits the URL.
 - The theme gallery’s hover loupe magnifies the selected example in its current theme and appearance.
 - Preview controls remain interactive.
-- Preview toolbar controls share a consistent height, with space before the demo.
-- Each control shows its tooltip immediately on hover or keyboard focus.
-- Debug remains a separate toggle.
-- The native theme picker shows a palette icon and an inset chevron.
+- Preview toolbar controls share a consistent height and have square corners.
+- The Theme menu groups palettes by appearance, shows a check beside the selected theme, and affects only its preview.
+- The square three-dot button opens the overflow menu and sits to the left of Theme when both are shown. Both menus support keyboard navigation and return focus to their trigger when dismissed with Escape.
 - Individual example pages have a primary “Copy code” link with a copy icon in the toolbar.
 - It currently opens Contact.
 - Individual example descriptions use standard muted body text. Comparable product names stay in the monospace eyebrow style below the description, prefixed with “Compare to:”.

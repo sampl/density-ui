@@ -11,7 +11,7 @@ function fixture({
 } = {}) {
   const shell = document.createElement("div");
   shell.innerHTML = `
-    ${inspect ? `<button data-preview-inspect aria-pressed="${enabled}"></button>` : ""}
+    ${inspect ? `<button data-preview-inspect aria-checked="${enabled}"></button>` : ""}
     <div data-preview-loupe-source ${followPreview ? 'data-preview-loupe-follow-preview data-dn-theme="density-acid-dark" ' : ""}>
       <div data-example-scaler><button>Live example</button><div ${followPreview ? 'data-preview-loupe-url="/examples/stock-trading-tool/inspect/"' : ""}></div></div>
     </div>
@@ -134,7 +134,7 @@ test("starts on and loads the separate render on the first pointer hover", () =>
   const { toggle, preview, lens, frame, plane, render } = fixture();
   const other = fixture();
 
-  expect(toggle.getAttribute("aria-pressed")).toBe("true");
+  expect(toggle.getAttribute("aria-checked")).toBe("true");
   expect(visible(lens)).toBe(false);
   expect(frame.hasAttribute("src")).toBe(false);
 
@@ -172,7 +172,7 @@ test("hides on exit and restores the lens when the pointer returns", () => {
   point(preview, "pointerleave");
 
   expect(visible(lens)).toBe(false);
-  expect(toggle.getAttribute("aria-pressed")).toBe("true");
+  expect(toggle.getAttribute("aria-checked")).toBe("true");
 
   point(preview, "pointerenter");
   expect(visible(lens)).toBe(true);
@@ -182,11 +182,11 @@ test("starts off and leaves the interactive example intact when disabled", () =>
   const { toggle, preview, lens, frame } = fixture({ enabled: false });
   preview.style.filter = "contrast(1)";
   point(preview, "pointerenter");
-  expect(toggle.getAttribute("aria-pressed")).toBe("false");
+  expect(toggle.getAttribute("aria-checked")).toBe("false");
   expect(frame.hasAttribute("src")).toBe(false);
 
   toggle.click();
-  expect(toggle.getAttribute("aria-pressed")).toBe("true");
+  expect(toggle.getAttribute("aria-checked")).toBe("true");
   expect(frame.hasAttribute("src")).toBe(false);
   point(preview, "pointerenter");
   frame.dispatchEvent(new Event("load"));
@@ -194,7 +194,7 @@ test("starts off and leaves the interactive example intact when disabled", () =>
 
   toggle.click();
 
-  expect(toggle.getAttribute("aria-pressed")).toBe("false");
+  expect(toggle.getAttribute("aria-checked")).toBe("false");
   expect(visible(lens)).toBe(false);
   expect(preview.style.filter).toBe("contrast(1)");
 });
