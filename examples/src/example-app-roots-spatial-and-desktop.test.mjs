@@ -17,7 +17,7 @@ test.each([
   ["agriculture-planting", "Planting console example", "flex"],
   ["map-explorer", "Map explorer example", "grid"],
   ["design-editor", "Design editor example", "flex"],
-  ["video-editor", "Video editor example", "flex"],
+  ["video-editor", "Video editor example", "window"],
 ])("%s mounts a single host-sized app root", (id, label, layout) => {
   const { component: Example } = getExampleById(id);
   const { container } = render(createElement(Example));

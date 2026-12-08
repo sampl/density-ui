@@ -67,6 +67,7 @@ words:
   - nums
   - nvim
   - packability
+  - playhead
   - playwright
   - pressable
   - previewable
@@ -84,6 +85,7 @@ words:
   - stroke-linejoin
   - tabler
   - testid
+  - timecode
   - tsconfigs
   - typecheck
   - typable

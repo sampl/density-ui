@@ -1,298 +1,176 @@
 import {
   Button,
-  ButtonGroup,
-  Input,
-  ScrollArea,
-  Separator,
-  Stat,
-  ToggleGroup,
-  Tree,
-  View,
+  Canvas,
+  CanvasOverlay,
   Text,
+  ToggleGroup,
+  View,
+  Window,
 } from "density-ui/react";
-import { useId, useState, type CSSProperties } from "react";
-import { ExampleResizeRail } from "../ExampleResizeRail";
-import { useExamplePaneSizes } from "../useExamplePaneSizes";
 import {
-  AudioLines,
+  Check,
+  Ellipsis,
   FastForward,
-  Image,
+  Maximize2,
+  Palette,
   Pause,
   Play,
   Rewind,
-  Type,
-  Video,
+  SkipBack,
+  SkipForward,
+  SlidersHorizontal,
   type LucideIcon,
 } from "lucide-react";
+import { useEffect, useId, useState, type CSSProperties } from "react";
+import { ExampleResizeRail } from "../ExampleResizeRail";
+import { useExamplePaneSizes } from "../useExamplePaneSizes";
+import {
+  frameRate,
+  playheadFrame,
+  sequenceDurationFrames,
+  shotAtFrame,
+  shots,
+} from "./editSequence";
+import type { MediaClip } from "./mediaLibrary";
+import { VideoMediaPool } from "./VideoMediaPool";
+import { VideoTimeline } from "./VideoTimeline";
+import { VideoWindowHeader } from "./VideoWindowHeader";
 import "../example-app-root.css";
 import "./video-editor.css";
 
-const mediaTabs: Array<{ label: string; icon: LucideIcon }> = [
-  { label: "Video", icon: Video },
-  { label: "Audio", icon: AudioLines },
-  { label: "Images", icon: Image },
-  { label: "Titles", icon: Type },
-] as const;
+const lastFrame = sequenceDurationFrames - 1;
 
-const mediaItems = [
-  { name: "Interview", duration: "02:14" },
-  { name: "Product", duration: "00:42" },
-  { name: "Screen", duration: "01:08" },
-  { name: "B-roll", duration: "00:31" },
-  { name: "Logo", duration: "00:06" },
-  { name: "Music", duration: "03:20" },
-];
-
-// Each segment's widthWeight is its relative share of the row (used as a
-// flex-grow value, so a row's segments lay out left-to-right proportional
-// to their duration). color is a Density core var(--dn-color-*) token, not
-// a literal value, so density/no-rogue-inline-style-tokens still catches
-// an accidental literal color slipping into the style prop below.
-const timelineRows = [
-  {
-    name: "V1",
-    segments: [
-      {
-        label: "A roll",
-        widthWeight: 5,
-        color: "var(--dn-color-border-strong)",
-      },
-      {
-        label: "Cutaway",
-        widthWeight: 2,
-        color: "var(--dn-color-border-strong)",
-      },
-      {
-        label: "End card",
-        widthWeight: 3,
-        color: "var(--dn-color-border-strong)",
-      },
-    ],
-  },
-  {
-    name: "V2",
-    segments: [
-      {
-        label: "Product",
-        widthWeight: 3,
-        color: "var(--dn-color-chart-negative)",
-      },
-      {
-        label: "Screen",
-        widthWeight: 4,
-        color: "var(--dn-color-chart-series-5)",
-      },
-      { label: "Logo", widthWeight: 1, color: "var(--dn-color-text-tertiary)" },
-    ],
-  },
-  {
-    name: "T1",
-    segments: [
-      {
-        label: "Lower thirds",
-        widthWeight: 5,
-        color: "var(--dn-color-chart-series-2)",
-      },
-      { label: "CTA", widthWeight: 2, color: "var(--dn-color-chart-series-2)" },
-    ],
-  },
-  {
-    name: "A1",
-    segments: [
-      {
-        label: "Music",
-        widthWeight: 6,
-        color: "var(--dn-color-text-secondary)",
-      },
-      {
-        label: "Rise",
-        widthWeight: 2,
-        color: "var(--dn-color-text-secondary)",
-      },
-    ],
-  },
-  {
-    name: "A2",
-    segments: [
-      {
-        label: "Voiceover",
-        widthWeight: 5,
-        color: "var(--dn-color-border-strong)",
-      },
-      {
-        label: "Room tone",
-        widthWeight: 2,
-        color: "var(--dn-color-border-strong)",
-      },
-    ],
-  },
-];
-
-// Density does define a categorical color token set for exactly this case
-// (--dn-color-chart-series-1..5, see src/theme/index.mjs), and PieChart
-// uses it. But it's only wired up via a data-dn-chart-color attribute scoped
-// to .dn-base-ui-chart in Chart.css — plain Views don't respond to it,
-// and applying the CSS variable directly would require a style prop. Media
-// thumbnails don't need to be individually distinguishable the way timeline
-// clips do, so they keep cycling through the depth scale rather than taking
-// the raw-style exception (see the timeline row rendering below, which does
-// take that exception for its clip colors — see the core styling contract).
-const SWATCH_DEPTHS = [-2, -1, 0, 1, 2] as const;
-
-function swatchDepth(index: number) {
-  return SWATCH_DEPTHS[index % SWATCH_DEPTHS.length];
+function PreviewUtility({
+  label,
+  icon: Icon,
+}: {
+  label: string;
+  icon: LucideIcon;
+}) {
+  return (
+    <Button
+      type="button"
+      square
+      size="xs"
+      appearance="ghost"
+      emphasis="tertiary"
+      aria-label={label}
+      title={label}
+    >
+      <Icon size={15} aria-hidden="true" />
+    </Button>
+  );
 }
 
 export default function VideoEditorExample() {
   const mediaId = useId();
+  const timelineId = useId();
   const [paneSizes, setPaneSize] = useExamplePaneSizes("video-editor");
-  const mediaWidth = paneSizes.media;
-  const [projectName, setProjectName] = useState("Launch cut v2");
-  const [selectedMediaTabs, setSelectedMediaTabs] = useState<string[]>([
-    "Video",
-  ]);
-  const [expandedMediaFolderIds, setExpandedMediaFolderIds] = useState([
-    "project-media",
-  ]);
-  const [selectedMediaFolderId, setSelectedMediaFolderId] = useState<string>();
+  const [frame, setFrame] = useState(playheadFrame);
+  const [playbackStart, setPlaybackStart] = useState<number | null>(null);
+  const playing = playbackStart !== null;
+  const [source, setSource] = useState<MediaClip | null>(null);
+  const shot = shotAtFrame(frame);
+  const index = shots.indexOf(shot);
+
+  useEffect(() => {
+    if (playbackStart === null) return;
+    // Advance from elapsed time so background tabs and slow repaints don't stretch a shot.
+    let firstTick: number | undefined;
+    let request: number;
+    const tick = (now: number) => {
+      firstTick ??= now;
+      const next = Math.min(
+        lastFrame,
+        playbackStart + Math.floor(((now - firstTick) * frameRate) / 1000),
+      );
+      setFrame(next);
+      if (next === lastFrame) setPlaybackStart(null);
+      else request = requestAnimationFrame(tick);
+    };
+    request = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(request);
+  }, [playbackStart]);
+
+  function seek(next: number) {
+    setSource(null);
+    setPlaybackStart(null);
+    setFrame(next);
+  }
+
+  function togglePlayback() {
+    setSource(null);
+    if (playing) setPlaybackStart(null);
+    else {
+      const from = frame >= lastFrame ? 0 : frame;
+      setFrame(from);
+      setPlaybackStart(from);
+    }
+  }
+
+  function runTransport([command]: string[]) {
+    switch (command) {
+      case "start":
+        return seek(0);
+      case "rewind":
+        return seek(
+          frame > shot.startFrame
+            ? shot.startFrame
+            : shots[Math.max(0, index - 1)].startFrame,
+        );
+      case "forward":
+        return seek(shots[index + 1]?.startFrame ?? lastFrame);
+      case "end":
+        return seek(lastFrame);
+      default:
+        // Activating the pressed Play toggle clears the group and pauses the sequence.
+        return togglePlayback();
+    }
+  }
 
   return (
-    <View
-      border="border"
-      depth={0}
-      gap="md"
-      padding="md"
+    <Window
       aria-label="Video editor example"
-      className="example-app-root"
-      overflow="auto"
+      className="example-app-root video-editor"
+      depth={0}
+      border="border"
+      padding="none"
+      osControls="mac"
+      trafficLightsColor="gray"
+      header={<VideoWindowHeader />}
+      // eslint-disable-next-line examples/no-raw-styles -- The shared resize rails measure the saved pane dimensions in pixels.
+      style={
+        {
+          "--video-media-width": paneSizes.media && `${paneSizes.media}px`,
+          "--video-sidebar-width":
+            paneSizes.sidebar && `${paneSizes.sidebar}px`,
+          "--video-timeline-height":
+            paneSizes.timeline && `${paneSizes.timeline}px`,
+        } as CSSProperties
+      }
     >
-      <View padding="md" border="none" depth={0}>
-        <View
-          padding="md"
-          aria-label="Video editor toolbar"
-          size="lg"
-          orientation="horizontal"
-          align="center"
-          justify="between"
-          border="none"
-          gap="xl"
-        >
-          <View className="example-bar-group" padding="none">
-            <Input
-              aria-label="Project name"
-              value={projectName}
-              onChange={(event) => setProjectName(event.target.value)}
-            />
-          </View>
-          <Button type="button" size="lg">
-            Export
-          </Button>
-        </View>
-      </View>
-      {/* This mimics a desktop editor UI, so narrow viewports should scroll
-      the sidebar/preview/properties columns horizontally rather than wrap
-      them into a stack. ScrollArea's fit-content content wrapper lets the
-      unwrapped row overflow instead of squishing, without a raw overflow-x
-      style. */}
-      <ScrollArea orientation="horizontal">
-        <View
+      <View
+        border={["block-start", "inline-start", "inline-end"]}
+        flex="fill"
+        gap="none"
+        overflow="auto"
+      >
+        <section
           className="video-editor-workspace"
-          layout="grid"
-          gap="sm"
-          padding="none"
-          align="stretch"
-          // eslint-disable-next-line examples/no-raw-styles -- Pass the saved media pane width to the responsive editor grid.
-          style={
-            {
-              "--video-media-track":
-                mediaWidth === undefined
-                  ? undefined
-                  : `clamp(14rem, ${mediaWidth}px, calc(100% - 30.9375rem - 1px))`,
-            } as CSSProperties
-          }
+          aria-label="Editing workspace"
+          data-dn-layout="grid"
+          data-dn-gap="none"
         >
-          <View
-            border="none"
-            aria-label="Media types"
-            role="complementary"
-            depth={-1}
-            padding="none"
-          >
-            <ToggleGroup
-              aria-label="Media types"
-              value={selectedMediaTabs}
-              onValueChange={setSelectedMediaTabs}
-              size="sm"
-              items={mediaTabs.map((tab) => {
-                const TabIcon = tab.icon;
-
-                return {
-                  value: tab.label,
-                  label: (
-                    <TabIcon aria-hidden="true" size={16} strokeWidth={1.75} />
-                  ),
-                  "aria-label": tab.label,
-                };
-              })}
-            />
-            <Tree
-              size="xs"
-              aria-label="Media folders"
-              expandedIds={expandedMediaFolderIds}
-              onExpandedIdsChange={setExpandedMediaFolderIds}
-              selectedId={selectedMediaFolderId}
-              onSelectedIdChange={setSelectedMediaFolderId}
-              items={[
-                {
-                  id: "project-media",
-                  label: "Project media",
-                  children: [
-                    { id: "interview", label: "Interview" },
-                    { id: "product", label: "Product" },
-                  ],
-                },
-                { id: "favorites", label: "Favorites" },
-                { id: "recent-imports", label: "Recent imports" },
-                { id: "shared", label: "Shared" },
-              ]}
-            />
-          </View>
-          <View
-            border="none"
+          <VideoMediaPool
             id={mediaId}
-            aria-label="Media browser"
-            role="complementary"
-            depth={-1}
-            padding="md"
-            gap="sm"
-          >
-            <View padding="md" border="none" depth={0} orientation="horizontal">
-              <Text as="strong" size="xs">
-                Project media
-              </Text>
-              <Stat size="xs" label="Assets" value="24" />
-            </View>
-            <View orientation="horizontal" gap="sm" padding="none" wrap>
-              {mediaItems.map((item, index) => (
-                <Button key={item.name} type="button">
-                  <View
-                    depth={swatchDepth(index)}
-                    padding="md"
-                    aria-hidden="true"
-                  />
-                  <View
-                    orientation="horizontal"
-                    justify="between"
-                    padding="none"
-                    gap="xs"
-                  >
-                    <Text size="2xs">{item.name}</Text>
-                    <Stat size="2xs" label="Duration" value={item.duration} />
-                  </View>
-                </Button>
-              ))}
-            </View>
-          </View>
+            selectedId={source?.id ?? shot.id}
+            onSelect={seek}
+            onResizeSidebar={(width) => setPaneSize("sidebar", width)}
+            onPreviewSource={(clip) => {
+              setPlaybackStart(null);
+              setSource(clip);
+            }}
+          />
           <ExampleResizeRail
             label="Resize media browser"
             controls={mediaId}
@@ -302,93 +180,188 @@ export default function VideoEditorExample() {
             otherMinRem={18}
             onResize={(size) => setPaneSize("media", size)}
           />
-          <View orientation="vertical" gap="sm" padding="none">
-            {/* View has no grow/flex-fill prop (confirmed against
-            View.tsx/layout.css — no equivalent exists), so this frame sizes
-            to its padding and content instead of filling the remaining
-            column height the way the original grid-row layout did. Left as
-            an honest gap rather than reaching for a raw style. */}
-            <View depth={-1} justify="center" align="center" padding="md">
-              <video
-                muted
-                playsInline
-                aria-label="Video preview"
-                className="video-editor-preview"
-              />
-            </View>
-            <ButtonGroup aria-label="Preview transport controls" size="md">
-              <Button type="button" aria-label="Scrub backward" square>
-                <Rewind aria-hidden="true" size={16} strokeWidth={1.75} />
-              </Button>
-              <Button type="button" aria-label="Play" square>
-                <Play
-                  aria-hidden="true"
-                  size={16}
-                  strokeWidth={1.75}
-                  fill="currentColor"
-                />
-              </Button>
-              <Button type="button" aria-label="Pause" square>
-                <Pause aria-hidden="true" size={16} strokeWidth={1.75} />
-              </Button>
-              <Button type="button" aria-label="Scrub forward" square>
-                <FastForward aria-hidden="true" size={16} strokeWidth={1.75} />
-              </Button>
-            </ButtonGroup>
-          </View>
-        </View>
-      </ScrollArea>
-      <View orientation="vertical" gap="xs" padding="none">
-        {timelineRows.map((row) => (
           <View
-            key={row.name}
-            orientation="horizontal"
-            depth={-1}
+            className="video-editor-monitor"
+            role="region"
+            aria-label="Program monitor"
+            depth={-2}
             align="center"
-            padding="none"
+            justify="center"
+            overflow="hidden"
           >
-            <View padding="md" align="center" justify="center">
-              <Text emphasis="secondary" size="2xs">
-                {row.name}
-              </Text>
-            </View>
-            <Separator orientation="vertical" />
-            {/* Density has no prop or data-dn-* attribute for proportional
-            (grid-track/flex-basis) element widths, and no arbitrary
-            per-element background color outside chart components (checked
-            View.tsx and src/core/styles — data-dn-depth is a
-            five-level surface scale, and chart series colors only
-            apply within .dn-base-ui-chart per Chart.css). A track lane
-            needs both to read as real clip segments, so each segment sets
-            flex-grow (from its relative duration) and a background color
-            directly (see the core styling contract). wrap is dropped here
-            on purpose — clips must stay in one horizontal lane, not wrap
-            into a stack. */}
             <View
-              gap="xs"
-              orientation="horizontal"
-              padding="md"
-              align="stretch"
+              className="video-editor-program-stage"
+              depth={-2}
+              flex="fill"
+              align="center"
+              justify="center"
+              overflow="hidden"
             >
-              {row.segments.map((segment) => (
-                <View
-                  border="none"
-                  depth={0}
-                  key={`${row.name}-${segment.label}`}
-                  padding="md"
-                  // eslint-disable-next-line examples/no-raw-styles -- proportional track-segment width and per-clip color have no Density prop or data-dn-* attribute; see the core styling contract
-                  style={{
-                    flex: `${segment.widthWeight} 1 0%`,
-                    backgroundColor: segment.color,
-                  }}
-                >
-                  <Text size="xs">{segment.label}</Text>
-                </View>
-              ))}
+              <Canvas
+                background={null}
+                depth={-2}
+                data-dn-reveal=""
+                className="video-editor-program-picture"
+                overlays={
+                  <CanvasOverlay
+                    position="top-right"
+                    surface="translucent"
+                    padding="none"
+                    data-dn-reveal-target="hover"
+                    data-dn-reveal-layout="reserve"
+                  >
+                    <Button
+                      type="button"
+                      square
+                      size="sm"
+                      appearance="ghost"
+                      aria-label="Fullscreen"
+                      title="Fullscreen"
+                      disabled
+                      focusableWhenDisabled
+                    >
+                      <Maximize2 size={16} aria-hidden="true" />
+                    </Button>
+                  </CanvasOverlay>
+                }
+              >
+                <video
+                  muted
+                  playsInline
+                  aria-label="Video preview"
+                  className="video-editor-preview"
+                  poster={source?.image ?? shot.image}
+                />
+              </Canvas>
+            </View>
+            <View
+              className="video-editor-preview-toolbar"
+              role="group"
+              aria-label="Preview toolbar"
+              layout="grid"
+              columns={["fill", "max-content", "fill"]}
+              align="center"
+              gap="none"
+              padding="sm"
+              size="sm"
+              depth={-2}
+              flex="fixed"
+            >
+              <View orientation="horizontal" gap="none" align="center">
+                <PreviewUtility label="Options" icon={SlidersHorizontal} />
+                <PreviewUtility label="Color palette" icon={Palette} />
+              </View>
+              <ToggleGroup
+                className="video-editor-preview-playback"
+                aria-label="Preview transport controls"
+                size="lg"
+                square
+                appearance="ghost"
+                emphasis="tertiary"
+                value={playing ? ["play"] : []}
+                onValueChange={runTransport}
+                items={[
+                  {
+                    value: "start",
+                    "aria-label": "Go to beginning",
+                    label: <SkipBack size={18} aria-hidden="true" />,
+                  },
+                  {
+                    value: "rewind",
+                    "aria-label": "Rewind",
+                    label: <Rewind size={18} aria-hidden="true" />,
+                  },
+                  {
+                    value: "play",
+                    emphasis: "secondary",
+                    "aria-label": playing ? "Pause" : "Play",
+                    label: playing ? (
+                      <Pause size={18} fill="currentColor" aria-hidden="true" />
+                    ) : (
+                      <Play size={18} fill="currentColor" aria-hidden="true" />
+                    ),
+                  },
+                  {
+                    value: "forward",
+                    "aria-label": "Fast-forward",
+                    label: <FastForward size={18} aria-hidden="true" />,
+                  },
+                  {
+                    value: "end",
+                    "aria-label": "Go to end",
+                    label: <SkipForward size={18} aria-hidden="true" />,
+                  },
+                ]}
+              />
+              <View
+                className="video-editor-preview-more"
+                orientation="horizontal"
+                align="center"
+                justify="end"
+                gap="none"
+              >
+                <PreviewUtility label="More options" icon={Ellipsis} />
+              </View>
             </View>
           </View>
-        ))}
+        </section>
+        <ExampleResizeRail
+          label="Resize timeline"
+          controls={timelineId}
+          orientation="horizontal"
+          controlledSide="after"
+          minRem={13}
+          otherMinRem={15}
+          onResize={(size) => setPaneSize("timeline", size)}
+        />
+        <div
+          id={timelineId}
+          className="video-editor-timeline-space"
+          data-dn-layout="flex"
+          data-dn-orientation="vertical"
+          data-dn-gap="none"
+        >
+          <VideoTimeline frame={frame} onFrameChange={seek} />
+        </div>
       </View>
-    </View>
+      <View
+        role="contentinfo"
+        aria-label="Editor status"
+        depth={-2}
+        emphasis="tertiary"
+        orientation="horizontal"
+        align="center"
+        justify="between"
+        border="block-start"
+        padding="sm"
+        size="xs"
+        flex="fixed"
+        wrap
+      >
+        <View orientation="horizontal" width="auto" align="center" gap="sm">
+          <Check size={14} aria-hidden="true" />
+          <Text size="xs">File saved</Text>
+        </View>
+        <View
+          role="group"
+          aria-label="Sequence format"
+          width="auto"
+          orientation="horizontal"
+          align="center"
+          gap="3xl"
+          size="xs"
+        >
+          <Text size="xs" fontFamily="mono">
+            16:9
+          </Text>
+          <Text size="xs" fontFamily="mono">
+            3840 × 2160
+          </Text>
+          <Text size="xs" fontFamily="mono">
+            {frameRate} fps
+          </Text>
+        </View>
+      </View>
+    </Window>
   );
 }

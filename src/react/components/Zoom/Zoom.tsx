@@ -1,4 +1,7 @@
-import type { DensityAppearance } from "../../../core/index";
+import type {
+  DensityAppearance,
+  DensityOrientation,
+} from "../../../core/index";
 import { forwardRef, useId, type HTMLAttributes } from "react";
 import { Button, type ButtonEmphasis, type ButtonSize } from "../Button/Button";
 import { ButtonGroup } from "../ButtonGroup/ButtonGroup";
@@ -11,6 +14,7 @@ export type ZoomProps = Omit<
 > & {
   appearance?: DensityAppearance;
   emphasis?: ButtonEmphasis;
+  orientation?: DensityOrientation;
   size?: ButtonSize;
   slider?: boolean;
   sliderProps?: Omit<
@@ -46,6 +50,7 @@ export const Zoom = forwardRef<HTMLDivElement, ZoomProps>(function Zoom(
     "aria-label": label = "Zoom controls",
     appearance,
     emphasis,
+    orientation = "vertical",
     size,
     slider = false,
     sliderProps,
@@ -62,6 +67,36 @@ export const Zoom = forwardRef<HTMLDivElement, ZoomProps>(function Zoom(
 ) {
   const sliderLabelId = useId();
   const customSliderLabelId = sliderProps?.["aria-labelledby"];
+  const zoomIn = (
+    <Button
+      square
+      radius="sm"
+      aria-label={zoomInLabel}
+      title={zoomInLabel}
+      size={size}
+      appearance={appearance}
+      emphasis={emphasis}
+      disabled={zoomInDisabled}
+      onClick={onZoomIn}
+    >
+      <ZoomIcon plus />
+    </Button>
+  );
+  const zoomOut = (
+    <Button
+      square
+      radius="sm"
+      aria-label={zoomOutLabel}
+      title={zoomOutLabel}
+      size={size}
+      appearance={appearance}
+      emphasis={emphasis}
+      disabled={zoomOutDisabled}
+      onClick={onZoomOut}
+    >
+      <ZoomIcon />
+    </Button>
+  );
 
   return (
     <ButtonGroup
@@ -70,42 +105,18 @@ export const Zoom = forwardRef<HTMLDivElement, ZoomProps>(function Zoom(
       aria-label={label}
       className={["dn-base-ui-zoom", className].filter(Boolean).join(" ")}
       data-dn-gap={slider ? "xs" : undefined}
-      data-dn-orientation="vertical"
+      data-dn-orientation={orientation}
     >
-      <Button
-        square
-        radius="sm"
-        aria-label={zoomInLabel}
-        title={zoomInLabel}
-        size={size}
-        appearance={appearance}
-        emphasis={emphasis}
-        disabled={zoomInDisabled}
-        onClick={onZoomIn}
-      >
-        <ZoomIcon plus />
-      </Button>
+      {orientation === "vertical" ? zoomIn : zoomOut}
       {slider && (
         <Slider
           {...sliderProps}
-          orientation="vertical"
+          orientation={orientation}
           showFill={false}
           aria-labelledby={customSliderLabelId ?? sliderLabelId}
         />
       )}
-      <Button
-        square
-        radius="sm"
-        aria-label={zoomOutLabel}
-        title={zoomOutLabel}
-        size={size}
-        appearance={appearance}
-        emphasis={emphasis}
-        disabled={zoomOutDisabled}
-        onClick={onZoomOut}
-      >
-        <ZoomIcon />
-      </Button>
+      {orientation === "vertical" ? zoomOut : zoomIn}
       {slider && customSliderLabelId == null && (
         <span id={sliderLabelId} hidden>
           {sliderProps?.["aria-label"] ?? "Zoom"}

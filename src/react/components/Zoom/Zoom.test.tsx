@@ -104,6 +104,31 @@ describe("Zoom", () => {
     ).toBeNull();
   });
 
+  it("orders horizontal controls from zoom out to zoom in around a horizontal slider", () => {
+    const onZoomOut = vi.fn();
+    render(
+      <Zoom
+        orientation="horizontal"
+        slider
+        sliderProps={{ value: 75, "aria-label": "Timeline zoom" }}
+        onZoomOut={onZoomOut}
+        zoomInDisabled
+      />,
+    );
+
+    const group = screen.getByRole("group", { name: "Zoom controls" });
+    const [zoomOut, zoomIn] = within(group).getAllByRole("button");
+    const thumb = within(group).getByRole("slider", { name: "Timeline zoom" });
+    expect(group.getAttribute("data-dn-orientation")).toBe("horizontal");
+    expect(zoomOut.getAttribute("aria-label")).toBe("Zoom out");
+    expect(zoomOut.nextElementSibling?.contains(thumb)).toBe(true);
+    expect(zoomOut.nextElementSibling?.nextElementSibling).toBe(zoomIn);
+    expect(thumb.getAttribute("aria-orientation")).toBe("horizontal");
+    expect(zoomIn.hasAttribute("disabled")).toBe(true);
+    fireEvent.click(zoomOut);
+    expect(onZoomOut).toHaveBeenCalledOnce();
+  });
+
   it("keeps its slider fill hidden when slider props request it", () => {
     const sliderProps = { value: 50, showFill: true };
     const { container } = render(<Zoom slider sliderProps={sliderProps} />);

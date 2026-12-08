@@ -56,7 +56,7 @@
 - Fictional employees can reuse the pool while keeping their assigned portrait stable.
 - Human avatars across the examples use this catalog; pet portraits remain separate, and workspace initials and unassigned placeholders retain their original meaning.
 - Use `Text` for app UI text, `Stat` for numeric presentation, and `Content` for long-form copy.
-- All examples use React presentation props instead of authored Density CSS attributes.
+- Examples use React presentation props by default. The video editor demonstrates Density Core attributes on its editor-local components.
 - Native semantic elements and unsupported presentation keep custom styles, including responsive grid tracks and inline text layouts.
 - Use Density components and React props for supported layout, alignment, and spacing.
 - Keep custom styles only where an equivalent is unavailable; the example READMEs and shared TODO inventory below track those remaining instances.
@@ -126,7 +126,7 @@
 - [SaaS login](src/apps/saas-login/README.md) (secret).
 - [Settings page](src/apps/settings-page/README.md) (secret).
 - [Stock trading](src/apps/stock-trading-tool/README.md).
-- [Video editor](src/apps/video-editor/README.md).
+- [Video editor](src/apps/video-editor/README.md). An Iceland road-trip edit with a media bin, program monitor, and timeline.
 - [Web browser](src/apps/web-browser/README.md).
 
 ## Static previews
@@ -161,7 +161,7 @@
 - Density lint checks flag literal colors and font sizes in inline styles and example stylesheets.
 - Stylesheets can use local custom properties for runtime values.
 - Base UI warns about uncontrolled interactive props.
-- Regression tests prevent authored Density CSS attributes in the examples while allowing components to emit them internally.
+- Regression tests check that React component examples use presentation props. The video editor uses the Core CSS API directly.
 
 - Examples also add checks that keep these full product surfaces from recreating the design system. JavaScript and TypeScript checks warn; unsuppressed stylesheet violations error:
   - Avoid custom style objects, raw JSX style props, direct DOM style writes (including custom-property setters), embedded style elements, and custom CSS blocks. The checks cover example entry files and helpers in JavaScript and TypeScript, including JSX and TSX, and their stylesheets. The development browser and frame live in the separate preview package; tests are outside these example-specific checks.

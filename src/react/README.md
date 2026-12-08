@@ -92,7 +92,7 @@
 - Canvas stacks overlays that share an anchor, keeping each overlay's own surface and padding.
 - CanvasOverlay anchors controls above the scene with a solid, frosted, or transparent surface.
 - CanvasOverlay defaults to md padding; use `padding="none"` for a flush overlay.
-- Zoom groups plus and minus vertically, with an optional slider and independent disabled states.
+- Zoom defaults to a vertical plus and minus pair. Horizontal Zoom places minus first. Both layouts support a slider between the buttons and independent disabled states.
 - Its slider keeps a uniform rail without an active fill.
 - The caller owns the zoom level and can place the control in CanvasOverlay.
 - Map widgets work as standalone controls or indicators.

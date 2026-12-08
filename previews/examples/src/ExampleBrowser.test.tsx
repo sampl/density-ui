@@ -299,6 +299,7 @@ test("picker groups public and secret examples and shares selection with navigat
     "Code editor (IDE)",
     "Employee directory",
     "Company wiki",
+    "Video editor",
     "Trading terminal",
     "AI chat",
     "Metrics dashboard",
@@ -319,7 +320,6 @@ test("picker groups public and secret examples and shares selection with navigat
       .map((option) => option.textContent),
   ).toEqual([
     "Audio workstation (DAW)",
-    "Video editor",
     "Home automation",
     "Content dashboard (CMS)",
     "Settings page",
@@ -357,14 +357,14 @@ test("picker groups public and secret examples and shares selection with navigat
     );
   }
   await user.click(
-    within(secretGroup).getByRole("option", { name: "Video editor" }),
+    within(publicGroup).getByRole("option", { name: "Video editor" }),
   );
   expect(picker.textContent).toBe("Video editor");
   expect(
     screen.getByRole("region", { name: "Video editor" }).textContent,
   ).toContain("Video editor preview");
   expect(
-    within(secretNavigation)
+    within(publicNavigation)
       .getByRole("button", { name: "Video editor" })
       .getAttribute("aria-current"),
   ).toBe("page");
@@ -372,7 +372,7 @@ test("picker groups public and secret examples and shares selection with navigat
     within(publicNavigation).getByRole("button", { name: "AI chat" }),
   );
   expect(
-    within(secretNavigation)
+    within(publicNavigation)
       .getByRole("button", { name: "Video editor" })
       .hasAttribute("aria-current"),
   ).toBe(false);

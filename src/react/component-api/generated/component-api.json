@@ -5644,6 +5644,12 @@
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
           "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"],
           "renderedAs": { "kind": "attribute", "name": "data-dn-size" }
+        },
+        {
+          "name": "square",
+          "required": false,
+          "type": "boolean",
+          "values": ["false", "true"]
         }
       ],
       "passthrough": { "sources": ["base-ui"] },
@@ -6259,6 +6265,15 @@
           "description": "Requests a step toward a wider view."
         },
         {
+          "name": "orientation",
+          "required": false,
+          "type": "\"horizontal\" | \"vertical\"",
+          "values": ["horizontal", "vertical"],
+          "defaultValue": "\"vertical\"",
+          "description": "Sets the button order and slider axis. Defaults to vertical, with zoom in above zoom out. Horizontal starts with zoom out.",
+          "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" }
+        },
+        {
           "name": "size",
           "required": false,
           "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
@@ -6272,7 +6287,7 @@
           "type": "boolean",
           "values": ["false", "true"],
           "defaultValue": "false",
-          "description": "Shows a vertical slider with a uniform rail and no active fill between the zoom buttons."
+          "description": "Shows a uniform slider rail between the zoom buttons."
         },
         {
           "name": "sliderProps",

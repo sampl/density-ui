@@ -123,13 +123,12 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "video-editor",
-    defaultTheme: "density-one-dark-dark",
-    secret: true,
+    defaultTheme: "density-onyx-dark",
     title: "Video editor",
     summary:
-      "A media editing layout with preview, timeline, inspector, and asset controls.",
+      "An Iceland road-trip film with a media bin, program monitor, and editing timeline.",
     explanation:
-      "This example focuses on creative tooling where the primary canvas, editing timeline, and side panels all need to remain available at once.",
+      "The monitor shows the shot at the playhead. Filmstrips, titles, and audio waveforms show how the sequence fits together.",
     component: VideoEditorExample,
   },
   {

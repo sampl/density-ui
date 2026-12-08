@@ -36,6 +36,14 @@ test.each([
     336,
   ],
   [
+    VideoEditorExample,
+    "video-editor",
+    "Resize media sidebar",
+    "sidebar",
+    "ArrowRight",
+    336,
+  ],
+  [
     KanbanBoardExample,
     "kanban-board",
     "Resize project sidebar",

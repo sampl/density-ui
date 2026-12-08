@@ -158,6 +158,40 @@ describe("ToggleGroup", () => {
     ).toBeDefined();
   });
 
+  it("can give every toggle square proportions", () => {
+    const { rerender } = render(<ToggleGroup items={items} square />);
+    const buttons = screen.getAllByRole("button");
+    expect(
+      buttons.every((button) => button.hasAttribute("data-dn-toggle-square")),
+    ).toBe(true);
+    rerender(<ToggleGroup items={items} />);
+    expect(
+      buttons.some((button) => button.hasAttribute("data-dn-toggle-square")),
+    ).toBe(false);
+  });
+
+  it("uses each item's emphasis when supplied and the group emphasis otherwise", () => {
+    render(
+      <ToggleGroup
+        emphasis="tertiary"
+        items={[
+          { value: "day", label: "Day", emphasis: "secondary" },
+          items[1],
+        ]}
+      />,
+    );
+    expect(
+      screen
+        .getByRole("button", { name: "Day" })
+        .getAttribute("data-dn-emphasis"),
+    ).toBe("secondary");
+    expect(
+      screen
+        .getByRole("button", { name: "Week" })
+        .getAttribute("data-dn-emphasis"),
+    ).toBe("tertiary");
+  });
+
   it("joins outline borders only with a local outline appearance", () => {
     const styles = readFileSync(
       "src/react/components/ToggleGroup/ToggleGroup.css",

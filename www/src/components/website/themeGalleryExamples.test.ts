@@ -11,6 +11,7 @@ test("the preview bundle registers exactly the public examples", () => {
 test.each([
   ["document-editor", "Document editor"],
   ["file-browser", "File browser"],
+  ["video-editor", "Video editor"],
 ])(
   "the public site exposes %s in its catalog and theme gallery",
   (id, title) => {

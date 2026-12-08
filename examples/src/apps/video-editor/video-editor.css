@@ -1,19 +1,282 @@
-/* stylelint-disable-next-line examples/no-custom-styles -- The media browser and preview need bounded unequal tracks and a minimum timeline workspace width. */
-.video-editor-workspace {
-  --video-media-track: minmax(14rem, 1fr);
-
-  grid-template-columns:
-    12rem var(--video-media-track) 1px
-    minmax(18rem, 1fr);
-  min-inline-size: calc(44.9375rem + 1px);
+/* stylelint-disable-next-line examples/no-custom-styles -- Media queries must follow the host frame, which is resized and scaled independently. */
+.video-editor {
+  container-type: inline-size;
 }
 
-/*
- * The video needs an intrinsic aspect ratio, which Density presentation props
- * do not express. The surrounding View supplies the surface background.
- */
-/* stylelint-disable-next-line examples/no-custom-styles -- Native video needs an intrinsic 16:9 aspect ratio unavailable in Density presentation props. */
-.video-editor-preview {
-  width: 100%;
+/* stylelint-disable-next-line examples/no-custom-styles -- Anchor the project title to the whole window, including the native controls at the start. */
+.video-editor > .dn-base-ui-window-header {
+  position: relative;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Keep the project centered between unequal sets of window actions, even for long project names. */
+.video-editor-window-project {
+  position: absolute;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  max-inline-size: max(2rem, calc(100% - 18rem));
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Truncate the title on narrow screens while keeping its trailing chevron visible. */
+.video-editor-window-project button,
+.video-editor-project-name {
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The shared splitter owns a pixel position, bounded by both panes' space in the frame. */
+.video-editor-workspace {
+  flex: 1 1 0;
+  min-block-size: 15rem;
+  grid-template-columns:
+    clamp(
+      min(14rem, 38%),
+      var(--video-media-width, 47%),
+      max(50%, calc(100% - 18rem))
+    )
+    1px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Restore the chosen timeline height while allowing a smaller frame to preserve the monitor's minimum height. */
+.video-editor-timeline-space {
+  flex: 0 1 var(--video-timeline-height, 37%);
+  min-block-size: 13rem;
+  overflow: auto;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Keep the resource strip above a bounded panel as the media pane resizes. */
+.video-editor-media-tabs {
+  flex: 1 1 0;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Resource panels scroll within the workspace while the tab strip stays visible. */
+.video-editor-media-tabs > [role="tabpanel"] {
+  min-height: 0;
+  overflow: auto;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Bound the saved sidebar width to leave room for a thumbnail and the divider as the media pane shrinks. */
+.video-editor-bins {
+  flex: 0 0
+    clamp(
+      7rem,
+      var(--video-sidebar-width, min(12cqw, 9.2rem)),
+      calc(100% - 7rem - 1px)
+    );
+  min-inline-size: 0;
+  overflow: auto;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The media bin gains thumbnail columns as its splitter moves independently of the window. */
+.video-editor-clips {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(7rem, 26%)), 1fr)
+  );
+  align-content: start;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- List view uses one file per row with a smaller frame and an adjacent title. */
+.video-editor-clips[data-list] {
+  grid-template-columns: 1fr;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Film thumbnails need a continuous image and caption hit target without a generic button inset. */
+.video-editor-media-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-inline-size: 0;
+  overflow: hidden;
+  padding: 0;
+  text-align: start;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- A visible editing selection encloses the image and the filename in either view. */
+.video-editor-media-card[aria-pressed="true"] {
+  border-color: var(--dn-color-yellow);
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- File list thumbnails occupy a compact fixed leading track. */
+.video-editor-clips[data-list] .video-editor-media-card {
+  grid-template-columns: 4.2rem minmax(0, 1fr);
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- A filmstrip frame anchors the clip-length overlay at its lower right. */
+.video-editor-thumb {
+  display: block;
+  position: relative;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Bundled frames keep the edit's widescreen crop in either media view. */
+.video-editor-thumb img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
   aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Thumbnail durations stay legible over both bright ice and dark lava footage. */
+.video-editor-clip-length {
+  position: absolute;
+  inset-inline-end: 0.15rem;
+  inset-block-end: 0.15rem;
+  padding-inline: 0.18rem;
+  background: var(--dn-color-depth--2);
+  color: var(--dn-color-text);
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Short clip labels align flush under their image without expanding narrow grid tracks. */
+.video-editor-clip-caption {
+  padding: 0.2rem 0.25rem;
+  overflow: hidden;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The toolbar responds to the resizable monitor's own width, independently of the full editor. */
+.video-editor-monitor {
+  container: video-monitor / inline-size;
+}
+
+@container video-monitor (width < 20rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- Give the transport the full first row when equal side tracks would overlap the playback buttons. */
+  .video-editor-preview-playback {
+    justify-self: center;
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  /* stylelint-disable-next-line examples/no-custom-styles -- Keep the extra preview action at the trailing edge of the compact utility row. */
+  .video-editor-preview-more {
+    grid-column: 3;
+  }
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Fit the footage against both monitor dimensions so the overlay stays inside the picture at every pane size. */
+.video-editor-program-stage {
+  container-type: size;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- A widescreen canvas fits inside the resizable monitor and anchors controls directly to the footage. */
+.video-editor-program-picture {
+  inline-size: min(100%, calc(100cqh * 16 / 9));
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+}
+
+/* The video needs an intrinsic aspect ratio, which Density presentation props
+ * do not express. The surrounding canvas supplies the surface background. */
+/* stylelint-disable-next-line examples/no-custom-styles -- Contain each widescreen image in the same frame as its on-screen controls. */
+.video-editor-preview {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+@container (width < 48rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- Narrow frames give thumbnail space priority over the optional folder rail. */
+  .video-editor-bins,
+  .video-editor-bin-rail,
+  .video-editor-bin-toggle {
+    display: none;
+  }
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The sequence canvas must shrink independently of the native SVG track dimensions. */
+.video-sequence {
+  min-height: 0;
+  min-width: 0;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Derive the pinned label width from the scroll viewport, independent of timeline zoom. */
+.video-track-viewport {
+  container-type: inline-size;
+  --video-track-rail: clamp(7.5rem, 24cqw, 13rem);
+  scroll-padding-inline-start: var(--video-track-rail);
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Track labels, the ruler and proportional lanes must share one time axis. */
+.video-sequence-grid {
+  position: relative;
+  grid-template-columns: var(--video-track-rail) minmax(0, 1fr);
+  grid-template-rows:
+    minmax(1.55rem, min-content) minmax(1.4rem, 0.65fr) minmax(2.75rem, 1.55fr)
+    repeat(2, minmax(1.75rem, 1fr));
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The measured time axis anchors the playhead to the same width as the filmstrip. */
+.video-time-ruler {
+  position: relative;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The editor's playhead crosses the shared ruler without intercepting timeline scrubbing. */
+.video-time-marker {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Track names and icons need an aligned inset within the fixed label column. */
+.video-track-label {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  padding-inline: 0.65rem;
+  white-space: nowrap;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Each SVG uses the exact row dimensions so film, audio and cursor share frame coordinates. */
+.video-track-art {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- One native seek control overlays the full time axis while the visible playhead spans every lane. */
+.video-sequence-seek {
+  position: absolute;
+  grid-column: 2;
+  grid-row: 1 / -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: crosshair;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The visible track grid supplies the focus outline for the transparent range input. */
+.video-sequence-grid:has(.video-sequence-seek:focus-visible) {
+  outline: 2px solid var(--dn-color-blue);
+  outline-offset: -2px;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Per-shot hit targets follow the visible filmstrip row, above the continuous seek control. */
+.video-picture-targets {
+  position: absolute;
+  grid-column: 2;
+  grid-row: 3;
+  inset: 5% 0;
+  z-index: 1;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Each transparent target covers exactly its shot and leaves the artwork visible underneath. */
+.video-picture-target {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- An inset ring identifies the exact focused shot without getting clipped at either edge. */
+.video-picture-target:focus-visible {
+  outline: 2px solid var(--dn-color-blue);
+  outline-offset: -2px;
 }

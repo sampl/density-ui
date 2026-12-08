@@ -312,6 +312,10 @@
   },
   "Zoom": {
     "props": {
+      "orientation": {
+        "renderedAs": { "kind": "attribute", "name": "data-dn-orientation" },
+        "description": "Sets the button order and slider axis. Defaults to vertical, with zoom in above zoom out. Horizontal starts with zoom out."
+      },
       "appearance": {
         "renderedAs": { "kind": "attribute", "name": "data-dn-appearance" }
       },
@@ -324,7 +328,7 @@
         "description": "Sets the size of both buttons."
       },
       "slider": {
-        "description": "Shows a vertical slider with a uniform rail and no active fill between the zoom buttons."
+        "description": "Shows a uniform slider rail between the zoom buttons."
       },
       "sliderProps": {
         "description": "Configures the slider range, value, and changes when the slider is shown."

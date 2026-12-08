@@ -54,6 +54,7 @@ test.each([
 test.each([
   ["stock-trading-tool", "density-modern-dark"],
   ["digital-audio-workstation", "density-sculpted-dark"],
+  ["video-editor", "density-onyx-dark"],
 ])("%s defaults to %s", (id, defaultTheme) => {
   assert.equal(examplesModule.getExampleById(id)?.defaultTheme, defaultTheme);
 });
@@ -99,6 +100,7 @@ test("public examples expose their comparable products in editorial order", () =
       ],
       "employee-directory": ["Rippling", "BambooHR", "Okta"],
       "company-wiki": ["Notion", "Confluence", "Obsidian"],
+      "video-editor": undefined,
       "stock-trading-tool": ["TradingView", "Bloomberg Terminal"],
       "ai-chat-app": ["ChatGPT", "Claude", "Grok", "T3 Code", "OpenCode"],
       "metrics-dashboard": ["Grafana", "Datadog"],
@@ -156,7 +158,7 @@ test("catalog includes the intended public and secret examples", () => {
       { id: "employee-directory", secret: false },
       { id: "digital-audio-workstation", secret: true },
       { id: "company-wiki", secret: false },
-      { id: "video-editor", secret: true },
+      { id: "video-editor", secret: false },
       { id: "stock-trading-tool", secret: false },
       { id: "ai-chat-app", secret: false },
       { id: "metrics-dashboard", secret: false },
@@ -186,6 +188,7 @@ test("catalog includes the intended public and secret examples", () => {
       "code-editor-ide",
       "employee-directory",
       "company-wiki",
+      "video-editor",
       "stock-trading-tool",
       "ai-chat-app",
       "metrics-dashboard",
@@ -384,7 +387,7 @@ test("home automation shows climate, fixed light states, and simulated room pres
   );
 });
 
-test("all examples author Density presentation through React props", () => {
+test("React component examples author Density presentation through props", () => {
   for (const fileName of [
     "map-explorer/MapExplorerExample.tsx",
     "precipitation-dashboard/PrecipitationDashboardExample.tsx",
@@ -398,7 +401,6 @@ test("all examples author Density presentation through React props", () => {
     "stock-trading-tool/StockTradingExample.tsx",
     "digital-audio-workstation/DawExample.tsx",
     "company-wiki/CompanyWikiExample.tsx",
-    "video-editor/VideoEditorExample.tsx",
     "content-dashboard-cms/ContentDashboardExample.tsx",
     "database-administration/DatabaseAdminExample.tsx",
     "settings-page/SettingsPageExample.tsx",
@@ -1309,6 +1311,71 @@ test("map explorer shows a waterfront map with a route and named places", () => 
   assert.equal(piers.nextElementSibling, shoreline);
 });
 
+test("video-editor shows the selected shot at the initial program timecode", () => {
+  const { component: Editor } =
+    examplesModule.getPublicExampleById("video-editor");
+  const videoEditor = new JSDOM(renderToStaticMarkup(createElement(Editor)))
+    .window.document;
+  const header = videoEditor.querySelector('[aria-label="Window toolbar"]');
+  for (const label of ["Home", "Undo", "Redo", "Help", "Sidebar"]) {
+    assert.ok(header?.querySelector(`button[aria-label="${label}"]`), label);
+  }
+  const resources = videoEditor.querySelector(
+    '[role="tablist"][aria-label="Editing resources"]',
+  );
+  assert.equal(
+    resources?.querySelector('[role="tab"][aria-selected="true"]')?.textContent,
+    "Media",
+  );
+  assert.ok(videoEditor.querySelector('[role="list"][aria-label="Library"]'));
+  assert.ok(
+    videoEditor.querySelector('[role="list"][aria-label="Project files"]'),
+  );
+  const monitor = videoEditor.querySelector(
+    'video[muted][playsInline][aria-label="Video preview"]',
+  );
+  assert.ok(monitor?.getAttribute("poster"));
+  const selectedShot = videoEditor.querySelector(
+    'button[aria-label="Select Ring road"][aria-pressed="true"] img',
+  );
+  assert.equal(
+    selectedShot?.getAttribute("src"),
+    monitor.getAttribute("poster"),
+  );
+  const transport = videoEditor.querySelector(
+    '[aria-label="Program monitor"] [aria-label="Preview transport controls"]',
+  );
+  for (const label of [
+    "Go to beginning",
+    "Rewind",
+    "Play",
+    "Fast-forward",
+    "Go to end",
+  ]) {
+    assert.ok(transport?.querySelector(`button[aria-label="${label}"]`), label);
+  }
+  const editTools = videoEditor.querySelector('[aria-label="Timeline tools"]');
+  assert.equal(
+    editTools?.querySelector('[aria-label="Timeline zoom percentage"]')
+      ?.textContent,
+    "100%",
+  );
+  const timing = videoEditor.querySelector('[aria-label="Timeline timing"]');
+  assert.equal(
+    timing?.querySelector('output[aria-label="Program timecode"]')?.value,
+    "00:00:14:08",
+  );
+  assert.equal(
+    timing.querySelector('[aria-label="Sequence duration"]')?.textContent,
+    "00:00:36:00",
+  );
+  const footer = videoEditor.querySelector('[aria-label="Sequence format"]');
+  for (const detail of ["16:9", "3840 × 2160", "24 fps"]) {
+    assert.ok(footer.textContent.includes(detail), `Missing ${detail}`);
+  }
+  assert.match(videoEditor.body.textContent, /Voiceover/);
+});
+
 test("examples retain named controls and semantic content", () => {
   const markupFor = (id) => {
     const Example = examplesModule.allExamples.find(
@@ -1330,15 +1397,6 @@ test("examples retain named controls and semantic content", () => {
   assert.equal(daw.match(/aria-pressed="true"/g)?.length, 2);
   assert.match(daw, /aria-label="Effects chain"/);
   assert.match(daw, /Drums region/);
-
-  const video = markupFor("video-editor");
-  assert.match(video, /aria-label="Media folders"/);
-  assert.match(
-    video,
-    /<video[^>]*muted=""[^>]*playsInline=""[^>]*aria-label="Video preview"/,
-  );
-  assert.match(video, /aria-label="Preview transport controls"/);
-  assert.match(video, /Voiceover/);
 
   const content = markupFor("content-dashboard-cms");
   assert.match(
@@ -1823,7 +1881,6 @@ test.each([
   "home-automation",
   "content-dashboard-cms",
   "digital-audio-workstation",
-  "video-editor",
   "settings-page",
   "onboarding-wizard",
   "saas-login",

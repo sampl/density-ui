@@ -206,7 +206,7 @@
 - The internal preview compares slow, fast, and stopped speeds.
 - ScrollArea orientation examples show optional short surface fades at overflowing edges.
 - Each fade disappears at its endpoint, and its depth matches the surrounding preview surface.
-- Zoom documents the joined button pair, an optional vertical slider, and independently disabled buttons at the zoom limits.
+- Zoom documents vertical and horizontal controls, an optional slider, and independently disabled buttons at the zoom limits.
 - Canvas opens with a layer selector at the upper left and grouped zoom controls at the lower right of a dotted surface.
 - Its overlay demo shows a button at all nine positions.
 - CameraPreview documents inline captions, opt-in hover zoom, and caption slots for caller-owned status or actions.

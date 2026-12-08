@@ -14,6 +14,7 @@ import MarsRoverExample from "./apps/mars-rover/MarsRoverExample";
 import MetricsDashboardExample from "./apps/metrics-dashboard/MetricsDashboardExample";
 import StockTradingExample from "./apps/stock-trading-tool/StockTradingExample";
 import TransitOperationsExample from "./apps/transit-operations/TransitOperationsExample";
+import VideoEditorExample from "./apps/video-editor/VideoEditorExample";
 import WebBrowserExample from "./apps/web-browser/WebBrowserExample";
 import type { ExampleId } from "./examples";
 
@@ -36,5 +37,6 @@ export const publicExampleComponents: Partial<
   "metrics-dashboard": MetricsDashboardExample,
   "stock-trading-tool": StockTradingExample,
   "transit-operations": TransitOperationsExample,
+  "video-editor": VideoEditorExample,
   "web-browser": WebBrowserExample,
 };

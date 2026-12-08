@@ -18,6 +18,7 @@ export type ToggleGroupItem<Value extends string = string> = {
   value: Value;
   label: React.ReactNode;
   disabled?: boolean;
+  emphasis?: ToggleGroupEmphasis;
   "aria-label"?: string;
 };
 
@@ -29,6 +30,7 @@ export type ToggleGroupProps<Value extends string = string> = Omit<
   appearance?: ToggleGroupAppearance;
   emphasis?: ToggleGroupEmphasis;
   size?: ToggleGroupSize;
+  square?: boolean;
 };
 
 export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
@@ -38,6 +40,7 @@ export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
       appearance,
       emphasis,
       size,
+      square,
       orientation = "horizontal",
       className,
       ...groupProps
@@ -63,9 +66,10 @@ export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
             key={item.value}
             value={item.value}
             disabled={item.disabled}
+            square={square}
             aria-label={item["aria-label"]}
             appearance={appearance}
-            emphasis={emphasis}
+            emphasis={item.emphasis ?? emphasis}
           >
             {item.label}
           </Toggle>
