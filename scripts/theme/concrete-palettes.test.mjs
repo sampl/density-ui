@@ -12,7 +12,15 @@ import { validateTheme } from "../../src/theme/validate.mjs";
 // and omitted defaults to share the same values.
 // The later item token is validated separately without changing that baseline.
 // Placeholder colors also have separate fixtures and were added after this baseline.
-const laterTokens = new Set(["--dn-color-item", "--dn-color-text-placeholder"]);
+// The outer depths and their stripes are covered by the depth catalog tests.
+const laterTokens = new Set([
+  "--dn-color-item",
+  "--dn-color-text-placeholder",
+  "--dn-color-depth--3",
+  "--dn-color-depth-3",
+  "--dn-color-depth-stripe--3",
+  "--dn-color-depth-stripe-3",
+]);
 const effectiveTokens = (css) => {
   const tokens = new Map();
   postcss.parse(css).walkDecls(({ prop, value }) => {

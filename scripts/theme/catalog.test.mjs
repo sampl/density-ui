@@ -25,6 +25,11 @@ const stripeFallbacks = new Map(
       fallbackTo,
     ]),
 );
+const depthColorFallbacks = new Map(
+  densityThemeVariables
+    .filter(({ name }) => /^--dn-color-depth--?[123]$/.test(name))
+    .map(({ name, fallbackTo }) => [name, fallbackTo]),
+);
 
 test("theme catalog owns only unique public appearance values with editor metadata", () => {
   assert.equal(
@@ -157,7 +162,16 @@ test("optional theme colors fall back to required colors without cycles", () => 
       )
       .map(({ name }) => name),
   );
-  assert.equal(optional.length, 67);
+  assert.equal(optional.length, 75);
+  assert.deepEqual(
+    [...depthColorFallbacks],
+    densityDepths
+      .filter((depth) => depth !== 0)
+      .map((depth) => [
+        `--dn-color-depth-${depth}`,
+        `--dn-color-depth-${depth - Math.sign(depth)}`,
+      ]),
+  );
   for (const { name, fallbackTo } of optional) {
     const seen = new Set([name]);
     let source = fallbackTo;
@@ -232,7 +246,7 @@ test("depth stripe catalog fallbacks match the scoped CSS", async () => {
   css.walkDecls("--dn-color-depth-adjacent", ({ parent, value }) => {
     rules.set(parent.selector, value.replace(/\s/g, ""));
   });
-  assert.equal(stripeFallbacks.size, 5);
+  assert.deepEqual([...stripeFallbacks.keys()], [...densityDepths]);
   for (const [depth, fallbackTo] of stripeFallbacks)
     assert.equal(
       rules.get(`:where([data-dn-depth="${depth}"])`),
@@ -302,7 +316,8 @@ test.each(densityThemes.map(({ id, colorMode }) => [id, colorMode]))(
       rule.walkDecls(({ prop, value }) => tokens.set(prop, value));
     });
     const resolveColor = (name) => {
-      const value = tokens.get(name);
+      const fallback = depthColorFallbacks.get(name);
+      const value = tokens.get(name) ?? (fallback && `var(${fallback})`);
       assert.ok(value, `Missing depth color ${name}`);
       const alias = readDepthColorReference(value);
       return alias ? resolveColor(alias) : convert.colorToRgb(value);
@@ -318,15 +333,21 @@ test.each(densityThemes.map(({ id, colorMode }) => [id, colorMode]))(
       ),
     );
     for (const [depth, fallbackTo] of stripeFallbacks) {
-      const override = tokens.get(`${stripePrefix}${depth}`);
-      assert.ok(override, `Depth ${depth} must define or reset its stripe`);
+      const surface = `--dn-color-depth-${depth}`;
+      const override = tokens.get(`${stripePrefix}${depth}`) ?? "initial";
       const stripe = override === "initial" ? `var(${fallbackTo})` : override;
       const alias = readDepthColorReference(stripe);
       assert.ok(alias, `Depth ${depth} stripe must reference a depth color`);
-      if (depthColors.size > 1)
+      // An omitted outer surface and its default stripe can share a neighbor.
+      const sharesOuterFallback =
+        Math.abs(depth) === 3 &&
+        !tokens.has(surface) &&
+        override === "initial" &&
+        alias === depthColorFallbacks.get(surface);
+      if (depthColors.size > 1 && !sharesOuterFallback)
         assert.notDeepEqual(
           resolveColor(alias),
-          resolveColor(`--dn-color-depth-${depth}`),
+          resolveColor(surface),
           `Depth ${depth} stripe must differ from its surface`,
         );
     }

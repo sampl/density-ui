@@ -45,10 +45,20 @@ export const inspectVariables = async ({
   const references = new Set();
   const rogueProperties = new Set();
   const files = await getCssFiles(sourceDirectory);
-  if (sourceDirectory === path.join(packageDirectory, "src/core"))
+  if (sourceDirectory === path.join(packageDirectory, "src/core")) {
+    // Inspect React stylesheets that own registered tokens without scanning private component CSS.
+    const reactOwners = new Set(
+      variables
+        .map(({ owner }) => owner)
+        .filter(
+          (owner) => owner.startsWith("src/react/") && owner.endsWith(".css"),
+        ),
+    );
     files.push(
       ...(await getCssFiles(path.join(packageDirectory, "src/theme"))),
+      ...Array.from(reactOwners, (owner) => path.join(packageDirectory, owner)),
     );
+  }
 
   for (const file of files) {
     const source = stripComments(await readFile(file, "utf8"));

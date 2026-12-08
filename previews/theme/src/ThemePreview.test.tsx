@@ -514,7 +514,15 @@ describe("Theme preview", () => {
     );
     expect(
       specimen.getAllByText(/^Depth -?\d+$/).map((label) => label.textContent),
-    ).toEqual(["Depth -2", "Depth -1", "Depth 0", "Depth 1", "Depth 2"]);
+    ).toEqual([
+      "Depth -3",
+      "Depth -2",
+      "Depth -1",
+      "Depth 0",
+      "Depth 1",
+      "Depth 2",
+      "Depth 3",
+    ]);
     expect(
       specimen.getByRole("textbox", { name: "Project name" }),
     ).toBeTruthy();

@@ -24,7 +24,7 @@ describe("surface effect contract", () => {
       ({ categoryPath }) =>
         categoryPath[0] === "effects" && categoryPath.length === 3,
     );
-    expect(effects).toHaveLength(45);
+    expect(effects).toHaveLength(51);
     expect(
       effects.every(
         ({ fallbackTo, initialValue }) => fallbackTo || initialValue,
@@ -127,7 +127,7 @@ describe("surface effect contract", () => {
         (token.fallbackTo ? image(token.fallbackTo) : token.initialValue)
       );
     }
-    for (const depth of [-2, -1, 0, 1, 2])
+    for (const depth of [-3, -2, -1, 0, 1, 2, 3])
       expect(image(`--dn-background-image-depth-${depth}`)).toBe("none");
     for (const state of ["normal", "focus", "disabled"])
       expect(image(`--dn-background-image-typable-${state}`)).toBe("none");

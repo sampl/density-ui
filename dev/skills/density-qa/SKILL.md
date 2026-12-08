@@ -62,8 +62,8 @@ Ensure we have lint rules to encourage examples use idiomatic component props ra
 
 Try to remove custom styles from examples, even t when ignored by a lint rule.
 
-- Run `pnpm --dir examples lint:css:audit --formatter json` and `pnpm --dir examples exec eslint . --no-inline-config --format json` to surface styles hidden by inline suppressions. 
-- Use those results as a starting point, then inventory styles from the source, including stylesheets, inline styles, and style blocks. 
+- Run `pnpm --dir examples lint:css:audit --formatter json` and `pnpm --dir examples exec eslint . --no-inline-config --format json` to surface styles hidden by inline suppressions.
+- Use those results as a starting point, then inventory styles from the source, including stylesheets, inline styles, and style blocks.
 
 - **Remove** declarations that duplicate component defaults, restate inherited or shared styles, or have negligible effect. Check what the declaration actually changes before recommending removal.
 - **Use existing options** when a Density component prop, or Density CSS Core layout primitive gives a close result.

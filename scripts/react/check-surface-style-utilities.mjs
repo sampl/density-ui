@@ -42,6 +42,8 @@ const allowedDeclarations = new Set([
   "components/Tree/Tree.css:border",
   "components/Tree/Tree.css:border-radius",
   "components/ToggleGroup/ToggleGroup.css:border-radius",
+  // Zoom restores standalone button corners when the horizontal slider separates them.
+  "components/Zoom/Zoom.css:border-radius",
   "charts/shared/Chart.css:border",
   "charts/shared/Chart.css:border-radius",
   // The frame owns the border; its editable input resets the native border.

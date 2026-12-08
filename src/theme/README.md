@@ -60,9 +60,9 @@
 - The map compass north marker defaults to red and the location indicator defaults to blue.
 - Most built-in compass markers inherit the red default; Acid retains its explicit north-marker color, and map location colors retain palette-specific overrides.
 - A theme can override either map color independently.
-- Depth selects one of five absolute surfaces from `-2` to `2`, including its color and optional gradient, edge shadows, and outer elevation.
+- Depth selects one of seven absolute surfaces from `-3` to `3`, including its color and optional gradient, edge shadows, and outer elevation.
 - Zero paints the base, negative levels are recessed, and positive levels are raised.
-- Themes choose the tones and can reuse colors at the extremes.
+- Themes choose the tones. Omitted fills fall back one level at a time toward the base.
 - An unpainted wrapper leaves the surrounding surface visible, and an explicit depth stays the same wherever it is nested.
 - Depth changes appearance without changing layout dimensions.
 - Text emphasis is separate.
@@ -75,9 +75,9 @@
 - Avatars, neutral badges, keyboard shortcuts, default indicators, checkbox boxes, radio circles, and progress, meter, slider, and spinner tracks use this fill; containers and popups retain their surface colors.
 - Item fills differ from the base background and keep the theme text readable.
 - Avatar corner surrounds continue to match the parent depth.
-- Density Modern light uses pure white for the base and both raised depths, with slight cool grays for the recessed depths.
+- Density Modern light uses pure white for the base and all three raised depths, with slight cool grays for the recessed depths.
 - Raised-depth table stripes use the nearest recessed gray to stay visible.
-- Its dark depths use five distinct shades, from darker recessed surfaces to lighter raised surfaces.
+- Density Modern dark uses seven distinct shades, from darker recessed surfaces to lighter raised surfaces.
 - Onyx retains Modern’s typography and accents, with darker charcoal surfaces, subdued neutral borders and card outlines, and rounder corners.
 - One Dark, Solarized, Gruvbox, Dracula, and Catppuccin dark use subdued general borders; Nord, Studio, and Sculpted dark use slightly lighter general borders.
 - Theme names omit the trailing dark mode label; the One Dark family name remains intact.
@@ -116,7 +116,7 @@
 - Acid dark uses fluorescent palette hues and positive and negative chart accents.
 - Acid uses the same proportional UI typeface as Density Modern, retaining monospace for code and explicitly requested mono text.
 - Secondary and outline controls, disabled fills, focus indicators, and subtle shadows use its green palette instead of neutral grays.
-- Acid’s five depth surfaces and neutral field backgrounds use subtle dark greens without pure black.
+- Acid’s depth surfaces and neutral field backgrounds use subtle dark greens without pure black. The outermost depths reuse their neighboring fills.
 - Supporting text keeps the primary green’s saturation while stepping down in brightness; disabled foregrounds follow the matching text tier.
 - The theme test suite audits solid color contrast across all 20 shipped palettes.
 - Striped tables use a readable neighboring surface and can skip repeated colors when a theme reuses a depth fill.

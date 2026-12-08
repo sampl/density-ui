@@ -64,6 +64,11 @@ test("reports definition-only variables without failing validation", async () =>
   );
 });
 
+test("finds declarations for registered variables owned by React stylesheets", async () => {
+  const report = await inspectVariables();
+  assert.deepEqual(report.imaginaryVariables, []);
+});
+
 test("named and semantic colors use their own hues and share the same treatments", async () => {
   const [theme, internal, clickable] = await Promise.all([
     modernStyles(),

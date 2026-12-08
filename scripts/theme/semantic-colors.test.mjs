@@ -33,6 +33,12 @@ it("declares color defaults at theme boundaries below authored styles", async ()
       ["--dn-color-map-compass-north", "var(--dn-color-red)"],
       ["--dn-color-map-location", "var(--dn-color-blue)"],
       ["--dn-color-text-placeholder", "var(--dn-color-text-tertiary)"],
+      ["--dn-color-depth--3", "var(--dn-color-depth--2)"],
+      ["--dn-color-depth--2", "var(--dn-color-depth--1)"],
+      ["--dn-color-depth--1", "var(--dn-color-depth-0)"],
+      ["--dn-color-depth-1", "var(--dn-color-depth-0)"],
+      ["--dn-color-depth-2", "var(--dn-color-depth-1)"],
+      ["--dn-color-depth-3", "var(--dn-color-depth-2)"],
       ...["primary", "secondary", "outline", "ghost"].flatMap((emphasis) =>
         [
           "normal",
@@ -70,9 +76,15 @@ it("declares color defaults at theme boundaries below authored styles", async ()
       ),
     ]),
   );
-  expect(defaults.get("--dn-background-image-depth-0")).toBe("none");
-  expect(defaults.get("--dn-shadow-depth-0-edge")).toBe("0000transparent");
-  expect(defaults.get("--dn-shadow-depth-0-elevation")).toBe("0000transparent");
+  for (const depth of [-3, -2, -1, 0, 1, 2, 3]) {
+    expect(defaults.get(`--dn-background-image-depth-${depth}`)).toBe("none");
+    expect(defaults.get(`--dn-shadow-depth-${depth}-edge`)).toBe(
+      "0000transparent",
+    );
+    expect(defaults.get(`--dn-shadow-depth-${depth}-elevation`)).toBe(
+      "0000transparent",
+    );
+  }
   expect(defaults.get("--dn-background-image-clickable-hover")).toBe(
     "var(--dn-background-image-clickable-normal)",
   );

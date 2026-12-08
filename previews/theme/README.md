@@ -14,5 +14,5 @@
 - Filter colors from the Theme preview toolbar to open the branches containing matches.
 - The test interface includes a small Canvas with map indicators and a selectable, sortable service DataTable beneath it.
 - The right specimen column scrolls when its chart, map, and table exceed the available display height.
-- The theme specimen compares all five depths and a raised surround with an inset well, transparent nesting, interactive control states, and a nested flat palette.
+- The theme specimen compares all seven depths and a raised surround with an inset well, transparent nesting, interactive control states, and a nested flat palette.
 - Expand Surface effect variables to inspect the selected theme’s resolved gradients and shadow layers.
