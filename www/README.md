@@ -136,8 +136,8 @@
 - **Installation** (`/docs/introduction/installation/`) walks users through downloading a verified GitHub Actions artifact, installing it, and checking their setup.
 - **Configuration** (`/docs/introduction/configuration/`) explains scoped Density CSS property customization, links to the complete theme reference, and covers explicit built-in theme loading and complete-theme validation.
 - Configuration documents the required neutral item fill for avatars, neutral badges, keyboard shortcuts, and default indicators, separately from container surfaces and depth.
-- Interactive documentation examples use one palette picker, grouped Dark then Light, with nine published palettes on every host, including localhost.
-- Every light palette except Density Modern light, plus Studio, Sculpted, and Onyx, stays hidden using draft visibility.
+- Interactive documentation examples use one palette picker, grouped Dark then Light, with ten public palettes on every host, including localhost.
+- Every light palette except Density Modern light, plus Studio and Sculpted, stays hidden using draft visibility.
 - Studio light, Studio, and Sculpted retain their [DRAFT] name markers.
 - Drafts stay available as explicit defaults and direct theme URLs, but website pickers and footer links always omit them.
 - An explicit hidden default retains its name without becoming a selectable choice.
@@ -213,7 +213,7 @@
 - It appears in the component catalog and the internal preview.
 - Examples use `View` for layout and surfaces.
 - View docs cover equal grid columns, mixed tracks for centered bars, edge-aligned groups, automatic width, themed surfaces, scrolling, and a composed Close control.
-- Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and five signed depth levels.
+- Key concepts uses focused examples of visual hierarchy, data visualization, inherited size and emphasis, semantic color, and seven signed depth levels.
 - The visual debug mode example shows a heading and a test button.
 - The property inheritance section compares the same Text, Button, and Toggle in three labeled emphasis scopes and lists example values for each property.
 - The Other common props table links to component docs for rounding, spacing, borders, orientation, and start and end content.
@@ -324,7 +324,7 @@
 - InfoHover docs use its built-in circled information trigger.
 - Tooltip mode opens on hover or focus; popover mode opens on activation.
 - Other overlay docs use an explicit consumer-owned React element trigger in every example.
-- Ruler docs use focused examples for orientation, scale, offset, cursor tracking, and all five depth surfaces.
+- Ruler docs use focused examples for orientation, scale, offset, cursor tracking, and all seven depth surfaces.
 - The internal gallery keeps the composed document canvas example.
 - KeyboardShortcut docs cover individual keys and full shortcuts in one box, Mac and Windows modifiers, automatic platform detection, size, and emphasis.
 - Triggers may be styled locally; Density overlay components never demonstrate or imply generated trigger markup.

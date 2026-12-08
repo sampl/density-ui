@@ -28,7 +28,7 @@
 - Optional image variables still support surface and field gradients in custom themes.
 - Outline and ghost controls retain their existing treatments.
 - Studio light, Studio, and Sculpted retain their `[DRAFT]` labels.
-- All light themes except Density Modern light are hidden through the draft visibility setting; Onyx is hidden too.
+- All light themes except Density Modern light are hidden through the draft visibility setting.
 - Existing Studio and Sculpted drafts retain their `[DRAFT]` labels; newly hidden themes retain their ordinary names.
 - Website pickers omit hidden themes on every host.
 - Development preview pickers show hidden themes only on `localhost` (including `localhost.`), `127.0.0.1`, or IPv6 loopback `::1`.

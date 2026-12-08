@@ -102,16 +102,20 @@
   --dn-color-focus-shadow: rgb(71 85 105 / 18%);
 
   /* Depth tokens */
+  --dn-color-depth--3: #f6f8f9;
   --dn-color-depth--2: #f9fafb;
   --dn-color-depth--1: #fcfcfd;
   --dn-color-depth-0: #ffffff;
   --dn-color-depth-1: #ffffff;
   --dn-color-depth-2: #ffffff;
+  --dn-color-depth-3: #ffffff;
+  --dn-color-depth-stripe--3: initial;
   --dn-color-depth-stripe--2: initial;
   --dn-color-depth-stripe--1: initial;
   --dn-color-depth-stripe-0: initial;
   --dn-color-depth-stripe-1: var(--dn-color-depth--1);
   --dn-color-depth-stripe-2: var(--dn-color-depth--1);
+  --dn-color-depth-stripe-3: var(--dn-color-depth--1);
 
   /* Platform tokens */
   --dn-color-mac-traffic-close: #ff5f57;

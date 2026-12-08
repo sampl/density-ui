@@ -38,7 +38,6 @@ test("publishes lint plugins and theme metadata through supported exports", () =
     id: "density-onyx-dark",
     name: "Onyx",
     colorMode: "dark",
-    draft: true,
   });
   assert.ok(densityThemeVariableNames.length > 0);
   assert.ok(

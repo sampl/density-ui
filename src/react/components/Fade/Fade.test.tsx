@@ -49,7 +49,8 @@ describe("Fade", () => {
   it.each([
     [undefined, 0],
     [0, 0],
-    [-2, -2],
+    [-3, -3],
+    [3, 3],
   ] as const)(
     "uses depth %s for the fade color without painting a surface",
     (depth, expected) => {

@@ -239,6 +239,37 @@ try {
     [],
     "Typable color context must preserve each field's state styling",
   );
+  const depthColors = await page.evaluate(() => {
+    document.body.innerHTML = `
+      <section data-dn-theme="outer" style="--dn-color-depth-3: purple; --dn-color-depth--3: gray;">
+        <div id="outer-raised" data-dn-depth="3"></div>
+        <section data-dn-theme="inner" style="--dn-color-depth-0: white; --dn-color-depth-1: orange; --dn-color-depth--2: yellow;">
+          <div id="inner-raised" data-dn-depth="3"></div>
+          <div id="inner-recessed" data-dn-depth="-3"></div>
+          <section data-dn-theme="base-only" style="--dn-color-depth-0: pink;">
+            <div id="base-only-raised" data-dn-depth="3"></div>
+          </section>
+        </section>
+      </section>`;
+    return [
+      "outer-raised",
+      "inner-raised",
+      "inner-recessed",
+      "base-only-raised",
+    ].map(
+      (id) => getComputedStyle(document.getElementById(id)).backgroundColor,
+    );
+  });
+  assert.deepEqual(
+    depthColors,
+    [
+      "rgb(128, 0, 128)",
+      "rgb(255, 165, 0)",
+      "rgb(255, 255, 0)",
+      "rgb(255, 192, 203)",
+    ],
+    "Depth fallback must resolve one step at a time inside the active theme",
+  );
   console.log(
     `Passed ${report.checks} typable color-independence checks across ${densityThemes.length} themes, direct/inherited colors, emphasis/appearance defaults and values, input/textarea elements, focus, and disabled states.`,
   );

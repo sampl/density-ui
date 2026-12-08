@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { densityDepths, type DensityDepth } from "density-ui/core";
 import { Button, Command, View } from "density-ui/react";
 
 const commandGroups = [
@@ -8,57 +9,29 @@ const commandGroups = [
   },
 ];
 
-export default function CommandDepthExample() {
+function DepthCommand({ depth }: { depth: DensityDepth }) {
   const [open, setOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
 
   return (
+    <Command
+      items={commandGroups}
+      open={open}
+      onOpenChange={setOpen}
+      inputValue={inputValue}
+      onInputValueChange={setInputValue}
+      trigger={<Button type="button">{depth}</Button>}
+      depth={depth}
+    />
+  );
+}
+
+export default function CommandDepthExample() {
+  return (
     <View align="center" gap="md" orientation="horizontal" padding="none" wrap>
-      <Command
-        items={commandGroups}
-        open={open}
-        onOpenChange={setOpen}
-        inputValue={inputValue}
-        onInputValueChange={setInputValue}
-        trigger={<Button type="button">-2</Button>}
-        depth={-2}
-      />
-      <Command
-        items={commandGroups}
-        open={open}
-        onOpenChange={setOpen}
-        inputValue={inputValue}
-        onInputValueChange={setInputValue}
-        trigger={<Button type="button">-1</Button>}
-        depth={-1}
-      />
-      <Command
-        items={commandGroups}
-        open={open}
-        onOpenChange={setOpen}
-        inputValue={inputValue}
-        onInputValueChange={setInputValue}
-        trigger={<Button type="button">0</Button>}
-        depth={0}
-      />
-      <Command
-        items={commandGroups}
-        open={open}
-        onOpenChange={setOpen}
-        inputValue={inputValue}
-        onInputValueChange={setInputValue}
-        trigger={<Button type="button">1</Button>}
-        depth={1}
-      />
-      <Command
-        items={commandGroups}
-        open={open}
-        onOpenChange={setOpen}
-        inputValue={inputValue}
-        onInputValueChange={setInputValue}
-        trigger={<Button type="button">2</Button>}
-        depth={2}
-      />
+      {densityDepths.map((depth) => (
+        <DepthCommand key={depth} depth={depth} />
+      ))}
     </View>
   );
 }

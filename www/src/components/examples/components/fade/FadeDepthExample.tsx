@@ -1,4 +1,5 @@
 import type * as React from "react";
+import { densityDepths } from "density-ui/core";
 import { Fade, Text, View } from "density-ui/react";
 
 // cspell:ignore amet adipiscing elit eiusmod tempor incididunt labore dolore aliqua
@@ -33,11 +34,9 @@ function FadePreview({
 export default function FadeDepthExample() {
   return (
     <View align="start" gap="md" padding="none">
-      <FadePreview depth={-2} />
-      <FadePreview depth={-1} />
-      <FadePreview depth={0} />
-      <FadePreview depth={1} />
-      <FadePreview depth={2} />
+      {densityDepths.map((depth) => (
+        <FadePreview key={depth} depth={depth} />
+      ))}
     </View>
   );
 }

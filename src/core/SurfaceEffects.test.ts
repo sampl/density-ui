@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { densityDepths } from "./index";
 
 const style = document.createElement("style");
 const channels = [
@@ -66,7 +67,7 @@ describe("Core surface effects", () => {
     expect(style.textContent).not.toContain("dn-base-ui");
   });
 
-  it.each([-2, -1, 0, 1, 2])(
+  it.each(densityDepths)(
     "selects the full absolute depth %s recipe",
     (depth) => {
       expect(recipe(surface({ "data-dn-depth": String(depth) }))).toEqual(

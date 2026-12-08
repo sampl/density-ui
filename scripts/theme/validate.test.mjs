@@ -65,6 +65,32 @@ describe("theme validation", () => {
     expect(report.themes).toEqual([{ id: "test" }]);
   });
 
+  it("checks contrast against the nearest authored depth toward zero", () => {
+    const tokens = values();
+    for (const depth of [-3, -2, -1, 2, 3])
+      delete tokens[`--dn-color-depth-${depth}`];
+    tokens["--dn-color-depth-1"] = "black";
+
+    const { findings } = validateTheme(theme(tokens));
+    expect(findings).toContainEqual(
+      expect.objectContaining({
+        code: "missing-override",
+        variables: ["--dn-color-depth--3", "--dn-color-depth--2"],
+      }),
+    );
+    const failingDepths = findings
+      .filter(
+        ({ code, variables }) =>
+          code === "contrast-failure" && variables[0] === "--dn-color-text",
+      )
+      .map(({ variables }) => variables[1]);
+    expect(failingDepths).toEqual([
+      "--dn-color-depth-1",
+      "--dn-color-depth-2",
+      "--dn-color-depth-3",
+    ]);
+  });
+
   it("requires a valid, readable item background", () => {
     const tokens = values();
     const name = "--dn-color-item";

@@ -53,7 +53,7 @@
 - InfoHover and Close use fixed low trigger padding, between an unpadded and standard Button.
 - Ruler shows document ticks and controlled cursor positions.
 - Applications own document scale, origin, and canvas coordinates.
-- Optional depth paints one of the five absolute themed surfaces; omission leaves the surrounding surface visible.
+- Optional depth paints one of seven absolute themed surfaces from −3 to 3. Omit it on Ruler to leave the surrounding surface visible.
 - Progress, Slider, MeterLinear, MeterRadial, and Spinner share item-colored tracks and primary, secondary, or tertiary foreground colors for active fills, arcs, and slider thumbs.
 - Emphasis follows the surrounding scope unless set explicitly and defaults to primary without a scope.
 - Inherited semantic colors and explicit scalar or stacked meter colors remain intact.

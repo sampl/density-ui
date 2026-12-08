@@ -56,10 +56,10 @@ test("online DAW keeps its draft default while offering only public themes", asy
   );
   expect(theme.textContent).toBe("[DRAFT] Sculpted");
   await user.click(theme);
+  expect(screen.getByRole("option", { name: "Onyx" })).toBeTruthy();
   for (const name of [
     "[DRAFT] Studio light",
     "Nord light",
-    "Onyx",
     "[DRAFT] Studio",
     "[DRAFT] Sculpted",
   ])

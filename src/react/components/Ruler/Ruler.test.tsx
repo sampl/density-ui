@@ -1,6 +1,7 @@
 import { createEvent, fireEvent, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { densityDepths } from "../../../core/index";
 import { Ruler } from "./Ruler";
 
 function pointer(
@@ -18,7 +19,7 @@ function pointer(
 }
 
 describe("Ruler", () => {
-  it.each([-2, -1, 0, 1, 2] as const)(
+  it.each(densityDepths)(
     "paints an explicit depth %s through the shared surface attribute",
     (depth) => {
       render(<Ruler length={200} unitsPerPixel={1} depth={depth} />);

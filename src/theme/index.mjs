@@ -4,7 +4,8 @@
  * CSS remains the source of each token's value. This registry owns the names
  * and documentation metadata shared by validation tooling and documentation.
  */
-import { densityDepths, densityDepthStripeFallbacks } from "./depths.mjs";
+import { densityDepths } from "../core/depths.mjs";
+import { densityDepthStripeFallbacks } from "./depths.mjs";
 import { densityPaletteHues, densitySemanticHues } from "./palette.mjs";
 
 export {
@@ -188,6 +189,9 @@ const colorVariables = [
       description: `Configures the surface color for depth ${depth}.`,
       owner: "src/theme/themes/*.css",
       visibility: "public",
+      ...(depth === 0
+        ? {}
+        : { fallbackTo: `--dn-color-depth-${depth - Math.sign(depth)}` }),
     }),
   ),
   ...densityDepths.map((depth) =>
@@ -514,7 +518,6 @@ export const densityThemes = Object.freeze(
       id: "density-onyx-dark",
       name: "Onyx",
       colorMode: "dark",
-      draft: true,
     },
   ].map((theme) => Object.freeze(theme)),
 );

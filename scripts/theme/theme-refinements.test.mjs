@@ -88,7 +88,7 @@ it("gives Onyx darker neutral surfaces and rounder corners than Modern", () => {
     ).toBeGreaterThan(Number.parseInt(modern.get(`--dn-radius-${size}`), 10));
   expect(
     densityThemes.find(({ id }) => id === "density-onyx-dark"),
-  ).toMatchObject({ name: "Onyx", draft: true, colorMode: "dark" });
+  ).toMatchObject({ name: "Onyx", colorMode: "dark" });
 });
 
 it("halves Onyx neutral border luminance and the translucent card outline opacity", () => {

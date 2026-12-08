@@ -2706,7 +2706,7 @@
         }
       },
       "depth": {
-        "description": "Paints an absolute themed surface from -2 to 2. Omit to leave the surrounding surface visible.",
+        "description": "Paints an absolute themed surface from -3 to 3. Omit to leave the surrounding surface visible.",
         "renderedAs": {
           "kind": "attribute",
           "name": "data-dn-depth"

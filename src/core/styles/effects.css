@@ -13,6 +13,15 @@
 
 /* Explicit depth wins over a control recipe on the same element. */
 
+:where([data-dn-depth="-3"]) {
+  --dn-effect-background-image: var(--dn-background-image-depth--3, none);
+  --dn-effect-shadow-edge: var(--dn-shadow-depth--3-edge, 0 0 0 0 transparent);
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-depth--3-elevation,
+    0 0 0 0 transparent
+  );
+}
+
 :where([data-dn-depth="-2"]) {
   --dn-effect-background-image: var(--dn-background-image-depth--2, none);
   --dn-effect-shadow-edge: var(--dn-shadow-depth--2-edge, 0 0 0 0 transparent);
@@ -54,6 +63,15 @@
   --dn-effect-shadow-edge: var(--dn-shadow-depth-2-edge, 0 0 0 0 transparent);
   --dn-effect-shadow-elevation: var(
     --dn-shadow-depth-2-elevation,
+    0 0 0 0 transparent
+  );
+}
+
+:where([data-dn-depth="3"]) {
+  --dn-effect-background-image: var(--dn-background-image-depth-3, none);
+  --dn-effect-shadow-edge: var(--dn-shadow-depth-3-edge, 0 0 0 0 transparent);
+  --dn-effect-shadow-elevation: var(
+    --dn-shadow-depth-3-elevation,
     0 0 0 0 transparent
   );
 }

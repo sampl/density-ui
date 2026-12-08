@@ -70,6 +70,7 @@ await mkdir("dist/themes", { recursive: true });
 for (const { id } of densityThemes)
   await cp(`src/theme/themes/${id}.css`, `dist/themes/${id}.css`);
 run("pnpm", ["exec", "tsc", "--project", "tsconfig.build.json"]);
+await cp("src/core/depths.d.mts", "dist/core/depths.d.ts");
 // The framework-neutral helpers and lint plugins are authored ESM with hand-written declarations.
 for (const [source, target] of [
   ["theme/index", "theme/index"],

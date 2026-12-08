@@ -9,6 +9,7 @@ import os from "node:os";
 import path from "node:path";
 import stylelint from "stylelint";
 import { inspectVariables, validateVariables } from "./check-variables.mjs";
+import { densityDepths } from "../../src/core/depths.mjs";
 import { densityVariables } from "../../src/core/variables.mjs";
 import densityStylelintRule from "../../src/core/tooling/stylelint-density-colors.mjs";
 
@@ -309,13 +310,8 @@ test("signed depths paint absolute surfaces and expose a scoped stripe", async (
     /:where\(:root, \[data-dn-theme\]\)\s*\{\s*--dn-color-depth-adjacent: var\(\s*--dn-color-depth-stripe-0,\s*var\(--dn-color-depth--1\)/,
   );
 
-  for (const [depth, adjacentDepth] of [
-    [-2, -1],
-    [-1, 0],
-    [0, -1],
-    [1, 0],
-    [2, 1],
-  ]) {
+  for (const depth of densityDepths) {
+    const adjacentDepth = depth === 0 ? -1 : depth - Math.sign(depth);
     assert.ok(source.includes(`--dn-color-depth-stripe-${depth}: initial;`));
     const selector = `:where([data-dn-depth="${depth}"])`;
     const start = source.indexOf(selector);

@@ -1,3 +1,4 @@
+import { densityDepths } from "density-ui/core";
 import { ContextMenu, View } from "density-ui/react";
 import { ContextMenuExampleTarget } from "./ContextMenuExampleTarget";
 
@@ -9,31 +10,18 @@ const items = [
 export default function ContextMenuDepthExample() {
   return (
     <View align="center" gap="md" orientation="horizontal" padding="none" wrap>
-      <ContextMenu
-        trigger={<ContextMenuExampleTarget />}
-        items={items}
-        depth={-2}
-      />
-      <ContextMenu
-        trigger={<ContextMenuExampleTarget />}
-        items={items}
-        depth={-1}
-      />
-      <ContextMenu
-        trigger={<ContextMenuExampleTarget />}
-        items={items}
-        depth={0}
-      />
-      <ContextMenu
-        trigger={<ContextMenuExampleTarget />}
-        items={items}
-        depth={1}
-      />
-      <ContextMenu
-        trigger={<ContextMenuExampleTarget />}
-        items={items}
-        depth={2}
-      />
+      {densityDepths.map((depth) => (
+        <ContextMenu
+          key={depth}
+          trigger={
+            <ContextMenuExampleTarget
+              aria-label={`Right-click me! Depth ${depth}`}
+            />
+          }
+          items={items}
+          depth={depth}
+        />
+      ))}
     </View>
   );
 }

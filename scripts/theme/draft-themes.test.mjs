@@ -13,7 +13,6 @@ const draftIds = [
   "density-studio-light",
   "density-studio-dark",
   "density-sculpted-dark",
-  "density-onyx-dark",
 ];
 
 describe("draft theme visibility", () => {
@@ -24,7 +23,7 @@ describe("draft theme visibility", () => {
       for (const name of ["window", "document", "location"])
         Object.defineProperty(globalThis, name, { get() { throw new Error("Unexpected browser global"); } });
       const theme = await import(${JSON.stringify(moduleUrl)});
-      if (theme.getDensityThemePickerThemes("densityui.com").length !== 9)
+      if (theme.getDensityThemePickerThemes("densityui.com").length !== 10)
         throw new Error("Unexpected picker options");
     `;
     expect(() =>
@@ -73,7 +72,12 @@ describe("draft theme visibility", () => {
     "localhost:5173",
   ])("keeps drafts out of picker options on %s", (hostname) => {
     const options = theme.getDensityThemePickerThemes(hostname);
-    expect(options).toHaveLength(9);
+    expect(options).toHaveLength(10);
+    expect(options).toContainEqual({
+      id: "density-onyx-dark",
+      name: "Onyx",
+      colorMode: "dark",
+    });
     expect(options).toEqual(theme.densityThemes.filter(({ draft }) => !draft));
     expect(options.every(({ draft }) => !draft)).toBe(true);
   });
@@ -83,7 +87,7 @@ describe("draft theme visibility", () => {
     const localOptions = theme.getDensityThemePickerThemes("localhost");
     expect(Object.isFrozen(publicOptions)).toBe(true);
     expect(Object.isFrozen(localOptions)).toBe(true);
-    expect(localOptions.filter(({ draft }) => draft)).toHaveLength(11);
+    expect(localOptions.filter(({ draft }) => draft)).toHaveLength(10);
     expect(theme.densityThemes).toHaveLength(20);
   });
 });

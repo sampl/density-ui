@@ -55,11 +55,13 @@
 
 /* Reset optional overrides so a nested palette cannot inherit another palette's stripes. */
 :where(:root, [data-dn-theme]) {
+  --dn-color-depth-stripe--3: initial;
   --dn-color-depth-stripe--2: initial;
   --dn-color-depth-stripe--1: initial;
   --dn-color-depth-stripe-0: initial;
   --dn-color-depth-stripe-1: initial;
   --dn-color-depth-stripe-2: initial;
+  --dn-color-depth-stripe-3: initial;
 }
 
 /* Descendants can use the adjacent surface without knowing their ancestor's depth. */
@@ -848,6 +850,14 @@
   color: var(--dn-color-text);
 }
 
+:where([data-dn-depth="-3"]) {
+  --dn-color-depth-current: var(--dn-color-depth--3);
+  --dn-color-depth-adjacent: var(
+    --dn-color-depth-stripe--3,
+    var(--dn-color-depth--2)
+  );
+}
+
 :where([data-dn-depth="-2"]) {
   --dn-color-depth-current: var(--dn-color-depth--2);
   --dn-color-depth-adjacent: var(
@@ -885,6 +895,14 @@
   --dn-color-depth-adjacent: var(
     --dn-color-depth-stripe-2,
     var(--dn-color-depth-1)
+  );
+}
+
+:where([data-dn-depth="3"]) {
+  --dn-color-depth-current: var(--dn-color-depth-3);
+  --dn-color-depth-adjacent: var(
+    --dn-color-depth-stripe-3,
+    var(--dn-color-depth-2)
   );
 }
 

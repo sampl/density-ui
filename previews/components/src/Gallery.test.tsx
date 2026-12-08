@@ -8,6 +8,7 @@ import {
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { densityDepths } from "density-ui/core";
 import { Skeleton, type HeatmapDatum } from "density-ui/react";
 import { componentApiMetadata } from "density-ui/react/component-api";
 import { densityThemes } from "density-ui/theme";
@@ -516,9 +517,9 @@ describe("Gallery", () => {
       const depth = getComponentPreviewVariantRows(id).find(
         (row) => row.label === "depth",
       );
-      expect(depth?.values.map((value) => value.props.depth)).toEqual([
-        -2, -1, 0, 1, 2,
-      ]);
+      expect(depth?.values.map((value) => value.props.depth)).toEqual(
+        densityDepths,
+      );
     },
   );
 
@@ -2543,10 +2544,10 @@ describe("draft theme picker visibility", () => {
     expect(theme.textContent).toBe("Density Modern light");
     await user.click(theme);
     await screen.findByRole("option", { name: "Density Modern light" });
+    expect(screen.getByRole("option", { name: "Onyx" })).toBeTruthy();
     for (const name of [
       "[DRAFT] Studio light",
       "Nord light",
-      "Onyx",
       "[DRAFT] Studio",
       "[DRAFT] Sculpted",
     ])

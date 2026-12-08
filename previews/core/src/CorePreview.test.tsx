@@ -432,9 +432,9 @@ it.each([
   expect(
     dark.compareDocumentPosition(light) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
+  expect(screen.getByRole("option", { name: "Onyx" })).toBeTruthy();
   for (const name of [
     "Nord light",
-    "Onyx",
     "[DRAFT] Studio light",
     "[DRAFT] Studio",
     "[DRAFT] Sculpted",

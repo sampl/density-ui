@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
+import { densityDepths } from "density-ui/core";
 import { CheckboxCards, Text, View } from "density-ui/react";
 
 const items = [
@@ -11,46 +12,18 @@ export default function CheckboxCardsDepthExample() {
   const [value, setValue] = useState(["research"]);
   return (
     <View gap="lg" padding="none">
-      <Text>-2</Text>
-      <CheckboxCards
-        aria-label="Project phases"
-        items={items}
-        value={value}
-        onValueChange={setValue}
-        depth={-2}
-      />
-      <Text>-1</Text>
-      <CheckboxCards
-        aria-label="Project phases"
-        items={items}
-        value={value}
-        onValueChange={setValue}
-        depth={-1}
-      />
-      <Text>0</Text>
-      <CheckboxCards
-        aria-label="Project phases"
-        items={items}
-        value={value}
-        onValueChange={setValue}
-        depth={0}
-      />
-      <Text>1</Text>
-      <CheckboxCards
-        aria-label="Project phases"
-        items={items}
-        value={value}
-        onValueChange={setValue}
-        depth={1}
-      />
-      <Text>2</Text>
-      <CheckboxCards
-        aria-label="Project phases"
-        items={items}
-        value={value}
-        onValueChange={setValue}
-        depth={2}
-      />
+      {densityDepths.map((depth) => (
+        <Fragment key={depth}>
+          <Text>{depth}</Text>
+          <CheckboxCards
+            aria-label="Project phases"
+            items={items}
+            value={value}
+            onValueChange={setValue}
+            depth={depth}
+          />
+        </Fragment>
+      ))}
     </View>
   );
 }

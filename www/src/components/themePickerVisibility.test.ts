@@ -45,13 +45,29 @@ test("native website pickers list dark themes before the sole published light th
   expect(picker.value).toBe("density-modern-light");
 });
 
-test.each(["density-nord-light", "density-onyx-dark"])(
-  "native website pickers preserve hidden %s only as an explicit selection",
-  (id) => {
-    const picker = document.createElement("select");
-    initializeNativeThemePicker(picker, id);
-    expect(picker.value).toBe(id);
-    expect(picker.selectedOptions[0].hidden).toBe(true);
-    expect(picker.querySelector(`optgroup option[value="${id}"]`)).toBeNull();
-  },
-);
+test("native website pickers preserve a hidden light theme as an explicit selection", () => {
+  const picker = document.createElement("select");
+  initializeNativeThemePicker(picker, "density-nord-light");
+  expect(picker.value).toBe("density-nord-light");
+  expect(picker.selectedOptions[0].hidden).toBe(true);
+  expect(
+    picker.querySelector('optgroup option[value="density-nord-light"]'),
+  ).toBeNull();
+});
+
+test("native website pickers offer Onyx under Dark", () => {
+  const picker = document.createElement("select");
+  const selectTheme = initializeNativeThemePicker(
+    picker,
+    "density-modern-light",
+  );
+  const option = picker.querySelector<HTMLOptionElement>(
+    'optgroup[label="Dark"] option[value="density-onyx-dark"]',
+  );
+  expect(option?.textContent).toBe("Onyx");
+  expect(option?.hidden).toBe(false);
+  expect(option?.disabled).toBe(false);
+  picker.value = "density-onyx-dark";
+  selectTheme(picker.value);
+  expect(picker.selectedOptions[0]).toBe(option);
+});

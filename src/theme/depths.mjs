@@ -1,12 +1,14 @@
-export const densityDepths = Object.freeze([-2, -1, 0, 1, 2]);
+import { densityDepths } from "../core/depths.mjs";
 
 export const densityDepthStripeFallbacks = Object.freeze(
   Object.fromEntries([
+    [-3, -2],
     [-2, -1],
     [-1, 0],
     [0, -1],
     [1, 0],
     [2, 1],
+    [3, 2],
   ]),
 );
 

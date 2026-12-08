@@ -19,7 +19,7 @@
 - Acid remains selectable but is never an example default.
 - Debug enables Density’s visual diagnostics across the preview page.
 - Hidden themes appear in this development picker only on localhost or loopback addresses.
-- Every light theme except Density Modern light, plus Studio, Sculpted, and Onyx, uses draft visibility; existing [DRAFT] name markers remain.
+- Every light theme except Density Modern light, plus Studio and Sculpted, uses draft visibility; existing [DRAFT] name markers remain.
 - Explicit defaults still render elsewhere, including Audio workstation’s Sculpted, and visitors can switch to a published palette.
 - Website pickers omit drafts on every host.
 - The top bar’s zoom dropdown changes the example’s layout width and zoom together so it fills the same preview width.

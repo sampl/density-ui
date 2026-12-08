@@ -145,16 +145,20 @@
   --dn-color-focus-shadow: rgb(181 197 175 / 28%);
 
   /* Depth tokens */
+  --dn-color-depth--3: #050505;
   --dn-color-depth--2: #0c0c0c;
   --dn-color-depth--1: #272727;
   --dn-color-depth-0: #333333;
   --dn-color-depth-1: #3a3a3a;
   --dn-color-depth-2: #414141;
+  --dn-color-depth-3: #484848;
+  --dn-color-depth-stripe--3: initial;
   --dn-color-depth-stripe--2: initial;
   --dn-color-depth-stripe--1: initial;
   --dn-color-depth-stripe-0: initial;
   --dn-color-depth-stripe-1: initial;
   --dn-color-depth-stripe-2: initial;
+  --dn-color-depth-stripe-3: initial;
 
   /* Platform tokens */
   --dn-color-mac-traffic-close: #ff5f57;
@@ -207,6 +211,10 @@
 
 /* Surface finishes stay independent of palette colors and control geometry. */
 :where([data-dn-theme="density-sculpted-dark"]) {
+  --dn-background-image-depth--3: none;
+  --dn-shadow-depth--3-edge:
+    inset 0 3px 8px rgb(0 0 0 / 65%), 0 1px 0 rgb(255 255 255 / 8%);
+  --dn-shadow-depth--3-elevation: 0 0 0 0 transparent;
   --dn-background-image-depth--2: none;
   --dn-shadow-depth--2-edge:
     inset 0 2px 6px rgb(0 0 0 / 55%), 0 1px 0 rgb(255 255 255 / 8%);
@@ -227,6 +235,10 @@
   --dn-shadow-depth-2-edge:
     inset 0 1px 0 rgb(255 255 255 / 24%), inset 0 -1px 0 rgb(0 0 0 / 30%);
   --dn-shadow-depth-2-elevation: 0 5px 12px rgb(0 0 0 / 40%);
+  --dn-background-image-depth-3: none;
+  --dn-shadow-depth-3-edge:
+    inset 0 1px 0 rgb(255 255 255 / 24%), inset 0 -1px 0 rgb(0 0 0 / 30%);
+  --dn-shadow-depth-3-elevation: 0 8px 16px rgb(0 0 0 / 40%);
   --dn-background-image-clickable-normal: linear-gradient(
     180deg,
     rgb(255 255 255 / 18%),

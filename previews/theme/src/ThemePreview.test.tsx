@@ -637,9 +637,9 @@ describe("draft theme picker visibility", () => {
     expect(theme.textContent).toBe("Density Modern light");
     await user.click(theme);
     await screen.findByRole("option", { name: "Density Modern light" });
+    expect(screen.getByRole("option", { name: "Onyx" })).toBeTruthy();
     for (const name of [
       "Nord light",
-      "Onyx",
       "[DRAFT] Studio light",
       "[DRAFT] Studio",
       "[DRAFT] Sculpted",

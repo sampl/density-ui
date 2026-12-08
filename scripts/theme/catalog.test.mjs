@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { convert } from "@asamuzakjp/css-color";
 import postcss from "postcss";
 import { test } from "vitest";
+import { densityDepths } from "../../src/core/depths.mjs";
 import {
   densityDerivedPaletteVariableNames,
   densityGeneratedThemeVariables,
@@ -35,7 +36,7 @@ test("theme catalog owns only unique public appearance values with editor metada
       ({ fallbackTo, initialValue }) =>
         !fallbackTo && initialValue === undefined,
     ).length,
-    145,
+    141,
   );
   assert.ok(Object.isFrozen(densityThemeVariables));
   for (const variable of densityThemeVariables) {
@@ -253,7 +254,7 @@ test("contrast relationships use known colors and explicitly cover the baseline"
     new Set(densityThemeContrastPairs.map(({ id }) => id)).size,
     densityThemeContrastPairs.length,
   );
-  assert.equal(densityThemeContrastPairs.length, 27);
+  assert.equal(densityThemeContrastPairs.length, 35);
   for (const pair of densityThemeContrastPairs) {
     assert.ok(Object.isFrozen(pair));
     assert.ok(colors.has(pair.foreground));
@@ -268,7 +269,7 @@ test("contrast relationships use known colors and explicitly cover the baseline"
     densityThemeContrastPairs
       .filter(({ foreground }) => foreground === "--dn-color-text-tertiary")
       .map(({ background }) => background),
-    [-2, -1, 0, 1, 2].map((depth) => `--dn-color-depth-${depth}`),
+    densityDepths.map((depth) => `--dn-color-depth-${depth}`),
   );
   assert.ok(
     !densityThemeContrastPairs.some(({ foreground }) =>

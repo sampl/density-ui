@@ -14,6 +14,12 @@
     --dn-color-map-compass-north: var(--dn-color-red);
     --dn-color-map-location: var(--dn-color-blue);
     --dn-color-text-placeholder: var(--dn-color-text-tertiary);
+    --dn-color-depth--3: var(--dn-color-depth--2);
+    --dn-color-depth--2: var(--dn-color-depth--1);
+    --dn-color-depth--1: var(--dn-color-depth-0);
+    --dn-color-depth-1: var(--dn-color-depth-0);
+    --dn-color-depth-2: var(--dn-color-depth-1);
+    --dn-color-depth-3: var(--dn-color-depth-2);
     --dn-color-clickable-primary-normal-border: var(
       --dn-color-clickable-primary-normal-background
     );
@@ -108,6 +114,9 @@
     --dn-color-typable-ghost-normal-foreground: var(--dn-color-text);
     --dn-color-typable-ghost-focus-foreground: var(--dn-color-text);
     --dn-color-typable-ghost-disabled-foreground: var(--dn-color-text);
+    --dn-background-image-depth--3: none;
+    --dn-shadow-depth--3-edge: 0 0 0 0 transparent;
+    --dn-shadow-depth--3-elevation: 0 0 0 0 transparent;
     --dn-background-image-depth--2: none;
     --dn-shadow-depth--2-edge: 0 0 0 0 transparent;
     --dn-shadow-depth--2-elevation: 0 0 0 0 transparent;
@@ -123,6 +132,9 @@
     --dn-background-image-depth-2: none;
     --dn-shadow-depth-2-edge: 0 0 0 0 transparent;
     --dn-shadow-depth-2-elevation: 0 0 0 0 transparent;
+    --dn-background-image-depth-3: none;
+    --dn-shadow-depth-3-edge: 0 0 0 0 transparent;
+    --dn-shadow-depth-3-elevation: 0 0 0 0 transparent;
     --dn-background-image-clickable-normal: none;
     --dn-shadow-clickable-normal-edge: 0 0 0 0 transparent;
     --dn-shadow-clickable-normal-elevation: 0 0 0 0 transparent;
