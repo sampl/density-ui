@@ -61,7 +61,14 @@ test("the picker loads and preserves a public example across theme links", () =>
   render(
     <>
       <ThemeExamplePicker options={options} />
-      <ThemeGalleryPreview exampleIds={exampleIds} />
+      <div className="theme-gallery-preview">
+        <a
+          aria-label="Open example in a new tab"
+          href="/examples/stock-trading-tool/preview/"
+          data-example-standalone-link
+        />
+        <ThemeGalleryPreview exampleIds={exampleIds} />
+      </div>
       <a
         href="/themes/?theme=density-acid-dark"
         data-theme-gallery-link="density-acid-dark"
@@ -79,6 +86,9 @@ test("the picker loads and preserves a public example across theme links", () =>
   });
   const footerAcidLink = screen.getByRole("link", { name: "Acid in footer" });
   const viewAllLink = screen.getByRole("link", { name: "View all themes" });
+  const standaloneLink = screen.getByRole("link", {
+    name: "Open example in a new tab",
+  });
   expect(picker.value).toBe("ai-chat-app");
   expect(screen.getByText("Chat preview")).toBeTruthy();
   expect(screen.queryByText("Trading preview")).toBeNull();
@@ -86,6 +96,9 @@ test("the picker loads and preserves a public example across theme links", () =>
     "/themes/?theme=density-acid-dark&example=ai-chat-app",
   );
   expect(viewAllLink.getAttribute("href")).toBe("/themes/?example=ai-chat-app");
+  expect(standaloneLink.getAttribute("href")).toBe(
+    "/examples/ai-chat-app/preview/",
+  );
   fireEvent.change(picker, { target: { value: "stock-trading-tool" } });
 
   expect(window.location.search).toBe("?theme=density-modern-light&keep=value");
@@ -96,6 +109,9 @@ test("the picker loads and preserves a public example across theme links", () =>
     "/themes/?theme=density-acid-dark",
   );
   expect(viewAllLink.getAttribute("href")).toBe("/themes/");
+  expect(standaloneLink.getAttribute("href")).toBe(
+    "/examples/stock-trading-tool/preview/",
+  );
 
   fireEvent.change(picker, { target: { value: "ai-chat-app" } });
 

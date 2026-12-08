@@ -4,6 +4,7 @@ import {
   ChevronDown,
   Copy,
   Eye,
+  Link,
   Palette,
   ZoomIn,
 } from "lucide-react";
@@ -21,6 +22,7 @@ interface Props {
   hideInspectToggle?: boolean;
   followPreviewInLoupe?: boolean;
   copyCodeHref?: string;
+  standaloneHref?: string;
   theme?: string;
   presentation?: "default" | "thumbnail" | "catalog";
   frame?: "fixed";
@@ -38,6 +40,7 @@ const {
   hideInspectToggle = false,
   followPreviewInLoupe = false,
   copyCodeHref,
+  standaloneHref,
   theme,
   presentation = "default",
   frame,
@@ -62,6 +65,7 @@ const isCatalog = presentation === "catalog";
       allowToggleDebugMode ||
       allowThemePicker ||
       (inspectHref && !hideInspectToggle) ||
+      standaloneHref ||
       copyCodeHref) && (
       <div class="component-example-toolbar">
         <slot name="toolbar-start" />
@@ -123,6 +127,19 @@ const isCatalog = presentation === "catalog";
             <ZoomIn aria-hidden="true" size={16} strokeWidth={2} />
             <span>Inspect</span>
           </button>
+        )}
+        {standaloneHref && (
+          <a
+            class="component-example-control component-example-icon-control"
+            href={standaloneHref}
+            target="_blank"
+            rel="noopener"
+            aria-label="Open example in a new tab"
+            data-example-tooltip="Open example in a new tab"
+            data-example-standalone-link
+          >
+            <Link aria-hidden="true" size={16} strokeWidth={2} />
+          </a>
         )}
         {copyCodeHref && (
           <a
@@ -574,6 +591,11 @@ const isCatalog = presentation === "catalog";
   [data-example-tooltip]:focus-visible::after,
   [data-example-tooltip]:has(> select:focus-visible)::after {
     visibility: visible;
+  }
+
+  [data-example-standalone-link]:last-child::after {
+    inset-inline: auto 0;
+    translate: none;
   }
 
   @media (any-hover: hover) {

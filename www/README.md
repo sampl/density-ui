@@ -159,6 +159,9 @@
 
 - Example list rows, including More examples on detail pages, use generated 1200×675 PNGs from `public/example-previews/`. They retain linked hover and keyboard-focus previews without mounting live example apps.
 - Detail and inspection pages remain interactive and use the example's default palette.
+- Each public example has a standalone preview that fills the browser viewport with the interactive app, using its default palette with debug off.
+- The link icon in the example detail, theme gallery, and Trading terminal docs toolbars opens the displayed example in a new tab.
+- Standalone previews request no indexing and stay out of the sitemap.
 - Generate screenshots with `pnpm generate:example-previews` from the repository root; selected IDs and `--check` are supported. See `../previews/examples/README.md` for the workflow.
 - Refresh screenshots frequently after visual changes; regeneration is not required after every edit. Secret screenshots stay outside website assets.
 
@@ -232,7 +235,7 @@
 
 - Full app examples can be marked as secret in the examples registry.
 - Public examples include the document editor, file browser, design editor, web browser, database administration, content dashboard, home automation, company wiki, employee directory, Planting console, Mars rover, Transit operations, and Election night.
-- Secret examples stay out of public navigation, the carousel, the examples index, and generated detail routes and appear in the internal examples browser’s Secret group.
+- Secret examples stay out of public navigation, the carousel, the examples index, and generated example routes and appear in the internal examples browser’s Secret group.
 
 - Full app examples use the public `density-ui/react` chart, timeline, content, badge, and text components so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as component documentation.
 - Use `Text` for app UI text, `Stat` for numeric values, and `Content` for long-form copy.

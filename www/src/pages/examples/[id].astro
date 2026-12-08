@@ -52,6 +52,7 @@ const otherExamples = examples.filter(
         theme={example.defaultTheme}
 
         inspectHref={`/examples/${example.id}/inspect/`}
+        standaloneHref={`/examples/${example.id}/preview/`}
         copyCodeHref="/contact/"
       >
         <ExampleRenderer id={example.id} hydrate />

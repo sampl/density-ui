@@ -3,7 +3,7 @@ import InteractiveExampleWrapper from "@/components/InteractiveExampleWrapper.as
 import Section from "@/components/website/Section.astro";
 import { examples } from "@/examples";
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import { defaultThemeGalleryExampleId, defaultThemeGalleryThemeId, exampleInspectHref } from "@/utils/themeGallery";
+import { defaultThemeGalleryExampleId, defaultThemeGalleryThemeId, exampleInspectHref, exampleStandaloneHref } from "@/utils/themeGallery";
 import ThemeGalleryPreview, { ThemeExamplePicker } from "./ThemeGalleryPreview";
 import ThemeGallerySelection from "./ThemeGallerySelection";
 
@@ -21,6 +21,7 @@ const exampleIds = exampleOptions.map(({ id }) => id);
           frame="fixed"
           showSurface={false}
           inspectHref={exampleInspectHref(defaultThemeGalleryExampleId)}
+          standaloneHref={exampleStandaloneHref(defaultThemeGalleryExampleId)}
           hideInspectToggle
           followPreviewInLoupe
         >

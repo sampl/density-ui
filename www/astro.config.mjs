@@ -38,7 +38,9 @@ export default defineConfig({
     react(),
     sitemap({
       filter: (page) =>
-        !/^\/(?:components|themes\/[^/]+)\/?$/.test(new URL(page).pathname),
+        !/^\/(?:components|themes\/[^/]+|examples\/[^/]+\/preview)\/?$/.test(
+          new URL(page).pathname,
+        ),
     }),
     llmsDocs(),
   ],

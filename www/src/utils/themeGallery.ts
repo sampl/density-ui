@@ -41,6 +41,10 @@ export function exampleInspectHref(exampleId: ExampleId) {
   return `/examples/${exampleId}/inspect/`;
 }
 
+export function exampleStandaloneHref(exampleId: ExampleId) {
+  return `/examples/${exampleId}/preview/`;
+}
+
 export function getThemeRedirectUrl(href: string, location: URL) {
   const destination = new URL(href, location);
   const exampleId = location.searchParams.get(themeExampleParam);

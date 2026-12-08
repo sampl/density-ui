@@ -2,7 +2,11 @@ import { publicExampleComponents } from "density-examples/public-apps";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Example, ExampleId } from "@/examples";
-import { exampleInspectHref, themeHref } from "@/utils/themeGallery";
+import {
+  exampleInspectHref,
+  exampleStandaloneHref,
+  themeHref,
+} from "@/utils/themeGallery";
 import {
   selectThemeGalleryExample,
   useThemeGalleryExample,
@@ -25,6 +29,10 @@ export function ThemeExamplePicker({ options }: PickerProps) {
     )) {
       link.href = themeHref(link.dataset.themeGalleryLink ?? "", exampleId);
     }
+    const standaloneLink = document.querySelector<HTMLAnchorElement>(
+      ".theme-gallery-preview [data-example-standalone-link]",
+    );
+    if (standaloneLink) standaloneLink.href = exampleStandaloneHref(exampleId);
   }, [exampleId]);
 
   return (

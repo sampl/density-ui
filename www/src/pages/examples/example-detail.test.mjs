@@ -52,6 +52,38 @@ test("detail and inspection previews start in the example's default appearance",
   );
 });
 
+test("the example toolbar links to a standalone preview in a new tab", () => {
+  const page = readFileSync(new URL("./[id].astro", import.meta.url), "utf8");
+  const wrapper = readFileSync(
+    new URL(
+      "../../components/InteractiveExampleWrapper.astro",
+      import.meta.url,
+    ),
+    "utf8",
+  );
+
+  expect(page).toContain("standaloneHref={`/examples/${example.id}/preview/`}");
+  const links = wrapper.match(
+    /<a\b[^>]*href=\{standaloneHref\}[^>]*>[\s\S]*?<\/a>/g,
+  );
+  expect(links).toHaveLength(1);
+  expect(links[0]).toContain('target="_blank"');
+  expect(links[0]).toContain('aria-label="Open example in a new tab"');
+  expect(links[0]).toMatch(/>\s*<\w+\b[^>]*aria-hidden="true"[^>]*\/>\s*<\/a>/);
+});
+
+test("standalone previews render only the interactive example in its default theme and opt out of indexing", () => {
+  const page = readFileSync(
+    new URL("./[id]/preview.astro", import.meta.url),
+    "utf8",
+  );
+
+  expect(page).toContain('<meta name="robots" content="noindex" />');
+  expect(page).toMatch(
+    /<body\b[^>]*data-dn-theme=\{example\.defaultTheme\}[^>]*>\s*<ExampleRenderer id=\{example\.id\} hydrate \/>\s*<\/body>/,
+  );
+});
+
 test("the shared example detail toolbar offers a Copy code link to Contact", () => {
   const page = readFileSync(new URL("./[id].astro", import.meta.url), "utf8");
   const wrapper = readFileSync(
@@ -142,11 +174,15 @@ test("the file browser renderer supports static cards and interactive detail pre
 });
 
 test.each(["content-dashboard-cms", "home-automation"])(
-  "private %s stays outside website detail and inspection routes",
+  "private %s stays outside website detail, inspection, and standalone preview routes",
   (privateId) => {
     expect(getExampleById(privateId)).toBeUndefined();
     expect(examples.some(({ id }) => id === privateId)).toBe(false);
-    for (const path of ["./[id].astro", "./[id]/inspect.astro"]) {
+    for (const path of [
+      "./[id].astro",
+      "./[id]/inspect.astro",
+      "./[id]/preview.astro",
+    ]) {
       const page = readFileSync(new URL(path, import.meta.url), "utf8");
       expect(page).toMatch(/return examples\.map\(\(example\) =>/);
     }
