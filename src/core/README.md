@@ -10,9 +10,9 @@
 - Padding is local through `data-dn-padding`: none, sm, md, and lg multiply component-owned insets by 0, 0.75, 1, and 1.5. Native layouts default to no padding; explicit values affect their own anatomy without changing descendant components.
 - Shared internal padding lengths cover every step from one through eight sixteenths of the current control height, scaled by the theme padding factor; local padding values apply separately. Standard height-based insets and selected component gaps share these lengths across layouts and component anatomy. Gap-based insets, special message proportions, and fixed control targets retain their own geometry.
 - Combining clickable and typable attributes is currently unsupported: both primitives exclude that combination.
-- Keyboard focus uses a one-pixel outline with no offset across shared clickable controls, fields, and selectable cards.
+- Shared clickable controls and fields reserve a one-pixel border. Keyboard focus replaces that edge with an inset outline, keeping the same footprint and clearing the resting border color beneath it. Selectable cards keep their separate focus outline.
 - Surface outlines, edges, and dividers share the regular theme border color. Outlined fields keep their own border variables, referencing the strong border color.
-- Fields preserve their resting border under focus and fade their focus outline in from transparent.
+- Focus outlines and resting borders switch immediately to avoid a fading gap when keyboard focus moves. Background, text, and reveal transitions remain independent.
 - Density Modern dark mode uses its tertiary neutral for a subtler focus color; applications can override the theme focus color token.
 - Text-entry controls use primary emphasis when no emphasis scope is present; ancestor emphasis still applies unless the control overrides it.
 - Text-entry placeholders use the theme placeholder color at full opacity, independently of the entered text emphasis.

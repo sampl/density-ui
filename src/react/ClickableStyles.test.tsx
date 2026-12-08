@@ -712,8 +712,36 @@ describe("foreground context", () => {
       ),
     ).toEqual({
       outline: "1px solid var(--dn-color-focus)",
-      "outline-offset": "0",
+      "outline-offset": "-1px",
     });
+  });
+
+  it("covers an outlined button's resting border with an inset focus edge", () => {
+    render(<Button appearance="outline">Outlined action</Button>);
+    const control = screen.getByRole("button", { name: "Outlined action" });
+    expect(
+      winningDeclarations(
+        control,
+        ["border", "border-color", "outline", "outline-offset"],
+        "focus-visible",
+      ),
+    ).toEqual({
+      border: "1px solid var(--dn-clickable-border)",
+      "border-color": "transparent",
+      outline: "1px solid var(--dn-color-focus)",
+      "outline-offset": "-1px",
+    });
+  });
+
+  it("switches focus edges immediately while retaining other transitions", () => {
+    render(<Button appearance="outline">Immediate focus</Button>);
+    const control = screen.getByRole("button", { name: "Immediate focus" });
+    const { transition } = winningDeclarations(control, ["transition"]);
+    expect(transition).not.toContain("border-color");
+    expect(transition).not.toContain("outline-color");
+    expect(transition).toContain("background-color 120ms ease");
+    expect(transition).toMatch(/(?:^|,)\s*color 120ms ease/);
+    expect(transition).toContain("var(--dn-reveal-transition, opacity 0s)");
   });
 
   it("separates public size primitives from derived size context", () => {

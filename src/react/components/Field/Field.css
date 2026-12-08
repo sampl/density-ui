@@ -98,6 +98,12 @@
   border-color: var(--dn-color-red-foreground);
 }
 
+.dn-base-ui-field [data-dn-clickable][aria-invalid="true"]:focus-visible,
+.dn-base-ui-field [data-dn-typable][aria-invalid="true"]:focus-visible {
+  border-color: transparent;
+  outline-color: var(--dn-color-red-foreground);
+}
+
 .dn-base-ui-field [aria-invalid="true"] .dn-base-ui-checkbox-control,
 .dn-base-ui-field [aria-invalid="true"] .dn-base-ui-radio-control,
 .dn-base-ui-field [aria-invalid="true"] .dn-base-ui-slider-track {

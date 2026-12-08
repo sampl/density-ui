@@ -13,7 +13,7 @@ Single-line text entry.
 - When emphasis is omitted, Input inherits ancestor emphasis or falls back to primary styling.
 - Filled primary and secondary fields use independent theme background colors for normal, focused, and disabled states. Tertiary uses the secondary filled recipe. These colors are separate from button fills, depth, and general surface hover colors.
 - Density Modern dark uses the same lighter gray fill for both field tiers without a visible border; light primary fields keep a light background and border. Custom themes can choose different fills for each tier and state.
-- Keyboard focus fades in a one-pixel flush outline from transparent while preserving the resting border, so the field does not gain a double focus perimeter.
+- Keyboard focus switches immediately to a one-pixel inset outline and clears the resting border color beneath it. Plain and add-on fields keep the same footprint, and invalid fields retain their error hue while focused.
 - Text inset follows the control size and theme padding factor.
 - Use the start and end slots for icons, text, or controls within the input border. Slot content sits beside the editable text, and interactive elements keep their own keyboard focus.
 - Add-on text and icons that inherit the slot color use the theme’s next lower contrast step.

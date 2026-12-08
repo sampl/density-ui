@@ -11,6 +11,7 @@ Labels, hints, errors, and layout for form controls.
 - Field uses native elements for labels, hints, error messages, and vertical or horizontal field layout.
 - Labels and supporting text inherit Field size stepped down once, clamped at `2xs`, and generated ids plus `aria-describedby` are added to the child.
 - Set `errorMessage` to replace the hint, mark the control invalid, and give its outline and supporting text destructive color.
+- Invalid clickable controls and text fields retain their error hue in the inset focus outline, with the resting border color cleared beneath it.
 - Built-in form controls accept `label`, `hint`, `errorMessage`, and `fieldOrientation`; they render a Field wrapper when any supporting prop is provided.
 - Nested controls fit the available control column in narrow layouts, including number fields with unit suffixes.
 

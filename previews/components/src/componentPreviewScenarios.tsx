@@ -4,6 +4,7 @@ import {
   Button,
   ChatMessage,
   Indicator,
+  Input,
   PreviewCard,
   Skeleton,
   Text,
@@ -17,6 +18,7 @@ import MapCompassRotateExample from "../../../www/src/components/examples/compon
 import StatAnimateExample from "../../../www/src/components/examples/components/stat/StatAnimateExample";
 import TextAnimateExample from "../../../www/src/components/examples/components/text/TextAnimateExample";
 import type { ComponentPreviewVariantRow } from "./componentPreviewVariants";
+import { Search } from "./Search";
 
 const formExamples: Record<
   string,
@@ -127,6 +129,70 @@ function interactiveExample(
   demonstrates: readonly string[],
 ): ComponentPreviewVariantRow {
   return { label, values: [], content, demonstrates };
+}
+
+function InputBorderComparison() {
+  const [values, setValues] = useState<Record<string, string>>({});
+  const cases = [
+    { label: "Filled", appearance: "filled" },
+    { label: "Outline", appearance: "outline" },
+    { label: "Ghost", appearance: "ghost" },
+    { label: "With add-on", appearance: "outline", framed: true },
+    { label: "Invalid", appearance: "outline", invalid: true },
+    {
+      label: "Invalid with add-on",
+      appearance: "outline",
+      framed: true,
+      invalid: true,
+    },
+  ] as const;
+
+  return (
+    <View gap="md" style={{ width: "24rem", maxWidth: "100%" }}>
+      {cases.map((example) => {
+        const framed = "framed" in example && example.framed;
+        const invalid = "invalid" in example && example.invalid;
+        return (
+          <View gap="xs" key={example.label}>
+            <Text size="xs" emphasis="tertiary">
+              {example.label}
+            </Text>
+            <View
+              role="group"
+              aria-label={`${example.label} border comparison`}
+              orientation="horizontal"
+              align="start"
+              gap="sm"
+            >
+              <View flex="fill" width="auto">
+                <Input
+                  aria-label={`${example.label} search`}
+                  appearance={example.appearance}
+                  emphasis="secondary"
+                  errorMessage={invalid ? "Enter a valid search" : undefined}
+                  value={values[example.label] ?? ""}
+                  onChange={(event) => {
+                    const value = event.currentTarget.value;
+                    setValues((current) => ({
+                      ...current,
+                      [example.label]: value,
+                    }));
+                  }}
+                  placeholder="Search..."
+                  {...(framed ? { childrenStart: <Search /> } : {})}
+                />
+              </View>
+              <View flex="fixed" width="auto">
+                <Button appearance={example.appearance} emphasis="secondary">
+                  Search
+                </Button>
+              </View>
+            </View>
+          </View>
+        );
+      })}
+    </View>
+  );
 }
 
 function DismissalExample({
@@ -250,6 +316,10 @@ export function getComponentPreviewScenarios(
   id: string,
 ): ComponentPreviewVariantRow[] {
   const rows: ComponentPreviewVariantRow[] = [];
+  if (id === "input")
+    rows.push(
+      interactiveExample("Border and focus", <InputBorderComparison />, []),
+    );
   const form = formExamples[id];
   if (form)
     rows.push({

@@ -34,6 +34,7 @@
 - PreviewCard, Popover, Tooltip, DropdownMenu, Dialog, Drawer, and Command gallery examples use Density buttons as triggers.
 - ChatInput gallery examples include a model picker in the footer's leading slot.
 - Input and NumberInput gallery examples show content at the start and end of the field.
+- Input compares editable fields beside matching buttons for filled, outline, and ghost appearances, plus add-on and invalid fields, to check border alignment and keyboard focus.
 - NumberInput supports numeric editing and arrow-key adjustments, with optional display units alongside the value.
 - The gallery toolbar includes a Debug checkbox and a search field that opens the component command menu on click or Enter.
 - Cmd/Ctrl+K also opens the menu.

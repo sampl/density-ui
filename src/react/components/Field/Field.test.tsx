@@ -61,6 +61,12 @@ describe("field labels and hints", () => {
     );
   });
 
+  it("keeps invalid focused controls to one error-colored perimeter", () => {
+    expect(fieldStyles).toMatch(
+      /\.dn-base-ui-field \[data-dn-clickable\]\[aria-invalid="true"\]:focus-visible,\s*\.dn-base-ui-field \[data-dn-typable\]\[aria-invalid="true"\]:focus-visible\s*\{[^}]*border-color: transparent;[^}]*outline-color: var\(--dn-color-red-foreground\);/s,
+    );
+  });
+
   it("centers horizontal field labels against their controls", () => {
     render(
       <Field label="Project code" orientation="horizontal">

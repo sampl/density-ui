@@ -25,20 +25,19 @@
   border: 1px solid var(--dn-typable-border);
   box-sizing: border-box;
   color: var(--dn-typable-foreground);
-  /* Start the focus fade from transparent rather than the text color. */
+  /* Switching perimeter colors immediately avoids a gap during focus handoff. */
   outline-color: transparent;
   transition:
     background-color 120ms ease,
-    border-color 120ms ease,
     color 120ms ease,
-    outline-color 120ms ease,
     var(--dn-reveal-transition, opacity 0s);
 }
 
 :where([data-dn-typable]:not([data-dn-clickable])):focus-visible {
   outline: 1px solid var(--dn-color-focus);
-  /* Keep the ring flush with the field perimeter. */
-  outline-offset: 0;
+  /* Paint focus in the reserved border pixel without layering both colors. */
+  outline-offset: -1px;
+  border-color: transparent;
 }
 :where(
   [data-dn-typable]:not([data-dn-clickable]):disabled,

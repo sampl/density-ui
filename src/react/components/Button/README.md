@@ -16,7 +16,7 @@ Actions, commands, and selectable controls.
 - Its controlled `selected` prop applies each emphasis's persistent selected state, separately from pointer active and keyboard focus states.
 - Set `color` to `destructive`, `warning`, or `success` for semantic action color on filled and outline buttons. Explicit ghost appearance uses the theme's neutral treatment even within a color scope.
 - Set `appearance` to `filled`, `outline`, or `ghost` and choose primary, secondary, or tertiary emphasis. The nearest emphasis scope applies when the button omits emphasis. Without a scope, explicit appearances use secondary emphasis.
-- Filled buttons retain a transparent one-pixel border in every theme and state, including semantic colors; keyboard focus keeps its visible outline.
+- Filled buttons retain a transparent one-pixel border in every theme and state, including semantic colors. Keyboard focus paints an inset outline within that reserved pixel; outlined buttons clear their resting border color beneath it.
 - Neutral secondary filled backgrounds use their own theme colors for normal, hover, focus, active, selected, selected-active, and disabled states, independently of fields, depth surfaces, and general surface hover colors. Semantic buttons retain their named color recipes.
 - Secondary outline softens the resting border while keeping the primary outline foreground. Tertiary uses the secondary recipe for filled and outline buttons.
 - `radius` defaults to `"sm"`; use `"full"` for pill and circular controls.

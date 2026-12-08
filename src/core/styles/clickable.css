@@ -7,11 +7,10 @@
   border: 1px solid var(--dn-clickable-border);
   box-sizing: border-box;
   color: var(--dn-clickable-foreground);
+  /* Switching perimeter colors immediately avoids a gap during focus handoff. */
   transition:
     background-color 120ms ease,
-    border-color 120ms ease,
     color 120ms ease,
-    outline-color 120ms ease,
     var(--dn-reveal-transition, opacity 0s);
   user-select: none;
 }
@@ -32,9 +31,13 @@
 :where([data-dn-clickable]:not([data-dn-typable]) :is(svg, [data-dn-icon])) {
   color: currentColor;
 }
+[data-dn-clickable]:not([data-dn-typable]):focus-visible {
+  /* Leave the reserved pixel clear beneath translucent focus colors. */
+  border-color: transparent;
+}
 :where([data-dn-clickable]:not([data-dn-typable])):focus-visible {
   outline: 1px solid var(--dn-color-focus);
-  outline-offset: 0;
+  outline-offset: -1px;
 }
 :where(
   [data-dn-clickable]:not([data-dn-typable]):disabled,

@@ -48,7 +48,8 @@
   );
 
   outline: 1px solid var(--dn-color-focus);
-  outline-offset: 0;
+  outline-offset: -1px;
+  border-color: transparent;
 }
 
 .dn-base-ui-input-frame > input:focus-visible {
@@ -80,6 +81,11 @@
 
 .dn-base-ui-input-frame:has(> input[aria-invalid="true"]) {
   border-color: var(--dn-color-red-foreground);
+}
+
+.dn-base-ui-input-frame:has(> input[aria-invalid="true"]:focus-visible) {
+  border-color: transparent;
+  outline-color: var(--dn-color-red-foreground);
 }
 
 :where([data-dn-debug-mode] .dn-base-ui-input-frame > input)::placeholder {

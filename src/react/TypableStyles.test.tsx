@@ -22,7 +22,7 @@ beforeAll(() => {
 });
 
 describe("typable styles", () => {
-  it("fades the focus outline from transparent instead of the text color", () => {
+  it("replaces the resting edge with one inset focus outline", () => {
     const typableCss = readFileSync("src/core/styles/typable.css", "utf8");
     const base = typableCss.match(
       /:where\(\[data-dn-typable\]:not\(\[data-dn-clickable\]\)\)\s*\{([^}]+)\}/,
@@ -32,8 +32,18 @@ describe("typable styles", () => {
     )?.[1];
 
     expect(base).toContain("outline-color: transparent;");
-    expect(base).toContain("outline-color 120ms ease");
+    const transition = base?.match(/transition:([^;]+);/)?.[1];
+    expect(transition).not.toContain("border-color");
+    expect(transition).not.toContain("outline-color");
+    expect(transition).toContain("background-color 120ms ease");
+    expect(transition).toMatch(/(?:^|,)\s*color 120ms ease/);
+    expect(transition).toContain("var(--dn-reveal-transition, opacity 0s)");
+    expect(base).toContain("border: 1px solid var(--dn-typable-border)");
     expect(focus).toContain("outline: 1px solid var(--dn-color-focus)");
+    expect(focus).toContain("outline-offset: -1px");
+    expect(focus).toContain("border-color: transparent");
+    expect(focus).not.toContain("background-image:");
+    expect(focus).not.toContain("box-shadow:");
   });
   it("keeps framed text and number inputs to one flush focus outline", () => {
     render(
@@ -64,8 +74,31 @@ describe("typable styles", () => {
       /\.dn-base-ui-input-frame:has\(> input:focus-visible\)\s*\{([^}]+)\}/,
     )?.[1];
     expect(focus).toContain("outline: 1px solid var(--dn-color-focus)");
-    expect(focus).toContain("outline-offset: 0");
+    expect(focus).toContain("outline-offset: -1px");
+    expect(focus).toContain("border-color: transparent");
     expect(focus).not.toContain("--dn-typable-border:");
+  });
+  it("keeps an invalid framed input's error hue in its focused perimeter", () => {
+    render(
+      <Input
+        label="Domain"
+        value="density"
+        readOnly
+        childrenEnd=".com"
+        errorMessage="Choose another domain"
+      />,
+    );
+    const input = screen.getByRole("textbox", { name: "Domain" });
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(input.closest(".dn-base-ui-input-frame")).toBeTruthy();
+    const styles = readFileSync("src/react/shared/InputFrame.css", "utf8");
+    const invalidFocus = styles.match(
+      /\.dn-base-ui-input-frame:has\(> input\[aria-invalid="true"\]:focus-visible\)\s*\{([^}]+)\}/,
+    )?.[1];
+    expect(invalidFocus).toContain("border-color: transparent");
+    expect(invalidFocus).toContain(
+      "outline-color: var(--dn-color-red-foreground)",
+    );
   });
   it("uses the inherited tier with a primary fallback for the local filled recipe", () => {
     const typableCss = readFileSync("src/core/styles/typable.css", "utf8");

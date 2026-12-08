@@ -22,6 +22,49 @@ import {
 import getComponentDefaultProps from "./componentDefaultProps";
 
 describe("Gallery", () => {
+  it("compares editable inputs with adjacent buttons across border and focus treatments", async () => {
+    window.location.hash = "#input";
+    const user = userEvent.setup();
+    render(<Gallery />);
+
+    const comparison = within(screen.getByLabelText("Border and focus"));
+    const cases = [
+      ["Filled", "filled", false, false],
+      ["Outline", "outline", false, false],
+      ["Ghost", "ghost", false, false],
+      ["With add-on", "outline", true, false],
+      ["Invalid", "outline", false, true],
+      ["Invalid with add-on", "outline", true, true],
+    ] as const;
+
+    for (const [label, appearance, framed, invalid] of cases) {
+      const pair = within(
+        comparison.getByRole("group", { name: `${label} border comparison` }),
+      );
+      const input = pair.getByRole<HTMLInputElement>("textbox", {
+        name: `${label} search`,
+      });
+      const button = pair.getByRole("button", { name: "Search" });
+      const surface = input.closest("[data-dn-typable]");
+
+      expect(surface?.getAttribute("data-dn-appearance")).toBe(appearance);
+      expect(button.getAttribute("data-dn-appearance")).toBe(appearance);
+      expect(Boolean(input.closest(".dn-base-ui-input-frame"))).toBe(framed);
+      expect(input.getAttribute("aria-invalid")).toBe(invalid ? "true" : null);
+      expect(Boolean(input.closest(".dn-base-ui-field"))).toBe(invalid);
+      if (invalid) {
+        const message = pair.getByRole("alert");
+        expect(message.textContent).toBe("Enter a valid search");
+        expect(input.getAttribute("aria-describedby")).toContain(message.id);
+      }
+      await user.click(input);
+      await user.type(input, "Iceland");
+      expect(input.value).toBe("Iceland");
+      await user.tab();
+      expect(document.activeElement).toBe(button);
+    }
+  });
+
   it("keeps Table padding examples uniform across body cells", () => {
     window.location.hash = "#table";
     render(<Gallery />);
