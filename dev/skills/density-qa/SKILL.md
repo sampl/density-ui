@@ -60,7 +60,12 @@ Check to make sure styles in examples are defined in the same way, either via CS
 
 Ensure we have lint rules to encourage examples use idiomatic component props rather than custom styling
 
-Use linters to find custom styling in examples. Work with me to review each one-by-one to decide if it's worth a custom style.
+Try to remove custom styles from examples, even t when ignored by a lint rule.
 
-- If it is worth a custom style, add a comment to prevent the linter from catching it along with an explanation from me (the human user).
-- If it's not, we should either remove it or extend the component's API to support the different option. Make a suggestion to me, and if you suggest a component API change, suggest what it would be called.
+- Run `pnpm --dir examples lint:css:audit --formatter json` and `pnpm --dir examples exec eslint . --no-inline-config --format json` to surface styles hidden by inline suppressions. 
+- Use those results as a starting point, then inventory styles from the source, including stylesheets, inline styles, and style blocks. 
+
+- **Remove** declarations that duplicate component defaults, restate inherited or shared styles, or have negligible effect. Check what the declaration actually changes before recommending removal.
+- **Use existing options** when a Density component prop, or Density CSS Core layout primitive gives a close result.
+- **Propose a component prop** when a style meaningfully changes a component and could be reused for other components. Identify the owning component, suggest a prop name and values, and note other examples that would benefit.
+- **Keep** styles that serve an example-specific purpose or preserve a meaningful behavior with no suitable replacement. Only keep examples that are relevant to this example only. Get user approval before keeping.
