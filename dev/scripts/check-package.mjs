@@ -152,8 +152,12 @@ export async function checkPackage(directory = ".") {
     }
   }
   await skillLinks(path.join(directory, "skills/SKILL.md"));
-  for (const file of await readdir(path.join(directory, "skills/resources")))
-    await skillLinks(path.join(directory, "skills/resources", file));
+  for (const entry of await readdir(path.join(directory, "skills/resources"), {
+    recursive: true,
+    withFileTypes: true,
+  }))
+    if (!entry.isDirectory())
+      await skillLinks(path.join(entry.parentPath, entry.name));
   console.log(
     "Verified public exports, dependency boundaries, CSS isolation, declarations, and skill links.",
   );

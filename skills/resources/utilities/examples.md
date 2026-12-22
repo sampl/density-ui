@@ -1,4 +1,4 @@
-# Accessing Density examples
+# Examples
 
 Start with the canonical Density documentation's Styles section. When source context is needed, use:
 

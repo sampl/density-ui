@@ -1,4 +1,4 @@
-# Make new component
+# Custom components
 
 Use this playbook when an existing Density primitive does not meet the product need.
 

@@ -1,4 +1,4 @@
-# Adjust the theme
+# Custom theme
 
 Use this playbook to create or revise a Density theme or configuration.
 
@@ -9,7 +9,7 @@ Use this playbook to create or revise a Density theme or configuration.
 5. Verify the themed UI in the browser across the relevant component states and contrast-sensitive content.
 6. Report the CSS-variable configuration, its scope, and the verification result.
 
-Use the [core styling guidance](core-styling.md) for the current CSS API and token contract.
+Use [Custom styles](custom-styles.md) for the current CSS API and token contract.
 
 The `density-ui/theme/validate` JavaScript API accepts CSS text and returns the same structured findings as the CLI. Unknown Density properties, assignments to generated colors, and missing required values are errors. Omitting an optional property with a resolved fallback produces a warning. Theme checks validate declared color relationships without rendering. Verify component states separately.
 
