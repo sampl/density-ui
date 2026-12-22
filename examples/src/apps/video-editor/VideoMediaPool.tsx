@@ -193,8 +193,7 @@ export function VideoMediaPool({
                     data-dn-align="center"
                     data-dn-gap="xs"
                   >
-                    <Film size={12} aria-hidden="true" />
-                    <Text size="xs" wrap={false}>
+                    <Text size="xs" wrap={false} emphasis="tertiary">
                       {shot.name}
                     </Text>
                   </span>

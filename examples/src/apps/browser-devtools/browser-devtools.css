@@ -1,0 +1,46 @@
+/* stylelint-disable-next-line examples/no-custom-styles -- Text emphasis cannot distinguish markup syntax categories. */
+.browser-devtools-code-tag {
+  color: var(--dn-color-blue);
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Text emphasis cannot distinguish markup syntax categories. */
+.browser-devtools-code-attribute {
+  color: var(--dn-color-purple);
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Text emphasis cannot distinguish markup syntax categories. */
+.browser-devtools-code-string {
+  color: var(--dn-color-green);
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- View depth cannot tint the distinct box model regions. */
+.browser-devtools-box-margin {
+  background: color-mix(
+    in srgb,
+    var(--dn-color-yellow) 20%,
+    var(--dn-color-depth-0)
+  );
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- View depth cannot tint the distinct box model regions. */
+.browser-devtools-box-border {
+  background: color-mix(
+    in srgb,
+    var(--dn-color-purple) 20%,
+    var(--dn-color-depth-0)
+  );
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- View depth cannot tint the distinct box model regions. */
+.browser-devtools-box-padding {
+  background: color-mix(
+    in srgb,
+    var(--dn-color-green) 20%,
+    var(--dn-color-depth-0)
+  );
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Keep the box model illustration at its requested maximum width, which View cannot express. */
+.browser-devtools-box-model {
+  max-inline-size: 350px;
+}

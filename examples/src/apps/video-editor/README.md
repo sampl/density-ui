@@ -7,7 +7,7 @@
 - The window header groups gray macOS controls with Home, Undo, and Redo on the left and Help and Sidebar on the right. Centered breadcrumb buttons show All projects / Iceland road trip.
 - The recessed strip of underlined tabs opens on Media. Keyframes, Titles, Transitions, and Effects each open an empty panel. Returning to Media restores its selected folder and view.
 - The media sidebar opens on All footage. Library filters the clips by Cloud drive, Field drive, or Travel drive. Project files groups the footage into seven subject folders, including Waterfalls, Glaciers, and Roadside stops.
-- The sidebar uses flat lists with tertiary headings and secondary rows. The clip count, timeline ruler, and status footer use tertiary emphasis.
+- The sidebar uses flat lists with tertiary headings and secondary rows. Clip names in both media views, the clip count, timeline ruler, and status footer use tertiary emphasis.
 - All footage contains 12 shots. Six make up the 36-second cut. Selecting one cues it on the timeline. Selecting an unused shot previews its still and keeps the playhead in place.
 - Hover over or focus a source thumbnail or picture clip to see its filename and resolution.
 - Options and Color palette sit to the left of the centered playback controls beneath the monitor. More options sits at the right.

@@ -1,5 +1,6 @@
 export { default as DocumentEditorExample } from "./apps/document-editor/DocumentEditorExample";
 export { default as FileBrowserExample } from "./apps/file-browser/FileBrowserExample";
+export { BrowserDevtoolsExample } from "./apps/browser-devtools/BrowserDevtoolsExample";
 export { default as EmployeeDirectoryExample } from "./apps/employee-directory/EmployeeDirectoryExample";
 export { default as TransitOperationsExample } from "./apps/transit-operations/TransitOperationsExample";
 export { default as AgriculturePlantingExample } from "./apps/agriculture-planting/AgriculturePlantingExample";

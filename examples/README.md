@@ -104,9 +104,9 @@
 
 - [Document editor](src/apps/document-editor/README.md).
 - [File browser](src/apps/file-browser/README.md).
-- [Election night](src/apps/election-night/README.md).
+- [Election night](src/apps/election-night/README.md) (secret).
 - [Language learning](src/apps/protolang/README.md) (secret).
-- [Employee directory](src/apps/employee-directory/README.md).
+- [Employee directory](src/apps/employee-directory/README.md) (secret).
 - [Transit operations](src/apps/transit-operations/README.md).
 - [Mars rover](src/apps/mars-rover/README.md).
 - [Planting console](src/apps/agriculture-planting/README.md).
@@ -128,6 +128,7 @@
 - [Stock trading](src/apps/stock-trading-tool/README.md).
 - [Video editor](src/apps/video-editor/README.md). An Iceland road-trip edit with a media bin, program monitor, and timeline.
 - [Web browser](src/apps/web-browser/README.md).
+- [Browser DevTools](src/apps/browser-devtools/README.md). A standalone developer tools workspace with an interactive Elements panel and static console drawer.
 
 ## Static previews
 

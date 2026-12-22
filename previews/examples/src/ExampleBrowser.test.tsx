@@ -99,6 +99,7 @@ test.each([
   ["agriculture-planting", "Planting console"],
   ["mars-rover", "Mars rover"],
   ["protolang", "Language learning"],
+  ["browser-devtools", "Browser DevTools"],
   ["unknown-example", "Code editor (IDE)"],
   ["", "Code editor (IDE)"],
 ])("opening example=%s selects %s", (id, title) => {
@@ -122,6 +123,7 @@ test.each([
   ["database-administration", "Database administration", "dark"],
   ["kanban-board", "Kanban board", "dark"],
   ["design-editor", "Design editor", "dark"],
+  ["browser-devtools", "Browser DevTools", "dark"],
 ])("opening example=%s loads its assigned appearance", (id, title, mode) => {
   window.history.replaceState(null, "", `/?example=${id}`);
   render(<ExampleBrowser />);
@@ -297,7 +299,6 @@ test("picker groups public and secret examples and shares selection with navigat
       .map((option) => option.textContent),
   ).toEqual([
     "Code editor (IDE)",
-    "Employee directory",
     "Company wiki",
     "Video editor",
     "Trading terminal",
@@ -310,7 +311,7 @@ test("picker groups public and secret examples and shares selection with navigat
     "Transit operations",
     "Design editor",
     "Web browser",
-    "Election night",
+    "Browser DevTools",
     "Document editor",
     "File browser",
   ]);
@@ -319,6 +320,7 @@ test("picker groups public and secret examples and shares selection with navigat
       .getAllByRole("option")
       .map((option) => option.textContent),
   ).toEqual([
+    "Employee directory",
     "Audio workstation (DAW)",
     "Home automation",
     "Content dashboard (CMS)",
@@ -327,6 +329,7 @@ test("picker groups public and secret examples and shares selection with navigat
     "SaaS login",
     "Map explorer",
     "Precipitation dashboard",
+    "Election night",
     "Language learning",
   ]);
 

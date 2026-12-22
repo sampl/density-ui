@@ -91,6 +91,32 @@ it("gives Onyx darker neutral surfaces and rounder corners than Modern", () => {
   ).toMatchObject({ name: "Onyx", colorMode: "dark" });
 });
 
+it("gives Onyx softer tertiary text while retaining readable depth and field contrast", () => {
+  const onyx = tokens("density-onyx-dark");
+  const modern = tokens("density-modern-dark");
+  const tertiary = convert.colorToRgb(onyx.get("--dn-color-text-tertiary"));
+  const modernTertiary = convert.colorToRgb(
+    modern.get("--dn-color-text-tertiary"),
+  );
+  const base = convert.colorToRgb(onyx.get("--dn-color-depth-0"));
+  expect(contrastRatio(tertiary, base)).toBeLessThan(
+    contrastRatio(modernTertiary, base),
+  );
+
+  for (const surface of [
+    "depth--2",
+    "depth--1",
+    "depth-0",
+    "depth-1",
+    "depth-2",
+    "item",
+    "typable-primary-normal-background",
+  ]) {
+    const background = convert.colorToRgb(onyx.get(`--dn-color-${surface}`));
+    expect(contrastRatio(tertiary, background)).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
 it("halves Onyx neutral border luminance and the translucent card outline opacity", () => {
   const onyx = tokens("density-onyx-dark");
   const previousBorders = {

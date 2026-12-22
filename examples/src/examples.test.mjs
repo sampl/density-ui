@@ -44,6 +44,7 @@ test.each([
   ["database-administration", "dark"],
   ["kanban-board", "dark"],
   ["design-editor", "dark"],
+  ["browser-devtools", "dark"],
 ])("%s defaults to Density Modern in %s mode", (id, colorMode) => {
   assert.equal(
     examplesModule.getExampleById(id)?.defaultTheme,
@@ -98,7 +99,6 @@ test("public examples expose their comparable products in editorial order", () =
         "Sublime Text",
         "Zed",
       ],
-      "employee-directory": ["Rippling", "BambooHR", "Okta"],
       "company-wiki": ["Notion", "Confluence", "Obsidian"],
       "video-editor": undefined,
       "stock-trading-tool": ["TradingView", "Bloomberg Terminal"],
@@ -131,11 +131,7 @@ test("public examples expose their comparable products in editorial order", () =
         "Dia",
         "Arc",
       ],
-      "election-night": [
-        "The New York Times",
-        "CNN Magic Wall",
-        "The Wall Street Journal",
-      ],
+      "browser-devtools": undefined,
       "document-editor": ["Google Docs", "Microsoft Word", "Mac Pages"],
       "file-browser": [
         "Mac Finder",
@@ -155,7 +151,7 @@ test("catalog includes the intended public and secret examples", () => {
     })),
     [
       { id: "code-editor-ide", secret: false },
-      { id: "employee-directory", secret: false },
+      { id: "employee-directory", secret: true },
       { id: "digital-audio-workstation", secret: true },
       { id: "company-wiki", secret: false },
       { id: "video-editor", secret: false },
@@ -176,7 +172,8 @@ test("catalog includes the intended public and secret examples", () => {
       { id: "transit-operations", secret: false },
       { id: "design-editor", secret: false },
       { id: "web-browser", secret: false },
-      { id: "election-night", secret: false },
+      { id: "browser-devtools", secret: false },
+      { id: "election-night", secret: true },
       { id: "protolang", secret: true },
       { id: "document-editor", secret: false },
       { id: "file-browser", secret: false },
@@ -186,7 +183,6 @@ test("catalog includes the intended public and secret examples", () => {
     examplesModule.publicExamples.map(({ id }) => id),
     [
       "code-editor-ide",
-      "employee-directory",
       "company-wiki",
       "video-editor",
       "stock-trading-tool",
@@ -199,7 +195,7 @@ test("catalog includes the intended public and secret examples", () => {
       "transit-operations",
       "design-editor",
       "web-browser",
-      "election-night",
+      "browser-devtools",
       "document-editor",
       "file-browser",
     ],
@@ -1862,14 +1858,17 @@ test("public planting console shows the field, sample readings, and blocked row"
   );
 });
 
-test("employee directory is available through public and internal lookups", () => {
+test("employee directory is available through internal lookups", () => {
   const employeeDirectory = examplesModule.getExampleById("employee-directory");
   assert.equal(employeeDirectory.title, "Employee directory");
   assert.equal(
     examplesModule.getPublicExampleById("employee-directory"),
-    employeeDirectory,
+    undefined,
   );
-  assert.equal(examplesModule.publicExamples.includes(employeeDirectory), true);
+  assert.equal(
+    examplesModule.publicExamples.includes(employeeDirectory),
+    false,
+  );
 });
 
 test("the document editor is discoverable and registered for public previews", async () => {
@@ -1891,6 +1890,8 @@ test.each([
   "saas-login",
   "map-explorer",
   "precipitation-dashboard",
+  "employee-directory",
+  "election-night",
   "protolang",
 ])("%s remains private", async (id) => {
   const example = examplesModule.getExampleById(id);
@@ -1910,4 +1911,17 @@ test("the file browser is discoverable and registered for public previews", asyn
   assert.equal(examplesModule.publicExamples.includes(example), true);
   const { publicExampleComponents } = await import("./publicApps");
   assert.equal(publicExampleComponents["file-browser"], example.component);
+});
+
+test("Browser DevTools is discoverable and registered for public previews", async () => {
+  const example = examplesModule.getExampleById("browser-devtools");
+  assert.ok(example);
+  assert.equal(example.secret, undefined);
+  assert.equal(
+    examplesModule.getPublicExampleById("browser-devtools"),
+    example,
+  );
+  assert.equal(examplesModule.publicExamples.includes(example), true);
+  const { publicExampleComponents } = await import("./publicApps");
+  assert.equal(publicExampleComponents["browser-devtools"], example.component);
 });

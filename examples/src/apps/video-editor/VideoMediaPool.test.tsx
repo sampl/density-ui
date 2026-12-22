@@ -5,6 +5,38 @@ import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import { VideoMediaPool } from "./VideoMediaPool";
 
+test("clip names use tertiary text without film icons in both media views", async () => {
+  const user = userEvent.setup();
+  render(
+    <VideoMediaPool
+      id="media"
+      selectedId="road"
+      onSelect={vi.fn()}
+      onPreviewSource={vi.fn()}
+      onResizeSidebar={vi.fn()}
+    />,
+  );
+
+  for (const view of ["Thumbnail view", "List view"]) {
+    await user.click(screen.getByRole("button", { name: view }));
+    const clips = within(
+      screen.getByRole("region", { name: "All footage" }),
+    ).getAllByRole("button");
+    expect(clips).toHaveLength(12);
+    for (const clip of clips) {
+      const caption = clip.querySelector(".video-editor-clip-caption");
+      expect(caption?.querySelector("svg")).toBeNull();
+      expect(
+        caption?.querySelector('[data-dn-emphasis="tertiary"]'),
+      ).toBeTruthy();
+      expect(clip.querySelector(".video-editor-clip-length")).toBeTruthy();
+    }
+  }
+  expect(
+    screen.getByRole("tab", { name: "Media" }).querySelector("svg"),
+  ).toBeTruthy();
+});
+
 test("source footage can be previewed separately from the six-shot sequence", async () => {
   const user = userEvent.setup();
   const onSelect = vi.fn();
