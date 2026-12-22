@@ -1,8 +1,12 @@
-# Find and use components
+# Building new UI
 
 Use this playbook when adding UI with an existing Density primitive.
 
-1. Identify the user-facing behavior, accessibility needs, and interaction state. Choose the documented Density primitive that best matches it; use the smallest matching canonical example when uncertain.
+Follow the [UX plan](ux-plan.md) to agree on navigation and layout before making UI changes.
+
+Read the [Density examples guidance](accessing-density-examples.md) and review the relevant examples before implementing the UI.
+
+1. Identify the user-facing behavior, accessibility needs, and interaction state. Choose the documented Density primitive that best matches it; use the smallest matching canonical example when uncertain. If no suitable primitive exists, follow [Making a new component](making-a-new-component.md).
 2. Import the primitive by name, for example `import { Button } from "density-ui/react"`. Import `density-ui/core.css`, `density-ui/themes.css`, then `density-ui/react.css` once at the app entry.
 3. Render the component with controlled state where it is interactive. Keep app state in the consuming application rather than relying on hidden component state.
 4. Verify the result in the browser: appearance, keyboard interaction, focus behavior, and the intended state transitions.

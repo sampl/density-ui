@@ -1,4 +1,4 @@
-# Update and roll back Density
+# Updating Density
 
 Every change delivered to a consumer needs a new package version and archive filename. Never overwrite an archive under an existing version.
 

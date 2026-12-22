@@ -4,7 +4,7 @@ Import `density-ui/core.css`, followed by `density-ui/themes.css` for every buil
 
 Use the documented CSS examples to select existing patterns. Preserve component semantics and keep design changes within the public contract; do not invent `data-dn-*` attributes. Use the optional Density ESLint and Stylelint plugins only when the project is authoring or validating Density styles.
 
-For a React primitive, switch to the [React component guidance](finding-and-using-components.md) rather than recreating its behavior in CSS.
+For a React primitive, switch to the [React component guidance](building-new-ui.md) rather than recreating its behavior in CSS.
 
 Use `density-ui/core` for exported contract arrays and types, `density-ui/theme` for theme IDs, palette metadata, and their validation relationships. Prefer existing `data-dn-*` values from that contract rather than ad hoc styling. For example, `data-dn-size="sm"` scopes size and `data-dn-theme="density-acid-dark"` selects Acid dark. Each theme ID selects one complete palette; applications map their own System, Light, or Dark preferences to concrete IDs. `core.css` contains mechanics and primitives; theme values load separately.
 

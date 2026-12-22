@@ -2,6 +2,8 @@
 
 Use this playbook when replacing existing interface code with Density.
 
+Follow the [UX plan](ux-plan.md) to agree on navigation and layout before making UI changes.
+
 1. Understand the current component's visible behavior, accessibility requirements, state, and integrations before changing it.
 2. Select the closest Density primitive and a focused canonical example. Preserve the existing user-facing intent rather than forcing a different interaction model.
 3. Replace the old UI incrementally. Keep interactive state controlled by the application and avoid leaking private Base UI anatomy into the public component interface.
