@@ -66,7 +66,7 @@ export function Search() {
 
 ## Agent guidance and updates
 
-- The single bundled skill is `node_modules/density-ui/skills/SKILL.md`; its topic resources cover installation, React, core styling, themes, UI review, migration, and updates.
+- The single bundled skill is `node_modules/density-ui/skills/SKILL.md`; its topic resources cover installation, React component selection and use, core styling, themes, UI review, migration, and updates.
 - Packaging makes it readable but does not register it with an agent automatically.
 
 - Each delivery uses a new package version and filename.

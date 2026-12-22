@@ -12,11 +12,9 @@ If they want to reconsider the layout, follow the [UX](../utilities/ux.md) guida
 
 Understand the current UI: understand the current component's visible behavior, accessibility requirements, state, and integrations before changing it.
 
-Choose components: select the closest Density primitive from the [component documentation](https://densityui.com/docs/components/) and a focused canonical example. Preserve the existing user-facing intent rather than forcing a different interaction model.
+Follow the [component selection and usage](../utilities/components.md) guidance. Preserve the existing user-facing intent rather than forcing a different interaction model.
 
-### Replace components incrementally
-
-Replace the old UI incrementally. Keep interactive state controlled by the application and avoid leaking private Base UI anatomy into the public component interface.
+Replace the old UI incrementally.
 
 ## Verify
 
