@@ -14,24 +14,38 @@ export type WindowDepth = DensityDepth;
 export type WindowOsControls = "none" | "mac" | "windows";
 export type WindowTrafficLightsColor = "color" | "gray";
 
-export type WindowProps = React.ComponentPropsWithoutRef<"div"> & {
-  border?: WindowBorder;
-  depth?: WindowDepth;
-  padding?: WindowPadding;
-  header?: React.ReactNode;
-  osControls?: WindowOsControls;
-  trafficLightsColor?: WindowTrafficLightsColor;
-  maximized?: boolean;
-  closeLabel?: string;
-  minimizeLabel?: string;
-  zoomLabel?: string;
-  maximizeLabel?: string;
-  restoreLabel?: string;
-  onClose?: React.MouseEventHandler<HTMLButtonElement>;
-  onMinimize?: React.MouseEventHandler<HTMLButtonElement>;
-  onZoom?: React.MouseEventHandler<HTMLButtonElement>;
-  onMaximize?: React.MouseEventHandler<HTMLButtonElement>;
-};
+type WindowHeader =
+  | {
+      header?: React.ReactNode;
+      headerStart?: never;
+      headerCenter?: never;
+      headerEnd?: never;
+    }
+  | {
+      header?: never;
+      headerStart?: React.ReactNode;
+      headerCenter?: React.ReactNode;
+      headerEnd?: React.ReactNode;
+    };
+
+export type WindowProps = React.ComponentPropsWithoutRef<"div"> &
+  WindowHeader & {
+    border?: WindowBorder;
+    depth?: WindowDepth;
+    padding?: WindowPadding;
+    osControls?: WindowOsControls;
+    trafficLightsColor?: WindowTrafficLightsColor;
+    maximized?: boolean;
+    closeLabel?: string;
+    minimizeLabel?: string;
+    zoomLabel?: string;
+    maximizeLabel?: string;
+    restoreLabel?: string;
+    onClose?: React.MouseEventHandler<HTMLButtonElement>;
+    onMinimize?: React.MouseEventHandler<HTMLButtonElement>;
+    onZoom?: React.MouseEventHandler<HTMLButtonElement>;
+    onMaximize?: React.MouseEventHandler<HTMLButtonElement>;
+  };
 
 export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
   (props, ref) => {
@@ -42,6 +56,9 @@ export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
       depth = 0,
       padding = "md",
       header,
+      headerStart,
+      headerCenter,
+      headerEnd,
       osControls = "none",
       trafficLightsColor = "color",
       maximized = false,
@@ -56,6 +73,8 @@ export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
       onMaximize,
       ...rootProps
     } = props;
+    const hasSlots =
+      headerStart != null || headerCenter != null || headerEnd != null;
     const controls =
       osControls === "none" ? null : (
         <WindowControls
@@ -87,7 +106,7 @@ export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
         data-dn-window-os-controls={osControls}
         {...rootProps}
       >
-        {header != null || controls != null ? (
+        {hasSlots || header != null || controls != null ? (
           <View
             className="dn-base-ui-window-header"
             orientation="horizontal"
@@ -95,9 +114,27 @@ export const Window = React.forwardRef<HTMLDivElement, WindowProps>(
             gap="none"
           >
             {osControls === "mac" ? controls : null}
-            <View className="dn-base-ui-window-header-content" gap="none">
-              {header}
-            </View>
+            {hasSlots ? (
+              <div
+                className="dn-base-ui-window-toolbar"
+                role="group"
+                aria-label="Window toolbar"
+              >
+                <div className="dn-base-ui-window-toolbar-clip">
+                  <div className="dn-base-ui-window-slots">
+                    <div className="dn-base-ui-window-start">{headerStart}</div>
+                    <div className="dn-base-ui-window-center">
+                      {headerCenter}
+                    </div>
+                    <div className="dn-base-ui-window-end">{headerEnd}</div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <View className="dn-base-ui-window-header-content" gap="none">
+                {header}
+              </View>
+            )}
             {osControls === "windows" ? controls : null}
           </View>
         ) : null}

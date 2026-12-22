@@ -6,6 +6,7 @@ import {
   getMeterReading,
   MeterFrame,
   type MeterCommonProps,
+  type MeterReading,
   type MeterReadingProps,
 } from "./meterShared";
 
@@ -15,8 +16,56 @@ export type MeterEmphasis = DensityEmphasis;
 export type MeterSize = DensitySize;
 export type MeterLinearOrientation = "horizontal" | "vertical";
 
-export type MeterLinearProps = MeterCommonProps &
-  MeterReadingProps & { orientation?: MeterLinearOrientation };
+export type MeterLinearThreshold = {
+  from: number;
+  color: MeterColor;
+};
+
+export type MeterLinearProps = MeterCommonProps & {
+  orientation?: MeterLinearOrientation;
+} & (
+    | (MeterReadingProps & { thresholds?: never })
+    | {
+        value: number;
+        min?: number;
+        segments?: number;
+        thresholds: readonly MeterLinearThreshold[];
+        items?: never;
+        color?: never;
+      }
+  );
+
+function getLinearFills(
+  reading: MeterReading,
+  thresholds?: readonly MeterLinearThreshold[],
+) {
+  const { min, max, fills } = reading;
+  if (!thresholds?.length || reading.items || !fills.length) return fills;
+
+  // Validate the entire scale, including bands above the current reading.
+  if (
+    thresholds[0].from !== min ||
+    thresholds.some(
+      ({ from }, index) =>
+        !Number.isFinite(from) ||
+        from >= max ||
+        (index > 0 && from <= thresholds[index - 1].from),
+    )
+  )
+    return fills;
+
+  const visible = fills[0].amount;
+  const bands: MeterReading["fills"] = [];
+  let start = 0;
+  for (const [index, { color }] of thresholds.entries()) {
+    const next = thresholds[index + 1]?.from ?? max;
+    const end = Math.min(visible, ((next - min) * 100) / (max - min));
+    bands.push({ start, amount: end - start, color });
+    if (end >= visible) break;
+    start = end;
+  }
+  return bands;
+}
 
 export const MeterLinear = React.forwardRef<HTMLDivElement, MeterLinearProps>(
   function MeterLinear(
@@ -27,6 +76,7 @@ export const MeterLinear = React.forwardRef<HTMLDivElement, MeterLinearProps>(
       max,
       segments,
       color,
+      thresholds,
       orientation = "horizontal",
       ...props
     },
@@ -35,6 +85,7 @@ export const MeterLinear = React.forwardRef<HTMLDivElement, MeterLinearProps>(
     const reading = getMeterReading(
       items ? { items, max } : { value: value!, min, max, segments, color },
     );
+    const fills = getLinearFills(reading, thresholds);
     const vertical = orientation === "vertical";
     return (
       <MeterFrame
@@ -47,7 +98,7 @@ export const MeterLinear = React.forwardRef<HTMLDivElement, MeterLinearProps>(
             aria-hidden="true"
             className="dn-base-ui-meter-track"
             data-dn-meter-track=""
-            data-dn-radius="sm"
+            data-dn-radius={reading.segments === 1 ? "sm" : undefined}
             data-dn-meter-segmented={reading.segments > 1 || undefined}
           >
             {Array.from({ length: reading.segments }, (_, index) => {
@@ -59,7 +110,7 @@ export const MeterLinear = React.forwardRef<HTMLDivElement, MeterLinearProps>(
                   data-dn-radius="sm"
                   key={index}
                 >
-                  {reading.fills.map((fill, fillIndex) => {
+                  {fills.map((fill, fillIndex) => {
                     const start = Math.max(fill.start, blockStart);
                     const end = Math.min(
                       fill.start + fill.amount,

@@ -22,6 +22,7 @@
 - DataTable gallery samples add employee department, location, app count, and invitation status.
 - Switch examples omit visible labels except for one comparison with and without text; every switch retains an accessible name.
 - FormActions gallery examples compose primary and secondary buttons, emphasis and status variations, disabled and working actions, and wrapping in a narrow space.
+- Ruler shows how to divide a bar into four beats and label the bars from one.
 - ResizeRail gallery examples place each rail between bounded adjacent panels so both orientations remain visible in context; the rail remains a decorative affordance.
 - Separator gallery examples place each divider between two loading placeholders, arranged along the axis the divider separates.
 - ScrollArea gallery examples have a bounded viewport and content that overflows along the demonstrated axes, including horizontal and both-axis scrolling.
@@ -51,11 +52,13 @@
 - The gallery checks example coverage against Density-owned props extracted from the public TypeScript types.
 - Finite values use generated rows.
 - Avatar and MeterRadial compare physical sizes from 8px through 44px in ascending order. Their tiny sizes do not extend the global size scale.
+- MeterLinear compares readings of 30, 80 and 98 on a scale of 0 to 100. Green starts at 0, yellow at 75 and red at 95.
 - Progress, Slider, MeterLinear, and MeterRadial compare thickness separately from size, using 2px, 4px, and 6px tracks or strokes.
 - Authored examples show content slots, layout, validation messages, interactive callbacks, and the difference between internal and surrounding-container scrolling in DataTable.
 - The DataTable gallery includes nested project rows with controlled expand/collapse and disclosure controls in the name column.
 - Avatar gallery examples compare no initials, one initial, several initials, and a local photo source.
-- Window examples have a useful width that shrinks to their container.
+- Window examples show a centered project title with Mac, Windows or no OS controls. Narrow the preview to check that the toolbar scrolls while the OS controls stay fixed.
+- The tall header examples use a single tall skeleton beside the Mac or Windows controls.
 - The gallery exposes Command backdrop, Spinner emphasis, and Tooltip radius options.
 - Rebuild the package before checking visual debug mode in the gallery.
 - Toggle it on and off for the default without explicit size or emphasis and for supported variants, including disabled states and portalled content.

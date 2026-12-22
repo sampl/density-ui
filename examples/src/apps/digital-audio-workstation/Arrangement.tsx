@@ -1,5 +1,12 @@
-import { ScrollArea, View } from "density-ui/react";
-import { memo, useId, useLayoutEffect, useRef, type PointerEvent } from "react";
+import { Ruler, ScrollArea, View } from "density-ui/react";
+import {
+  memo,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+} from "react";
 import { Scrubber } from "./Scrubber";
 import { sections, tracks, totalBeats, type Mix } from "./session";
 
@@ -63,18 +70,30 @@ const clips = tracks.map(({ regions, midi }, index) =>
   })),
 );
 
-const Lanes = memo(function Lanes({
-  zoom,
-  mix,
-  selected,
-}: {
-  zoom: number;
-  mix: Mix[];
-  selected: number;
-}) {
-  const pattern = useId();
+function SongRuler({ zoom }: { zoom: number }) {
+  const header = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+  useLayoutEffect(() => {
+    const element = header.current;
+    if (!element) return;
+    // Measure the full zoomed lane in CSS pixels, independent of preview scaling.
+    setWidth(element.clientWidth);
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) =>
+      setWidth(entry.contentRect.width),
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <>
+    <View
+      ref={header}
+      className="daw-ruler"
+      depth={-2}
+      overflow="hidden"
+      gap="none"
+      padding="none"
+    >
       <svg width="100%" height="100%" aria-hidden="true">
         {sections.map(([start, title], i) => (
           <svg
@@ -98,31 +117,40 @@ const Lanes = memo(function Lanes({
             </text>
           </svg>
         ))}
-        {Array.from({ length: totalBeats }, (_, beat) => (
-          <g key={beat}>
-            <rect
-              x={`${(beat / totalBeats) * 100}%`}
-              y={beat % 4 ? 36 : 31}
-              width="1"
-              height="9"
-              fill="currentColor"
-              opacity=".4"
-            />
-            {beat % (zoom >= 175 ? 4 : 8) === 0 && (
-              <text
-                x={`${(beat / totalBeats) * 100}%`}
-                dx="4"
-                y="35"
-                fontSize="var(--dn-size-2xs-font)"
-                opacity=".68"
-                fill="currentColor"
-              >
-                {1 + beat / 4}
-              </text>
-            )}
-          </g>
-        ))}
       </svg>
+      {width > 0 && (
+        <Ruler
+          label="Song bars"
+          length={width}
+          unitsPerPixel={totalBeats / width}
+          majorStep={4}
+          minorDivisions={4}
+          size="2xs"
+          emphasis="secondary"
+          formatValue={(beat) =>
+            beat < totalBeats && (zoom >= 175 || beat % 8 === 0)
+              ? String(1 + beat / 4)
+              : ""
+          }
+        />
+      )}
+    </View>
+  );
+}
+
+const Lanes = memo(function Lanes({
+  zoom,
+  mix,
+  selected,
+}: {
+  zoom: number;
+  mix: Mix[];
+  selected: number;
+}) {
+  const pattern = useId();
+  return (
+    <>
+      <SongRuler zoom={zoom} />
       {tracks.map(({ name, color, midi }, index) => (
         <svg
           key={name}

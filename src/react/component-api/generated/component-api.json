@@ -3474,6 +3474,12 @@
           "renderedAs": { "kind": "attribute", "name": "data-dn-thickness" }
         },
         {
+          "name": "thresholds",
+          "required": false,
+          "type": "readonly MeterLinearThreshold[]",
+          "description": "Sets fixed color bands for one reading. Each from value is a lower bound in meter units. Start at min and increase strictly below max. Invalid bounds use the default solid fill. Cannot be combined with color or items."
+        },
+        {
           "name": "value",
           "required": false,
           "type": "number",
@@ -4311,6 +4317,20 @@
           "required": true,
           "type": "number",
           "description": "Visible ruler length in CSS pixels."
+        },
+        {
+          "name": "majorStep",
+          "required": false,
+          "type": "number",
+          "defaultValue": "automaticStep(unitsPerPixel)",
+          "description": "Positive, finite distance between major ticks in document units. Omit for automatic spacing. Invalid values hide the ruler."
+        },
+        {
+          "name": "minorDivisions",
+          "required": false,
+          "type": "number",
+          "defaultValue": "5",
+          "description": "Number of equal parts in each major interval. Defaults to five. Invalid values hide the ruler. Use a positive integer."
         },
         {
           "name": "onCursorChange",
@@ -6134,7 +6154,30 @@
           "defaultValue": "0",
           "renderedAs": { "kind": "attribute", "name": "data-dn-depth" }
         },
-        { "name": "header", "required": false, "type": "React.ReactNode" },
+        {
+          "name": "header",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Custom header content. Use this alone or choose toolbar slots."
+        },
+        {
+          "name": "headerCenter",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Toolbar content centered across the window when space allows. Only the toolbar scrolls when the groups cannot fit."
+        },
+        {
+          "name": "headerEnd",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Toolbar content at the end, before any Windows controls."
+        },
+        {
+          "name": "headerStart",
+          "required": false,
+          "type": "React.ReactNode",
+          "description": "Toolbar content at the start, after any Mac controls."
+        },
         {
           "name": "maximized",
           "required": false,
@@ -6626,6 +6669,12 @@
       "code": "function-or-object-prop",
       "component": "MeterLinear",
       "prop": "items",
+      "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
+    },
+    {
+      "code": "function-or-object-prop",
+      "component": "MeterLinear",
+      "prop": "thresholds",
       "message": "The prop has a function or structured value; its runtime behavior needs editorial documentation."
     },
     {

@@ -312,6 +312,7 @@ export type {
   MeterItem,
   MeterLinearOrientation,
   MeterLinearProps,
+  MeterLinearThreshold,
   MeterSize,
 } from "./components/MeterLinear/MeterLinear";
 export { MeterRadial } from "./components/MeterRadial/MeterRadial";

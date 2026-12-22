@@ -3,17 +3,9 @@
   container-type: inline-size;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- Anchor the project title to the whole window, including the native controls at the start. */
-.video-editor > .dn-base-ui-window-header {
-  position: relative;
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- Keep the project centered between unequal sets of window actions, even for long project names. */
+/* stylelint-disable-next-line examples/no-custom-styles -- Keep long project names from taking over the toolbar on narrow screens. */
 .video-editor-window-project {
-  position: absolute;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  max-inline-size: max(2rem, calc(100% - 18rem));
+  max-inline-size: max(6rem, 40cqi);
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- Truncate the title on narrow screens while keeping its trailing chevron visible. */

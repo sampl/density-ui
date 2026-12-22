@@ -34,7 +34,7 @@ import {
 import type { MediaClip } from "./mediaLibrary";
 import { VideoMediaPool } from "./VideoMediaPool";
 import { VideoTimeline } from "./VideoTimeline";
-import { VideoWindowHeader } from "./VideoWindowHeader";
+import { videoWindowHeader } from "./VideoWindowHeader";
 import "../example-app-root.css";
 import "./video-editor.css";
 
@@ -137,7 +137,7 @@ export default function VideoEditorExample() {
       padding="none"
       osControls="mac"
       trafficLightsColor="gray"
-      header={<VideoWindowHeader />}
+      {...videoWindowHeader}
       // eslint-disable-next-line examples/no-raw-styles -- The shared resize rails measure the saved pane dimensions in pixels.
       style={
         {

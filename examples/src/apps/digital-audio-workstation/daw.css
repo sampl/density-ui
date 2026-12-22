@@ -10,20 +10,6 @@
   max-inline-size: 4.25rem;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- Balance transport against the native window controls and retain a minimum width for the timing displays. */
-.daw-toolbar {
-  grid-template-columns: minmax(max-content, 1fr) max-content minmax(
-      max-content,
-      1fr
-    );
-  white-space: nowrap;
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- Center playback in the whole window by balancing the 60px Mac controls and their margins. */
-.daw-toolbar > :nth-child(2) {
-  margin-inline-end: calc(60px + 2 * var(--dn-size-current-gap));
-}
-
 /* stylelint-disable-next-line examples/no-custom-styles -- Provide a definite height through both scroll containers so zoomed clips retain the channel grid height. */
 .daw-scroll,
 .daw-scroll
@@ -79,10 +65,9 @@
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- The ruler lives inside a horizontal scroller, so follow the outer channel scroll explicitly. */
-.daw-lanes > svg:first-child {
+.daw-ruler {
   position: relative;
   transform: translateY(var(--daw-scroll));
-  background: var(--dn-color-depth--2);
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- Keep the ruler and several channels visible when restoring a tall effects drawer. */
@@ -156,16 +141,16 @@
     row-gap: 0.125rem;
   }
 
-  /* stylelint-disable-next-line examples/no-custom-styles -- Compact the dial artwork to one label line in the shortest drawer. */
-  .daw-dial-grid > * > svg {
-    width: 0.875rem;
-    height: 0.875rem;
+  /* stylelint-disable-next-line examples/no-custom-styles -- Reduce panel spacing to fit two rows of full-size dials beneath the preset at 150px. */
+  .daw-device:has(.daw-dial-grid) {
+    gap: 0.125rem;
   }
+}
 
-  /* stylelint-disable-next-line examples/no-custom-styles -- The two rows fit beneath the preset when each value sits beside its label. */
-  .daw-dial-grid > * > [data-dn-layout="flex"] {
-    flex-direction: row;
-    gap: var(--dn-size-current-gap);
+@container (height < 9.375rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- Below 150px the rack can scroll horizontally to keep each reading stacked beside its dial. */
+  .daw-dial-grid {
+    grid-template-columns: repeat(6, max-content);
   }
 }
 

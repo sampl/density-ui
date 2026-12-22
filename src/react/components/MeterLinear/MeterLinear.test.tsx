@@ -257,6 +257,40 @@ describe.each([
 });
 
 describe("linear geometry", () => {
+  it.each(["horizontal", "vertical"] as const)(
+    "rounds only individual blocks on a segmented %s meter",
+    (orientation) => {
+      const { rerender } = render(
+        <MeterLinear aria-label="Level" orientation={orientation} value={60} />,
+      );
+      const track = screen
+        .getByRole("meter")
+        .querySelector("[data-dn-meter-track]")!;
+      expect(track.getAttribute("data-dn-radius")).toBe("sm");
+
+      for (const props of [
+        {},
+        { thresholds: [{ from: 0, color: "green" }] },
+      ] as const) {
+        rerender(
+          <MeterLinear
+            aria-label="Level"
+            orientation={orientation}
+            value={60}
+            segments={3}
+            {...props}
+          />,
+        );
+        expect(track.hasAttribute("data-dn-radius")).toBe(false);
+        expect(
+          Array.from(track.children, (block) =>
+            block.getAttribute("data-dn-radius"),
+          ),
+        ).toEqual(["sm", "sm", "sm"]);
+      }
+    },
+  );
+
   it("separates stacked categories without a leading separator after zero items", () => {
     render(
       <MeterLinear
@@ -458,6 +492,118 @@ describe("radial sizes", () => {
       expect(root().dataset.dnSize).toBe(size);
       expect(screen.getByRole("meter").getAttribute("aria-valuenow")).toBe(
         "42",
+      );
+    },
+  );
+});
+
+describe("linear color thresholds", () => {
+  const thresholds = [
+    { from: 0, color: "green" },
+    { from: 75, color: "yellow" },
+    { from: 95, color: "red" },
+  ] as const;
+
+  function fills() {
+    return Array.from(
+      document.querySelectorAll<HTMLElement>("[data-dn-meter-fill]"),
+      (fill) => fill.style,
+    );
+  }
+
+  it("excludes solid colors and stacked readings", () => {
+    type Props = React.ComponentProps<typeof MeterLinear>;
+    expectTypeOf<{
+      value: number;
+      thresholds: typeof thresholds;
+      color: "green";
+    }>().not.toMatchTypeOf<Props>();
+    expectTypeOf<{
+      items: [];
+      thresholds: typeof thresholds;
+    }>().not.toMatchTypeOf<Props>();
+  });
+
+  it.each([
+    [-1, []],
+    [30, [30]],
+    [75, [75]],
+    [80, [75, 5]],
+    [95, [75, 20]],
+    [98, [75, 20, 3]],
+    [120, [75, 20, 5]],
+  ] as const)("reveals fixed bands at %s", (value, amounts) => {
+    render(
+      <MeterLinear aria-label="Level" thresholds={thresholds} value={value} />,
+    );
+    expect(
+      fills().map((style) => [
+        style.inlineSize,
+        style.insetInlineStart,
+        style.background,
+      ]),
+    ).toEqual(
+      amounts.map((amount, index) => [
+        amount + "%",
+        thresholds[index].from + "%",
+        "var(--dn-color-" + thresholds[index].color + ")",
+      ]),
+    );
+  });
+
+  it("splits vertical bands across blocks in the meter's own units", () => {
+    render(
+      <MeterLinear
+        aria-label="Level"
+        min={-10}
+        max={10}
+        value={5}
+        segments={2}
+        orientation="vertical"
+        thresholds={[
+          { from: -10, color: "green" },
+          { from: -5, color: "yellow" },
+        ]}
+      />,
+    );
+    expect(
+      fills().map((style) => [
+        style.blockSize,
+        style.insetBlockEnd,
+        style.background,
+      ]),
+    ).toEqual([
+      ["50%", "0%", "var(--dn-color-green)"],
+      ["50%", "50%", "var(--dn-color-yellow)"],
+      ["50%", "0%", "var(--dn-color-yellow)"],
+    ]);
+    expect(document.querySelector("[data-dn-meter-segmented]")).toBeTruthy();
+    expect(document.querySelector("[data-dn-meter-separated]")).toBeNull();
+  });
+
+  it.each(
+    [[], [1], [0, 0], [0, 80, 70], [0, NaN], [0, Infinity], [0, 101]].map(
+      (bounds) => ({ bounds }),
+    ),
+  )(
+    "retains solid segmented readings for invalid bounds $bounds",
+    ({ bounds }) => {
+      render(
+        <MeterLinear
+          aria-label="Level"
+          value={75}
+          segments={2}
+          thresholds={bounds.map((from) => ({ from, color: "red" }))}
+        />,
+      );
+      expect(
+        fills().map((style) => [style.inlineSize, style.background]),
+      ).toEqual([
+        ["100%", ""],
+        ["50%", ""],
+      ]);
+      expect(screen.getByRole("meter").getAttribute("aria-valuenow")).toBe(
+        "75",
       );
     },
   );

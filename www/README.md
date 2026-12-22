@@ -182,7 +182,7 @@
 - Button and Select document `showChevron` with visible and hidden examples; their defaults are `false` and `true`, respectively.
 - Breadcrumb documents text emphasis and decorative leading icons.
 
-- Window documentation compares macOS and Windows controls, controlled maximize/restore, header content, body padding, border, and depth.
+- Window documentation compares macOS and Windows controls, controlled maximize/restore, custom headers, centered toolbar slots, body padding, border, and depth.
 - OS controls belong to Window rather than a standalone component.
 
 - Example components live in `src/components/examples`, split into `styles` for raw Density CSS style demos and `components` for `density-ui/react` component docs.
@@ -326,7 +326,7 @@
 - InfoHover docs use its built-in circled information trigger.
 - Tooltip mode opens on hover or focus; popover mode opens on activation.
 - Other overlay docs use an explicit consumer-owned React element trigger in every example.
-- Ruler docs use focused examples for orientation, scale, offset, cursor tracking, and all seven depth surfaces.
+- Ruler docs use focused examples for orientation, scale, tick spacing, offset, cursor tracking, and all seven depth surfaces.
 - The internal gallery keeps the composed document canvas example.
 - KeyboardShortcut docs cover individual keys and full shortcuts in one box, Mac and Windows modifiers, automatic platform detection, size, and emphasis.
 - Triggers may be styled locally; Density overlay components never demonstrate or imply generated trigger markup.
@@ -344,6 +344,7 @@
 - Progress, Slider, both meters, and Spinner share item-colored tracks and foreground emphasis for active fills, arcs, and slider thumbs.
 - Emphasis follows its surrounding scope and defaults to primary; explicit meter colors remain intact.
 - MeterLinear and MeterRadial document measurements separately from task Progress.
+- MeterLinear examples show how fixed color thresholds reveal more of each band as the reading rises.
 - MeterRadial and Avatar document matching physical sizes from 8px through 44px. Radial size captions stay outside the rings; larger center-content examples set their diameter explicitly.
 - Progress, Slider, and both meters document independent 2px, 4px, and 6px thicknesses, defaulting to 2px. Tiny radial strokes cap at one quarter of the diameter to keep the center open.
 - Examples cover horizontal and vertical bars, equal blocks, rings and partial arcs, optional value text, and overflow.

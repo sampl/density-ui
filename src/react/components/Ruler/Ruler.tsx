@@ -10,6 +10,8 @@ export type RulerProps = {
   length: number;
   unitsPerPixel: number;
   start?: number;
+  majorStep?: number;
+  minorDivisions?: number;
   orientation?: "horizontal" | "vertical";
   unit?: string;
   formatValue?: (value: number) => string;
@@ -27,7 +29,29 @@ const numberFormat = new Intl.NumberFormat("en-US", {
   maximumSignificantDigits: 12,
 });
 
-function geometry(length: number, scale: number, start: number) {
+function automaticStep(scale: number) {
+  const target = scale * 60;
+  const magnitude = 10 ** Math.floor(Math.log10(target));
+  const ratio = target / magnitude;
+  return magnitude * (ratio <= 1 ? 1 : ratio <= 2 ? 2 : ratio <= 5 ? 5 : 10);
+}
+
+// Include endpoint ticks when decimal division puts them just outside the range.
+function tickIndex(value: number, interval: number) {
+  const index = value / interval;
+  const nearest = Math.round(index);
+  return Math.abs(index - nearest) <= Number.EPSILON * Math.abs(index) * 2
+    ? nearest
+    : index;
+}
+
+function geometry(
+  length: number,
+  scale: number,
+  start: number,
+  major: number,
+  divisions: number,
+) {
   const end = start + length * scale;
   if (
     length <= 0 ||
@@ -36,24 +60,26 @@ function geometry(length: number, scale: number, start: number) {
     end <= start
   )
     return null;
-  const target = scale * 60;
-  const magnitude = 10 ** Math.floor(Math.log10(target));
-  const ratio = target / magnitude;
-  const major =
-    magnitude * (ratio <= 1 ? 1 : ratio <= 2 ? 2 : ratio <= 5 ? 5 : 10);
-  const minor = major / 5;
-  if (!Number.isFinite(major) || minor <= 0) return null;
-  const first = Math.ceil(start / minor);
   if (
-    !Number.isSafeInteger(first) ||
-    !Number.isSafeInteger(Math.floor(end / minor))
+    !Number.isFinite(major) ||
+    !Number.isSafeInteger(divisions) ||
+    divisions <= 0
   )
     return null;
-  const count = Math.min(2000, Math.floor(end / minor) - first + 1);
+  const minor = major / divisions;
+  if (minor <= 0) return null;
+  const first = Math.ceil(tickIndex(start, minor));
+  const last = Math.floor(tickIndex(end, minor));
+  if (!Number.isSafeInteger(first) || !Number.isSafeInteger(last)) return null;
+  const count = Math.min(2000, last - first + 1);
   const ticks = Array.from({ length: Math.max(0, count) }, (_, index) => {
     const tick = first + index;
     const value = Number((tick * minor).toPrecision(12));
-    return { value, position: (value - start) / scale, major: tick % 5 === 0 };
+    return {
+      value,
+      position: (value - start) / scale,
+      major: tick % divisions === 0,
+    };
   });
   return { ticks, end };
 }
@@ -63,6 +89,8 @@ export const Ruler = forwardRef<HTMLDivElement, RulerProps>(function Ruler(
     length,
     unitsPerPixel,
     start = 0,
+    majorStep = automaticStep(unitsPerPixel),
+    minorDivisions = 5,
     orientation = "horizontal",
     unit,
     formatValue,
@@ -77,7 +105,13 @@ export const Ruler = forwardRef<HTMLDivElement, RulerProps>(function Ruler(
   },
   ref,
 ) {
-  const layout = geometry(length, unitsPerPixel, start);
+  const layout = geometry(
+    length,
+    unitsPerPixel,
+    start,
+    majorStep,
+    minorDivisions,
+  );
   if (!layout) return null;
   const { ticks, end } = layout;
   const horizontal = orientation === "horizontal";

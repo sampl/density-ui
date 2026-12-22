@@ -42,52 +42,42 @@ function WindowActions({ actions }: { actions: WindowAction[] }) {
   );
 }
 
-export function VideoWindowHeader() {
-  return (
-    <View
-      role="group"
-      aria-label="Window toolbar"
-      className="video-editor-window-toolbar"
-      orientation="horizontal"
-      align="center"
-      justify="between"
-      gap="none"
-    >
-      <WindowActions actions={leadingActions} />
-      <View className="video-editor-window-project" width="auto" gap="none">
-        <Breadcrumb
-          aria-label="Project breadcrumb"
-          size="sm"
-          separator="slash"
-          items={[
-            {
-              content: (
-                <Button appearance="ghost" emphasis="tertiary" size="sm">
-                  <Text className="video-editor-project-name" size="sm">
-                    All projects
-                  </Text>
-                </Button>
-              ),
-            },
-            {
-              content: (
-                <Button
-                  appearance="ghost"
-                  emphasis="secondary"
-                  size="sm"
-                  aria-current="page"
-                  showChevron
-                >
-                  <Text className="video-editor-project-name" size="sm">
-                    Iceland road trip
-                  </Text>
-                </Button>
-              ),
-            },
-          ]}
-        />
-      </View>
-      <WindowActions actions={trailingActions} />
+export const videoWindowHeader = {
+  headerStart: <WindowActions actions={leadingActions} />,
+  headerCenter: (
+    <View className="video-editor-window-project" width="auto" gap="none">
+      <Breadcrumb
+        aria-label="Project breadcrumb"
+        size="sm"
+        separator="slash"
+        items={[
+          {
+            content: (
+              <Button appearance="ghost" emphasis="tertiary" size="sm">
+                <Text className="video-editor-project-name" size="sm">
+                  All projects
+                </Text>
+              </Button>
+            ),
+          },
+          {
+            content: (
+              <Button
+                appearance="ghost"
+                emphasis="secondary"
+                size="sm"
+                aria-current="page"
+                showChevron
+              >
+                <Text className="video-editor-project-name" size="sm">
+                  Iceland road trip
+                </Text>
+              </Button>
+            ),
+          },
+        ]}
+      />
     </View>
-  );
-}
+  ),
+  headerEnd: <WindowActions actions={trailingActions} />,
+};

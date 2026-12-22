@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Skeleton, Text, View, Window } from "density-ui/react";
+import { Button, Skeleton, Text, View, Window } from "density-ui/react";
 
 export default function WindowControlsExample() {
   const [maximized, setMaximized] = useState(false);
@@ -9,16 +9,13 @@ export default function WindowControlsExample() {
       <Window
         osControls="mac"
         depth={1}
-        header={
-          <View
-            padding="md"
-            align="center"
-            border="none"
-            orientation="horizontal"
-          >
+        headerStart={<Button appearance="ghost">Back</Button>}
+        headerCenter={
+          <View padding="md">
             <Text>Project workspace</Text>
           </View>
         }
+        headerEnd={<Button appearance="ghost">Share</Button>}
       >
         <Skeleton style={{ height: "5rem" }} />
       </Window>

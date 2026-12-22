@@ -51,7 +51,9 @@
 - InfoHover owns a circled information trigger: brief tooltips open on hover or focus; rich popovers open on activation.
 - Other overlays retain explicit caller-owned triggers.
 - InfoHover and Close use fixed low trigger padding, between an unpadded and standard Button.
-- Ruler shows document ticks and controlled cursor positions.
+- Ruler shows document ticks and controlled cursor positions. It chooses major spacing automatically and divides each interval into five parts by default.
+- Set the distance between major ticks in document units, the number of equal divisions per interval, or both. The distance must be positive and finite, and the division count must be a positive whole number. Invalid spacing hides the ruler.
+- Ruler draws up to 2,000 ticks. For four beats per bar, use a four-beat interval with four divisions.
 - Applications own document scale, origin, and canvas coordinates.
 - Optional depth paints one of seven absolute themed surfaces from −3 to 3. Omit it on Ruler to leave the surrounding surface visible.
 - Progress, Slider, MeterLinear, MeterRadial, and Spinner share item-colored tracks and primary, secondary, or tertiary foreground colors for active fills, arcs, and slider thumbs.
@@ -70,6 +72,7 @@
 - See [View](../../src/react/components/View/README.md).
 - View can clip its layout box or use native scrolling on either axis.
 - Use ScrollArea for custom scrollbars, edge fades, or scroll anchoring.
+- [Window](components/Window/README.md) accepts a custom header or up to three toolbar groups. The middle group centers across the window. On narrow windows, the toolbar scrolls while the OS controls stay fixed.
 - MeterLinear shows horizontal or vertical measurements; MeterRadial shows rings and partial arcs with optional static center content.
 - Both use Base UI meter semantics, support continuous or equal-block scalar readings and separate stacked-quantity mode, and keep actual overflow in value text while capping the visual fill.
 - Progress, Slider, and both meters separate size from track thickness: small, medium, and large thicknesses are 2px, 4px, and 6px, defaulting to small. Stacked sections have small visual gaps.
@@ -77,6 +80,9 @@
 - Radial partial arcs are symmetric over the top with a bottom opening, controlled by their sweep.
 - Values are opt-in; callers supply readable category breakdowns.
 - Use Progress for task completion.
+- Segmented linear meters round each block individually so the outer track does not clip the first and last blocks.
+- A single MeterLinear reading can use a solid color or fixed color bands. As the reading rises, it reveals more of each band while preserving gaps between blocks.
+- Set band boundaries in the meter’s units, starting at the minimum and increasing strictly below the maximum. Invalid boundaries preserve the reading in the default solid color.
 - Scalar meters can use theme chart colors or shared Density colors, or keep the surrounding emphasis foreground.
 - Pie slices and stacked meter items cycle through the five categorical chart colors.
 - Heatmap shows square activity cells on a grid.

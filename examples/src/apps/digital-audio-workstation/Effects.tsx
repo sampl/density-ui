@@ -332,9 +332,7 @@ const LevelContext = createContext([0, 0]);
 
 function CompressorMeter() {
   const levels = useContext(LevelContext);
-  return (
-    <StereoMeter levels={levels} label="Compressor levels" height="100%" />
-  );
+  return <StereoMeter levels={levels} label="Compressor levels" />;
 }
 
 type RackProps = {

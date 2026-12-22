@@ -1155,6 +1155,9 @@
   },
   "MeterLinear": {
     "props": {
+      "thresholds": {
+        "description": "Sets fixed color bands for one reading. Each from value is a lower bound in meter units. Start at min and increase strictly below max. Invalid bounds use the default solid fill. Cannot be combined with color or items."
+      },
       "thickness": {
         "description": "Sets track thickness to sm (2px), md (4px), or lg (6px), independently of size. Defaults to sm and does not inherit.",
         "defaultValue": "\"sm\"",
@@ -2018,6 +2021,18 @@
   },
   "Window": {
     "props": {
+      "header": {
+        "description": "Custom header content. Use this alone or choose toolbar slots."
+      },
+      "headerStart": {
+        "description": "Toolbar content at the start, after any Mac controls."
+      },
+      "headerCenter": {
+        "description": "Toolbar content centered across the window when space allows. Only the toolbar scrolls when the groups cannot fit."
+      },
+      "headerEnd": {
+        "description": "Toolbar content at the end, before any Windows controls."
+      },
       "osControls": {
         "renderedAs": {
           "kind": "attribute",
@@ -2683,6 +2698,12 @@
       },
       "unitsPerPixel": {
         "description": "Document units represented by one CSS pixel. Must be finite and positive."
+      },
+      "majorStep": {
+        "description": "Positive, finite distance between major ticks in document units. Omit for automatic spacing. Invalid values hide the ruler."
+      },
+      "minorDivisions": {
+        "description": "Number of equal parts in each major interval. Defaults to five. Invalid values hide the ruler. Use a positive integer."
       },
       "start": {
         "description": "Document value at the ruler’s left or top edge."

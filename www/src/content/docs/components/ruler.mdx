@@ -15,6 +15,8 @@ import RulerLengthExample from "@/components/examples/components/ruler/RulerLeng
 import rulerLengthExampleCode from "@/components/examples/components/ruler/RulerLengthExample.tsx?raw";
 import RulerScaleExample from "@/components/examples/components/ruler/RulerScaleExample";
 import rulerScaleExampleCode from "@/components/examples/components/ruler/RulerScaleExample.tsx?raw";
+import RulerSpacingExample from "@/components/examples/components/ruler/RulerSpacingExample";
+import rulerSpacingExampleCode from "@/components/examples/components/ruler/RulerSpacingExample.tsx?raw";
 import RulerStartExample from "@/components/examples/components/ruler/RulerStartExample";
 import rulerStartExampleCode from "@/components/examples/components/ruler/RulerStartExample.tsx?raw";
 import RulerUnitExample from "@/components/examples/components/ruler/RulerUnitExample";
@@ -73,6 +75,18 @@ Update `unitsPerPixel` as the document zoom changes. Ruler chooses readable majo
 </InteractiveExampleWrapper>
 
 <CodeBlock code={rulerScaleExampleCode} />
+
+## Tick spacing
+
+Set `majorStep` to a positive distance in document units and `minorDivisions` to a positive integer. Four beats per bar and four equal divisions give one tick per beat. The first bar starts at beat zero.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <RulerSpacingExample client:load />
+</InteractiveExampleWrapper>
+
+<CodeBlock code={rulerSpacingExampleCode} />
+
+Omit either prop to keep its default. Invalid spacing hides the ruler. Each ruler draws up to 2,000 ticks.
 
 ## Origin
 

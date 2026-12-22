@@ -114,7 +114,7 @@ export function Search() {
 
 - Replace standalone `MacTrafficLights` with Window’s `osControls="mac"`; choose gray lights with `trafficLightsColor="gray"`.
 - Replace Window’s `dismissable`/`onDismiss` with `osControls` and `onClose`.
-- Window owns OS controls, accepts header content, and applies padding only around its body.
+- Window owns OS controls and applies padding only around its body. Keep a custom header or use the start, center and end slots to center a toolbar across the whole window.
 
 - Replace boolean padding with `"none"`, `"sm"`, `"md"`, or `"lg"`. Padding is local to each component: View defaults to `"none"`, and padded components default to `"md"`. Parent padding does not change descendant components.
 - Replace Table/DataTable `cellPadding`, Tree `rowPadding`, and Accordion `headerPadding`/`panelPadding` with one `padding` prop. Item and cell overrides use the same name and scale. Table padding controls cells and pagination; an outer inset is added only with a border.

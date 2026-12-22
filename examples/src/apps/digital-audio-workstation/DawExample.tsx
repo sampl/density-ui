@@ -560,34 +560,37 @@ export default function DawExample() {
       osControls="mac"
       trafficLightsColor="gray"
       padding="none"
-      header={
+      headerStart={
         <View
-          layout="grid"
-          align="center"
           className="daw-toolbar"
           padding="lg"
-          overflowX="auto"
+          orientation="horizontal"
+          width="auto"
+          align="center"
+          gap="sm"
         >
-          <View orientation="horizontal" width="auto" align="center" gap="sm">
-            <SongPosition beat={beat} seek={seek} />
-            <View width="auto" depth={-2} padding="sm" border="border">
-              <Text fontFamily="mono" size="sm" emphasis="secondary">
-                4/4
-              </Text>
-            </View>
-            <Input
-              className="daw-tempo"
-              type="number"
-              size="sm"
-              aria-label="Tempo"
-              title="Tempo in beats per minute"
-              value={tempo}
-              min={30}
-              max={300}
-              onChange={(event) => setTempo(event.target.value)}
-              onBlur={() => setTempo(String(bpm))}
-            />
+          <SongPosition beat={beat} seek={seek} />
+          <View width="auto" depth={-2} padding="sm" border="border">
+            <Text fontFamily="mono" size="sm" emphasis="secondary">
+              4/4
+            </Text>
           </View>
+          <Input
+            className="daw-tempo"
+            type="number"
+            size="sm"
+            aria-label="Tempo"
+            title="Tempo in beats per minute"
+            value={tempo}
+            min={30}
+            max={300}
+            onChange={(event) => setTempo(event.target.value)}
+            onBlur={() => setTempo(String(bpm))}
+          />
+        </View>
+      }
+      headerCenter={
+        <View width="auto" padding="lg">
           <View
             orientation="horizontal"
             align="center"

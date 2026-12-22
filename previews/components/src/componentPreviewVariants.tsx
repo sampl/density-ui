@@ -5,6 +5,7 @@ import {
   DropdownMenu,
   Indicator,
   Input,
+  Skeleton,
   Text,
   Switch,
   Stat,
@@ -29,6 +30,7 @@ import { coloredActivityCells } from "../../../www/src/components/examples/compo
 import InfoHoverExample from "../../../www/src/components/examples/components/info-hover/InfoHoverExample";
 import InfoHoverPopoverExample from "../../../www/src/components/examples/components/info-hover/InfoHoverPopoverExample";
 import RulerCanvasExample from "../../../www/src/components/examples/components/ruler/RulerCanvasExample";
+import RulerSpacingExample from "../../../www/src/components/examples/components/ruler/RulerSpacingExample";
 
 import AvatarStartContentExample from "../../../www/src/components/examples/components/avatar/AvatarStartContentExample";
 import AvatarEndContentExample from "../../../www/src/components/examples/components/avatar/AvatarEndContentExample";
@@ -554,6 +556,12 @@ export function getComponentPreviewVariantRows(
         ],
       },
       {
+        label: "Four beats per bar",
+        values: [],
+        content: <RulerSpacingExample />,
+        demonstrates: ["majorStep", "minorDivisions"],
+      },
+      {
         label: "Origin",
         values: [{ label: "Negative start", props: { start: -50 } }],
       },
@@ -997,6 +1005,19 @@ export function getComponentPreviewVariantRows(
   if (id === "window") {
     rows.push(
       {
+        label: "Toolbar slots",
+        values: ["mac", "windows", "none"].map((osControls) => ({
+          label: osControls,
+          props: {
+            osControls,
+            header: undefined,
+            headerStart: <Button appearance="ghost">Back</Button>,
+            headerCenter: <Text>Project workspace</Text>,
+            headerEnd: <Button appearance="ghost">Share</Button>,
+          },
+        })),
+      },
+      {
         label: "osControls",
         values: ["none", "mac", "windows"].map((osControls) => ({
           label: osControls,
@@ -1031,9 +1052,8 @@ export function getComponentPreviewVariantRows(
           props: {
             osControls,
             header: (
-              <View padding="md" style={{ minHeight: "5rem" }}>
-                <Text>Workspace</Text>
-                <Text emphasis="secondary">Header content</Text>
+              <View padding="md" style={{ height: "5rem" }}>
+                <Skeleton style={{ height: "100%" }} />
               </View>
             ),
           },
@@ -1234,13 +1254,30 @@ export function getComponentPreviewVariantRows(
       },
     );
   if (id === "meter-linear")
-    rows.push({
-      label: "Direction",
-      values: [
-        { label: "Left to right", props: { dir: "ltr" } },
-        { label: "Right to left", props: { dir: "rtl" } },
-      ],
-    });
+    rows.push(
+      {
+        label: "Color thresholds",
+        values: [30, 80, 98].map((value) => ({
+          label: value + "%",
+          props: {
+            value,
+            thickness: "lg",
+            thresholds: [
+              { from: 0, color: "green" },
+              { from: 75, color: "yellow" },
+              { from: 95, color: "red" },
+            ],
+          },
+        })),
+      },
+      {
+        label: "Direction",
+        values: [
+          { label: "Left to right", props: { dir: "ltr" } },
+          { label: "Right to left", props: { dir: "rtl" } },
+        ],
+      },
+    );
   if (id === "meter-radial")
     rows.push(
       {

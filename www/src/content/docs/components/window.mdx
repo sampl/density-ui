@@ -32,6 +32,8 @@ Window shows a desktop app window shell with rounded corners and a strong drop s
 
 Pass any React content to `header`. Window adds no header-content padding. The header grows with its content. macOS lights stay vertically centered, while Windows controls stay at the top right.
 
+For a toolbar, use any combination of `headerStart`, `headerCenter` and `headerEnd` in place of `header`. The center group stays centered across the whole window until it needs to shift to clear the sides. When the groups cannot fit, the toolbar scrolls horizontally and the OS controls stay fixed.
+
 Set `osControls` to `"mac"`, `"windows"`, or `"none"` (the default). `trafficLightsColor` selects `"color"` or `"gray"` for macOS. Handle `onClose`, `onMinimize`, and `onZoom` for macOS actions; Windows uses `onMaximize` instead of zoom. The controlled `maximized` prop selects the maximize or restore button; consumers own resizing and state changes.
 
 Standalone MacTrafficLights and Window’s former `dismissable`/`onDismiss` props have been removed.

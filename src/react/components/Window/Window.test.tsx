@@ -74,6 +74,50 @@ describe("Window", () => {
     ).not.toBeNull();
   });
 
+  it.each(["mac", "windows", "none"] as const)(
+    "keeps %s controls outside the scrolling toolbar and preserves tab order",
+    (osControls) => {
+      const { rerender } = render(
+        <Window
+          osControls={osControls}
+          headerStart={<button>Back</button>}
+          headerCenter={<button>Play</button>}
+          headerEnd={<button>Help</button>}
+        />,
+      );
+      const toolbar = screen.getByRole("group", { name: "Window toolbar" });
+      expect(
+        Array.from(
+          toolbar.querySelectorAll("button"),
+          (button) => button.textContent,
+        ),
+      ).toEqual(["Back", "Play", "Help"]);
+      const controls = screen.queryByRole("group", { name: "Window controls" });
+      if (osControls === "none") expect(controls).toBeNull();
+      else
+        expect(
+          osControls === "mac"
+            ? toolbar.previousElementSibling
+            : toolbar.nextElementSibling,
+        ).toBe(controls);
+      rerender(
+        <Window osControls={osControls} headerCenter={<button>Play</button>} />,
+      );
+      expect(toolbar.textContent).toBe("Play");
+      rerender(<Window headerEnd="Help" />);
+      expect(toolbar.textContent).toBe("Help");
+    },
+  );
+
+  it("rejects mixing legacy and slotted headers", () => {
+    // @ts-expect-error A window has a single header layout.
+    const mixed: Density.WindowProps = {
+      header: "Legacy",
+      headerStart: "Back",
+    };
+    expect(mixed.header).toBe("Legacy");
+  });
+
   it("renders mac controls before header content and reports each action", () => {
     const onClose = vi.fn();
     const onMinimize = vi.fn();

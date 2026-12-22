@@ -74,6 +74,59 @@ describe("Ruler", () => {
     ).toBe("100");
   });
 
+  it("keeps fractional endpoint ticks on the grid across a negative origin", () => {
+    const { container } = render(
+      <Ruler
+        length={60}
+        unitsPerPixel={0.01}
+        start={-0.3}
+        majorStep={0.2}
+        minorDivisions={2}
+      />,
+    );
+    expect(
+      Array.from(
+        container.querySelectorAll("line"),
+        (line) => line.dataset.value,
+      ),
+    ).toEqual(["-0.3", "-0.2", "-0.1", "0", "0.1", "0.2", "0.3"]);
+    expect(
+      Array.from(
+        container.querySelectorAll("text"),
+        (text) => text.textContent,
+      ),
+    ).toEqual(["-0.2", "0", "0.2"]);
+  });
+
+  it("defaults to five divisions and caps dense rulers at 2,000 ticks", () => {
+    const { container, rerender } = render(
+      <Ruler length={100} unitsPerPixel={1} majorStep={10} />,
+    );
+    expect(container.querySelectorAll("line")).toHaveLength(51);
+    rerender(<Ruler length={100} unitsPerPixel={1} minorDivisions={2500} />);
+    expect(container.querySelectorAll("line")).toHaveLength(2000);
+  });
+
+  it("renders nothing for invalid intervals or division counts", () => {
+    for (const spacing of [0, -1, Infinity, NaN]) {
+      expect(
+        renderToString(
+          <Ruler length={100} unitsPerPixel={1} majorStep={spacing} />,
+        ),
+      ).toBe("");
+      expect(
+        renderToString(
+          <Ruler length={100} unitsPerPixel={1} minorDivisions={spacing} />,
+        ),
+      ).toBe("");
+    }
+    expect(
+      renderToString(
+        <Ruler length={100} unitsPerPixel={1} minorDivisions={1.5} />,
+      ),
+    ).toBe("");
+  });
+
   it("renders nothing for invalid geometry", () => {
     for (const scale of [0, -1, Infinity, NaN]) {
       expect(renderToString(<Ruler length={200} unitsPerPixel={scale} />)).toBe(

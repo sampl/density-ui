@@ -4,7 +4,7 @@
 
 - [Package guidance](../../../README.md).
 - A timeline-first workspace for a short Iceland road-trip film. Below the window toolbar, a border surrounds the media bin, program monitor, and timeline. A single dividing line separates them from the status footer. The bin, monitor, and timeline share a set of local photographic stills.
-- The window header groups gray macOS controls with Home, Undo, and Redo on the left and Help and Sidebar on the right. Centered breadcrumb buttons show All projects / Iceland road trip.
+- The window header groups gray macOS controls with Home, Undo, and Redo on the left and Help and Sidebar on the right. Centered breadcrumb buttons show All projects / Iceland road trip. Long project names truncate while the chevron stays visible. At narrow widths the toolbar scrolls and the macOS controls stay fixed.
 - The recessed strip of underlined tabs opens on Media. Keyframes, Titles, Transitions, and Effects each open an empty panel. Returning to Media restores its selected folder and view.
 - The media sidebar opens on All footage. Library filters the clips by Cloud drive, Field drive, or Travel drive. Project files groups the footage into seven subject folders, including Waterfalls, Glaciers, and Roadside stops.
 - The sidebar uses flat lists with tertiary headings and secondary rows. Clip names in both media views, the clip count, timeline ruler, and status footer use tertiary emphasis.

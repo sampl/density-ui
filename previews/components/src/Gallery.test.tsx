@@ -448,6 +448,23 @@ describe("Gallery", () => {
     ).toHaveLength(2);
   });
 
+  it("uses a tall skeleton in each tall Window header", () => {
+    window.location.hash = "#window";
+    render(<Gallery />);
+    const headers = screen
+      .getByLabelText("Tall header")
+      .querySelectorAll(".dn-base-ui-window-header-content");
+    expect(headers).toHaveLength(2);
+    for (const header of headers) {
+      expect(header.textContent).toBe("");
+      const skeleton = header.querySelector<HTMLElement>(
+        ".dn-base-ui-skeleton",
+      );
+      expect(skeleton?.parentElement?.style.height).toBe("5rem");
+      expect(skeleton?.style.height).toBe("100%");
+    }
+  });
+
   it("lets the zoom slider variant start at 50 and respond to arrow keys", async () => {
     window.location.hash = "#zoom";
     const user = userEvent.setup();

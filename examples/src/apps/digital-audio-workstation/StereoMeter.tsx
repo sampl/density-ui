@@ -1,51 +1,38 @@
-import { useId } from "react";
+import { MeterLinear, View } from "density-ui/react";
+
+const thresholds = [
+  { from: 0, color: "green" },
+  { from: 75, color: "yellow" },
+  { from: 95, color: "red" },
+] as const;
 
 export function StereoMeter({
   levels,
   label,
-  width = 15,
-  height = "80%",
 }: {
   levels: number[];
   label: string;
-  width?: number | string;
-  height?: number | string;
 }) {
-  const meter = useId();
   return (
-    <svg
+    <View
       role="img"
       aria-label={label}
-      width={width}
-      height={height}
-      viewBox="0 0 15 100"
-      preserveAspectRatio="none"
+      orientation="horizontal"
+      height="full"
+      width="auto"
+      gap="2xs"
     >
-      <defs>
-        <linearGradient id={meter} x1="0" y1="1" x2="0" y2="0">
-          <stop stopColor="var(--dn-color-green)" />
-          <stop offset=".7" stopColor="var(--dn-color-green)" />
-          <stop offset=".9" stopColor="var(--dn-color-yellow)" />
-          <stop offset="1" stopColor="var(--dn-color-red)" />
-        </linearGradient>
-      </defs>
-      <path d="M0 0h6v100H0ZM8 0h6v100H8Z" fill="var(--dn-color-depth--2)" />
       {levels.map((value, side) => (
-        <rect
+        <MeterLinear
           key={side}
-          x={side * 8}
-          y={100 - value}
-          width={6}
-          height={value}
-          fill={`url(#${meter})`}
+          aria-hidden="true"
+          orientation="vertical"
+          thickness="lg"
+          segments={13}
+          thresholds={thresholds}
+          value={value}
         />
       ))}
-      <path
-        d="M0 0V100"
-        stroke="var(--dn-color-depth--2)"
-        strokeWidth="30"
-        strokeDasharray="1.5 6"
-      />
-    </svg>
+    </View>
   );
 }

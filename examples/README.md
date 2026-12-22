@@ -76,7 +76,8 @@
 - Use ScrollArea for custom scrollbars and edge fades.
 - Use Zoom for map and canvas magnification, keeping any CanvasOverlay around the control and managing zoom bounds in the example.
 - Use flex View for bars with content at the edges.
-- Centered bars use a grid View with a content-sized middle track and matching outer tracks.
+- Use Window’s header slots for centered window toolbars. In the DAW and video editor, the center group shifts only to avoid overlap. When space runs out, the toolbar scrolls while the window buttons stay fixed.
+- Other centered bars use a grid View with a content-sized middle track and matching outer tracks.
 - The examples share the track alignment and compact spacing in their app stylesheet.
 - IDE uses the compact 12px radial context meter; AI Chat keeps its existing 20px context ring.
 - AI Chat and Web Browser use button Tabs with pill rounding. AI Chat keeps content-width tabs; Web Browser uses equal widths capped at 11rem.

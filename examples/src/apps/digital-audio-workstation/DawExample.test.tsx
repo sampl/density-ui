@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // cspell:ignore unstub Arpeggiator
 import "../../../../src/react/test/setup";
+import { readFileSync } from "node:fs";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
@@ -118,6 +119,23 @@ test("plate reverb shows Silver room only in the preset menu above its six dials
   for (const label of ["Pre-delay", "Size", "Width", "Decay", "Damp", "Mix"]) {
     expect(within(grid).getByText(label)).toBeTruthy();
   }
+});
+
+test("short drawers keep the same dial size and vertical readings across effects", () => {
+  render(<DawExample />);
+  for (const label of ["Pre-delay", "Thresh", "Feedback"]) {
+    const reading = screen.getByText(label).parentElement!;
+    expect(reading.dataset.dnOrientation).toBe("vertical");
+    expect(reading.previousElementSibling?.getAttribute("width")).toBe("28");
+  }
+
+  // jsdom does not evaluate container queries. The drawer can resize the grid,
+  // but must leave the shared dial artwork and reading layout alone.
+  const styles = readFileSync(
+    "src/apps/digital-audio-workstation/daw.css",
+    "utf8",
+  );
+  expect(styles).not.toMatch(/\.daw-dial-grid\s*>/);
 });
 
 test("the equalizer shows its graph without dials", () => {
@@ -322,8 +340,8 @@ test("mixer channels show left and right markers and a subdued volume slider", (
 
 function meterLevels(name: string) {
   return Array.from(
-    screen.getByLabelText(name + " levels").querySelectorAll("rect"),
-    (bar) => Number(bar.getAttribute("height")),
+    screen.getByLabelText(name + " levels").querySelectorAll('[role="meter"]'),
+    (bar) => Number(bar.getAttribute("aria-valuenow")),
   );
 }
 
@@ -331,11 +349,12 @@ function expectMetersIdle() {
   const meters = screen.getAllByLabelText(/ levels$/);
   expect(meters).toContain(screen.getByLabelText("Compressor levels"));
   for (const meter of meters) {
-    expect(meter.getAttribute("visibility")).not.toBe("hidden");
-    expect(meter.querySelector("path[fill]")).toBeTruthy();
+    expect(meter.getAttribute("role")).toBe("img");
+    expect(meter.querySelectorAll("[data-dn-meter-track]")).toHaveLength(2);
     expect(
-      Array.from(meter.querySelectorAll("rect"), (bar) =>
-        bar.getAttribute("height"),
+      Array.from(
+        meter.querySelectorAll('[role="meter"][aria-hidden="true"]'),
+        (bar) => bar.getAttribute("aria-valuenow"),
       ),
     ).toEqual(["0", "0"]);
   }
@@ -621,6 +640,21 @@ test("track controls, clips and mixer share vertical scrolling while the ruler f
   expect(timeline).not.toBe(viewport);
   fireEvent.scroll(timeline, { target: { scrollLeft: 120 } });
   expect(grid.style.getPropertyValue("--daw-scroll")).toBe("72px");
+});
+
+test("the beat ruler spans all 32 bars and adds labels at 175% zoom", () => {
+  render(<DawExample />);
+  const ruler = screen.getByRole("group", { name: "Song bars" });
+  expect(ruler.querySelectorAll("line")).toHaveLength(129);
+  expect(ruler.querySelector('[data-value="64"]')?.getAttribute("x1")).toBe(
+    "240",
+  );
+  expect(within(ruler).getByText("1")).toBeTruthy();
+  expect(within(ruler).queryByText("2")).toBeNull();
+  fireEvent.change(slider("Timeline zoom"), { target: { value: "175" } });
+  expect(within(ruler).getByText("2")).toBeTruthy();
+  expect(within(ruler).getByText("32")).toBeTruthy();
+  expect(within(ruler).queryByText("33")).toBeNull();
 });
 
 test("zoom keeps the scrubbed position and transport jumps to either end", () => {

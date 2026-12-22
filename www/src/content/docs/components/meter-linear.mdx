@@ -11,6 +11,8 @@ import MeterLinearExample from "@/components/examples/components/meter-linear/Me
 import meterLinearExampleCode from "@/components/examples/components/meter-linear/MeterLinearExample.tsx?raw";
 import MeterLinearOrientationExample from "@/components/examples/components/meter-linear/MeterLinearOrientationExample";
 import meterLinearOrientationExampleCode from "@/components/examples/components/meter-linear/MeterLinearOrientationExample.tsx?raw";
+import MeterLinearThresholdsExample from "@/components/examples/components/meter-linear/MeterLinearThresholdsExample";
+import meterLinearThresholdsExampleCode from "@/components/examples/components/meter-linear/MeterLinearThresholdsExample.tsx?raw";
 import MeterLinearSegmentsExample from "@/components/examples/components/meter-linear/MeterLinearSegmentsExample";
 import meterLinearSegmentsExampleCode from "@/components/examples/components/meter-linear/MeterLinearSegmentsExample.tsx?raw";
 import MeterLinearValueExample from "@/components/examples/components/meter-linear/MeterLinearValueExample";
@@ -52,12 +54,23 @@ Horizontal follows text direction. Vertical fills from bottom to top; supply a d
 
 ## Segments
 
-Omit `segments` for a continuous track. A positive integer creates equal blocks; the final block fills proportionally.
+Omit `segments` for a continuous track. A positive integer creates equal blocks. Each block rounds its own corners, and the final block fills proportionally.
 
 <InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
   <MeterLinearSegmentsExample client:load />
 </InteractiveExampleWrapper>
 <CodeBlock code={meterLinearSegmentsExampleCode} />
+
+## Color thresholds
+
+Use `thresholds` for a single reading with fixed color bands. At 30 the fill stays green. At 80 the last five units are yellow. At 98 the last three units are red.
+
+Each `from` sets a lower bound in the same units as `value`. Start at `min` and increase strictly, keeping each bound below `max`. Invalid bounds preserve the reading in the default solid color. Thresholds work with `segments` and both orientations. Omit `color` and `items` when using thresholds.
+
+<InteractiveExampleWrapper allowToggleDebugMode allowThemePicker>
+  <MeterLinearThresholdsExample client:load />
+</InteractiveExampleWrapper>
+<CodeBlock code={meterLinearThresholdsExampleCode} />
 
 ## Value and overflow
 

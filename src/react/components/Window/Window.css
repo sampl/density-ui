@@ -21,6 +21,60 @@
   min-width: 0;
 }
 
+/* The controls are siblings of the scrolling toolbar. Extend the grid behind them
+ * to balance both outer tracks against the whole window. Clip the extension
+ * so only actual toolbar overflow adds to the scroll range. */
+.dn-base-ui-window-toolbar {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+.dn-base-ui-window-toolbar-clip {
+  min-inline-size: min-content;
+  overflow-x: clip;
+}
+
+.dn-base-ui-window-slots {
+  display: grid;
+  align-items: center;
+  grid-template-columns:
+    minmax(max-content, 1fr) minmax(min-content, max-content)
+    minmax(max-content, 1fr);
+  white-space: nowrap;
+}
+
+.dn-base-ui-window-start {
+  justify-self: start;
+}
+
+.dn-base-ui-window-end {
+  justify-self: end;
+}
+
+/* Reserve the native buttons and margins in their corresponding grid track. */
+.dn-base-ui-window-controls-mac
+  + .dn-base-ui-window-toolbar
+  .dn-base-ui-window-slots {
+  margin-inline-start: calc(-60px - 2 * var(--dn-size-current-gap));
+}
+
+.dn-base-ui-window-controls-mac
+  + .dn-base-ui-window-toolbar
+  .dn-base-ui-window-start {
+  padding-inline-start: calc(60px + 2 * var(--dn-size-current-gap));
+}
+
+.dn-base-ui-window-toolbar:has(+ .dn-base-ui-window-controls-windows)
+  .dn-base-ui-window-slots {
+  margin-inline-end: calc(-3 * 46px);
+}
+
+.dn-base-ui-window-toolbar:has(+ .dn-base-ui-window-controls-windows)
+  .dn-base-ui-window-end {
+  padding-inline-end: calc(3 * 46px);
+}
+
 .dn-base-ui-window-body {
   flex: 1;
   min-height: 0;
