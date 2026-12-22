@@ -1,6 +1,6 @@
 # Installing Density
 
-These are the instructions for installing Density for the first time in a new repository.
+These are the instructions for installing a Density archive in a consuming project for the first time.
 
 For an existing Density installation, follow [Updating Density](updating-density.md).
 

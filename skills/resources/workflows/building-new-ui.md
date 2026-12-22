@@ -12,7 +12,7 @@ Follow the [UX](../utilities/ux.md) guidance to agree on navigation and layout b
 
 Identify the user-facing behavior, accessibility needs, and interaction state. Choose the documented Density primitive that best matches it; use the smallest matching canonical example when uncertain.
 
-If no suitable primitive exists, follow [Custom components](../advanced/custom-components.md).
+If no suitable primitive exists, follow [Custom components](../advanced/custom-components.md) if the user requests customization.
 
 ### Import components and styles
 

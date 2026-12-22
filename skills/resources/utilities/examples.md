@@ -1,9 +1,9 @@
 # Examples
 
-Start with the canonical Density documentation's Styles section. When source context is needed, use:
+Start with the public Density documentation and examples:
 
-- `www/src/content/docs/styles` for the documented pattern.
-- `www/src/components/examples/styles` for the runnable raw CSS example.
-- `examples` for complete application implementations.
+- [Component documentation](https://densityui.com/docs/components/) for component usage patterns.
+- [Core CSS documentation](https://densityui.com/docs/advanced/) for styling patterns and runnable examples.
+- [Density examples](https://densityui.com/examples/) for complete application showcases.
 
-Copy the smallest relevant pattern, then adapt it to the consumer's structure. Keep imports and public CSS contract usage intact.
+Use the smallest relevant pattern and adapt it to the consumer's structure. Keep imports and public CSS contract usage intact, and verify that the pattern matches the consuming application's installed package version.

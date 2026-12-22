@@ -7,7 +7,9 @@ description: Install and update Density UI, and build or review interfaces that 
 
 ## Verify installation
 
-Inspect the installed `density-ui` version and application entry point. Compare the installed version with the newest `density-alpha` artifact from the [successful CI runs on `main`](https://github.com/sampl/density-ui/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush+is%3Asuccess).
+For applications in the Density workspace, including examples, verify that the configured workspace dependency's compiled public exports are available, then continue to the UI workflow. If they are unavailable, notify the user.
+
+For other projects, inspect the installed `density-ui` version and application entry point. Compare the installed version with the newest `density-alpha` artifact from the [successful CI runs on `main`](https://github.com/sampl/density-ui/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush+is%3Asuccess).
 
 - If Density is not installed, notify the user and ask for approval to install it. If approved, open [Installing Density](resources/workflows/installing-density.md).
 - If Density is out of date, notify the user and ask for approval to update it. If approved, open [Updating Density](resources/workflows/updating-density.md).

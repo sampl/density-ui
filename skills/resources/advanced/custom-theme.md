@@ -1,6 +1,6 @@
 # Custom theme
 
-Use this playbook to create or revise a Density theme or configuration.
+Use this playbook to create or revise a custom Density theme or configuration in the consuming application.
 
 1. Identify the user-facing visual goal and the scope of the theme: application-wide, section-specific, or component-specific.
 2. List the CSS variables that define the configuration, including each variable's purpose and intended value. Reuse Density tokens where they already express the goal.
@@ -25,7 +25,7 @@ Filled control effects use the same background-image, edge, and elevation channe
 
 Effect variables have neutral defaults and reset at theme boundaries. Background images default to `none`. Composable shadow lists use `0 0 0 0 transparent` instead of `none`, so edge and elevation layers remain valid when combined. Use the same transparent-zero value for an unused size shadow that combines with edge layers; existing size shadows may retain `none` in flat themes. An explicit `data-dn-shadow` replaces outer elevation while retaining edges; `data-dn-shadow="none"` clears all shadows. Keep gradients separate from color tokens used by color mixing and contrast checks.
 
-The complete-theme checker validates effect value syntax and solid color relationships. It does not certify text or focus contrast over gradients. Review the rendered depths and normal, hover, pressed, selected, focus, and disabled controls in the browser, including a nested flat palette. The theme preview includes an expandable inventory of resolved surface effect values.
+The complete-theme checker validates effect value syntax and solid color relationships. It does not certify text or focus contrast over gradients. Review the rendered depths and normal, hover, pressed, selected, focus, and disabled controls in the browser, including a nested flat palette.
 
 Define `--dn-color-item` as a neutral fill for compact objects within a surface, including avatars, neutral badges, keyboard shortcuts, and default indicators. Keep it distinct from depth 0 and verify `--dn-color-text` has at least 4.5:1 contrast on it. Containers and popups retain their surface fills; Avatar corner surrounds match the parent depth.
 
