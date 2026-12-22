@@ -33,9 +33,9 @@
 ## What we learned about definitions and consumers
 
 - Actual APIs live in props types beside components, exported through `src/react/index.ts`. Components combine Density declarations with native, Base UI, or other external types.
-- `scripts/react/component-api-extractor.mjs` extracts metadata with TypeScript. It is not a manually maintained API list, but its discovery and filtering policies limit completeness.
+- `dev/scripts/react/component-api-extractor.mjs` extracts metadata with TypeScript. It is not a manually maintained API list, but its discovery and filtering policies limit completeness.
 - `src/react/component-api/componentApiTypes.ts` defines the runtime metadata contract. `componentApiAnnotations.json` supplies editorial descriptions, defaults, DOM mappings, and other guidance. Preserve existing related-component annotations too.
-- `scripts/react/generate-component-api.mjs` writes the committed JSON; `check-component-api.mjs` recomputes and compares it without rewriting. Package builds check freshness before compilation.
+- `dev/scripts/react/generate-component-api.mjs` writes the committed JSON; `check-component-api.mjs` recomputes and compares it without rewriting. Package builds check freshness before compilation.
 - `density-ui/react/component-api` exposes `componentApiMetadata`, `getComponentApi`, annotations, and types. Ordinary component imports intentionally exclude metadata assets.
 - The JSON source is transformed into JavaScript during packaging. There is no supported raw JSON package subpath. Published declarations and the bundled consumer skill provide additional agent access; package source and maintainer scripts are excluded.
 - `skills/resources/finding-and-using-components.md` directs agents to metadata and upstream docs for inherited props. Update this guidance when metadata becomes more complete.
@@ -120,8 +120,8 @@
 ## Reference map
 
 - Public components: `src/react/index.ts`; contracts and intent: `src/react/components/*` and their existing READMEs.
-- Metadata implementation: `src/react/component-api/`; extraction and checks: `scripts/react/component-api-extractor.mjs`, its unit tests, `generate-component-api.mjs`, and `check-component-api.mjs`.
-- Build/package boundary: `scripts/build-package.mjs`, `scripts/check-package.mjs`, and the root `package.json` exports.
+- Metadata implementation: `src/react/component-api/`; extraction and checks: `dev/scripts/react/component-api-extractor.mjs`, its unit tests, `generate-component-api.mjs`, and `check-component-api.mjs`.
+- Build/package boundary: `dev/scripts/build-package.mjs`, `dev/scripts/check-package.mjs`, and the root `package.json` exports.
 - Agent guidance: `skills/resources/finding-and-using-components.md`.
 - Preview: `previews/components/src/componentPreviewRegistry.tsx`, `componentDefaultProps.tsx`, `componentPreviewVariants.tsx`, `ComponentPreview.tsx`, `Gallery.test.tsx`, and `componentIndex.ts`.
 - Website: `www/src/data/componentIndex.json`, its TypeScript helper, `www/src/components/docs/ComponentApiTable.astro`, `ComponentGrid.astro`, component MDX pages, TSX examples, and `www/scripts/check-component-docs.mjs`.

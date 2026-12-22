@@ -191,6 +191,7 @@ export function Search() {
 - Drag the rail between the sidebar and preview in Component Preview, Core CSS Preview, or Theme Preview, or focus it and use the arrow keys.
 - The panes inside the theme specimen window meet at decorative rails and keep padding inside each pane.
 - The bundled consumer skill in `skills/` guides installation, component use, styling, themes, UI review, and upgrades in downstream projects.
+- Checkout-only maintainer tooling lives in `dev/`, including repository-wide build, validation, and generation scripts in `dev/scripts/` and the maintainer QA skill in `dev/skills/`.
 - For the checkout-only maintainer QA skill and local verification commands, see `DEVELOPERS.md` in the repository.
 
 ```sh

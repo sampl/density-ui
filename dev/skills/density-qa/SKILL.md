@@ -23,7 +23,7 @@ Confirm with me (the user) what we should start reviewing before starting. Commo
 
 ### Theme
 
-Run `pnpm check:theme-types`, `pnpm check:semantic-colors`, `node scripts/theme/check-variables.mjs`, `pnpm exec stylelint "src/theme/**/*.css"`, and `pnpm exec vitest run src/theme scripts/theme`. Report theme contract errors, Stylelint warnings and errors, and failed tests.
+Run `pnpm check:theme-types`, `pnpm check:semantic-colors`, `node dev/scripts/theme/check-variables.mjs`, `pnpm exec stylelint "src/theme/**/*.css"`, and `pnpm exec vitest run src/theme dev/scripts/theme`. Report theme contract errors, Stylelint warnings and errors, and failed tests.
 
 Ensure there are no large lists of duplicate theme colors.
 
@@ -31,13 +31,13 @@ Try to find other places where it would make sense to have theme variables inher
 
 ### CSS core
 
-Run `node scripts/core/check-variables.mjs`, `pnpm exec eslint src/core scripts/core`, `pnpm exec stylelint "src/core/**/*.css"`, and `pnpm exec vitest run scripts/core`. Report Core contract errors, ESLint and Stylelint warnings and errors, and failed tests.
+Run `node dev/scripts/core/check-variables.mjs`, `pnpm exec eslint src/core dev/scripts/core`, `pnpm exec stylelint "src/core/**/*.css"`, and `pnpm exec vitest run dev/scripts/core`. Report Core contract errors, ESLint and Stylelint warnings and errors, and failed tests.
 
 Make sure the API surface for the CSS core is small and focused.
 
 ### Components
 
-Run `pnpm ts:library`, `pnpm check:component-api`, `pnpm exec eslint src/react scripts/react`, `pnpm exec stylelint "src/react/**/*.css"`, and `pnpm exec vitest run src/react scripts/react`. Report type and component API errors, ESLint and Stylelint warnings and errors, and failed tests.
+Run `pnpm ts:library`, `pnpm check:component-api`, `pnpm exec eslint src/react dev/scripts/react`, `pnpm exec stylelint "src/react/**/*.css"`, and `pnpm exec vitest run src/react dev/scripts/react`. Report type and component API errors, ESLint and Stylelint warnings and errors, and failed tests.
 
 Check overall consistency across comparable public component APIs, including prop names, types, defaults, and callback conventions. Use the same names for the same concepts; for example, equivalent title pairs should consistently use `title` and `subtitle` rather than `title` and `description`. Preserve intentional semantic differences and ask me when the distinction is unclear. Report inconsistencies and proposed changes before making fixes.
 

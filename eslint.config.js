@@ -32,7 +32,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["scripts/react/fixtures/component-api/ExternalControl.ts"],
+    files: ["dev/scripts/react/fixtures/component-api/ExternalControl.ts"],
     rules: {
       // This extractor fixture verifies that external uncontrolled props are reported as passthrough metadata.
       "density-react/no-uncontrolled-component-props": "off",
