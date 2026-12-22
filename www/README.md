@@ -234,7 +234,7 @@
 - `examples` and the `density-ui/react` preview are internal development dashboards, not public destinations.
 
 - Full app examples can be marked as secret in the examples registry.
-- Public examples include the document editor, file browser, design editor, web browser, Browser DevTools, database administration, content dashboard, home automation, company wiki, Planting console, Mars rover, and Transit operations.
+- Public examples include the audio workstation (DAW), document editor, file browser, design editor, web browser, Browser DevTools, database administration, content dashboard, home automation, company wiki, Planting console, Mars rover, and Transit operations.
 - Secret examples stay out of public navigation, the carousel, the examples index, and generated example routes and appear in the internal examples browser’s Secret group.
 
 - Full app examples use the public `density-ui/react` chart, timeline, content, badge, and text components so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as component documentation.

@@ -4,6 +4,7 @@ import AiChatAppExample from "./apps/ai-chat-app/AiChatAppExample";
 import { BrowserDevtoolsExample } from "./apps/browser-devtools/BrowserDevtoolsExample";
 import CompanyWikiExample from "./apps/company-wiki/CompanyWikiExample";
 import DatabaseAdminExample from "./apps/database-administration/DatabaseAdminExample";
+import DawExample from "./apps/digital-audio-workstation/DawExample";
 import DesignEditorExample from "./apps/design-editor/DesignEditorExample";
 import DocumentEditorExample from "./apps/document-editor/DocumentEditorExample";
 import FileBrowserExample from "./apps/file-browser/FileBrowserExample";
@@ -28,6 +29,7 @@ export const publicExampleComponents: Partial<
   "company-wiki": CompanyWikiExample,
   "database-administration": DatabaseAdminExample,
   "design-editor": DesignEditorExample,
+  "digital-audio-workstation": DawExample,
   "document-editor": DocumentEditorExample,
   "file-browser": FileBrowserExample,
   "kanban-board": KanbanBoardExample,

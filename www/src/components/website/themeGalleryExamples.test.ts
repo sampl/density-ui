@@ -11,6 +11,7 @@ test("the preview bundle registers exactly the public examples", () => {
 test.each([
   ["document-editor", "Document editor"],
   ["file-browser", "File browser"],
+  ["digital-audio-workstation", "Audio workstation (DAW)"],
   ["video-editor", "Video editor"],
   ["browser-devtools", "Browser DevTools"],
 ])(

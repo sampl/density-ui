@@ -54,7 +54,7 @@ test.each([
 
 test.each([
   ["stock-trading-tool", "density-modern-dark"],
-  ["digital-audio-workstation", "density-sculpted-dark"],
+  ["digital-audio-workstation", "density-dracula-dark"],
   ["video-editor", "density-onyx-dark"],
 ])("%s defaults to %s", (id, defaultTheme) => {
   assert.equal(examplesModule.getExampleById(id)?.defaultTheme, defaultTheme);
@@ -62,6 +62,7 @@ test.each([
 
 test.each([
   ["code-editor-ide", "IDE command example", "window"],
+  ["digital-audio-workstation", "Audio workstation DAW example", "window"],
   ["stock-trading-tool", "Trading terminal example", "grid"],
   ["employee-directory", "Employee directory example", "grid"],
 ])("%s renders one app root ready for host sizing", (id, label, layout) => {
@@ -99,6 +100,7 @@ test("public examples expose their comparable products in editorial order", () =
         "Sublime Text",
         "Zed",
       ],
+      "digital-audio-workstation": undefined,
       "company-wiki": ["Notion", "Confluence", "Obsidian"],
       "video-editor": undefined,
       "stock-trading-tool": ["TradingView", "Bloomberg Terminal"],
@@ -152,7 +154,7 @@ test("catalog includes the intended public and secret examples", () => {
     [
       { id: "code-editor-ide", secret: false },
       { id: "employee-directory", secret: true },
-      { id: "digital-audio-workstation", secret: true },
+      { id: "digital-audio-workstation", secret: false },
       { id: "company-wiki", secret: false },
       { id: "video-editor", secret: false },
       { id: "stock-trading-tool", secret: false },
@@ -183,6 +185,7 @@ test("catalog includes the intended public and secret examples", () => {
     examplesModule.publicExamples.map(({ id }) => id),
     [
       "code-editor-ide",
+      "digital-audio-workstation",
       "company-wiki",
       "video-editor",
       "stock-trading-tool",
@@ -1392,9 +1395,10 @@ test("examples retain named controls and semantic content", () => {
   const daw = markupFor("digital-audio-workstation");
   assert.match(daw, /aria-label="Audio workstation DAW example"/);
   assert.match(daw, /aria-label="Transport controls"/);
-  assert.equal(daw.match(/aria-pressed="true"/g)?.length, 2);
+  assert.match(daw, /aria-label="Track list"/);
+  assert.match(daw, /aria-label="Mixer"/);
   assert.match(daw, /aria-label="Effects chain"/);
-  assert.match(daw, /Drums region/);
+  assert.match(daw, /aria-label="Select Drums"/);
 
   const content = markupFor("content-dashboard-cms");
   assert.match(
@@ -1884,7 +1888,6 @@ test("the document editor is discoverable and registered for public previews", a
 test.each([
   "home-automation",
   "content-dashboard-cms",
-  "digital-audio-workstation",
   "settings-page",
   "onboarding-wizard",
   "saas-login",

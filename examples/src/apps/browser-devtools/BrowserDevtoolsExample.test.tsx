@@ -329,7 +329,7 @@ test("inspector tabs follow the style rules and replace the visible box model he
   expect(box.queryByText("Box model")).toBeNull();
 });
 
-test("the box model centers its illustration and keeps numeric detail visually subordinate", () => {
+test("the centered box model lets labels and dimensions inherit each layer’s foreground", () => {
   render(<BrowserDevtoolsExample />);
 
   const box = within(screen.getByRole("region", { name: "Box model" }));
@@ -338,14 +338,16 @@ test("the box model centers its illustration and keeps numeric detail visually s
   expect(illustration?.parentElement?.getAttribute("data-dn-align")).toBe(
     "center",
   );
-  expect(dimensions.getAttribute("data-dn-emphasis")).toBe("secondary");
-  const numericValues = box.getAllByText(/^\d+$/);
-  expect(numericValues).toHaveLength(12);
+  for (const label of ["margin", "border", "padding"]) {
+    expect(
+      box.getByText(label).closest(`.browser-devtools-box-${label}`),
+    ).toBeTruthy();
+  }
+  expect(box.getAllByText(/^\d+$/)).toHaveLength(12);
+  expect(dimensions.closest(".browser-devtools-box-content")).toBeTruthy();
   expect(
-    numericValues.every(
-      (value) => value.getAttribute("data-dn-emphasis") === "tertiary",
-    ),
-  ).toBe(true);
+    illustration?.querySelector("[data-dn-emphasis], [data-dn-depth]"),
+  ).toBeNull();
 });
 
 test("the styles filter matches selectors and property values without changing the selected element", async () => {

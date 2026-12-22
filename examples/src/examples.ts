@@ -104,13 +104,12 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "digital-audio-workstation",
-    defaultTheme: "density-sculpted-dark",
-    secret: true,
+    defaultTheme: "density-dracula-dark",
     title: "Audio workstation (DAW)",
     summary:
-      "A music production interface with tracks, meters, controls, and timeline density.",
+      "An eight-track music session with a timeline, mixer, and effects rack.",
     explanation:
-      "This example uses an audio workstation to stress-test horizontal timelines, repeated track controls, nested toolbars, and signal-heavy status surfaces.",
+      "Play through the arrangement, adjust the mix, and select a track to see its effects. Playback and meters are simulated without sound.",
     component: DawExample,
   },
   {

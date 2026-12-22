@@ -283,11 +283,9 @@ function BoxLayer({
       size="2xs"
     >
       <View layout="grid" columns={3} align="center" gap="none">
-        <Text emphasis="secondary">{label}</Text>
+        <Text>{label}</Text>
         <View align="center">
-          <Text fontFamily="mono" emphasis="tertiary">
-            {value}
-          </Text>
+          <Text fontFamily="mono">{value}</Text>
         </View>
       </View>
       <View
@@ -296,18 +294,12 @@ function BoxLayer({
         align="center"
         gap="xs"
       >
-        <Text fontFamily="mono" emphasis="tertiary">
-          {value}
-        </Text>
+        <Text fontFamily="mono">{value}</Text>
         {children}
-        <Text fontFamily="mono" emphasis="tertiary">
-          {value}
-        </Text>
+        <Text fontFamily="mono">{value}</Text>
       </View>
       <View align="center">
-        <Text fontFamily="mono" emphasis="tertiary">
-          {value}
-        </Text>
+        <Text fontFamily="mono">{value}</Text>
       </View>
     </View>
   );
@@ -347,8 +339,13 @@ function BoxModel({ box }: { box: BoxDimensions }) {
           <BoxLayer label="margin" value={box.margin ?? 0}>
             <BoxLayer label="border" value={box.border ?? 0}>
               <BoxLayer label="padding" value={box.padding ?? 0}>
-                <View depth={2} border padding="sm" align="center">
-                  <Text fontFamily="mono" wrap={false} emphasis="secondary">
+                <View
+                  className="browser-devtools-box-content"
+                  border
+                  padding="sm"
+                  align="center"
+                >
+                  <Text fontFamily="mono" wrap={false}>
                     {box.width} × {box.height}
                   </Text>
                 </View>

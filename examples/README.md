@@ -10,7 +10,7 @@
 - Every example defaults to a built-in dark palette; Acid is available only as a picker choice.
 - Previews start with this appearance, and the page hosting a preview can override it.
 - Examples retain their palette families where a dark appearance is available; Settings and Mars rover use Density Modern.
-- Audio workstation (DAW) opens in [DRAFT] Sculpted.
+- Audio workstation (DAW) opens in Dracula dark.
 - The theme picker can override its appearance for the current preview.
 
 ## Local preview
@@ -115,7 +115,7 @@
 - [Design editor](src/apps/design-editor/README.md).
 - [AI chat](src/apps/ai-chat-app/README.md).
 - [Content dashboard](src/apps/content-dashboard-cms/README.md) (secret).
-- [DAW](src/apps/digital-audio-workstation/README.md).
+- [DAW](src/apps/digital-audio-workstation/README.md). A simulated recording session with a timeline, mixer and track effects.
 - [Company wiki](src/apps/company-wiki/README.md).
 - [Database administration](src/apps/database-administration/README.md).
 - [IDE](src/apps/code-editor-ide/README.md).

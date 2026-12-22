@@ -15,29 +15,26 @@
 
 /* stylelint-disable-next-line examples/no-custom-styles -- View depth cannot tint the distinct box model regions. */
 .browser-devtools-box-margin {
-  background: color-mix(
-    in srgb,
-    var(--dn-color-yellow) 20%,
-    var(--dn-color-depth-0)
-  );
+  background: var(--dn-color-yellow-background);
+  color: var(--dn-color-yellow-foreground);
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- View depth cannot tint the distinct box model regions. */
 .browser-devtools-box-border {
-  background: color-mix(
-    in srgb,
-    var(--dn-color-purple) 20%,
-    var(--dn-color-depth-0)
-  );
+  background: var(--dn-color-purple-background);
+  color: var(--dn-color-purple-foreground);
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- View depth cannot tint the distinct box model regions. */
 .browser-devtools-box-padding {
-  background: color-mix(
-    in srgb,
-    var(--dn-color-green) 20%,
-    var(--dn-color-depth-0)
-  );
+  background: var(--dn-color-green-background);
+  color: var(--dn-color-green-foreground);
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- View depth cannot pair the content fill with its matching foreground. */
+.browser-devtools-box-content {
+  background: var(--dn-color-blue-background);
+  color: var(--dn-color-blue-foreground);
 }
 
 /* stylelint-disable-next-line examples/no-custom-styles -- Keep the box model illustration at its requested maximum width, which View cannot express. */
