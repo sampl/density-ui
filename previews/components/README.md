@@ -9,6 +9,7 @@
 - Tabs gallery examples keep selection interactive so the well highlight can slide between tabs.
 - The well defaults to depth `-1` and honors an explicit depth.
 - The Overflow example shows default scrolling in bounded horizontal and vertical tab lists.
+- The list wrapper example compares plain and separately padded tab strips while leaving their panels outside the wrapper.
 - Navigation, Tabs, and Tree show leading icons in a dedicated comparison, with the same trailing icon in both examples.
 - Tree also compares wiki rows with visible and hidden chevrons to show how the leading space changes.
 - Other variants use plain items.

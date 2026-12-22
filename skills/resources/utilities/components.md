@@ -22,8 +22,9 @@ The metadata describes local props and external passthrough boundaries. Consult 
 Import the primitive by name.
 
 For example:
+
 ```ts
-import { Button } from "density-ui/react"
+import { Button } from "density-ui/react";
 ```
 
 ## Render component(s)

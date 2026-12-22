@@ -86,7 +86,7 @@
 - Use one app root.
 - Use Window when the example includes window chrome, as in the desktop browser and IDE, and View for an in-browser app, as in Stock Trading and Employee Directory.
 - Keep inner layout, surface, and scroll containers where the app needs them.
-- Paint each app root at depth 0.
+- Paint each app root at depth 0, except the Web Browser window, which uses recessed chrome at depth −1.
 - Use negative depths for inset surfaces and positive depths for raised surfaces within the example.
 - The host sets the outer aspect ratio.
 - The app fills a bounded frame when the host provides one and can grow with its content in an unbounded layout.

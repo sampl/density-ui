@@ -450,17 +450,17 @@ test("web browser example shows fixed window chrome and a new tab page", () => {
   );
   const tabList = window.querySelector('[role="tablist"]');
   const tabStrip = tabList.closest(".web-browser-tab-strip");
-  assert.equal(window.dataset.dnDepth, "0");
+  assert.equal(window.dataset.dnDepth, "-1");
   assert.equal(tabStrip.hasAttribute("data-dn-depth"), false);
   assert.equal(
     window
       .querySelector('[aria-label="Browser navigation"]')
-      .hasAttribute("data-dn-depth"),
-    false,
+      .getAttribute("data-dn-depth"),
+    "0",
   );
   assert.equal(
     window.querySelector('[aria-label="New tab page"]').dataset.dnDepth,
-    "-1",
+    "-2",
   );
   assert.equal(
     tabList
@@ -579,21 +579,23 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
   );
   assert.equal(
     workspace.querySelector(
-      '[aria-label="Resources"] .dn-base-ui-list-item-title',
+      'nav[aria-label="Resources"] .dn-base-ui-navigation-label',
     ).textContent,
     "Team members",
   );
   const footerItems = workspace.querySelectorAll(
-    '[aria-label="Sidebar footer"] .dn-base-ui-list-item-title',
+    '[aria-label="Sidebar footer"] .dn-base-ui-navigation-label',
   );
   assert.deepEqual(
     Array.from(footerItems, (item) => item.textContent),
     ["Help center", "Settings"],
   );
-  for (const item of workspace.querySelectorAll(".kanban-sidebar-item")) {
+  for (const item of workspace.querySelectorAll(
+    ".kanban-sidebar-item button",
+  )) {
     assert.equal(
       item.getAttribute("data-dn-emphasis"),
-      item.closest('[aria-label="Sidebar footer"]') ? "tertiary" : "secondary",
+      item.getAttribute("aria-current") === "page" ? "secondary" : "primary",
     );
   }
   assert.equal(
@@ -1423,7 +1425,8 @@ test("examples retain named controls and semantic content", () => {
     ),
     ["SELECT", "FROM", "WHERE", "AND", "AND"],
   );
-  assert.match(database, /aria-label="Close"/);
+  assert.doesNotMatch(database, /aria-label="Close"/);
+  assert.match(database, /aria-label="Row details"[\s\S]*?>Export<\/button>/);
   assert.match(
     database,
     /aria-label="Row details"[\s\S]*?<form[\s\S]*?Customer ID[\s\S]*?<button[^>]*type="submit"[^>]*>Save<\/button>/,
@@ -1471,12 +1474,11 @@ test("design editor groups its controls around a single landscape frame", () => 
   assert.equal(sidebar.getAttribute("data-dn-gap"), "none");
   const pages = sidebar.querySelector('[aria-label="Pages"]');
   const layers = sidebar.querySelector('[aria-label="Layers"]');
-  const assets = sidebar.querySelector('[aria-label="Assets"]');
   assert.deepEqual(
     Array.from(sidebar.querySelectorAll(':scope > [role="group"]'), (panel) =>
       panel.getAttribute("aria-label"),
     ),
-    ["Pages", "Layers", "Assets"],
+    ["Pages", "Layers"],
   );
   assert.deepEqual(
     Array.from(sidebar.firstElementChild.querySelectorAll("button"), (button) =>
@@ -1484,10 +1486,7 @@ test("design editor groups its controls around a single landscape frame", () => 
     ),
     ["File options"],
   );
-  assert.match(assets.textContent, /Alpine landscape/);
-  assert.ok(assets.querySelectorAll(".dn-base-ui-list-item").length > 1);
-  assert.equal(assets.querySelector(".dn-base-ui-list-item-subtitle"), null);
-  for (const section of [pages, layers, assets]) {
+  for (const section of [pages, layers]) {
     assert.ok(section.querySelector(".dn-base-ui-scroll-area-viewport"));
     assert.equal(section.getAttribute("data-dn-border"), "none");
     assert.equal(
@@ -1514,14 +1513,7 @@ test("design editor groups its controls around a single landscape frame", () => 
   );
   const currentPage = pages.querySelector('[aria-current="page"]');
   assert.equal(currentPage.textContent, "Website");
-  for (const page of pages.querySelectorAll(".dn-base-ui-list-item")) {
-    const indicator = page.querySelector(".dn-base-ui-indicator");
-    assert.ok(indicator);
-    assert.equal(
-      indicator.classList.contains("design-example-page-indicator-inactive"),
-      page !== currentPage,
-    );
-  }
+  assert.equal(pages.querySelector(".dn-base-ui-indicator"), null);
   const layerTree = layers.querySelector('[aria-label="Design layers"]');
   assert.ok(layerTree);
   for (const row of layerTree.querySelectorAll(".dn-base-ui-tree-row")) {
@@ -1543,16 +1535,29 @@ test("design editor groups its controls around a single landscape frame", () => 
       '[aria-label="Present design"] svg[fill="currentColor"]',
     ),
   );
-  const avatar = inspector.querySelector(".dn-base-ui-avatar");
-  assert.equal(avatar?.getAttribute("data-dn-size"), "sm");
-  assert.equal(avatar.getAttribute("aria-label"), "Sam Pierce Lolla");
-  assert.equal(avatar.nextElementSibling, null);
-  const publish = avatar.previousElementSibling;
+  const publish = Array.from(inspector.querySelectorAll("button")).find(
+    (button) => button.textContent === "Publish",
+  );
   assert.equal(publish.textContent, "Publish");
   const share = publish.previousElementSibling;
   assert.equal(share.textContent, "Share");
   assert.equal(publish.getAttribute("data-dn-emphasis"), "primary");
   assert.ok(publish.querySelector("svg"));
+  const inspectorMode = inspector.querySelector(
+    '[aria-label="Inspector mode"]',
+  );
+  assert.deepEqual(
+    Array.from(
+      inspectorMode.querySelectorAll('[role="tab"]'),
+      (tab) => tab.textContent,
+    ),
+    ["Design", "Prototype"],
+  );
+  assert.equal(
+    inspectorMode.querySelector('[role="tab"][aria-selected="true"]')
+      .textContent,
+    "Design",
+  );
   const sections = Array.from(
     inspector.querySelectorAll(':scope > [role="group"]'),
   );
