@@ -1,9 +1,8 @@
 # Examples
 
-Start with the public Density documentation and examples:
+Explore Density's full application examples:
 
-- [Component documentation](https://densityui.com/docs/components/) for component usage patterns.
-- [Core CSS documentation](https://densityui.com/docs/advanced/) for styling patterns and runnable examples.
-- [Density examples](https://densityui.com/examples/) for complete application showcases.
+- [Density examples on the website](https://densityui.com/examples/) for complete application showcases.
+- [Density examples on GitHub](https://github.com/sampl/density-ui/tree/main/examples) for their source code.
 
 Use the smallest relevant pattern and adapt it to the consumer's structure. Keep imports and public CSS contract usage intact, and verify that the pattern matches the consuming application's installed package version.
