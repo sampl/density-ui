@@ -36,7 +36,11 @@ Run the configured Density checks and report any warnings or errors. If the proj
 
 ## Choose a theme
 
-Ask the user to choose a theme from the [Density theme gallery](https://densityui.com/themes/) or create their own.
+Ask the user to choose one of these options:
+
+- Use the default Density Modern Dark (`density-modern-dark`)
+- Choose a theme from the [Density theme gallery](https://densityui.com/themes/)
+- Create their own theme (advanced)
 
 If they choose to create their own theme, follow [Custom theme](../advanced/custom-theme.md).
 
@@ -50,7 +54,7 @@ React consumers also declare compatible React and ReactDOM dependencies. Import 
 
 ## Set up theme and dark mode
 
-Load one standalone palette with `density-ui/themes/density-modern-dark.css`, or load all palettes through `themes.css`. To switch between two palettes at runtime, deliver both standalone stylesheets before content paints, then set the concrete `data-dn-theme` ID. Modern light is the default when its stylesheet is loaded and no explicit theme is present; other standalone palettes require their explicit ID.
+Load one standalone palette with `density-ui/themes/density-modern-dark.css`, or load all palettes through `themes.css`. To switch between two palettes at runtime, deliver both standalone stylesheets before content paints, then set the concrete `data-dn-theme` ID. Modern dark is the default when its stylesheet is loaded and no explicit theme is present; other standalone palettes, including Modern light, require their explicit ID.
 
 For static HTML, put `data-dn-theme="density-modern-dark"` on the root before content. For CSR with saved or System preferences, run synchronous preference resolution before the loading shell paints and mount React using that same initial selection. For SSR with a server-readable preference, render its concrete palette ID in the initial HTML; browser-only preferences need an early browser bootstrap. Hydration must adopt that value rather than overwrite it in an effect. Applications own preference storage and live system changes. An attribute-only theme interface falls back to the authored HTML palette when scripts are unavailable; it does not automatically follow System without JavaScript.
 

@@ -119,8 +119,8 @@ it.each(Object.entries(originalPalettes))(
     expect(report.themes).toEqual([{ id }]);
     parsed.walkRules(({ selector }) => {
       const expected =
-        id === "density-modern-light"
-          ? ':where(:root:not([data-dn-theme])),\n:where([data-dn-theme="density-modern-light"])'
+        id === "density-modern-dark"
+          ? ':where(:root:not([data-dn-theme])),\n:where([data-dn-theme="density-modern-dark"])'
           : `:where([data-dn-theme="${id}"])`;
       expect(selector).toBe(expected);
     });

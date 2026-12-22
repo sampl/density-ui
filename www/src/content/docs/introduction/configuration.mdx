@@ -10,14 +10,14 @@ import CodeBlock from "@/components/CodeBlock.astro";
 
 ## Built-in themes
 
-Density includes 20 standalone palettes across Density Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, Nord, Redmond 95, Studio, Sculpted, and Onyx. Import `density-ui/core.css` first, followed by `density-ui/themes.css` for all palettes. Modern light is the default. Select a complete palette with `data-dn-theme`, such as `density-modern-light` or `density-modern-dark`. Acid is dark-only and keeps `density-acid-dark`. Redmond 95 keeps the ID `density-redmond-95` and supplies a light palette.
+Density includes 20 standalone palettes across Density Modern, Acid, One Dark, Solarized, Gruvbox, Dracula, Catppuccin, Nord, Redmond 95, Studio, Sculpted, and Onyx. Import `density-ui/core.css` first, followed by `density-ui/themes.css` for all palettes. Modern dark is the default. Select a complete palette with `data-dn-theme`, such as `density-modern-light` or `density-modern-dark`. Acid is dark-only and keeps `density-acid-dark`. Redmond 95 keeps the ID `density-redmond-95` and supplies a light palette.
 
 For one palette, import its stylesheet instead of the aggregate. Load both stylesheets before rendering when the application can switch between them:
 
 <CodeBlock
   code={`import "density-ui/core.css";
-import "density-ui/themes/density-modern-light.css";
 import "density-ui/themes/density-modern-dark.css";
+import "density-ui/themes/density-modern-light.css";
 import "density-ui/react.css";`}
   lang="tsx"
 />

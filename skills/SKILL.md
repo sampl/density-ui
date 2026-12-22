@@ -12,7 +12,7 @@ First, verify that Density is installed:
 - Verify the setup against the [installation documentation](https://densityui.com/docs/introduction/installation/):
   - Check that `package.json` declares a relative `file:` dependency on a `density-ui` archive in `vendor/`, and that the archive and installed package are present.
   - Check that the application entry point imports `density-ui/core.css` once, followed by `density-ui/themes.css` or the standalone stylesheets for the selected themes. React applications also import `density-ui/react.css` afterward.
-  - Verify that the application's `data-dn-theme` matches a loaded theme. Modern light is the default when its stylesheet is loaded and no theme is set.
+  - Verify that the application's `data-dn-theme` matches a loaded theme. Modern dark is the default when its stylesheet is loaded and no theme is set.
   - Compare the installed package version with the newest `density-alpha` artifact from the [successful CI runs on `main`](https://github.com/sampl/density-ui/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush+is%3Asuccess).
 - For any project with Density installed, check that applicable [Density lint rules](https://densityui.com/docs/tools/code-checks/) are enabled and run by the project's code checks, such as scripts in `package.json`. If none are being run, warn the user and continue.
 - Check whether the application has integrated [visual debug mode](https://densityui.com/docs/tools/debugger/). If it is missing, warn the user and continue.

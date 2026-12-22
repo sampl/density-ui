@@ -118,7 +118,7 @@
 - The FAQ is built with `FaqAccordion` (`src/components/website/FaqAccordion.tsx`), a marketing-styled accordion built directly on `@base-ui/react` rather than the `density-ui/react` package's dense-UI `Accordion`.
 - **Examples** (`/examples/`) lists compact IDE, trading terminal, AI chat, metrics dashboard, and Kanban board patterns.
 - The index uses large application demos without debug or light/dark toggles.
-- **Themes** (`/themes/`) opens directly on the theme picker and example preview, without a large page heading, in Density Modern light.
+- **Themes** (`/themes/`) opens directly on the theme picker and example preview, without a large page heading, in Density Modern dark.
 - The theme list shows dark themes, then light themes, as one unlabeled list of pill-shaped options with no gaps; an option shows a background and border only when selected or hovered.
 - The theme picker sits beside the preview on wide screens and scrolls horizontally above it on mobile.
 - The footer opens the gallery with the linked theme selected.
@@ -279,7 +279,7 @@
 - Hovering over a theme previews it temporarily.
 - Clicking a theme selects it.
 - A caption below the preview opens the displayed theme's CSS source on GitHub in a new tab.
-- Gallery selections use concrete palette IDs in the URL, with Modern light as the default.
+- Gallery selections use concrete palette IDs in the URL, with Modern dark as the default.
 - Hovering temporarily previews another palette; selecting it commits the URL.
 - The theme gallery’s hover loupe magnifies the selected example in its current theme and appearance.
 - Preview controls remain interactive.

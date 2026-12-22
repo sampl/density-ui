@@ -59,14 +59,14 @@ try {
       await page
         .locator("html")
         .evaluate((el) => getComputedStyle(el).colorScheme),
-      "light",
+      "dark",
     );
     await page.locator("body").evaluate((el, html) => {
       el.innerHTML = html;
     }, sample);
     assert.deepEqual(
       await inspect(".sample"),
-      expected.get("density-modern-light"),
+      expected.get("density-modern-dark"),
     );
     checks++;
     for (const id of ids) {

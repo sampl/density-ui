@@ -27,7 +27,6 @@ import { ComponentPreview } from "./ComponentPreview";
 import { Search } from "./Search";
 import "./Gallery.css";
 
-const systemColorQuery = "(prefers-color-scheme: dark)";
 const minimumSidebarWidth = 96;
 const maximumSidebarWidth = 400;
 const maximumSidebarFraction = 0.6;
@@ -64,9 +63,8 @@ export function Gallery({
     width: minimumSidebarWidth,
     maximum: maximumSidebarWidth,
   });
-  const [theme, setTheme] = useState(densityThemes[0]);
-  const [systemColorMode, setSystemColorMode] = useState(() =>
-    window.matchMedia?.(systemColorQuery).matches ? "dark" : "light",
+  const [theme, setTheme] = useState(
+    densityThemes.find(({ id }) => id === "density-modern-dark")!,
   );
   const [previewContainer, setPreviewContainer] = useState<HTMLElement | null>(
     null,
@@ -129,25 +127,14 @@ export function Gallery({
   }, []);
 
   useEffect(() => {
-    const systemPreference = window.matchMedia?.(systemColorQuery);
-    if (!systemPreference) return;
-    const syncSystemColorMode = () =>
-      setSystemColorMode(systemPreference.matches ? "dark" : "light");
-    syncSystemColorMode();
-    systemPreference.addEventListener("change", syncSystemColorMode);
-    return () =>
-      systemPreference.removeEventListener("change", syncSystemColorMode);
-  }, []);
-
-  useEffect(() => {
     // Toolbar menus and component search portal to the shell's appearance.
     const previousTheme = document.body.dataset.dnTheme;
-    document.body.dataset.dnTheme = `density-modern-${systemColorMode}`;
+    document.body.dataset.dnTheme = "density-modern-dark";
     return () => {
       if (previousTheme === undefined) delete document.body.dataset.dnTheme;
       else document.body.dataset.dnTheme = previousTheme;
     };
-  }, [systemColorMode]);
+  }, []);
 
   useEffect(() => {
     const originalDebugMode = getDensityDebugMode();

@@ -413,7 +413,7 @@ test("grouped palette controls scope the preview and keep debug independent", as
     within(light).getByRole("option", { name: "Density Modern light" }),
   );
   expect(preview.dataset.dnTheme).toBe("density-modern-light");
-  expect(document.body.dataset.dnTheme).toBe("density-modern-light");
+  expect(document.body.dataset.dnTheme).toBe("density-modern-dark");
   const debug = screen.getByRole("checkbox", { name: "Debug" });
   await user.click(debug);
   expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(true);
@@ -422,7 +422,7 @@ test("grouped palette controls scope the preview and keep debug independent", as
   expect(document.body.hasAttribute("data-dn-debug-mode")).toBe(false);
 });
 
-test("the shell follows the OS without changing the selected palette", async () => {
+test("the shell stays dark through OS changes without changing the selected palette", async () => {
   const systemPreference = Object.assign(new EventTarget(), { matches: false });
   vi.stubGlobal("matchMedia", vi.fn().mockReturnValue(systemPreference));
   try {
@@ -432,7 +432,7 @@ test("the shell follows the OS without changing the selected palette", async () 
       systemPreference,
       "removeEventListener",
     );
-    expect(document.body.dataset.dnTheme).toBe("density-modern-light");
+    expect(document.body.dataset.dnTheme).toBe("density-modern-dark");
     expect(preview.dataset.dnTheme).toBe("density-modern-dark");
     act(() => {
       systemPreference.matches = true;
@@ -441,10 +441,7 @@ test("the shell follows the OS without changing the selected palette", async () 
     expect(document.body.dataset.dnTheme).toBe("density-modern-dark");
     expect(preview.dataset.dnTheme).toBe("density-modern-dark");
     unmount();
-    expect(removeChangeListener).toHaveBeenCalledWith(
-      "change",
-      expect.any(Function),
-    );
+    expect(removeChangeListener).not.toHaveBeenCalled();
   } finally {
     // cspell:ignore unstub
     vi.unstubAllGlobals();
@@ -493,7 +490,7 @@ test("Redmond is one selectable palette without recoloring the body", async () =
   const theme = screen.getByRole("combobox", { name: "Theme" });
   await chooseOption(user, theme, "Redmond 95");
   expect(preview.dataset.dnTheme).toBe("density-redmond-95");
-  expect(document.body.dataset.dnTheme).toBe("density-modern-light");
+  expect(document.body.dataset.dnTheme).toBe("density-modern-dark");
   await chooseOption(user, theme, "Density Modern");
   expect(preview.dataset.dnTheme).toBe("density-modern-dark");
 });

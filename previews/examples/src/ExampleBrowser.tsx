@@ -68,7 +68,6 @@ export default function ExampleBrowser() {
   const [selection, setSelection] = useState(() =>
     getPreviewSelection(getExampleFromUrl()),
   );
-  const [systemMode, setSystemMode] = useState<"light" | "dark">("light");
   const [isDebugMode, setIsDebugMode] = useState(getDensityDebugMode);
   const [frameControls, setFrameControls] = useState<HTMLSpanElement | null>(
     null,
@@ -95,27 +94,16 @@ export default function ExampleBrowser() {
   }, []);
 
   useEffect(() => {
-    const preference = window.matchMedia?.("(prefers-color-scheme: dark)");
-    if (!preference) return;
-
-    const updateSystemMode = () =>
-      setSystemMode(preference.matches ? "dark" : "light");
-    updateSystemMode();
-    preference.addEventListener("change", updateSystemMode);
-    return () => preference.removeEventListener("change", updateSystemMode);
-  }, []);
-
-  useEffect(() => {
     const { body } = document;
     const previousTheme = body.getAttribute("data-dn-theme");
 
-    body.setAttribute("data-dn-theme", `density-modern-${systemMode}`);
+    body.setAttribute("data-dn-theme", "density-modern-dark");
 
     return () => {
       if (previousTheme === null) body.removeAttribute("data-dn-theme");
       else body.setAttribute("data-dn-theme", previousTheme);
     };
-  }, [systemMode]);
+  }, []);
 
   useEffect(() => {
     const originalDebugMode = getDensityDebugMode();
@@ -129,7 +117,8 @@ export default function ExampleBrowser() {
 
   const { example: selectedExample, themeId } = selection;
   const selectedTheme =
-    densityThemes.find((theme) => theme.id === themeId) ?? densityThemes[0];
+    densityThemes.find((theme) => theme.id === themeId) ??
+    densityThemes.find(({ id }) => id === "density-modern-dark")!;
   const pickerThemeId = pickerThemes.some(
     (theme) => theme.id === selectedTheme.id,
   )

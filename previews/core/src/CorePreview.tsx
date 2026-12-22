@@ -16,17 +16,16 @@ export function CorePreview({
       .map(({ id, name }) => ({ value: id, title: name })),
   }));
   const sidebar = useSidebarResize();
-  const [theme, setTheme] = useState(densityThemes[0].id);
+  const [theme, setTheme] = useState(
+    densityThemes.find(({ id }) => id === "density-modern-dark")!.id,
+  );
   const [debug, setDebug] = useState(false);
   const [outline, setOutline] = useState<CatalogOutlineEntry[]>([]);
   const [activeId, setActiveId] = useState(
     () => window.location.hash.slice(1) || "clickable",
   );
-  const [dark, setDark] = useState(
-    () => window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false,
-  );
   const host = useRef<HTMLDivElement>(null);
-  const shellTheme = `density-modern-${dark ? "dark" : "light"}`;
+  const shellTheme = "density-modern-dark";
 
   useLayoutEffect(() => {
     if (!host.current) return;
@@ -46,14 +45,6 @@ export function CorePreview({
       setActiveId(window.location.hash.slice(1) || "clickable");
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
-  }, []);
-
-  useEffect(() => {
-    const media = window.matchMedia?.("(prefers-color-scheme: dark)");
-    if (!media) return;
-    const update = () => setDark(media.matches);
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
   }, []);
 
   useEffect(() => {

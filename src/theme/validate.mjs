@@ -223,8 +223,8 @@ export const validateTheme = (source, options = {}) => {
   ];
   // Modern's root colors and named foundations form one theme in its standalone
   // stylesheet. Root declarations never fill gaps in other named palettes.
-  const defaultTheme = named.includes("density-modern-light")
-    ? "density-modern-light"
+  const defaultTheme = named.includes("density-modern-dark")
+    ? "density-modern-dark"
     : named.length === 1
       ? named[0]
       : "default";

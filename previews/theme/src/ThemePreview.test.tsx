@@ -89,7 +89,7 @@ describe("Theme preview", () => {
       toolbar.getByRole("heading", { name: "Theme preview" }),
     ).toBeTruthy();
     expect(toolbar.queryByRole("combobox", { name: "Color mode" })).toBeNull();
-    expect(theme.textContent).toBe("Density Modern light");
+    expect(theme.textContent).toBe("Density Modern");
     await user.tab();
     expect(document.activeElement).toBe(filter);
     await user.tab();
@@ -152,7 +152,7 @@ describe("Theme preview", () => {
     ).toBe(specimen());
   });
 
-  it("follows live OS changes in the shell and retains the specimen palette", async () => {
+  it("keeps the shell dark through OS changes and retains the specimen palette", async () => {
     const user = userEvent.setup();
     const mediaQuery = Object.assign(new EventTarget(), { matches: false });
     vi.stubGlobal(
@@ -163,8 +163,8 @@ describe("Theme preview", () => {
       const { unmount } = render(<ThemePreview />);
       const shell = screen.getByLabelText("Theme preview");
       const removeListener = vi.spyOn(mediaQuery, "removeEventListener");
-      expect(shell.dataset.dnTheme).toBe("density-modern-light");
-      expect(specimen().dataset.dnTheme).toBe("density-modern-light");
+      expect(shell.dataset.dnTheme).toBe("density-modern-dark");
+      expect(specimen().dataset.dnTheme).toBe("density-modern-dark");
       await chooseOption(
         user,
         screen.getByRole("combobox", { name: "Theme" }),
@@ -178,10 +178,7 @@ describe("Theme preview", () => {
       expect(specimen().dataset.dnTheme).toBe("density-nord-dark");
       expect(document.body.dataset.dnTheme).toBe("density-modern-dark");
       unmount();
-      expect(removeListener).toHaveBeenCalledWith(
-        "change",
-        expect.any(Function),
-      );
+      expect(removeListener).not.toHaveBeenCalled();
     } finally {
       // cspell:ignore unstub
       vi.unstubAllGlobals();
@@ -195,9 +192,9 @@ describe("Theme preview", () => {
     await chooseOption(user, theme, "Redmond 95");
     expect(specimen().dataset.dnTheme).toBe("density-redmond-95");
     expect(screen.getByLabelText("Theme preview").dataset.dnTheme).toBe(
-      "density-modern-light",
+      "density-modern-dark",
     );
-    expect(document.body.dataset.dnTheme).toBe("density-modern-light");
+    expect(document.body.dataset.dnTheme).toBe("density-modern-dark");
     await chooseOption(user, theme, "Nord");
     expect(specimen().dataset.dnTheme).toBe("density-nord-dark");
   });
@@ -429,7 +426,7 @@ describe("Theme preview", () => {
     );
 
     const root = screen.getByLabelText("Theme preview");
-    expect(root.dataset.dnTheme).toBe("density-modern-light");
+    expect(root.dataset.dnTheme).toBe("density-modern-dark");
     expect(specimen().dataset.dnTheme).toBe("density-nord-light");
     expect(
       root.contains(
@@ -437,7 +434,7 @@ describe("Theme preview", () => {
       ),
     ).toBe(true);
     expect(within(root).getAllByRole("main")).toHaveLength(1);
-    expect(document.body.dataset.dnTheme).toBe("density-modern-light");
+    expect(document.body.dataset.dnTheme).toBe("density-modern-dark");
   });
 
   it("refreshes swatches and CSS values from the specimen and restores the shell portal scope", async () => {
@@ -453,7 +450,7 @@ describe("Theme preview", () => {
         }
         return {
           getPropertyValue: () =>
-            element.getAttribute("data-dn-theme") === "density-modern-light"
+            element.getAttribute("data-dn-theme") === "density-modern-dark"
               ? "#101010"
               : "#fafafa",
         } as unknown as CSSStyleDeclaration;
@@ -467,15 +464,15 @@ describe("Theme preview", () => {
       await chooseOption(
         user,
         screen.getByRole("combobox", { name: "Theme" }),
-        "Density Modern",
+        "Density Modern light",
       );
-      expect(specimen().dataset.dnTheme).toBe("density-modern-dark");
+      expect(specimen().dataset.dnTheme).toBe("density-modern-light");
       expect(first?.textContent).toContain("#fafafa");
       expect(
         first?.querySelector<HTMLElement>(".theme-color-swatch-fill")?.style
           .backgroundColor,
       ).toBe("rgb(250, 250, 250)");
-      expect(document.body.dataset.dnTheme).toBe("density-modern-light");
+      expect(document.body.dataset.dnTheme).toBe("density-modern-dark");
       unmount();
       expect(document.body.dataset.dnTheme).toBe("existing-theme");
     } finally {
@@ -642,7 +639,7 @@ describe("draft theme picker visibility", () => {
     const user = userEvent.setup();
     render(<ThemePreview hostname={hostname} />);
     const theme = screen.getByRole("combobox", { name: "Theme" });
-    expect(theme.textContent).toBe("Density Modern light");
+    expect(theme.textContent).toBe("Density Modern");
     await user.click(theme);
     await screen.findByRole("option", { name: "Density Modern light" });
     expect(screen.getByRole("option", { name: "Onyx" })).toBeTruthy();

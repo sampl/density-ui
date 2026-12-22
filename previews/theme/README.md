@@ -1,6 +1,7 @@
 # Density theme preview
 
 - [Density UI](../../README.md).
+- The shell opens in Density Modern dark regardless of the OS appearance; theme selections affect the specimens.
 
 - The theme preview has a searchable tree of authored and generated theme colors.
 - General comes first and groups shared colors by purpose, including Accent, Border, Surface, Text, Depth, and OS-specific.

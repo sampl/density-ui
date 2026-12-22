@@ -5,7 +5,7 @@
 ## Theme authoring and validation
 
 - Each theme supplies one complete palette, selected by its concrete theme ID.
-- Modern light is the default when no theme is supplied.
+- Modern dark is the default when no theme is supplied.
 - Explicit root themes and nested palettes use local tokens, native color schemes, semantic defaults, and shadows independently of stylesheet order.
 - Applications own System, Light, and Dark preferences and map them to concrete IDs.
 - Nested palettes retain inherited text emphasis and resolve its colors locally.

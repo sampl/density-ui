@@ -44,11 +44,10 @@ export function ThemePreview({
       .filter((theme) => theme.colorMode === colorMode)
       .map(({ id, name }) => ({ value: id, title: name })),
   }));
-  const [selectedTheme, setSelectedTheme] = useState(densityThemes[0]);
-  const [isDebugMode, setIsDebugMode] = useState(false);
-  const [systemDark, setSystemDark] = useState(
-    () => window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false,
+  const [selectedTheme, setSelectedTheme] = useState(
+    densityThemes.find(({ id }) => id === "density-modern-dark")!,
   );
+  const [isDebugMode, setIsDebugMode] = useState(false);
   const [query, setQuery] = useState("");
   const [sidebarWidth, setSidebarWidth] = useState<number>();
   const [sidebarSize, setSidebarSize] =
@@ -62,7 +61,6 @@ export function ThemePreview({
   const sidebarId = useId();
   const filterId = useId();
   const theme = selectedTheme.id;
-  const systemMode = systemDark ? "dark" : "light";
 
   function resizeSidebar(width: number, max: number) {
     const next = Math.min(
@@ -92,23 +90,14 @@ export function ThemePreview({
   }, []);
 
   useEffect(() => {
-    const preference = window.matchMedia?.("(prefers-color-scheme: dark)");
-    if (!preference) return;
-    const updateSystemMode = () => setSystemDark(preference.matches);
-    updateSystemMode();
-    preference.addEventListener("change", updateSystemMode);
-    return () => preference.removeEventListener("change", updateSystemMode);
-  }, []);
-
-  useEffect(() => {
     // Portalled toolbar menus use the shell appearance.
     const previousTheme = document.body.dataset.dnTheme;
-    document.body.dataset.dnTheme = `density-modern-${systemMode}`;
+    document.body.dataset.dnTheme = "density-modern-dark";
     return () => {
       if (previousTheme === undefined) delete document.body.dataset.dnTheme;
       else document.body.dataset.dnTheme = previousTheme;
     };
-  }, [systemMode]);
+  }, []);
 
   useLayoutEffect(() => {
     if (!specimen.current) return;
@@ -128,7 +117,7 @@ export function ThemePreview({
     <div
       className="theme-preview"
       aria-label="Theme preview"
-      data-dn-theme={`density-modern-${systemMode}`}
+      data-dn-theme="density-modern-dark"
       data-dn-size="sm"
     >
       {/* Keep the Theme and Debug controls aligned with Component Preview and Examples Preview. */}

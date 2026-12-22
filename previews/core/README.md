@@ -1,6 +1,7 @@
 # Density Core preview
 
 - [Density UI](../../README.md).
+- The shell opens in Density Modern dark regardless of the OS appearance; theme selections affect the specimens.
 
 - The Core catalog is a single-page visual API reference with a sidebar outline of section and matrix headings.
 - Comparison headings lead with readable titles and show related Core attributes in smaller, muted monospace text; the sidebar uses the titles.

@@ -2452,7 +2452,7 @@ describe("Gallery", () => {
     );
   });
 
-  it("follows the OS in the shell without changing the component palette", async () => {
+  it("keeps the shell dark through OS changes without changing the component palette", async () => {
     const user = userEvent.setup();
     const systemPreference = Object.assign(new EventTarget(), {
       matches: false,
@@ -2462,8 +2462,8 @@ describe("Gallery", () => {
       const { unmount } = render(<Gallery />);
       const theme = screen.getByRole("combobox", { name: "Theme" });
       const preview = screen.getByLabelText("Component preview");
-      expect(preview.dataset.dnTheme).toBe("density-modern-light");
-      expect(document.body.dataset.dnTheme).toBe("density-modern-light");
+      expect(preview.dataset.dnTheme).toBe("density-modern-dark");
+      expect(document.body.dataset.dnTheme).toBe("density-modern-dark");
       await user.click(theme);
       await user.click(
         await screen.findByRole("option", { name: "Density Modern" }),
@@ -2479,7 +2479,7 @@ describe("Gallery", () => {
         systemPreference.dispatchEvent(new Event("change"));
       });
       expect(preview.dataset.dnTheme).toBe("density-modern-dark");
-      expect(document.body.dataset.dnTheme).toBe("density-modern-light");
+      expect(document.body.dataset.dnTheme).toBe("density-modern-dark");
       unmount();
       expect(document.body.dataset.dnTheme).toBeUndefined();
     } finally {
@@ -2494,7 +2494,7 @@ describe("Gallery", () => {
     const theme = screen.getByRole("combobox", { name: "Theme" });
     const defaultTheme = document.body.dataset.dnTheme;
     const preview = screen.getByLabelText("Component preview");
-    expect(theme.textContent).toBe("Density Modern light");
+    expect(theme.textContent).toBe("Density Modern");
     await user.click(theme);
     await user.click(await screen.findByRole("option", { name: "Redmond 95" }));
     expect(document.body.dataset.dnTheme).toBe(defaultTheme);
@@ -2611,7 +2611,7 @@ describe("draft theme picker visibility", () => {
     const user = userEvent.setup();
     render(<Gallery hostname={hostname} />);
     const theme = screen.getByRole("combobox", { name: "Theme" });
-    expect(theme.textContent).toBe("Density Modern light");
+    expect(theme.textContent).toBe("Density Modern");
     await user.click(theme);
     await screen.findByRole("option", { name: "Density Modern light" });
     expect(screen.getByRole("option", { name: "Onyx" })).toBeTruthy();

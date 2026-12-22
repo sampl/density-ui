@@ -383,7 +383,7 @@ it("clamps pointer resizing to the workspace and stops after pointer release", (
   expect(rail.getAttribute("aria-valuemax")).toBe("150");
 });
 
-it("follows OS changes in chrome while retaining the specimen palette", () => {
+it("keeps chrome and the initial specimen dark through OS changes", () => {
   let onChange: (() => void) | undefined;
   const media = {
     matches: false,
@@ -399,7 +399,7 @@ it("follows OS changes in chrome while retaining the specimen palette", () => {
   const previous = document.body.getAttribute("data-dn-theme");
   const { container, unmount } = render(<CorePreview />);
   expect(document.body.getAttribute("data-dn-theme")).toBe(
-    "density-modern-light",
+    "density-modern-dark",
   );
   media.matches = true;
   act(() => onChange?.());
@@ -408,10 +408,10 @@ it("follows OS changes in chrome while retaining the specimen palette", () => {
   );
   expect(
     container.querySelector(".core-catalog")?.getAttribute("data-dn-theme"),
-  ).toBe("density-modern-light");
+  ).toBe("density-modern-dark");
   unmount();
   expect(document.body.getAttribute("data-dn-theme")).toBe(previous);
-  expect(media.removeEventListener).toHaveBeenCalled();
+  expect(media.removeEventListener).not.toHaveBeenCalled();
   expect(container.children).toHaveLength(0);
 });
 
@@ -424,7 +424,7 @@ it.each([
   const user = userEvent.setup();
   render(<CorePreview hostname={hostname} />);
   const picker = screen.getByRole("combobox", { name: "Theme" });
-  expect(picker.textContent).toBe("Density Modern light");
+  expect(picker.textContent).toBe("Density Modern");
   await user.click(picker);
   await screen.findByRole("option", { name: "Density Modern light" });
   const dark = screen.getByRole("group", { name: "Dark" });

@@ -2,6 +2,7 @@
 /* This file defines raw colors, typography, shape, and primitive size values. */
 /* Internal aliases and attribute mappings belong in internal.css instead. */
 
+:where(:root:not([data-dn-theme])),
 :where([data-dn-theme="density-modern-dark"]) {
   color-scheme: dark;
   --dn-font-family:
@@ -51,6 +52,7 @@
   --dn-size-3xl-line: 1.625rem;
 }
 
+:where(:root:not([data-dn-theme])),
 :where([data-dn-theme="density-modern-dark"]) {
   /* Shared palette anchors for accents, borders, and neutral fills. */
   --dn-color-accent: #d1d5db;

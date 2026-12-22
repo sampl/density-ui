@@ -1,6 +1,7 @@
 # Density component preview
 
 - [Density UI](../../README.md).
+- The shell opens in Density Modern dark regardless of the OS appearance; theme selections affect the specimens.
 
 - The gallery includes flat and grouped Select options, including icons that follow the selected option, plus paired leading-icon examples for Accordion, Heading, Alert, Toast, List, and Select that retain their trailing content.
 - The gallery sidebar uses List with native links.

@@ -1,6 +1,7 @@
 # Density examples preview
 
 - [Density UI](../../README.md).
+- The shell opens in Density Modern dark regardless of the OS appearance; theme selections affect the specimens.
 
 - This internal development dashboard is for checking complete product examples only, not individual component changes or styles.
 - At widths of 1300px and above, choose an example from the sidebar.

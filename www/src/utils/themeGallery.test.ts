@@ -42,8 +42,8 @@ test("theme links carry a non-default example", () => {
 });
 
 test("missing and invalid theme IDs fall back to Density Modern", () => {
-  expect(getThemeGalleryTheme(null).id).toBe("density-modern-light");
-  expect(getThemeGalleryTheme("unknown").id).toBe("density-modern-light");
+  expect(getThemeGalleryTheme(null).id).toBe("density-modern-dark");
+  expect(getThemeGalleryTheme("unknown").id).toBe("density-modern-dark");
   expect(getThemeGalleryTheme("density-nord-light").id).toBe(
     "density-nord-light",
   );

@@ -33,6 +33,7 @@ export function Search() {
 - Core-only applications import `density-ui/core.css`, followed by `density-ui/themes.css` for every built-in theme or a chosen standalone theme.
 - Core JavaScript imports do not load React, component code, browser globals, or lint tools.
 - JavaScript imports never apply the global reset implicitly.
+- Density Modern dark is the default when its stylesheet is loaded and no theme is set.
 - Core CSS includes the normalize reset, shared mechanics, and primitives; `density-ui/themes.css` loads all built-in theme definitions separately.
 - React CSS contains component anatomy styles.
 - Check integration with existing global styles, nested theme scopes, and portals; size and emphasis do not inherit across portals.
@@ -185,8 +186,7 @@ export function Search() {
 - The component, Core, examples, and theme previews put the preview name and app-specific controls on the left of a View header.
 - One concrete Theme picker and Debug where available sit on the right.
 - The picker groups Dark then Light and keeps family order within each group.
-- The preview shells follow the OS through an application-owned Modern palette mapping; specimen choices remain concrete IDs.
-- The preview shells use Density Modern and follow the OS color preference.
+- The preview shells use Density Modern dark; specimen choices remain concrete IDs.
 - The toolbar selectors change the component specimens, Core catalog, selected example, or theme specimen window in their respective apps.
 - Drag the rail between the sidebar and preview in Component Preview, Core CSS Preview, or Theme Preview, or focus it and use the arrow keys.
 - The panes inside the theme specimen window meet at decorative rails and keep padding inside each pane.
