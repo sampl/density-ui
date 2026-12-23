@@ -234,7 +234,7 @@
 - `examples` and the `density-ui/react` preview are internal development dashboards, not public destinations.
 
 - Full app examples can be marked as secret in the examples registry.
-- Public examples include the document editor, file browser, design editor, web browser, database administration, content dashboard, home automation, company wiki, employee directory, Planting console, Mars rover, Transit operations, and Election night.
+- Public examples include the audio workstation (DAW), document editor, file browser, design editor, web browser, Browser DevTools, database administration, content dashboard, home automation, company wiki, Planting console, Mars rover, and Transit operations.
 - Secret examples stay out of public navigation, the carousel, the examples index, and generated example routes and appear in the internal examples browser’s Secret group.
 
 - Full app examples use the public `density-ui/react` chart, timeline, content, badge, and text components so their data displays, activity streams, rich text previews, and status labels share the same responsive, accessible, theme-aware behavior as component documentation.
@@ -263,7 +263,7 @@
 - Full-app example detail pages also offer Zoom in the overflow menu. It starts off.
 - The circular loupe follows the pointer and shows a separately rendered, enlarged view of the example in its original state.
 - Cards, detail pages, and standard full-app embeds open in each example’s default palette.
-- Election night opens in Density Modern light and Trading terminal opens in Density Modern.
+- Browser DevTools and Trading terminal open in Density Modern dark.
 - Website appearance settings leave the previews in their own themes.
 - Detail page controls override the preview for the current visit.
 - The homepage theme slider shows the same IDE in Density Modern on the left and Acid on the right.

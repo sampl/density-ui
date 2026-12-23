@@ -10,7 +10,7 @@
 - Every example defaults to a built-in dark palette; Acid is available only as a picker choice.
 - Previews start with this appearance, and the page hosting a preview can override it.
 - Examples retain their palette families where a dark appearance is available; Settings and Mars rover use Density Modern.
-- Audio workstation (DAW) opens in [DRAFT] Sculpted.
+- Audio workstation (DAW) opens in Dracula dark.
 - The theme picker can override its appearance for the current preview.
 
 ## Local preview
@@ -86,7 +86,7 @@
 - Use one app root.
 - Use Window when the example includes window chrome, as in the desktop browser and IDE, and View for an in-browser app, as in Stock Trading and Employee Directory.
 - Keep inner layout, surface, and scroll containers where the app needs them.
-- Paint each app root at depth 0.
+- Paint each app root at depth 0, except the Web Browser window, which uses recessed chrome at depth −1.
 - Use negative depths for inset surfaces and positive depths for raised surfaces within the example.
 - The host sets the outer aspect ratio.
 - The app fills a bounded frame when the host provides one and can grow with its content in an unbounded layout.
@@ -104,9 +104,9 @@
 
 - [Document editor](src/apps/document-editor/README.md).
 - [File browser](src/apps/file-browser/README.md).
-- [Election night](src/apps/election-night/README.md).
+- [Election night](src/apps/election-night/README.md) (secret).
 - [Language learning](src/apps/protolang/README.md) (secret).
-- [Employee directory](src/apps/employee-directory/README.md).
+- [Employee directory](src/apps/employee-directory/README.md) (secret).
 - [Transit operations](src/apps/transit-operations/README.md).
 - [Mars rover](src/apps/mars-rover/README.md).
 - [Planting console](src/apps/agriculture-planting/README.md).
@@ -115,7 +115,7 @@
 - [Design editor](src/apps/design-editor/README.md).
 - [AI chat](src/apps/ai-chat-app/README.md).
 - [Content dashboard](src/apps/content-dashboard-cms/README.md) (secret).
-- [DAW](src/apps/digital-audio-workstation/README.md).
+- [DAW](src/apps/digital-audio-workstation/README.md). A simulated recording session with a timeline, mixer and track effects.
 - [Company wiki](src/apps/company-wiki/README.md).
 - [Database administration](src/apps/database-administration/README.md).
 - [IDE](src/apps/code-editor-ide/README.md).
@@ -128,6 +128,7 @@
 - [Stock trading](src/apps/stock-trading-tool/README.md).
 - [Video editor](src/apps/video-editor/README.md). An Iceland road-trip edit with a media bin, program monitor, and timeline.
 - [Web browser](src/apps/web-browser/README.md).
+- [Browser DevTools](src/apps/browser-devtools/README.md). A standalone developer tools workspace with an interactive Elements panel and static console drawer.
 
 ## Static previews
 

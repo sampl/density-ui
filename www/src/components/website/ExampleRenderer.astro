@@ -5,12 +5,11 @@ import {
   DesignEditorExample,
   DocumentEditorExample,
   AiChatAppExample,
+  BrowserDevtoolsExample,
   CompanyWikiExample,
   ContentDashboardExample,
   DawExample,
   DatabaseAdminExample,
-  ElectionNightExample,
-  EmployeeDirectoryExample,
   FileBrowserExample,
   IdeExample,
   KanbanBoardExample,
@@ -42,8 +41,6 @@ const { id, hydrate = false } = Astro.props;
     (hydrate ? <IdeExample client:load /> : <IdeExample />)}
   {id === "kanban-board" &&
     (hydrate ? <KanbanBoardExample client:load /> : <KanbanBoardExample />)}
-  {id === "employee-directory" &&
-    (hydrate ? <EmployeeDirectoryExample client:load /> : <EmployeeDirectoryExample />)}
   {id === "company-wiki" &&
     (hydrate ? <CompanyWikiExample client:load /> : <CompanyWikiExample />)}
   {id === "digital-audio-workstation" &&
@@ -62,8 +59,6 @@ const { id, hydrate = false } = Astro.props;
     (hydrate ? <ContentDashboardExample client:load /> : <ContentDashboardExample />)}
   {id === "database-administration" &&
     (hydrate ? <DatabaseAdminExample client:load /> : <DatabaseAdminExample />)}
-  {id === "election-night" &&
-    (hydrate ? <ElectionNightExample client:load /> : <ElectionNightExample />)}
   {id === "agriculture-planting" &&
     (hydrate ? <AgriculturePlantingExample client:load /> : <AgriculturePlantingExample />)}
   {id === "mars-rover" &&
@@ -72,6 +67,8 @@ const { id, hydrate = false } = Astro.props;
     (hydrate ? <TransitOperationsExample client:load /> : <TransitOperationsExample />)}
   {id === "web-browser" &&
     (hydrate ? <WebBrowserExample client:load /> : <WebBrowserExample />)}
+  {id === "browser-devtools" &&
+    (hydrate ? <BrowserDevtoolsExample client:load /> : <BrowserDevtoolsExample />)}
 </div>
 
 <style>

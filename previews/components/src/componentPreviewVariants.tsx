@@ -658,6 +658,38 @@ export function getComponentPreviewVariantRows(
         },
       })),
     });
+  if (id === "tabs")
+    rows.push({
+      label: "listWrapper",
+      demonstrates: ["listWrapper"],
+      values: [
+        { label: "Default tab strip" },
+        {
+          label: "Padded tab strip",
+          listWrapper: (list: React.ReactNode) => (
+            <View padding="md" border="block-end">
+              {list}
+            </View>
+          ),
+        },
+      ].map(({ label, listWrapper }) => ({
+        label,
+        props: {
+          "aria-label": label,
+          items: [
+            { id: "one", label: "Files", content: <Text>Project files</Text> },
+            {
+              id: "two",
+              label: "Activity",
+              content: <Text>Recent activity</Text>,
+            },
+          ],
+          tabStyle: "button",
+          radius: "full",
+          listWrapper,
+        },
+      })),
+    });
   if (id === "view")
     rows.push({
       label: "border",

@@ -1,82 +1,189 @@
-/* stylelint-disable-next-line examples/no-custom-styles -- The two resize rails share a precise workspace seam gap used in the saved-pane width budget. */
+/* stylelint-disable-next-line examples/no-custom-styles -- Keep the bar, beat and subdivision visible beside the tempo field. */
+.daw-toolbar .daw-position {
+  flex: 0 0 6rem;
+  max-inline-size: 6rem;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Reserve space for three digits and the native numeric stepper. */
+.daw-toolbar .daw-tempo {
+  flex: 0 0 4.25rem;
+  max-inline-size: 4.25rem;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Balance transport against the native window controls and retain a minimum width for the timing displays. */
+.daw-toolbar {
+  grid-template-columns: minmax(max-content, 1fr) max-content minmax(
+      max-content,
+      1fr
+    );
+  white-space: nowrap;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Center playback in the whole window by balancing the 60px Mac controls and their margins. */
+.daw-toolbar > :nth-child(2) {
+  margin-inline-end: calc(60px + 2 * var(--dn-size-current-gap));
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Provide a definite height through both scroll containers so zoomed clips retain the channel grid height. */
+.daw-scroll,
+.daw-scroll
+  > .dn-base-ui-scroll-area-viewport
+  > .dn-base-ui-scroll-area-content {
+  height: 100%;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- One scrollable surface keeps the track list, clips and mixer vertically synchronized. */
 .daw-grid {
-  column-gap: 0.28125rem;
+  min-height: var(--daw-track-height);
+  min-width: calc(38rem + 2px);
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- Track rows must shrink within the bounded workspace independently of their intrinsic content height. */
-.daw-track-list {
-  align-content: stretch;
-  min-height: 0;
+/* stylelint-disable-next-line examples/no-custom-styles -- The section markers and ruler share a fixed header over eight matching channel rows. */
+.daw-rows {
+  grid-template-rows: 2.5rem repeat(8, minmax(0, 1fr));
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- Track controls retain a two-and-a-quarter-rem minimum and a layout-affecting channel border. */
-.daw-track-row {
-  min-height: 2.25rem;
-  border: 1px solid var(--dn-color-border);
+/* stylelint-disable-next-line examples/no-custom-styles -- Anchor the spanning playhead to the zoomed width and keep the scroll bar out of the lane grid. */
+.daw-lanes {
+  position: relative;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The timeline keeps a sixteen-rem editing minimum beside the two resizable audio panels. */
-.daw-timeline {
-  min-width: 16rem;
-  min-height: 0;
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- Each clip lane uses fixed five-pixel insets and the same minimum row height as its track controls. */
-.daw-clip-lane {
-  display: block;
-  min-height: 2.25rem;
-  padding: 0.3125rem;
-  border: 1px solid var(--dn-color-border);
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- Audio clips retain fixed asymmetric insets and the specimen track color mixed with the active theme. */
-.daw-clip {
-  display: block;
-  padding: 0.3125rem 0.5rem;
-  /* stylelint-disable-next-line density/no-rogue-tokens -- Mix the track clip's fixed teal with the active theme accent. */
-  background: color-mix(in srgb, var(--dn-color-accent) 34%, #1f7a6d);
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The mixer needs four channels with a two-and-a-quarter-rem minimum per channel. */
-.daw-mixer {
-  grid-template-columns: repeat(4, minmax(2.25rem, 1fr));
-  min-width: 10rem;
-  min-height: 0;
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- Mixer channels center their items and use narrow asymmetric insets around the channel border. */
-.daw-channel {
-  justify-items: center;
-  padding: 0.5rem 0.25rem;
-  border: 1px solid var(--dn-color-border);
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The specimen audio meter has a fixed four-and-a-half-rem height and minimum rail thickness. */
-.daw-meter {
-  min-width: 0.75rem;
-  height: 4.5rem;
-}
-
-/* stylelint-disable-next-line examples/no-custom-styles -- The sample audio fill uses its track-level height and a custom theme-mixed mixer color. */
-.daw-meter-fill {
-  display: block;
+/* stylelint-disable-next-line examples/no-custom-styles -- A single playhead and its scrub target span all audio and MIDI tracks. */
+.daw-overlay {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  /* stylelint-disable-next-line density/no-rogue-tokens -- Mix the audio meter's fixed green with the active theme accent. */
-  background: color-mix(in srgb, var(--dn-color-accent) 28%, #2f7d32);
+  height: 100%;
+  margin: 0;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The effects heading keeps a nine-rem track beside the four flexible effect cards. */
-.daw-effects-panel {
-  grid-template-columns: 9rem minmax(0, 1fr);
-  min-height: 0;
+/* stylelint-disable-next-line examples/no-custom-styles -- The visible playhead replaces the native thumb while the input keeps keyboard access. */
+.daw-seek {
+  opacity: 0;
+  cursor: crosshair;
+  touch-action: none;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The effects heading stays packed against the top of its stretched grid area. */
-.daw-effects-header {
-  align-content: start;
+/* stylelint-disable-next-line examples/no-custom-styles -- The transparent inputs need a visible focus indicator on their respective surfaces. */
+.daw-pan:has(.daw-pan-input:focus-visible),
+.daw-lanes:has(.daw-seek:focus-visible) {
+  outline: 2px solid var(--dn-color-blue);
+  outline-offset: -2px;
 }
 
-/* stylelint-disable-next-line examples/no-custom-styles -- The nested technical status cluster must shrink below its text width without growing into the centered status track; View has no minimum-width-only prop. */
-.daw-status-bar-cluster {
-  min-width: 0;
+/* stylelint-disable-next-line examples/no-custom-styles -- Keep the channel headings in view when only some tracks fit. */
+.daw-side-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The ruler lives inside a horizontal scroller, so follow the outer channel scroll explicitly. */
+.daw-lanes > svg:first-child {
+  position: relative;
+  transform: translateY(var(--daw-scroll));
+  background: var(--dn-color-depth--2);
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Keep the ruler and several channels visible when restoring a tall effects drawer. */
+.daw-arrangement {
+  --daw-track-height: 26.5rem;
+  container-type: size;
+  min-block-size: 12rem;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Keep the track resize target without painting a divider at rest. */
+.daw-track-rail:not(:focus, :active) {
+  background: transparent;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Keep the horizontal thumb and its drag target above the effects when lower tracks are out of view. */
+.daw-grid .daw-scroll > .dn-base-ui-scroll-area-scrollbar {
+  translate: 0
+    min(0px, calc(100cqh + var(--daw-scroll) - var(--daw-track-height)));
+  z-index: 2;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The drawer must leave room for the effect headers, dials and a readable graph. */
+.daw-effects {
+  container-type: size;
+  min-block-size: 8rem;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The scrolling content has intrinsic height, so size its row from the enclosing drawer. */
+.daw-devices {
+  block-size: 100cqh;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The effects rack scrolls without stretching the graphs or compressing each device's dials. */
+.daw-device-graph {
+  min-inline-size: 18rem;
+  max-inline-size: 18rem;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Use the same bounds for the SVG and its fixed-size marker overlay. */
+.daw-effect-chart {
+  position: relative;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Map markers center their dots on the anchor and should ignore input on read-only graphs. */
+.daw-effect-chart > .daw-effect-point {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* cspell:words arpeggiator */
+/* stylelint-disable-next-line examples/no-custom-styles -- Reserve equal space for the arpeggiator controls and sixteen steps at every drawer height. */
+.daw-arpeggiator {
+  flex-basis: 32rem;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Select sizes its trigger to the chosen text and has no full-width prop. */
+.daw-effects [role="combobox"] {
+  width: 100%;
+}
+
+@container (height < 13rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- Place the stacked menus beside the dials when all four rows would exceed the drawer height. */
+  .daw-arpeggiator-controls {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+}
+
+@container (height < 10.5rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- Keep all six dials in view below the preset at minimum height. */
+  .daw-dial-grid {
+    row-gap: 0.125rem;
+  }
+
+  /* stylelint-disable-next-line examples/no-custom-styles -- Compact the dial artwork to one label line in the shortest drawer. */
+  .daw-dial-grid > * > svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  /* stylelint-disable-next-line examples/no-custom-styles -- The two rows fit beneath the preset when each value sits beside its label. */
+  .daw-dial-grid > * > [data-dn-layout="flex"] {
+    flex-direction: row;
+    gap: var(--dn-size-current-gap);
+  }
+}
+
+@container (min-height: 13rem) {
+  /* stylelint-disable-next-line examples/no-custom-styles -- Three rows fit in a taller drawer, letting the reverb panel narrow to two columns. */
+  .daw-dial-grid {
+    grid-template-columns: repeat(2, max-content);
+  }
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- Anchor the range input over the dial and its direction labels. */
+.daw-pan {
+  position: relative;
+}
+
+/* stylelint-disable-next-line examples/no-custom-styles -- The native range handles keyboard input while the dial shows the current value. */
+.daw-pan-input {
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: none;
 }

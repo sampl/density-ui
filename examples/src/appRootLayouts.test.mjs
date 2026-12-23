@@ -6,7 +6,6 @@ import { test } from "vitest";
 import { getExampleById } from "./examples";
 
 test.each([
-  ["digital-audio-workstation", "grid"],
   ["content-dashboard-cms", "grid"],
   ["database-administration", "grid"],
   ["ai-chat-app", "grid"],

@@ -43,7 +43,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test("online DAW keeps its draft default while offering only public themes", async () => {
+test("online DAW starts in Dracula and offers only public themes", async () => {
   vi.stubGlobal(
     "location",
     new URL("https://densityui.com/?example=digital-audio-workstation"),
@@ -52,10 +52,11 @@ test("online DAW keeps its draft default while offering only public themes", asy
   render(<ExampleBrowser />);
   const theme = screen.getByRole("combobox", { name: "Theme" });
   expect(getPreviewAppearance("Audio workstation (DAW)").dataset.dnTheme).toBe(
-    "density-sculpted-dark",
+    "density-dracula-dark",
   );
-  expect(theme.textContent).toBe("[DRAFT] Sculpted");
+  expect(theme.textContent).toBe("Dracula");
   await user.click(theme);
+  expect(screen.getByRole("option", { name: "Dracula" })).toBeTruthy();
   expect(screen.getByRole("option", { name: "Onyx" })).toBeTruthy();
   for (const name of [
     "[DRAFT] Studio light",
@@ -65,11 +66,11 @@ test("online DAW keeps its draft default while offering only public themes", asy
   ])
     expect(screen.queryByRole("option", { name })).toBeNull();
   expect(getPreviewAppearance("Audio workstation (DAW)").dataset.dnTheme).toBe(
-    "density-sculpted-dark",
+    "density-dracula-dark",
   );
   await user.keyboard("{Escape}");
   expect(getPreviewAppearance("Audio workstation (DAW)").dataset.dnTheme).toBe(
-    "density-sculpted-dark",
+    "density-dracula-dark",
   );
   await user.click(theme);
   await user.click(screen.getByRole("option", { name: "Density Modern" }));
@@ -99,6 +100,7 @@ test.each([
   ["agriculture-planting", "Planting console"],
   ["mars-rover", "Mars rover"],
   ["protolang", "Language learning"],
+  ["browser-devtools", "Browser DevTools"],
   ["unknown-example", "Code editor (IDE)"],
   ["", "Code editor (IDE)"],
 ])("opening example=%s selects %s", (id, title) => {
@@ -122,6 +124,7 @@ test.each([
   ["database-administration", "Database administration", "dark"],
   ["kanban-board", "Kanban board", "dark"],
   ["design-editor", "Design editor", "dark"],
+  ["browser-devtools", "Browser DevTools", "dark"],
 ])("opening example=%s loads its assigned appearance", (id, title, mode) => {
   window.history.replaceState(null, "", `/?example=${id}`);
   render(<ExampleBrowser />);
@@ -144,8 +147,8 @@ test.each([
   [
     "digital-audio-workstation",
     "Audio workstation (DAW)",
-    "density-sculpted-dark",
-    "[DRAFT] Sculpted",
+    "density-dracula-dark",
+    "Dracula",
   ],
 ])(
   "%s uses its default theme on initial load and return",
@@ -297,7 +300,7 @@ test("picker groups public and secret examples and shares selection with navigat
       .map((option) => option.textContent),
   ).toEqual([
     "Code editor (IDE)",
-    "Employee directory",
+    "Audio workstation (DAW)",
     "Company wiki",
     "Video editor",
     "Trading terminal",
@@ -310,7 +313,7 @@ test("picker groups public and secret examples and shares selection with navigat
     "Transit operations",
     "Design editor",
     "Web browser",
-    "Election night",
+    "Browser DevTools",
     "Document editor",
     "File browser",
   ]);
@@ -319,7 +322,7 @@ test("picker groups public and secret examples and shares selection with navigat
       .getAllByRole("option")
       .map((option) => option.textContent),
   ).toEqual([
-    "Audio workstation (DAW)",
+    "Employee directory",
     "Home automation",
     "Content dashboard (CMS)",
     "Settings page",
@@ -327,6 +330,7 @@ test("picker groups public and secret examples and shares selection with navigat
     "SaaS login",
     "Map explorer",
     "Precipitation dashboard",
+    "Election night",
     "Language learning",
   ]);
 

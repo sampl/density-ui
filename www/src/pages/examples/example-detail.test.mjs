@@ -178,7 +178,25 @@ test("the file browser renderer supports static cards and interactive detail pre
   );
 });
 
-test.each(["content-dashboard-cms", "home-automation"])(
+test("Browser DevTools supports static cards and interactive detail previews", () => {
+  const renderer = readFileSync(
+    new URL("../../components/website/ExampleRenderer.astro", import.meta.url),
+    "utf8",
+  );
+  expect(renderer).toMatch(
+    /id === "browser-devtools" &&\s*\(hydrate \? <BrowserDevtoolsExample client:load \/> : <BrowserDevtoolsExample \/>\)/,
+  );
+  for (const privateId of ["employee-directory", "election-night"]) {
+    expect(renderer).not.toContain(`id === "${privateId}"`);
+  }
+});
+
+test.each([
+  "content-dashboard-cms",
+  "home-automation",
+  "employee-directory",
+  "election-night",
+])(
   "private %s stays outside website detail, inspection, and standalone preview routes",
   (privateId) => {
     expect(getExampleById(privateId)).toBeUndefined();

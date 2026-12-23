@@ -628,6 +628,33 @@ describe("Gallery", () => {
     }
   });
 
+  it("shows how a list wrapper insets tabs without insetting their panels", () => {
+    window.location.hash = "#tabs";
+    render(<Gallery />);
+
+    const examples = within(screen.getByLabelText("listWrapper"));
+    const defaultList = examples.getByRole("tablist", {
+      name: "Default tab strip",
+    });
+    const wrappedList = examples.getByRole("tablist", {
+      name: "Padded tab strip",
+    });
+    expect(defaultList.closest(".dn-base-ui-tabs-list-wrapper")).toBeNull();
+
+    const wrapper = wrappedList.closest(".dn-base-ui-tabs-list-wrapper")!;
+    expect(
+      wrapper.querySelector('[data-dn-padding="md"]')?.contains(wrappedList),
+    ).toBe(true);
+    const wrappedTabs = within(wrappedList.closest(".dn-base-ui-tabs")!);
+    const panel = wrappedTabs.getByRole("tabpanel");
+    expect(wrapper.contains(panel)).toBe(false);
+    expect(panel.textContent).toBe("Project files");
+    fireEvent.click(wrappedTabs.getByRole("tab", { name: "Activity" }));
+    expect(wrappedTabs.getByRole("tabpanel").textContent).toBe(
+      "Recent activity",
+    );
+  });
+
   it("shows text, leading, trailing, and accessible icon-only badges", () => {
     window.location.hash = "#badge";
     render(<Gallery />);

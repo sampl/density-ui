@@ -11,7 +11,9 @@ test("the preview bundle registers exactly the public examples", () => {
 test.each([
   ["document-editor", "Document editor"],
   ["file-browser", "File browser"],
+  ["digital-audio-workstation", "Audio workstation (DAW)"],
   ["video-editor", "Video editor"],
+  ["browser-devtools", "Browser DevTools"],
 ])(
   "the public site exposes %s in its catalog and theme gallery",
   (id, title) => {
@@ -21,5 +23,16 @@ test.each([
     expect(
       publicExampleComponents[id as keyof typeof publicExampleComponents],
     ).toBe(example?.component);
+  },
+);
+
+test.each(["employee-directory", "election-night"])(
+  "%s stays outside the public theme gallery",
+  (id) => {
+    expect(getExampleById(id)).toBeUndefined();
+    expect(examples.some((entry) => entry.id === id)).toBe(false);
+    expect(
+      publicExampleComponents[id as keyof typeof publicExampleComponents],
+    ).toBeUndefined();
   },
 );

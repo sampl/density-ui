@@ -44,6 +44,7 @@ test.each([
   ["database-administration", "dark"],
   ["kanban-board", "dark"],
   ["design-editor", "dark"],
+  ["browser-devtools", "dark"],
 ])("%s defaults to Density Modern in %s mode", (id, colorMode) => {
   assert.equal(
     examplesModule.getExampleById(id)?.defaultTheme,
@@ -53,7 +54,7 @@ test.each([
 
 test.each([
   ["stock-trading-tool", "density-modern-dark"],
-  ["digital-audio-workstation", "density-sculpted-dark"],
+  ["digital-audio-workstation", "density-dracula-dark"],
   ["video-editor", "density-onyx-dark"],
 ])("%s defaults to %s", (id, defaultTheme) => {
   assert.equal(examplesModule.getExampleById(id)?.defaultTheme, defaultTheme);
@@ -61,6 +62,7 @@ test.each([
 
 test.each([
   ["code-editor-ide", "IDE command example", "window"],
+  ["digital-audio-workstation", "Audio workstation DAW example", "window"],
   ["stock-trading-tool", "Trading terminal example", "grid"],
   ["employee-directory", "Employee directory example", "grid"],
 ])("%s renders one app root ready for host sizing", (id, label, layout) => {
@@ -98,7 +100,7 @@ test("public examples expose their comparable products in editorial order", () =
         "Sublime Text",
         "Zed",
       ],
-      "employee-directory": ["Rippling", "BambooHR", "Okta"],
+      "digital-audio-workstation": undefined,
       "company-wiki": ["Notion", "Confluence", "Obsidian"],
       "video-editor": undefined,
       "stock-trading-tool": ["TradingView", "Bloomberg Terminal"],
@@ -131,11 +133,7 @@ test("public examples expose their comparable products in editorial order", () =
         "Dia",
         "Arc",
       ],
-      "election-night": [
-        "The New York Times",
-        "CNN Magic Wall",
-        "The Wall Street Journal",
-      ],
+      "browser-devtools": undefined,
       "document-editor": ["Google Docs", "Microsoft Word", "Mac Pages"],
       "file-browser": [
         "Mac Finder",
@@ -155,8 +153,8 @@ test("catalog includes the intended public and secret examples", () => {
     })),
     [
       { id: "code-editor-ide", secret: false },
-      { id: "employee-directory", secret: false },
-      { id: "digital-audio-workstation", secret: true },
+      { id: "employee-directory", secret: true },
+      { id: "digital-audio-workstation", secret: false },
       { id: "company-wiki", secret: false },
       { id: "video-editor", secret: false },
       { id: "stock-trading-tool", secret: false },
@@ -176,7 +174,8 @@ test("catalog includes the intended public and secret examples", () => {
       { id: "transit-operations", secret: false },
       { id: "design-editor", secret: false },
       { id: "web-browser", secret: false },
-      { id: "election-night", secret: false },
+      { id: "browser-devtools", secret: false },
+      { id: "election-night", secret: true },
       { id: "protolang", secret: true },
       { id: "document-editor", secret: false },
       { id: "file-browser", secret: false },
@@ -186,7 +185,7 @@ test("catalog includes the intended public and secret examples", () => {
     examplesModule.publicExamples.map(({ id }) => id),
     [
       "code-editor-ide",
-      "employee-directory",
+      "digital-audio-workstation",
       "company-wiki",
       "video-editor",
       "stock-trading-tool",
@@ -199,7 +198,7 @@ test("catalog includes the intended public and secret examples", () => {
       "transit-operations",
       "design-editor",
       "web-browser",
-      "election-night",
+      "browser-devtools",
       "document-editor",
       "file-browser",
     ],
@@ -450,17 +449,17 @@ test("web browser example shows fixed window chrome and a new tab page", () => {
   );
   const tabList = window.querySelector('[role="tablist"]');
   const tabStrip = tabList.closest(".web-browser-tab-strip");
-  assert.equal(window.dataset.dnDepth, "0");
+  assert.equal(window.dataset.dnDepth, "-1");
   assert.equal(tabStrip.hasAttribute("data-dn-depth"), false);
   assert.equal(
     window
       .querySelector('[aria-label="Browser navigation"]')
-      .hasAttribute("data-dn-depth"),
-    false,
+      .getAttribute("data-dn-depth"),
+    "0",
   );
   assert.equal(
     window.querySelector('[aria-label="New tab page"]').dataset.dnDepth,
-    "-1",
+    "-2",
   );
   assert.equal(
     tabList
@@ -579,21 +578,23 @@ test("Kanban board shows project issues, workflow states, and matching totals", 
   );
   assert.equal(
     workspace.querySelector(
-      '[aria-label="Resources"] .dn-base-ui-list-item-title',
+      'nav[aria-label="Resources"] .dn-base-ui-navigation-label',
     ).textContent,
     "Team members",
   );
   const footerItems = workspace.querySelectorAll(
-    '[aria-label="Sidebar footer"] .dn-base-ui-list-item-title',
+    '[aria-label="Sidebar footer"] .dn-base-ui-navigation-label',
   );
   assert.deepEqual(
     Array.from(footerItems, (item) => item.textContent),
     ["Help center", "Settings"],
   );
-  for (const item of workspace.querySelectorAll(".kanban-sidebar-item")) {
+  for (const item of workspace.querySelectorAll(
+    ".kanban-sidebar-item button",
+  )) {
     assert.equal(
       item.getAttribute("data-dn-emphasis"),
-      item.closest('[aria-label="Sidebar footer"]') ? "tertiary" : "secondary",
+      item.getAttribute("aria-current") === "page" ? "secondary" : "primary",
     );
   }
   assert.equal(
@@ -1394,9 +1395,10 @@ test("examples retain named controls and semantic content", () => {
   const daw = markupFor("digital-audio-workstation");
   assert.match(daw, /aria-label="Audio workstation DAW example"/);
   assert.match(daw, /aria-label="Transport controls"/);
-  assert.equal(daw.match(/aria-pressed="true"/g)?.length, 2);
+  assert.match(daw, /aria-label="Track list"/);
+  assert.match(daw, /aria-label="Mixer"/);
   assert.match(daw, /aria-label="Effects chain"/);
-  assert.match(daw, /Drums region/);
+  assert.match(daw, /aria-label="Select Drums"/);
 
   const content = markupFor("content-dashboard-cms");
   assert.match(
@@ -1423,7 +1425,8 @@ test("examples retain named controls and semantic content", () => {
     ),
     ["SELECT", "FROM", "WHERE", "AND", "AND"],
   );
-  assert.match(database, /aria-label="Close"/);
+  assert.doesNotMatch(database, /aria-label="Close"/);
+  assert.match(database, /aria-label="Row details"[\s\S]*?>Export<\/button>/);
   assert.match(
     database,
     /aria-label="Row details"[\s\S]*?<form[\s\S]*?Customer ID[\s\S]*?<button[^>]*type="submit"[^>]*>Save<\/button>/,
@@ -1471,12 +1474,11 @@ test("design editor groups its controls around a single landscape frame", () => 
   assert.equal(sidebar.getAttribute("data-dn-gap"), "none");
   const pages = sidebar.querySelector('[aria-label="Pages"]');
   const layers = sidebar.querySelector('[aria-label="Layers"]');
-  const assets = sidebar.querySelector('[aria-label="Assets"]');
   assert.deepEqual(
     Array.from(sidebar.querySelectorAll(':scope > [role="group"]'), (panel) =>
       panel.getAttribute("aria-label"),
     ),
-    ["Pages", "Layers", "Assets"],
+    ["Pages", "Layers"],
   );
   assert.deepEqual(
     Array.from(sidebar.firstElementChild.querySelectorAll("button"), (button) =>
@@ -1484,10 +1486,7 @@ test("design editor groups its controls around a single landscape frame", () => 
     ),
     ["File options"],
   );
-  assert.match(assets.textContent, /Alpine landscape/);
-  assert.ok(assets.querySelectorAll(".dn-base-ui-list-item").length > 1);
-  assert.equal(assets.querySelector(".dn-base-ui-list-item-subtitle"), null);
-  for (const section of [pages, layers, assets]) {
+  for (const section of [pages, layers]) {
     assert.ok(section.querySelector(".dn-base-ui-scroll-area-viewport"));
     assert.equal(section.getAttribute("data-dn-border"), "none");
     assert.equal(
@@ -1514,14 +1513,7 @@ test("design editor groups its controls around a single landscape frame", () => 
   );
   const currentPage = pages.querySelector('[aria-current="page"]');
   assert.equal(currentPage.textContent, "Website");
-  for (const page of pages.querySelectorAll(".dn-base-ui-list-item")) {
-    const indicator = page.querySelector(".dn-base-ui-indicator");
-    assert.ok(indicator);
-    assert.equal(
-      indicator.classList.contains("design-example-page-indicator-inactive"),
-      page !== currentPage,
-    );
-  }
+  assert.equal(pages.querySelector(".dn-base-ui-indicator"), null);
   const layerTree = layers.querySelector('[aria-label="Design layers"]');
   assert.ok(layerTree);
   for (const row of layerTree.querySelectorAll(".dn-base-ui-tree-row")) {
@@ -1543,16 +1535,29 @@ test("design editor groups its controls around a single landscape frame", () => 
       '[aria-label="Present design"] svg[fill="currentColor"]',
     ),
   );
-  const avatar = inspector.querySelector(".dn-base-ui-avatar");
-  assert.equal(avatar?.getAttribute("data-dn-size"), "sm");
-  assert.equal(avatar.getAttribute("aria-label"), "Sam Pierce Lolla");
-  assert.equal(avatar.nextElementSibling, null);
-  const publish = avatar.previousElementSibling;
+  const publish = Array.from(inspector.querySelectorAll("button")).find(
+    (button) => button.textContent === "Publish",
+  );
   assert.equal(publish.textContent, "Publish");
   const share = publish.previousElementSibling;
   assert.equal(share.textContent, "Share");
   assert.equal(publish.getAttribute("data-dn-emphasis"), "primary");
   assert.ok(publish.querySelector("svg"));
+  const inspectorMode = inspector.querySelector(
+    '[aria-label="Inspector mode"]',
+  );
+  assert.deepEqual(
+    Array.from(
+      inspectorMode.querySelectorAll('[role="tab"]'),
+      (tab) => tab.textContent,
+    ),
+    ["Design", "Prototype"],
+  );
+  assert.equal(
+    inspectorMode.querySelector('[role="tab"][aria-selected="true"]')
+      .textContent,
+    "Design",
+  );
   const sections = Array.from(
     inspector.querySelectorAll(':scope > [role="group"]'),
   );
@@ -1857,14 +1862,17 @@ test("public planting console shows the field, sample readings, and blocked row"
   );
 });
 
-test("employee directory is available through public and internal lookups", () => {
+test("employee directory is available through internal lookups", () => {
   const employeeDirectory = examplesModule.getExampleById("employee-directory");
   assert.equal(employeeDirectory.title, "Employee directory");
   assert.equal(
     examplesModule.getPublicExampleById("employee-directory"),
-    employeeDirectory,
+    undefined,
   );
-  assert.equal(examplesModule.publicExamples.includes(employeeDirectory), true);
+  assert.equal(
+    examplesModule.publicExamples.includes(employeeDirectory),
+    false,
+  );
 });
 
 test("the document editor is discoverable and registered for public previews", async () => {
@@ -1880,12 +1888,13 @@ test("the document editor is discoverable and registered for public previews", a
 test.each([
   "home-automation",
   "content-dashboard-cms",
-  "digital-audio-workstation",
   "settings-page",
   "onboarding-wizard",
   "saas-login",
   "map-explorer",
   "precipitation-dashboard",
+  "employee-directory",
+  "election-night",
   "protolang",
 ])("%s remains private", async (id) => {
   const example = examplesModule.getExampleById(id);
@@ -1905,4 +1914,17 @@ test("the file browser is discoverable and registered for public previews", asyn
   assert.equal(examplesModule.publicExamples.includes(example), true);
   const { publicExampleComponents } = await import("./publicApps");
   assert.equal(publicExampleComponents["file-browser"], example.component);
+});
+
+test("Browser DevTools is discoverable and registered for public previews", async () => {
+  const example = examplesModule.getExampleById("browser-devtools");
+  assert.ok(example);
+  assert.equal(example.secret, undefined);
+  assert.equal(
+    examplesModule.getPublicExampleById("browser-devtools"),
+    example,
+  );
+  assert.equal(examplesModule.publicExamples.includes(example), true);
+  const { publicExampleComponents } = await import("./publicApps");
+  assert.equal(publicExampleComponents["browser-devtools"], example.component);
 });

@@ -21,7 +21,6 @@ vi.mock("density-examples", () => ({
       id: "digital-audio-workstation",
       title: "Audio workstation",
       defaultTheme: "density-dracula-dark",
-      secret: true,
     },
     {
       id: "company-wiki",

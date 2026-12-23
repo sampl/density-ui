@@ -23,6 +23,7 @@ type ExampleResizeRailProps = {
   orientation: "horizontal" | "vertical";
   controlledSide: "before" | "after";
   minRem: number;
+  maxPx?: number;
   otherMinRem: number;
   onResize: (size: number, total: number) => void;
 };
@@ -38,6 +39,7 @@ export function ExampleResizeRail({
   orientation,
   controlledSide,
   minRem,
+  maxPx = Infinity,
   otherMinRem,
   onResize,
 }: ExampleResizeRailProps) {
@@ -65,10 +67,10 @@ export function ExampleResizeRail({
       const start = size(controlledSide === "after" ? after : before);
       const min = Math.min(start, minRem * rem);
       const total = size(before) + size(after);
-      const max = Math.max(start, total - otherMinRem * rem);
+      const max = Math.max(start, Math.min(maxPx, total - otherMinRem * rem));
       return { start, min, max, total, scale };
     },
-    [controlledSide, horizontal, minRem, otherMinRem],
+    [controlledSide, horizontal, minRem, maxPx, otherMinRem],
   );
 
   useEffect(() => {

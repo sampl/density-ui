@@ -28,6 +28,7 @@ import MapExplorerExample from "./apps/map-explorer/MapExplorerExample";
 import PrecipitationDashboardExample from "./apps/precipitation-dashboard/PrecipitationDashboardExample";
 import DesignEditorExample from "./apps/design-editor/DesignEditorExample";
 import WebBrowserExample from "./apps/web-browser/WebBrowserExample";
+import { BrowserDevtoolsExample } from "./apps/browser-devtools/BrowserDevtoolsExample";
 import DocumentEditorExample from "./apps/document-editor/DocumentEditorExample";
 import FileBrowserExample from "./apps/file-browser/FileBrowserExample";
 
@@ -54,6 +55,7 @@ export type ExampleId =
   | "saas-login"
   | "kanban-board"
   | "web-browser"
+  | "browser-devtools"
   | "election-night"
   | "protolang"
   | "document-editor"
@@ -91,6 +93,7 @@ export const allExamples: readonly Example[] = [
   {
     id: "employee-directory",
     defaultTheme: "density-modern-dark",
+    secret: true,
     title: "Employee directory",
     summary:
       "A people workspace for employee access, invitations, and profiles.",
@@ -101,13 +104,12 @@ export const allExamples: readonly Example[] = [
   },
   {
     id: "digital-audio-workstation",
-    defaultTheme: "density-sculpted-dark",
-    secret: true,
+    defaultTheme: "density-dracula-dark",
     title: "Audio workstation (DAW)",
     summary:
-      "A music production interface with tracks, meters, controls, and timeline density.",
+      "An eight-track music session with a timeline, mixer, and effects rack.",
     explanation:
-      "This example uses an audio workstation to stress-test horizontal timelines, repeated track controls, nested toolbars, and signal-heavy status surfaces.",
+      "Play through the arrangement, adjust the mix, and select a track to see its effects. Playback and meters are simulated without sound.",
     component: DawExample,
   },
   {
@@ -324,8 +326,19 @@ export const allExamples: readonly Example[] = [
     component: WebBrowserExample,
   },
   {
+    id: "browser-devtools",
+    defaultTheme: "density-modern-dark",
+    title: "Browser DevTools",
+    summary:
+      "A standalone developer tools workspace with a DOM inspector, CSS rules, and a console drawer.",
+    explanation:
+      "The Elements panel pairs an expandable document tree with a selected element's styles and box model. The other tool tabs and console output are illustrative.",
+    component: BrowserDevtoolsExample,
+  },
+  {
     id: "election-night",
     defaultTheme: "density-modern-dark",
+    secret: true,
     title: "Election night",
     summary:
       "A fictional presidential election dashboard with state results and a path to 270 electoral votes.",
